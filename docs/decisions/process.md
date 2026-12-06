@@ -1,0 +1,43 @@
+# Decisions: process (D-001 to D-099)
+
+Each decision names the options not taken. Supersede with a new ID; never silently edit one.
+Lessons cite the owner's earlier projects: Lumen Core (ClaudeGame), Gloamdeep, Foldwork, Emergent Arcade.
+
+### D-001 Phone first, PC fully supported (owner, 2026-12-06)
+Not chosen: PC-first (RTS-style), phone-only.
+
+### D-002 Reins table: design decisions are shared, by area, and can move (owner, 2026-12-06)
+The starting split is in `PROGRESS.md`: the owner leads world, story and look; mechanics and balance are shared;
+Claude leads details and code. One line from the owner moves any area. Why: Gloamdeep's "owner decides all" was too slow
+(D-018 there), and its end state (D-1026, small things are Claude's) worked. Lumen Core's "Claude decides all" shipped fast but
+left the owner outside it. Not chosen: mostly-Claude, mostly-owner.
+
+### D-003 Claude merges its own PRs once tests pass (owner, 2026-12-06)
+Not chosen: the owner merges every PR; mixed by kind. Owner-led questions are queued, never blocking (from Gloamdeep D-1026:
+"coming back after a pause, the next step waited on the owner and was hard to start").
+
+### D-004 At most 3 PRs per conversation; more goes to subagents
+A session can't see its token count, so it counts PRs (Lumen Core D-095: 10 PRs reached ~475k tokens). One PR's subagent can
+still use ~150k tokens (Lumen Core D-161); if the conversation gets compacted, finish the PR in flight and stop.
+
+### D-005 Repo, CI and deploy
+GitHub repo `watershed`; `test.yml` runs `npm test` on every PR and on main; `pages.yml` deploys main to GitHub Pages
+once the repo is public. The start-up hook reports open PRs, merged branches and live-site lag (from Emergent Arcade, where a
+stuck deploy hid 12 merges).
+
+### D-006 Every milestone ends with a Learn step
+Real people play the build before the next milestone starts. Why: across the earlier games, building outran players
+(Emergent Arcade: ~50 PRs a week, 78 players; launch posts drafted but never posted). Bots with 70–89% win rates lost to
+first-time players 4 times in 5, so bots never replace people. Not chosen: launching only at 1.0.
+
+### D-007 Docs by topic, small, with an index, from day one
+Caps: 8 KB a doc, 4 KB for `PROGRESS.md`, enforced by `tests/docs.test.cjs`. Decisions are split by topic
+(`decisions/<topic>.md`) and the systems each get one "current rules" page (`systems/<name>.md`) when they're built. Why: both
+Lumen Core and Gloamdeep ended with dozens of numbered `-2`, `-3` files and wished they had sorted by topic from the start.
+
+### D-008 PR types: Build, Design every 5th, Audit every 10th
+Gloamdeep found audits every 20 versions too often; Lumen Core's every-5th audit settled to "too much: none seen" only late.
+With 3 PRs per conversation, every 10th keeps one audit about every 3 conversations. The workflow review is a short
+"too much / too little" note inside each Audit, never its own PR (Lumen Core D-138, D-139).
+
+### D-009 No account memory tools: the repo docs are the memory

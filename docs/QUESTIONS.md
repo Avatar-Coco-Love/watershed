@@ -1,0 +1,21 @@
+# Open questions
+
+Only open questions live here. Each one has options with Claude's recommendation first. When answered, it becomes a
+D-xxx decision and its line moves word for word to `archive/QUESTIONS-ANSWERED.md`.
+
+## Q-001 What can the player do? (Shared)
+How do you act on the valley? Options: (a, recommended) a few "hands": raise/lower land, plant, and later water and fire
+tools, each unlocked by what the valley has grown; (b) all tools from the start; (c) seeds only: you plant life and life does the rest.
+
+## Q-002 Animals as tools or as life? (Shared)
+Do you place beavers and salmon, or do they arrive when the land is ready? (a, recommended) they arrive on their own when the
+conditions are right, and you can invite one when it's close; (b) you place them like tools; (c) both, by scenario.
+
+## Q-003 How big is a valley? (Shared)
+(a, recommended) one screen-and-a-half on a phone, about 256×256 cells, zoom to see the detail; (b) a large valley that scrolls
+(512×512+), harder on phones; (c) a few sizes to pick from.
+
+## Q-004 The first scenario (Owner: story)
+What story does the first scenario tell? Options to start the thinking: (a, recommended) "The Bare Valley": a clear-cut,
+eroded valley, bring the river back to life in 100 years; (b) "The Dam Comes Down": an old dam is removed, guide what happens;
+(c) your own idea.
