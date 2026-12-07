@@ -1,0 +1,82 @@
+// Pointer, wheel and zoom keys on the map. One finger or the left mouse button shapes the land; two fingers pinch to
+// zoom and drag to pan; on a PC the wheel zooms and the middle button (or Alt + drag) pans; + and − zoom, 0 fits.
+import * as C from '../config.js';
+import { mapPoint, place, zoomAt, panBy } from './camera.js';
+
+// § wiring. hooks: onMap(e), press(e, invert), move(e), release(), cancel(), hover(e | null), view()
+export function makeInput(canvas, cam, hooks) {
+  const pts = new Map(); // every pointer that is down: id → { x, y }
+  let mode = 'none', shaper = null, strokeAt = 0, pinch = null, panner = null;
+
+  const two = () => { const [a, b] = [...pts.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; };
+  function startPinch() {
+    const m = two(), p = mapPoint(cam, m.x, m.y);
+    pinch = { u: p.u, w: p.w, d: m.d, zoom: cam.zoom };
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* a synthetic pointer */ }
+    e.preventDefault();
+    if (e.pointerType !== 'mouse' && pts.size >= 2) {
+      // A second finger turns the touch into a pinch. If the first finger only just landed, its shaping was the start
+      // of the pinch, not a stroke: undo it.
+      if (mode === 'shape') {
+        if (performance.now() - strokeAt < C.PINCH_GRACE_MS) hooks.cancel(); else hooks.release();
+        shaper = null;
+      }
+      mode = 'pinch'; startPinch(); return;
+    }
+    if (mode !== 'none') return;
+    if (e.pointerType === 'mouse' && (e.button === 1 || (e.button === 0 && e.altKey))) {
+      mode = 'pan'; panner = e.pointerId; return;
+    }
+    if (!hooks.onMap(e)) return;
+    mode = 'shape'; shaper = e.pointerId; strokeAt = performance.now();
+    hooks.press(e, e.button === 2 || e.shiftKey);
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    const p = pts.get(e.pointerId), dx = p ? e.clientX - p.x : 0, dy = p ? e.clientY - p.y : 0;
+    if (p) { p.x = e.clientX; p.y = e.clientY; }
+    if (mode === 'pinch' && p && pts.size >= 2) {
+      const m = two();
+      place(cam, pinch.u, pinch.w, m.x, m.y, pinch.zoom * m.d / pinch.d); hooks.view();
+    } else if (mode === 'pan' && e.pointerId === panner) { panBy(cam, dx, dy); hooks.view(); }
+    else if (mode === 'shape' && e.pointerId === shaper) hooks.move(e);
+    else if (mode === 'none' && e.pointerType === 'mouse') hooks.hover(e);
+  });
+
+  const up = e => {
+    if (!pts.delete(e.pointerId)) return;
+    if (mode === 'shape' && e.pointerId === shaper) { shaper = null; mode = 'none'; hooks.release(e); }
+    else if (mode === 'pan' && e.pointerId === panner) mode = 'none';
+    // A pinch ends only when every finger has lifted, so the last finger never paints.
+    else if (mode === 'pinch' && pts.size === 0) mode = 'none';
+    else if (mode === 'pinch' && pts.size >= 2) startPinch();
+  };
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointerleave', e => { if (mode === 'none' && e.pointerType === 'mouse') hooks.hover(null); });
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+  // § wheel: zoom about the cursor (a trackpad pinch arrives as a wheel with Ctrl held, and works the same)
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+    zoomAt(cam, e.clientX, e.clientY, cam.zoom * Math.exp(-dy * C.WHEEL_ZOOM)); hooks.view();
+  }, { passive: false });
+
+  // § keys: + and − zoom about the middle of the map area, 0 fits the whole valley
+  window.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const f = cam.fit, cx = f.x + f.side / 2, cy = f.y + f.side / 2;
+    if (e.key === '+' || e.key === '=') zoomAt(cam, cx, cy, cam.zoom * C.KEY_ZOOM);
+    else if (e.key === '-' || e.key === '_') zoomAt(cam, cx, cy, cam.zoom / C.KEY_ZOOM);
+    else if (e.key === '0') zoomAt(cam, cx, cy, 1);
+    else return;
+    e.preventDefault(); hooks.view();
+  });
+
+  return { get mode() { return mode; } };
+}

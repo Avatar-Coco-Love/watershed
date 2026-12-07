@@ -17,3 +17,9 @@ The season clock advances by real seconds × speed; the brush by real seconds on
 counts at most 0.25 s, so a hidden tab or a stalled phone never jumps time. Not chosen: a fixed-step game tick for the clock
 (comes with the water simulation in M1, when the sim needs equal steps); brush strength scaled by game speed (10× would
 make the brush ten times harder to control).
+
+### D-204 Contours are vector lines at screen resolution (Claude-led, PR 3)
+`src/render/contours.js` traces each contour level with marching squares, caches segments in 16×16-cell chunks (a brush
+stroke forgets only the chunks it touches), and strokes them with a fixed CSS-pixel width into a screen-sized layer. The
+256 px image now holds only tints and shading. Not chosen: a larger contour image (memory grows with the square of zoom,
+still blurs past it); redrawing contours per frame without a layer (about 35 ms a frame in headless software rendering).

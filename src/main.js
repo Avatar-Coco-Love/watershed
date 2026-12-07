@@ -3,6 +3,9 @@ import * as C from './config.js';
 import { makeTerrain, applyBrush } from './sim/terrain.js';
 import { makeClock, tickClock } from './sim/clock.js';
 import { renderMapImage, renderMapRegion } from './render/map.js';
+import { makeContours, invalidate, drawContours } from './render/contours.js';
+import { makeCamera, viewOf, setFit, keepInView } from './ui/camera.js';
+import { makeInput } from './ui/input.js';
 import { makeHud } from './ui/hud.js';
 
 // § setup
@@ -16,24 +19,30 @@ sheet.width = sheet.height = terrain.size;
 const sheetCtx = sheet.getContext('2d');
 const image = renderMapImage(terrain);
 sheetCtx.putImageData(image, 0, 0);
+const contours = makeContours(terrain);
+// Contours are stroked once into a screen-sized layer, then only where the land changes or when the view moves.
+const layer = document.createElement('canvas'), layerCtx = layer.getContext('2d');
+let layerView = null, layerBox = null;
 document.getElementById('version').textContent = C.VERSION;
 document.getElementById('seed').textContent = 'No. ' + seed;
 
 const game = { clock: makeClock(), tool: 'raise' };
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
-let view = { x: 0, y: 0, side: 1 }, dirty = true;
+const cam = makeCamera();
+let view = viewOf(cam), dirty = true;
 
-// § layout: fit the whole valley in the space above the tool bar, on survey-paper margins
+// § layout: at zoom 1 the whole valley fits the space above the tool bar, on survey-paper margins (ui/camera.js)
 function layout() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = window.innerWidth, h = window.innerHeight;
-  canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  canvas.width = layer.width = Math.round(w * dpr); canvas.height = layer.height = Math.round(h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); layerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  layerView = null;
   const barTop = document.getElementById('bar').getBoundingClientRect().top || h;
   const side = Math.max(32, Math.min(w - 24, barTop - 24));
-  view = { x: (w - side) / 2, y: Math.max(12, (barTop - side) / 2), side };
-  dirty = true;
+  setFit(cam, { x: (w - side) / 2, y: Math.max(12, (barTop - side) / 2), side });
+  view = viewOf(cam); dirty = true;
 }
 
 // § draw
@@ -42,6 +51,8 @@ function draw() {
   ctx.fillStyle = '#e9e2cf'; ctx.fillRect(0, 0, w, h);
   ctx.imageSmoothingEnabled = true;
   ctx.drawImage(sheet, x, y, side, side);
+  drawLayer(w, h);
+  ctx.drawImage(layer, 0, 0, w, h);
   ctx.strokeStyle = '#3b3428'; ctx.lineWidth = 1.5; ctx.strokeRect(x - 0.5, y - 0.5, side + 1, side + 1);
   if (brush.visible) {
     const k = side / terrain.size, cx = x + brush.x * k, cy = y + brush.y * k, r = C.BRUSH_RADIUS * k;
@@ -57,13 +68,42 @@ function draw() {
   dirty = false;
 }
 
+// The contour layer: all of it when the view moved, else just the screen box where the land changed.
+function drawLayer(w, h) {
+  const same = layerView && layerView.x === view.x && layerView.y === view.y && layerView.side === view.side;
+  if (same && !layerBox) return;
+  // Lines over a changed cell run from the centre of the cell before it to the centre of the cell after it.
+  const k = view.side / terrain.size, pad = 2, b = layerBox;
+  const r = same ? { x0: view.x + (b.x0 - 1) * k - pad, y0: view.y + (b.y0 - 1) * k - pad,
+    x1: view.x + (b.x1 + 2) * k + pad, y1: view.y + (b.y1 + 2) * k + pad } : { x0: 0, y0: 0, x1: w, y1: h };
+  // Snap the box to whole device pixels, so a partial redraw leaves no faint seam at its edge.
+  const d = layer.width / w, lo = v => Math.floor(v * d) / d, hi = v => Math.ceil(v * d) / d;
+  r.x0 = lo(r.x0); r.y0 = lo(r.y0); r.x1 = hi(r.x1); r.y1 = hi(r.y1);
+  layerCtx.save();
+  layerCtx.beginPath(); layerCtx.rect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0); layerCtx.clip();
+  layerCtx.clearRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0);
+  drawContours(layerCtx, contours, view, r.x0, r.y0, r.x1, r.y1);
+  layerCtx.restore();
+  layerView = { ...view }; layerBox = null;
+}
+
 // § shaping the land: a soft brush, the full amount at the centre (sim/terrain.js), redrawn only where it changed
 function shape(amount) {
   const sign = (game.tool === 'lower') !== brush.invert ? -1 : 1;
   const box = applyBrush(terrain, brush.x, brush.y, C.BRUSH_RADIUS, sign * amount);
   if (!box) return;
+  if (stroke) {
+    stroke.box = union(stroke.box, box);
+  }
+  redraw(box);
+}
+const union = (a, b) => a ? { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } : { ...b };
+// Redraw a changed box of cells: the tint and shading image, and the contour chunks over it.
+function redraw(box) {
   const r = renderMapRegion(terrain, image, box.x0, box.y0, box.x1, box.y1);
   sheetCtx.putImageData(image, 0, 0, r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
+  invalidate(contours, box.x0, box.y0, box.x1, box.y1);
+  layerBox = union(layerBox, box);
   dirty = true;
 }
 function toCells(e) {
@@ -72,29 +112,32 @@ function toCells(e) {
 }
 const onMap = e => e.clientX >= view.x && e.clientX <= view.x + view.side && e.clientY >= view.y && e.clientY <= view.y + view.side;
 
-// § pointer: touch, pen and mouse. Hold to keep shaping; right button or Shift does the opposite tool.
-canvas.addEventListener('pointerdown', e => {
-  if (brush.pointer !== null || !onMap(e)) return;
-  brush.pointer = e.pointerId; brush.invert = e.button === 2 || e.shiftKey;
-  canvas.setPointerCapture(e.pointerId);
-  toCells(e); brush.visible = true; shape(C.BRUSH_TAP);
-  e.preventDefault();
+// § input: touch, pen, mouse and wheel (ui/input.js). Hold to keep shaping; right button or Shift does the opposite
+// tool. A stroke remembers the land before it, so a pinch that starts with one finger can take its first touch back.
+let stroke = null;
+const input = makeInput(canvas, cam, {
+  onMap,
+  press(e, invert) {
+    brush.pointer = e.pointerId; brush.invert = invert;
+    stroke = { before: terrain.height.slice(), box: null };
+    toCells(e); brush.visible = true; shape(C.BRUSH_TAP);
+  },
+  move(e) { toCells(e); dirty = true; },
+  release(e) {
+    brush.pointer = null; brush.invert = false; stroke = null;
+    if (!e || e.pointerType !== 'mouse') brush.visible = false;
+    dirty = true;
+  },
+  cancel() {
+    if (stroke && stroke.box) {
+      terrain.height.set(stroke.before);
+      redraw(stroke.box);
+    }
+    stroke = null; brush.pointer = null; brush.invert = false; brush.visible = false; dirty = true;
+  },
+  hover(e) { if (e) toCells(e); brush.visible = !!e && onMap(e); dirty = true; },
+  view() { view = viewOf(cam); dirty = true; },
 });
-canvas.addEventListener('pointermove', e => {
-  if (brush.pointer !== null && e.pointerId !== brush.pointer) return;
-  if (brush.pointer === null && e.pointerType !== 'mouse') return;
-  toCells(e); brush.visible = brush.pointer !== null || onMap(e); dirty = true;
-});
-const release = e => {
-  if (e.pointerId !== brush.pointer) return;
-  brush.pointer = null; brush.invert = false;
-  if (e.pointerType !== 'mouse') brush.visible = false;
-  dirty = true;
-};
-canvas.addEventListener('pointerup', release);
-canvas.addEventListener('pointercancel', release);
-canvas.addEventListener('pointerleave', e => { if (brush.pointer === null && e.pointerType === 'mouse') { brush.visible = false; dirty = true; } });
-canvas.addEventListener('contextmenu', e => e.preventDefault());
 
 // § keyboard brush: arrows move it, Enter or E holds it down
 const hud = makeHud(game, (dx, dy, held) => {
@@ -102,6 +145,8 @@ const hud = makeHud(game, (dx, dy, held) => {
   brush.x = Math.min(n, Math.max(0, brush.x + dx * C.CURSOR_STEP));
   brush.y = Math.min(n, Math.max(0, brush.y + dy * C.CURSOR_STEP));
   brush.visible = true;
+  keepInView(cam, brush.x / terrain.size, brush.y / terrain.size, C.BRUSH_RADIUS * view.side / terrain.size + 8);
+  view = viewOf(cam);
   if (held === true && !brush.key) { brush.key = true; shape(C.BRUSH_TAP); }
   if (held === false) brush.key = false;
   dirty = true;
@@ -127,4 +172,4 @@ layout(); draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, hud, get view() { return view; }, draw: () => { dirty = true; } };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, hud, cam, input, contours, get view() { return view; }, draw: () => { dirty = true; } };

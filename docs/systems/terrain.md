@@ -10,3 +10,10 @@ Status: **Proposed** unless marked. Code: `src/sim/terrain.js` (pure), drawn by 
 - Only the changed box of cells (plus one cell around it) is redrawn.
 - Controls: tap or click (hold to keep going); right-click or Shift+click does the opposite tool; R / L pick the tool;
   arrows move a keyboard brush, Enter or E holds it down.
+- **Camera (PR 3):** zoom 1 fits the whole valley above the tool bar; up to `MAX_ZOOM` (12×). Two fingers pinch to zoom
+  and move together to pan; one finger always shapes. A second finger within `PINCH_GRACE_MS` (250 ms) of the first takes
+  back the first finger's shaping (it was the start of a pinch). PC: the wheel zooms about the cursor (a trackpad pinch
+  too), the middle button or Alt + drag pans, + / − zoom, 0 fits. Zoomed in, the map never leaves a paper gap inside the
+  fit box, and the view follows the keyboard brush. Code: `src/ui/camera.js` (pure), `src/ui/input.js`.
+- **Contours (D-204):** traced as vector lines (marching squares) in 16×16-cell chunks, stroked at screen resolution
+  into a layer that is redrawn whole only when the view moves, else just where the land changed.

@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.0.3 (2026-12-07)
+- Zoom in on the valley: pinch with two fingers on a phone, or use the mouse wheel (or + and −) on a PC. Drag with two
+  fingers, the middle mouse button, or Alt + drag to move around; 0 shows the whole valley again. One finger still shapes.
+- Contour lines are now drawn as fine, sharp lines at any zoom, instead of blurring when the map is enlarged.
+
 ## v0.0.2 (2026-12-07)
 - Shape the land: tap, click or hold on the map to raise it, or pick Lower to dig. The contours redraw as you go.
   On a PC, right-click does the opposite; R and L pick the tool; arrows and Enter shape with the keyboard.
