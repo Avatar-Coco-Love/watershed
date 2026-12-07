@@ -33,17 +33,19 @@ async function run() {
     await page.goto(srv.url + '?seed=3');
     await page.waitForFunction(() => window.__ws && window.__ws.game, null, { timeout: 10000 });
     const same = await page.evaluate(async () => {
-      const { makeWater, advanceWater } = await import('./src/sim/water.js'), t = window.__ws.terrain;
+      const { makeWater, advanceWater } = await import('./src/sim/water.js'), { makeSoil } = await import('./src/sim/soil.js'), t = window.__ws.terrain;
       const wk = new Worker('./src/sim/worker.js', { type: 'module' });
       const got = new Promise(r => { wk.onmessage = e => r(e.data); });
       wk.postMessage({ type: 'init', size: t.size, height: t.height, steps: 0 });
       wk.postMessage({ type: 'steps', n: 30 });
       const m = await got, w = makeWater(t.size), h = t.height.slice();
-      advanceWater(w, h, 30, true); // the Worker wears the land as it goes (D-211)
+      const soil = makeSoil(h, t.size); // laid on the land as the Worker lays it (systems/soil.md)
+      advanceWater(w, h, 30, true, soil); // the Worker wears the land and washes the soil as it goes (D-211, D-213)
       wk.terminate();
-      return { steps: m.steps, equal: m.depth.every((d, i) => d === w.depth[i]) && !!m.height && m.height.every((v, i) => v === h[i]), outflow: [m.outflow, w.outflow] };
+      return { steps: m.steps, equal: m.depth.every((d, i) => d === w.depth[i]) && !!m.height && m.height.every((v, i) => v === h[i])
+        && !!m.soil && m.soil.every((v, i) => v === soil.depth[i]), outflow: [m.outflow, w.outflow] };
     });
-    check('the Worker runs the water step and gets exactly the main thread\'s water and worn land', same.steps === 30 && same.equal, JSON.stringify(same));
+    check('the Worker runs the water step and gets exactly the main thread\'s water, worn land and soil', same.steps === 30 && same.equal, JSON.stringify(same));
 
     // A pinch scales the lines it already has; they are stroked again once, after the fingers rest.
     const cdp = await page.context().newCDPSession(page);

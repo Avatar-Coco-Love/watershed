@@ -4,9 +4,11 @@
 // flattens or the water slows (a lake, the valley floor) more arrives than leaves, so it settles. Soil is kept exactly,
 // apart from what the river carries out of the open mouth. Nothing extra to save: the land itself is the record.
 import * as C from '../config.js';
+import { soilFollows } from './soil.js';
 
 // § step: `water` after stepWater (its four outflows this step), `height` changed in place. Returns soil moved this step.
-export function stepErosion(water, height, rate = C.EROSION_RATE, open = C.OPEN_EDGES, spread = C.EROSION_SPREAD) {
+// With `soil` (sim/soil.js), the change is soil first: a cut takes the soil, then the rock; a deposit is new soil.
+export function stepErosion(water, height, rate = C.EROSION_RATE, open = C.OPEN_EDGES, spread = C.EROSION_SPREAD, soil = null) {
   const { size, out } = water, [oR, oD, oL, oU] = out, n = size * size, last = size - 1;
   const min = C.EROSION_MIN_FLOW, cap = C.EROSION_MAX_SHARE;
   const dh = water.dh || (water.dh = new Float64Array(n)), dh2 = water.dh2 || (water.dh2 = new Float64Array(n));
@@ -54,7 +56,12 @@ export function stepErosion(water, height, rate = C.EROSION_RATE, open = C.OPEN_
   // The open mouth (OPEN_EDGES, Q-007) is the valley's base level: soil that settles in its row is carried out of the
   // valley with the river, so the mouth neither silts up nor digs itself down (that ran away: the mouth fell to 0).
   if (open.bottom) for (let i = last * size; i < n; i++) if (dh[i] > 0) { left += dh[i]; dh[i] = 0; }
-  for (let i = 0; i < n; i++) if (dh[i]) height[i] = Math.min(1, Math.max(0, height[i] + dh[i]));
+  for (let i = 0; i < n; i++) {
+    if (!dh[i]) continue;
+    const h = Math.min(1, Math.max(0, height[i] + dh[i]));
+    if (soil) soilFollows(soil, h - height[i], i);
+    height[i] = h;
+  }
   water.soilOut = (water.soilOut || 0) + left;
   water.soilMoved = (water.soilMoved || 0) + moved;
   return moved;

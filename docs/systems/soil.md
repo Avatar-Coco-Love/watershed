@@ -1,0 +1,56 @@
+# Soil: the loose top of the land, washed down bare slopes
+
+Status: **Proposed**; built in PR 14 (D-213). Open choices: Q-015 (how fast bare slopes wash), Q-016 (what a new valley
+starts with), Q-017 (does the brush move soil or rock); the recommended option stands in as a one-line placeholder in
+`config.js`. Code: `src/sim/soil.js` (pure), run in the Worker with the water (`src/sim/worker.js`); the sheet is
+`src/render/soil.js`.
+
+## What the player sees (the goal)
+Soil is what forests will need (M2's next items). On the map nothing new is drawn: washing soil moves the land, so the
+contour lines soften over decades, ridges thin and slope feet fill. The **Soil** sheet (button, or S) shows it plainly:
+bare rock grey, thin soil pale tan, deep soil brown, darker where the ground is moist, open water blue. Over decades at
+10× the grey creeps along the steepest slopes and ridges: the valley is losing its soil, and nothing yet holds it.
+
+## § the rule
+- **Soil is part of the land.** `height` includes it; rock lies at height − soil. Nothing else changes for the water.
+- **A new valley** (Q-016 a): `SOIL_START` (0.02, half a contour step) on flat ground, thinner in proportion to the
+  steepest drop to a neighbour, none where that drop reaches `SOIL_BARE_SLOPE` (0.02). Never thicker than the land is high.
+  On seeds 1 to 3: 4 to 7% bare rock, about 45% thin, the rest deep (sheet steps below).
+- **Rain wash** (Q-015 a): every `SOIL_WASH_EVERY` (15) water steps, each cell sends soil to each lower neighbour,
+  `SOIL_WASH_RATE` × that step's rain (as a share of spring's: 3 in a wet spring) × the drop, at most `SOIL_WASH_MAX_SHARE`
+  of the drop and never more than it holds. Bare rock gives nothing. Land and soil change together, kept exactly, except
+  that soil reaching the mouth's row leaves with the river (as in erosion). Every slope is bare until forests come
+  (roots will hold it: the next item).
+- **Rivers** (erosion.md) cut soil first, then rock; what they lay down is soil.
+- **Moisture** (0 dry to 1 soaked) eases toward the water on each cell (`SOIL_WET_DEPTH` 0.002 or more is soaked),
+  about three quarters of the way in a season. It changes nothing yet: forests will grow on it and shade will keep it.
+- **The brush** moves rock (Q-017 a): the soil rides on top; lowering a cell below its soil thins the soil to fit.
+
+## § rates (measured, seed 1, from a new valley)
+| `SOIL_WASH_RATE` | bare rock, year 0 → 10 → 30 → 50 |
+| --- | --- |
+| 0.0004 (Q-015 b) | 3.6% → 4.5% → 7.1% → 9.9% |
+| **0.0012 (a, placeholder)** | 3.6% → 6.2% → 13.6% → 19.5% |
+Rivers and lakes are unchanged (open water ~5%, river ~7% at year 30). (c) is 0.004.
+
+## § the Worker, the save
+- The Worker owns the soil with the land. Once a season its reply carries the soil depth and the moisture beside the
+  land (`LAND_SYNC_STEPS`); the main thread takes them for the sheet and the save. No stroke changes the soil.
+- Cost: unthrottled ~0.4 ms more per water step on average (a wash every 15th step); `npm run perf` times it.
+- `SAVE_FORMAT` 3 keeps the soil depth (as √depth in 16 bits, like water). A format-2 save gets its soil laid on its
+  land as a new valley does; soil that can't be read is laid afresh too. Moisture is not saved: it starts from the water.
+
+## § the soil sheet (Claude-led look)
+The land fades to pale paper (`OVERLAY_FADE`), then: bare rock below `SOIL_BARE` (0.002) grey; thin below `SOIL_DEEP`
+(0.008) pale tan; deep brown; each soil step up to 35% darker when moist; open water blue. One sheet at a time with
+Water; the brush works on it.
+
+## § tests (`tests/soil.test.cjs`)
+New soil deep on flats, thin on slopes, none on cliffs; wash moves soil off a slope to its foot, kept exactly; bare rock
+does not wash; moisture follows standing water; river cuts take soil then rock, deposits are soil; any batches give the
+same soil; bare rock spreads over 20 years; a novice bot keeps the soil sound; the save round-trips and a format-2 save
+loads; the sheet's steps; in the browser: an old save loads with soil, the Soil button and S, the soil survives a reload.
+
+## § later (roadmap)
+Forest roots hold soil (wash × a share under trees); shade keeps moisture; deadwood adds soil; rock wears more slowly
+than soil under rivers; floods lay silt on the plain; a soil-loss sheet (where it went).

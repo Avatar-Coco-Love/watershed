@@ -75,12 +75,12 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
 
     // § the stand-in water step (with erosion), timed on the throttled main thread (what a phone core would spend per step)
     const step = await page.evaluate(async () => {
-      const { makeWater, advanceWater } = await import('./src/sim/water.js');
-      // With erosion, as the Worker runs it (D-211), on a copy of the land so the game's own is left alone.
-      const t = window.__ws.terrain, w = makeWater(t.size), h = t.height.slice();
+      const { makeWater, advanceWater } = await import('./src/sim/water.js'), { makeSoil } = await import('./src/sim/soil.js');
+      // With erosion and soil, as the Worker runs it (D-211, D-213), on a copy of the land so the game's own is left alone.
+      const t = window.__ws.terrain, w = makeWater(t.size), h = t.height.slice(), soil = makeSoil(h, t.size);
       advanceWater(w, h, 480); // four years of water first, so rivers run and the wearing has work to do
       const times = [];
-      for (let i = 0; i < 40; i++) { const a = performance.now(); advanceWater(w, h, 1, true); times.push(performance.now() - a); }
+      for (let i = 0; i < 40; i++) { const a = performance.now(); advanceWater(w, h, 1, true, soil); times.push(performance.now() - a); }
       times.sort((a, b) => a - b); return { med: times[20], p95: times[38] };
     });
     results['water step'] = step;
