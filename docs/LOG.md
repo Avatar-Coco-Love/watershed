@@ -1,36 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`.
-
-## PR 4 · v0.0.4 · Build: save and load one valley (2026-12-07)
-- **What:** `src/sim/save.js` (pure: makeSave, readSave, an UPGRADES chain) and `src/ui/store.js` (localStorage in
-  try/catch); `main.js` loads the save on start and saves after strokes, buttons and keys, every 5 s while time runs, and
-  on hide. `systems/save.md`, D-205. Tests: save (19): format round-trip, refusals, the upgrade chain with an injected
-  step; in the browser a reload brings back the shaped land, clock, speed and pause; blocked storage leaves the game running.
-  The browser checks fail on the old code (no save, nothing restored).
-- **Observed:** at 390×844 a raised mound and a dug pit come back after a reload, with the clock plate italic and the
-  button reading Play. A 256² save is 175 KB; one save costs ~10 ms on a 4× throttled CPU (every 5 s while time runs).
-- **Bugs:** none open. The test first caught that leaving a page saves it (pagehide), which overwrote a planted bad save;
-  the test now plants it before load.
-- **Queued:** Q-006 (starting over, more than one valley). Pages deploy still fails at configure-pages until Pages is on.
-- **Claude-led picks (change any with one line):** heights stored as 16-bit steps; the key `watershed.valley`; save 0.5 s
-  after a stroke, button or key, every 5 s while time runs, and on hide; the camera, tool and brush are not kept; pause
-  and speed are kept as left; a different `?seed=` starts fresh and replaces the save; no on-screen "saved" mark.
-
-## PR 5 · v0.0.5 · Design: the water spec (2026-12-07)
-- **What:** no gameplay code. Played v0.0.4 at 390×844 (seed 7: shaped, no console errors). Wrote `systems/water.md`
-  (rain by season, flow downhill, pools, the mouth, drawing, the water overlay, tests, build order), D-206 (virtual
-  pipes, fixed steps per season), Q-007 to Q-009. Roadmap: M1 split into Water 1 and Water 2; Build 6 = the budget.
-- **Observed:** 5 seeds have ~200 hollows each, 11 to 15% of the land in one, so evaporation must keep most dry
-  (Q-009). The bottom edge is the lowest on every seed: a good mouth (Q-007). A stand-in 256² pipes step costs
-  ~2.8 ms in Node on a desktop; at 10× that is 30 steps a second, so the Worker question is real for Build 6.
-  The map still fills only ~44% of a portrait phone at zoom 1 (logged under Debt).
-- **Bugs:** none open.
-- **Claude-led picks (change any with one line):** the virtual-pipes model (D-206); 30 water steps per season; a cell
-  is "river" above a flow threshold held for a season; lakes as flat blue washes with a fine shore line, rivers as
-  lines that widen with flow; a "Water" button and W key swap to the water sheet (dry, damp, pooled, deep, plus flow
-  arrows); old saves start dry and fill over their first year.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`.
 
 ## PR 6 · v0.0.6 · Build: the performance budget (2026-12-07)
 - **What:** `npm run perf` (`tools/perf.cjs`): the game at 390×844, 2× pixels, CPU throttled 4×, timed per scenario.
@@ -78,3 +49,19 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Bugs:** B-001 fixed (brush hidden under the finger). Debt: brush-held work p95 18 ms vs 8 ms on a 4× throttled CPU.
 - **Claude-led picks (change any with one line):** brush 36 px on screen, 4 to 28 cells; 0.45 a second; lines under a
   held brush every 100 ms.
+
+## PR 9 · v0.1.9 · Build: Water 2, the water overlay sheet (2026-12-07)
+- **What:** a "Water" button (48 px, its own "Sheets" group) and the W key swap the map for the water sheet: the land
+  fades to pale paper (`renderMapRegion` takes a fade), depth shows in four steps (dry, damp, pooled, deep;
+  `renderDepthSheet`), and `render/arrows.js` draws flow arrows along the rivers. The Worker now also returns the
+  season-long flow east and south (fx, fy) for their direction. The brush works on either sheet. D-210. Tests: overlay
+  (15; the file fails on the old code); `npm run perf` gains a "10× on the water sheet" line. Process: D-010 (the owner
+  can set a run's PR count; asked for 6 this run, PRs 9 to 14), D-004 marked amended. LOG PR 4 to 5 archived.
+- **Observed:** seeds 1 and 3 after 6 years, spring: 16% of the valley damp or wetter, 5% pooled, 1 to 3% deep. At
+  390×844 after 3 years: ~40 arrows, none crowded; the bar wraps to two rows in portrait (the map keeps its size), one
+  row in landscape. Perf (4× throttle, 2× pixels) at 10× on the water sheet: 52 fps, our work p95 7.1 ms (budget 8).
+- **Bugs:** none open.
+- **Claude-led picks (change any with one line):** damp above 0.001, deep above 0.025; washes damp (150,178,196) 50%,
+  pooled (86,132,178) 82%, deep (36,74,128) 92%; land faded 78% toward paper (240,236,224); contours stay on the sheet;
+  one arrow per ~30 px square at most, on the strongest river cell, none closer than 21 px; arrows ink blue with a pale
+  halo, longer for stronger rivers; the sheet starts as the map on every load (not saved).

@@ -68,6 +68,10 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
     await record('10× (the game: water in its Worker)', wait);
     const s1 = await page.evaluate(() => ({ done: window.__ws.link.done, mode: window.__ws.link.mode }));
     results['the game\'s water steps'] = { perSecond: (s1.done - s0) / seconds, mode: s1.mode };
+    // The water overlay sheet at 10×: depth steps and flow arrows repainted as the water changes (Water 2).
+    await page.evaluate(() => window.__ws.hud.actions.sheet('water'));
+    await record('10× on the water sheet', wait);
+    await page.evaluate(() => window.__ws.hud.actions.sheet('water'));
 
     // § the stand-in water step, timed on the throttled main thread (what a phone core would spend per step)
     const step = await page.evaluate(async () => {

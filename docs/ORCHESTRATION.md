@@ -15,7 +15,7 @@
 
 ## The "continue" run
 1. Check for open PRs against `main`. If one is open, finish it or ask; don't start a competing one.
-2. Up to 3 PRs. For each, start a **fresh background subagent** with the brief below, wait for its reply, then check the merge
+2. Up to 3 PRs, or the count the owner names for this run (D-010). For each, start a **fresh background subagent** with the brief below, wait for its reply, then check the merge
    and the Pages deploy yourself. Stop on a failed test, merge or deploy, and report it.
 3. Never read a subagent's transcript; its reply is enough.
 4. Finish with the 5-line handoff from `CLAUDE.md`, one line per PR.

@@ -16,7 +16,7 @@ left the owner outside it. Not chosen: mostly-Claude, mostly-owner.
 Not chosen: the owner merges every PR; mixed by kind. Owner-led questions are queued, never blocking (from Gloamdeep D-1026:
 "coming back after a pause, the next step waited on the owner and was hard to start").
 
-### D-004 At most 3 PRs per conversation; more goes to subagents
+### D-004 At most 3 PRs per conversation; more goes to subagents (amended by D-010)
 A session can't see its token count, so it counts PRs (Lumen Core D-095: 10 PRs reached ~475k tokens). One PR's subagent can
 still use ~150k tokens (Lumen Core D-161); if the conversation gets compacted, finish the PR in flight and stop.
 
@@ -41,3 +41,7 @@ With 3 PRs per conversation, every 10th keeps one audit about every 3 conversati
 "too much / too little" note inside each Audit, never its own PR (Lumen Core D-138, D-139).
 
 ### D-009 No account memory tools: the repo docs are the memory
+
+### D-010 The owner can set a run's PR count in their message (owner, 2026-12-07)
+Asked for 6 (PRs 9 to 14); each PR still goes to a fresh subagent; D-004's 3 stays the default for a bare "continue".
+Amends D-004. Not chosen: raising the default above 3.

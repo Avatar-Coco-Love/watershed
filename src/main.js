@@ -10,7 +10,8 @@ import { makeHud } from './ui/hud.js';
 import { makeSave, readSave } from './sim/save.js';
 import { loadText, saveText } from './ui/store.js';
 import { makeWaterLink } from './ui/waterlink.js';
-import { renderWater } from './render/water.js';
+import { renderWater, renderDepthSheet } from './render/water.js';
+import { findArrows, drawArrows } from './render/arrows.js';
 
 // § setup
 const params = new URLSearchParams(location.search);
@@ -38,13 +39,13 @@ let layerView = null, layerBox = null, viewMovedAt = -1e9, fullStrokes = 0, line
 document.getElementById('version').textContent = C.VERSION;
 document.getElementById('seed').textContent = 'No. ' + seed;
 
-const game = { clock: resume ? Object.assign(makeClock(), resume.clock) : makeClock(), tool: 'raise', resumed: !!resume };
+const game = { clock: resume ? Object.assign(makeClock(), resume.clock) : makeClock(), tool: 'raise', sheet: 'map', resumed: !!resume };
 
 // § water (systems/water.md): the clock owes WATER_STEPS_PER_SEASON steps a season; the Worker runs them (ui/waterlink.js)
 // and sends back depth and flow, painted into a one-pixel-per-cell layer over the map. A valley saved before water
 // existed starts dry from today, not from year 1.
 const waterTarget = () => Math.floor(game.clock.seasons * C.WATER_STEPS_PER_SEASON + 1e-9);
-let water = resume && resume.water ? { steps: resume.water.steps, depth: resume.water.depth, flow: null } : null;
+let water = resume && resume.water ? { steps: resume.water.steps, depth: resume.water.depth, flow: null, fx: null, fy: null } : null;
 let waterFresh = !!water, waterDrawnAt = -1e9, waterDrawnSteps = -1e9;
 const waterSheet = document.createElement('canvas');
 waterSheet.width = waterSheet.height = terrain.size;
@@ -53,11 +54,31 @@ const link = makeWaterLink({ size: terrain.size, height: terrain.height, depth: 
   r => { water = r; waterFresh = true; });
 function paintWater() {
   const n = terrain.size * terrain.size;
-  renderWater(waterImg, terrain.size, water.depth, water.flow || new Float32Array(n));
+  if (shownSheet === 'water') renderDepthSheet(waterImg, terrain.size, water.depth);
+  else renderWater(waterImg, terrain.size, water.depth, water.flow || new Float32Array(n));
   waterCtx.putImageData(waterImg, 0, 0);
   compose(0, 0, terrain.size, terrain.size);
   waterFresh = false; waterDrawnAt = performance.now(); waterDrawnSteps = water.steps;
   damage = join(damage, { x0: view.x - 2, y0: view.y - 2, x1: view.x + view.side + 2, y1: view.y + view.side + 2 }); dirty = true;
+}
+// § sheets: the map, or the water overlay (systems/water.md § the water overlay): the land fades to pale paper, depth
+// shows in four blue steps and arrows run along the rivers. The brush works the same on either.
+let shownSheet = 'map', arrows = [], arrowsKey = '';
+const landFade = () => shownSheet === 'water' ? C.OVERLAY_FADE : 0;
+function showSheet() {
+  shownSheet = game.sheet;
+  renderMapRegion(terrain, image, 0, 0, terrain.size - 1, terrain.size - 1, landFade());
+  landCtx.putImageData(image, 0, 0);
+  if (water) paintWater(); else compose(0, 0, terrain.size, terrain.size);
+  arrowsKey = ''; full = dirty = true;
+}
+function drawFlowArrows() {
+  if (shownSheet !== 'water' || !water) return;
+  const w = window.innerWidth, h = window.innerHeight, { x, y, side } = view, key = [water.steps, x, y, side, w, h].join();
+  if (key !== arrowsKey) { arrows = findArrows(terrain.size, water.flow, water.fx, water.fy, view, w, h); arrowsKey = key; }
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, side, side); ctx.clip();
+  drawArrows(ctx, arrows, view, terrain.size);
+  ctx.restore();
 }
 // Repaint a box of the on-screen sheet (cells x, y, w, h): the land, then the water over it.
 function compose(x, y, w, h) {
@@ -107,6 +128,7 @@ function draw() {
   ctx.imageSmoothingEnabled = true;
   drawSheet(box);
   drawLayer(w, h, box);
+  drawFlowArrows();
   ctx.strokeStyle = '#3b3428'; ctx.lineWidth = 1.5; ctx.strokeRect(x - 0.5, y - 0.5, side + 1, side + 1);
   if (brush.visible) {
     const k = side / terrain.size, cx = x + brush.x * k, cy = y + brush.y * k, r = brushRadius() * k;
@@ -195,7 +217,7 @@ function screenBox(b, pad = 2) {
 const union = (a, b) => a ? { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } : { ...b };
 // Redraw a changed box of cells: the tint and shading image, and the contour chunks over it.
 function redraw(box) {
-  const r = renderMapRegion(terrain, image, box.x0, box.y0, box.x1, box.y1);
+  const r = renderMapRegion(terrain, image, box.x0, box.y0, box.x1, box.y1, landFade());
   landCtx.putImageData(image, 0, 0, r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
   compose(r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
   invalidate(contours, box.x0, box.y0, box.x1, box.y1);
@@ -270,6 +292,7 @@ function frame(now) {
   const dt = Math.min(C.MAX_FRAME_SECONDS, Math.max(0, (now - last) / 1000));
   last = now;
   if (tickClock(game.clock, dt)) hud.updateClock();
+  if (game.sheet !== shownSheet) showSheet();
   link.tick(waterTarget());
   // Repaint the water once enough has changed: WATER_REDRAW_STEPS new steps, and not more often than WATER_REDRAW_SECONDS.
   if (waterFresh && now - waterDrawnAt >= C.WATER_REDRAW_SECONDS * 1000 && (water.steps - waterDrawnSteps >= C.WATER_REDRAW_STEPS || !water.flow)) paintWater();
@@ -287,4 +310,4 @@ layout(); draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, get view() { return view; }, get fullStrokes() { return fullStrokes; }, draw: () => { dirty = full = true; } };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fullStrokes; }, draw: () => { dirty = full = true; } };

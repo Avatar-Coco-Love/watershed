@@ -1,6 +1,6 @@
 # Water: the spec for M1's first items
 
-Status: **Proposed**; Water 1 built in PR 7 (D-208). Open choices are in `QUESTIONS.md` (Q-005, Q-007 to Q-009); the
+Status: **Proposed**; Water 1 built in PR 7 (D-208), the water overlay in PR 9 (D-210). Open choices are in `QUESTIONS.md` (Q-005, Q-007 to Q-009); the
 recommended option stands in as a placeholder until the owner answers, like the season length does today.
 Code to come: `src/sim/water.js` (pure), drawn by `src/render/water.js`. Model: D-206.
 
@@ -64,6 +64,8 @@ behind it. Nothing is placed by hand: rivers and lakes appear on their own (pill
   is a blue wash in a few steps (dry, damp, pooled, deep), and flow is short arrows along the rivers, spaced so they
   never crowd at phone size. Tap again (or W) to go back. The brush still works on the overlay.
 - One overlay at a time; later sheets (soil, life, erosion) join the same button group.
+- Built (PR 9): steps at `OVERLAY_DAMP` and `OVERLAY_DEEP` (with `WATER_SHOW` between), arrows at most one per
+  `ARROW_SPACING_PX` square on the strongest river cell (`render/arrows.js`), from the season-long flow.
 
 ## § tests (to write with the build)
 - Mass balance: after N steps, water in the valley = rain in − evaporation − outflow, to 1e-6.
@@ -76,5 +78,5 @@ behind it. Nothing is placed by hand: rivers and lakes appear on their own (pill
 
 ## § build order (each slice playable end to end)
 1. **Water 1 (Build 7):** rain by season, flow downhill, pools, the mouth; water drawn on the main map; saved.
-2. **Water 2 (Build 8):** the water overlay sheet (depth, flow arrows) and the W key.
+2. **Water 2 (Build 9):** the water overlay sheet (depth, flow arrows) and the W key.
 3. Then the roadmap's "Rivers erode and deposit" and "Floods", each with its own spec section here.
