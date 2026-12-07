@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.22 (2026-12-07)
+- Shaping land is smoother on slow phones. While you hold a finger down, the contour lines under it are drawn as thin
+  quick sketches; the moment you lift, they are inked in at full weight. The brush's own frame time is now a third of what it was.
+- Fix: after a long hold, a few lines just outside the latest dab could stay where the land used to be until the
+  brush passed again.
+
 ## v0.2.21 (2026-12-07)
 - Floods now leave silt. In a wet year, where the flood water spreads and stands still beside a river, it drops a skin
   of new soil: the plain beside the river slowly builds up, and lakes fed by a river slowly fill. Watch the **Soil**

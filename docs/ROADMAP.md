@@ -31,8 +31,12 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
   `systems/soil.md`). Rate ⏳ Q-015, the starting valley ⏳ Q-016, the brush and soil ⏳ Q-017
 - [x] Rock wears more slowly than soil under rivers (PR 19, D-216, `erosion.md` § rock). How much ⏳ Q-021
 - [x] Floods lay silt where they stand slow beside a river (PR 21, D-217, `floods.md` § silt). How much ⏳ Q-022
-- [ ] **Build 22 (ready, needs nothing from the owner):** the held brush within budget: our work p95 23.4 ms a frame on
-  a 4× throttled CPU (Audit 20; budget 8). Profile with `npm run perf`, cut the biggest cost, re-measure (Debt below)
+- [x] The held brush within budget: lines drawn as one-pixel drafts while held, inked sharp after the lift (PR 22,
+  D-218): our work p95 23.4 → 5.4–7.4 ms at 256², 4× throttle (budget 8)
+- [ ] **Build 23 (ready, needs nothing from the owner):** `src/main.js` is at 456 of 500 lines. Move § draw (draw,
+  drawSheet, drawLayer, blitLayer, the draft and sharpen queue) into `src/render/frame.js`; no change for the player;
+  `npm test` and `npm run perf` the same before and after (Debt below)
+- [ ] Build 24 (ready): `yearForest` skips cells with no cover and no deadwood (2.9 ms a year on a wooded 256², Debt)
 - [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
   valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020
 - [x] Forest 1 (PR 17, D-214): plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded
@@ -61,10 +65,10 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
   season target when averaged. If the Worker falls behind at 10×: skip cells with no cover and no deadwood. Claude: code
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
-- `src/main.js` is at 443 of 500 lines (Audit 20). Before it passes the cap: move § draw (draw, drawSheet, drawLayer,
-  blitLayer) into `src/render/frame.js`. Claude: code
-- Brush held: our work p95 23.4 ms on a 4× throttled CPU (Audit 20; 19.7 in Audit 10, budget 8). The lines catch up
-  every `BRUSH_LINES_MS` with the tree marks now in the layer. Check on a real phone first. Claude: code
+- `src/main.js` is at 456 of 500 lines (443 in Audit 20, PR 22 +13). Before it passes the cap: move § draw (draw,
+  drawSheet, drawLayer, blitLayer) into `src/render/frame.js` (Build 23). Claude: code
+- ~~Brush held: our work p95 23.4 ms on a 4× throttled CPU (Audit 20; 19.7 in Audit 10, budget 8).~~ Fixed in Build 22
+  (D-218): 5.4–7.4 ms. On a phone with 3× pixels the drafts are a third of a CSS pixel: check they still read. Claude: code
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code

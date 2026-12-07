@@ -57,22 +57,26 @@ function trace(terrain, sx, sy, chunk) {
   return { minor: Float32Array.from(minor), index: Float32Array.from(index) };
 }
 
-// § drawing: only the chunks that touch the screen box (x0, y0)-(x1, y1); widths in CSS pixels whatever the zoom.
-export function drawContours(ctx, ct, view, x0, y0, x1, y1) {
+// § drawing: only the chunks that touch the screen box (x0, y0)-(x1, y1), and in them only the segments that reach it
+// (a chunk is wider than a brush's box). Widths in CSS pixels whatever the zoom; `hair` (CSS px) draws every line that
+// wide instead: one device pixel is a hairline, which the canvas strokes several times faster (the held brush's draft).
+export function drawContours(ctx, ct, view, x0, y0, x1, y1, hair = 0) {
   const { size } = ct.terrain, k = view.side / size, n = ct.n, ch = ct.chunk;
   const chunkOf = s => Math.floor((s / k - 0.5) / ch); // cell centres sit at +0.5
   const cx0 = Math.max(0, chunkOf(x0 - view.x - k)), cx1 = Math.min(n - 1, chunkOf(x1 - view.x + k));
   const cy0 = Math.max(0, chunkOf(y0 - view.y - k)), cy1 = Math.min(n - 1, chunkOf(y1 - view.y + k));
+  const lx = x0 - 2, ly = y0 - 2, hx = x1 + 2, hy = y1 + 2; // the box, with room for a line's width
   for (const kind of ['minor', 'index']) {
     ctx.beginPath();
     for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
       const s = chunkSegments(ct, cx, cy)[kind];
       for (let i = 0; i < s.length; i += 4) {
-        ctx.moveTo(view.x + s[i] * k, view.y + s[i + 1] * k);
-        ctx.lineTo(view.x + s[i + 2] * k, view.y + s[i + 3] * k);
+        const ax = view.x + s[i] * k, ay = view.y + s[i + 1] * k, bx = view.x + s[i + 2] * k, by = view.y + s[i + 3] * k;
+        if (ax < lx && bx < lx || ax > hx && bx > hx || ay < ly && by < ly || ay > hy && by > hy) continue;
+        ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
       }
     }
     const style = kind === 'index' ? C.CONTOUR_INDEX : C.CONTOUR_MINOR;
-    ctx.strokeStyle = style.color; ctx.lineWidth = style.width; ctx.stroke();
+    ctx.strokeStyle = style.color; ctx.lineWidth = hair || style.width; ctx.stroke();
   }
 }

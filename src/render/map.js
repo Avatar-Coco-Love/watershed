@@ -4,14 +4,14 @@ import * as C from '../config.js';
 
 // § palette: low green → ochre → pale summit, like a printed relief map
 const STOPS = [[0, [126, 156, 112]], [0.35, [173, 182, 128]], [0.6, [201, 180, 132]], [0.85, [222, 210, 182]], [1, [246, 242, 230]]];
-function tint(h) {
-  for (let i = 1; i < STOPS.length; i++) {
-    if (h <= STOPS[i][0]) {
-      const [h0, c0] = STOPS[i - 1], [h1, c1] = STOPS[i], f = (h - h0) / (h1 - h0);
-      return [c0[0] + (c1[0] - c0[0]) * f, c0[1] + (c1[1] - c0[1]) * f, c0[2] + (c1[2] - c0[2]) * f];
-    }
-  }
-  return STOPS[STOPS.length - 1][1];
+// The tint at height h, written into `out` (no new arrays: this runs for every cell under a held brush, each frame).
+const TINT = [0, 0, 0];
+function tint(h, out = TINT) {
+  let i = 1;
+  while (i < STOPS.length - 1 && h > STOPS[i][0]) i++;
+  const [h0, c0] = STOPS[i - 1], [h1, c1] = STOPS[i], f = h <= h1 ? (h - h0) / (h1 - h0) : 1;
+  out[0] = c0[0] + (c1[0] - c0[0]) * f; out[1] = c0[1] + (c1[1] - c0[1]) * f; out[2] = c0[2] + (c1[2] - c0[2]) * f;
+  return out;
 }
 
 // § draw one image of the whole map (one pixel per cell); the canvas scales it up
@@ -32,9 +32,8 @@ export function renderMapRegion(terrain, img, x0, y0, x1, y1, fade = 0) {
       const i = y * size + x, h = height[i];
       const hl = height[y * size + Math.max(0, x - 1)], hu = height[Math.max(0, y - 1) * size + x];
       const shade = 1 + ((h - hl) + (h - hu)) * C.SHADE_STRENGTH * 4;
-      const [r, g, b] = tint(h).map((v, c) => v * shade * (1 - fade) + PAPER[c] * fade);
-      const o = i * 4;
-      px[o] = r; px[o + 1] = g; px[o + 2] = b; px[o + 3] = 255;
+      const t = tint(h), o = i * 4, keep = shade * (1 - fade);
+      px[o] = t[0] * keep + PAPER[0] * fade; px[o + 1] = t[1] * keep + PAPER[1] * fade; px[o + 2] = t[2] * keep + PAPER[2] * fade; px[o + 3] = 255;
     }
   }
   return { x0, y0, x1, y1 };
