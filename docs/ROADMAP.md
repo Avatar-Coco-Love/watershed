@@ -30,8 +30,9 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 - [x] Soil depth and moisture; bare slopes wash away; the Soil sheet and S key; saved (SAVE_FORMAT 3) (PR 14,
   `systems/soil.md`). Rate ⏳ Q-015, the starting valley ⏳ Q-016, the brush and soil ⏳ Q-017
 - [x] Rock wears more slowly than soil under rivers (PR 19, D-216, `erosion.md` § rock). How much ⏳ Q-021
-- [ ] **Build 21 (ready, needs nothing from the owner):** floods lay silt on the plain: spec it first in `floods.md`
-  § later; the amount a placeholder in `config.js` with a Shared question
+- [x] Floods lay silt where they stand slow beside a river (PR 21, D-217, `floods.md` § silt). How much ⏳ Q-022
+- [ ] **Build 22 (ready, needs nothing from the owner):** the held brush within budget: our work p95 23.4 ms a frame on
+  a 4× throttled CPU (Audit 20; budget 8). Profile with `npm run perf`, cut the biggest cost, re-measure (Debt below)
 - [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
   valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020
 - [x] Forest 1 (PR 17, D-214): plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded

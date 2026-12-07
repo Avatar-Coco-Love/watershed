@@ -2,6 +2,14 @@
 
 Water, erosion and weather. Split from `tech.md` in PR 12, moved word for word; newest first.
 
+### D-217 Floods lay silt from beyond the valley where they stand slow beside a river (Shared mechanic on a placeholder, PR 21, Proposed)
+In a wet spring or autumn, each wash step lays new soil on cells within `SILT_REACH` of a river, in proportion to the
+extra rain, the water's depth (full at open water) and how slowly it runs; none in the river or the mouth's row
+(`floods.md` § silt). `SILT_RATE` 0.003 is Q-022 (a). No new state. Not chosen: silt taken from the river bed (needs
+carried-sediment state, and bare-rock beds would give none); silt kept from what leaves by the mouth (soil moved across
+the map at once); silt on every flooded cell (ponds high on a hillside are not fed by a river); a per-cell "usual bank"
+to tell flood water from a lake (more state to save; lakes fed by rivers silting up is right anyway).
+
 ### D-216 Rock wears more slowly than soil under rivers (Shared mechanic on a placeholder, PR 19, Proposed)
 A river's cut takes the soil at the full rate and the rock beneath at `ROCK_WEAR` (Q-021 a: 0.25), counted per cell
 before the slump spread; deposits stay soil. No new state, no save change. Not chosen: a hardness map that varies over

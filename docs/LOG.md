@@ -36,3 +36,18 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Workflow review:** too much: Build PRs measuring at a test grid and comparing with a 256² spec number (PR 17 at
   64², PR 19 at 128²). Too little: a check that a key-up or release has a matching press. Change: D-013 (measured
   numbers name their grid and seeds; compare at `MAP_SIZE`).
+
+## PR 21 · v0.2.21 · Build: floods lay silt on the plain (2026-12-07)
+- **What:** `src/sim/silt.js` `staySilt`, run with each wash step: in a wet spring or autumn, cells within `SILT_REACH`
+  of a river get new soil by the extra rain × water depth (full at 0.01) × slowness; none in the river or the mouth's
+  row. Spec `floods.md` § silt, D-217, Q-022 (placeholder a, `SILT_RATE` 0.003). No save change. Tests: silt +10 (new
+  file; the valley checks fail on the old code: no silt laid).
+- **Observed (256², seeds 1, 2, 4, 30 years, no trees):** a third of the valley gets some silt; 2.4–6% over 0.001; the
+  most 0.004–0.011; bare rock near rivers 0–1 point lower than with no silt; whole-valley shares within 0.5 point. Seed
+  1, 100 years: most 0.056 (a river-fed lake), 1% over 0.0175. Rate 0.0015 measured first: half of everything, too
+  faint to see, so (a) is 0.003. Cost ~1 ms unthrottled per wet-season wash step (2.5 ms before squared-flow compares).
+- **Bugs:** none.
+- **Claude-led picks (change any with one line):** reach 4 cells; full silt at open water (0.01), none below 0.001;
+  silt by slowness (1 − flow / `RIVER_FLOW`); laid with the wash step (every 15 steps); spring two thirds, autumn one
+  third (by extra rain); the silt comes from beyond the valley (new soil; source options in D-217); `soil.siltMap` hook
+  for tests and measuring.

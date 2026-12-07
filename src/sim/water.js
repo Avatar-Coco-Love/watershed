@@ -5,6 +5,7 @@ import * as C from '../config.js';
 import { stepErosion } from './erosion.js';
 import { rainShare } from './weather.js';
 import { stepWash } from './soil.js';
+import { staySilt } from './silt.js';
 import { stepForest, yearForest } from './forest.js';
 
 // § state: depth per cell, four outflows (right, down, left, up) and the season-long average flow across each cell
@@ -39,7 +40,11 @@ export function advanceWater(water, height, n, erode = false, soil = null, fores
     const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed);
     stepWater(water, height, rain, evaporation, film);
     if (erode && water.steps % C.EROSION_EVERY === 0) stepErosion(water, height, C.EROSION_RATE * C.EROSION_EVERY, undefined, undefined, soil);
-    if (soil && water.steps % C.SOIL_WASH_EVERY === 0) stepWash(soil, height, water.depth, rain / C.RAIN_SCALE, C.SOIL_WASH_EVERY, undefined, forest && forest.cover);
+    if (soil && water.steps % C.SOIL_WASH_EVERY === 0) {
+      stepWash(soil, height, water.depth, rain / C.RAIN_SCALE, C.SOIL_WASH_EVERY, undefined, forest && forest.cover);
+      // A wet year's floods lay silt where they stand slow beside a river (sim/silt.js); `rain` is that step's season's.
+      staySilt(soil, height, water, rain / (C.RAIN[seasonOfStep(water.steps - 1)] * C.RAIN_SCALE) - 1, C.SOIL_WASH_EVERY);
+    }
     if (soil && forest && water.steps % C.WATER_STEPS_PER_SEASON === 0) stepForest(forest, soil, water.depth);
     if (soil && forest && water.steps % (4 * C.WATER_STEPS_PER_SEASON) === 0) yearForest(forest, soil, height, water.depth, water.seed, yearOfStep(water.steps) - 1);
   }

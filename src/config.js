@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.20';
+export const VERSION = '0.2.21';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -91,6 +91,14 @@ export const LAND_REDRAW_BLOCKS = 1;    // ... at most this many 16-cell blocks 
 export const WET_YEAR_CHANCE = 0.125;
 export const WET_YEAR_RAIN = [3, 1, 2, 1]; // a wet year's rain by season, as a share of the usual (spring, summer, autumn, winter)
 export const FLOOD_FIRST_YEAR = 3;          // year index (0 = Year 1): no wet year before Year 4, so the rivers form first (Claude-led)
+// Flood silt (floods.md § silt, D-217). Q-022 placeholder (a): a cell under slow open water beside a river through a whole
+// wet year gets SILT_RATE of new soil; measured at 256², the wettest plain and river-fed lakes rise up to ~0.05 in a
+// century, most flooded ground a skin of 0.001 or less. (b) 0.001, (c) 0.01.
+export const SILT_RATE = 0.003;
+export const SILT_EXTRA_PER_YEAR = WET_YEAR_RAIN.reduce((s, r) => s + r - 1, 0); // a wet year's rain above the usual, summed: 3
+export const SILT_REACH = 4;            // silt reaches cells this many cells from a river cell (Claude-led)
+export const SILT_DEPTH = 0.01;         // water this deep or more lays the full silt (WATER_SHOW: open water); less in proportion (Claude-led)
+export const SILT_MIN_DEPTH = 0.001;    // ... and below this (a rain film, damp ground) none (Claude-led)
 // § soil (systems/soil.md, D-213): the loose top of the land; rain washes it down bare slopes. Measured numbers in the spec.
 export const SOIL_START = 0.02;       // soil on flat ground in a new valley: half a contour step (Claude-led)
 export const SOIL_BARE_SLOPE = 0.02;  // a drop to a neighbour this steep or more starts as bare rock; thinner soil between

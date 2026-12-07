@@ -76,3 +76,9 @@ Rivers cut a cell's soil at the full rate, then the rock beneath more slowly. (a
 30 years the deepest cuts reach under one contour step (was up to two), so rivers carve soil fast, then hold their
 beds for centuries; (b) half as fast (a little slower than before); (c) a tenth (rock hardly wears; the valley's shape is set).
 One line (`ROCK_WEAR` in `config.js`).
+
+## Q-022 How much silt does a flood leave on the plain? (Shared: balance, PR 21)
+In a wet year, slow flood water beside a river leaves new soil (it comes from beyond the valley). (a, recommended) a
+little each flood: over a century the wettest plain and river-fed lakes rise up to about a contour step, the rest a
+skin you see on the Soil sheet; (b) a third of that (silt is barely seen within a sitting); (c) three times or more
+(each flood visibly raises the plain; lakes beside rivers fill within a century or two). One line (`SILT_RATE`).
