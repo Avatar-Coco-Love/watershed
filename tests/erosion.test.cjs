@@ -1,5 +1,5 @@
 // Rivers erode and deposit (Build 11, spec docs/systems/water.md § erosion, D-211): soil kept, the same at any speed,
-// steep fast water cuts and slow water drops, the mouth holds, the Worker sends the worn land back, a stroke wins.
+// steep fast water cuts and slow water drops, rock wears more slowly than soil (Build 19), the mouth holds, the Worker sends the worn land back, a stroke wins.
 const { serve } = require('./serve.cjs');
 
 async function run() {
@@ -41,6 +41,22 @@ async function run() {
   check('a thin film of rain on the upper slopes moves no soil (EROSION_MIN_FLOW)', dry.subarray(0, 6 * n).every((h, i) => h === r0[i]));
   const still = r0.slice(), ws = W.makeWater(n); E.stepErosion(ws, still);
   check('dry land never moves', still.every((h, i) => h === r0[i]));
+
+  // § rock wears more slowly than soil (Build 19, erosion.md § rock, Q-021 placeholder ROCK_WEAR)
+  const rk = 16, closed = {}, east = () => { const w = W.makeWater(rk); w.out[0].fill(0.01); return w; };
+  const tilt = () => { const a = new Float32Array(rk * rk); for (let i = 0; i < a.length; i++) a[i] = 0.5 - (i % rk) * 0.01; return a; };
+  const cutBy = (depth, rock) => { const h = tilt(), so = { size: rk, depth: new Float32Array(rk * rk).fill(depth) }; const m = E.stepErosion(east(), h, 3, closed, 0, so, rock); return { m, h, so }; };
+  const plain = (() => { const h = tilt(); return E.stepErosion(east(), h, 3, closed, 0); })();
+  const deep = cutBy(1, C.ROCK_WEAR), bare = cutBy(0, C.ROCK_WEAR), same = cutBy(0, 1);
+  check('rock wears more slowly than soil: a river over bare rock cuts ROCK_WEAR as much as over deep soil',
+    C.ROCK_WEAR > 0 && C.ROCK_WEAR < 1 && Math.abs(deep.m - plain) < 1e-12 && Math.abs(bare.m - C.ROCK_WEAR * deep.m) < 1e-9 * deep.m, `deep ${deep.m}, bare ${bare.m}`);
+  check('with rock as soft as soil (ROCK_WEAR 1), or no soil layer at all, the land wears as before', Math.abs(same.m - plain) < 1e-12);
+  const thin = cutBy(0.0001, C.ROCK_WEAR), s1 = Math.min(3 * (0.01 - C.EROSION_MIN_FLOW) * 0.01, C.EROSION_MAX_SHARE * 0.01); // one cell's cut
+  check('a cut through thin soil takes the soil at the full rate and only the rest from rock, slowly',
+    s1 > 0.0001 && Math.abs(thin.m / (rk * (rk - 1)) - (0.0001 + (s1 - 0.0001) * C.ROCK_WEAR)) < 1e-9, `per cell ${(thin.m / (rk * (rk - 1))).toExponential(3)} of ${s1.toExponential(3)}`);
+  const ramp2 = tilt(), land2 = sum(ramp2), so2 = { size: rk, depth: new Float32Array(rk * rk).fill(0.0003) };
+  E.stepErosion(east(), ramp2, 3, closed, 0.4, so2);
+  check('slowed rock is still kept exactly (closed edges), soil never below 0', Math.abs(sum(ramp2) - land2) < 1e-5 && so2.depth.every(d => d >= 0));
 
   // § the changed blocks to redraw
   const a = new Float32Array(64 * 64), b = a.slice(); b[5 * 64 + 40] = 0.01; b[60 * 64 + 3] = 0.001;

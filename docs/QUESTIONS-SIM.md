@@ -70,3 +70,9 @@ soil, not rock or water; (b) the same, but planting draws on a slowly refilling 
 (a, recommended) a sapling closes its canopy in ~30 years, a wood's edge moves ~1 cell in 10 years, old stands thin
 after 120 years; (b) slow: twice those times (a forest is a lifetime's work); (c) fast: half (a wood in one sitting).
 Built on (a) (PR 18): meeting "a cell in 10 years" took a seed cover of 0.25, not the spec's 0.6 (D-215).
+
+## Q-021 How much harder is rock than soil under a river? (Shared: balance, PR 19)
+Rivers cut a cell's soil at the full rate, then the rock beneath more slowly. (a, recommended) a quarter as fast: in
+30 years the deepest cuts reach under one contour step (was up to two), so rivers carve soil fast, then hold their
+beds for centuries; (b) half as fast (a little slower than before); (c) a tenth (rock hardly wears; the valley's shape is set).
+One line (`ROCK_WEAR` in `config.js`).

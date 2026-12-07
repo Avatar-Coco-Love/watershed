@@ -7,8 +7,9 @@ import * as C from '../config.js';
 import { soilFollows } from './soil.js';
 
 // § step: `water` after stepWater (its four outflows this step), `height` changed in place. Returns soil moved this step.
-// With `soil` (sim/soil.js), the change is soil first: a cut takes the soil, then the rock; a deposit is new soil.
-export function stepErosion(water, height, rate = C.EROSION_RATE, open = C.OPEN_EDGES, spread = C.EROSION_SPREAD, soil = null) {
+// With `soil` (sim/soil.js), the change is soil first: a cut takes the soil, then the rock (ROCK_WEAR as fast); a
+// deposit is new soil.
+export function stepErosion(water, height, rate = C.EROSION_RATE, open = C.OPEN_EDGES, spread = C.EROSION_SPREAD, soil = null, rock = C.ROCK_WEAR) {
   const { size, out } = water, [oR, oD, oL, oU] = out, n = size * size, last = size - 1;
   const min = C.EROSION_MIN_FLOW, cap = C.EROSION_MAX_SHARE;
   const dh = water.dh || (water.dh = new Float64Array(n)), dh2 = water.dh2 || (water.dh2 = new Float64Array(n));
@@ -25,11 +26,20 @@ export function stepErosion(water, height, rate = C.EROSION_RATE, open = C.OPEN_
       const i = y * size + x;
       if (oR[i] <= min && oD[i] <= min && oL[i] <= min && oU[i] <= min) continue; // most cells: a trickle at most
       const h = height[i];
+      // Rock wears more slowly than soil (erosion.md § rock): the cut takes the cell's soil at the full rate, and what
+      // it would take beyond that, from the rock beneath, only ROCK_WEAR as fast. Without soil, all land wears alike.
+      let loose = soil ? soil.depth[i] : Infinity;
+      const wear = s => {
+        if (!s || loose >= s) { loose -= s; return s; }
+        const r = loose + (s - loose) * rock;
+        loose = 0;
+        return r;
+      };
       let s;
-      if (x < last && (s = send(oR[i], h - height[i + 1]))) { dh[i] -= s; dh[i + 1] += s; moved += s; }
-      if (x > 0 && (s = send(oL[i], h - height[i - 1]))) { dh[i] -= s; dh[i - 1] += s; moved += s; }
-      if (y > 0 && (s = send(oU[i], h - height[i - size]))) { dh[i] -= s; dh[i - size] += s; moved += s; }
-      if (y < last && (s = send(oD[i], h - height[i + size]))) { dh[i] -= s; dh[i + size] += s; moved += s; }
+      if (x < last && (s = wear(send(oR[i], h - height[i + 1])))) { dh[i] -= s; dh[i + 1] += s; moved += s; }
+      if (x > 0 && (s = wear(send(oL[i], h - height[i - 1])))) { dh[i] -= s; dh[i - 1] += s; moved += s; }
+      if (y > 0 && (s = wear(send(oU[i], h - height[i - size])))) { dh[i] -= s; dh[i - size] += s; moved += s; }
+      if (y < last && (s = wear(send(oD[i], h - height[i + size])))) { dh[i] -= s; dh[i + size] += s; moved += s; }
     }
   }
   // Spread each cell's change a little to its four neighbours (soil slumps into a fresh cut, a deposit slides off its

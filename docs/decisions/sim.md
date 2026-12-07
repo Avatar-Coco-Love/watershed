@@ -2,6 +2,12 @@
 
 Water, erosion and weather. Split from `tech.md` in PR 12, moved word for word; newest first.
 
+### D-216 Rock wears more slowly than soil under rivers (Shared mechanic on a placeholder, PR 19, Proposed)
+A river's cut takes the soil at the full rate and the rock beneath at `ROCK_WEAR` (Q-021 a: 0.25), counted per cell
+before the slump spread; deposits stay soil. No new state, no save change. Not chosen: a hardness map that varies over
+the valley (rock bands, more state and a sheet to show it: later, if the owner wants geology); slowing the whole cut
+when a cell is bare (thin soil would then be lost slowly too); slowing the slump spread as well (more code, no visible gain).
+
 ### D-215 Woods spread and fall once a year, seeded per cell; seed cover 0.25; old stands fall in gaps (Claude-led, PR 18)
 At each year's end inside `advanceWater`, `yearForest` seeds neighbours (a draw from seed, year, cell and side), lets
 old stands fall and rots deadwood into soil, so batching never changes the valley. The spec's seed cover 0.6 moved an

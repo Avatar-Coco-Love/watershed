@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.18';
+export const VERSION = '0.2.19';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -78,6 +78,9 @@ export const EROSION_EVERY = 3;         // wear the land every 3rd water step, 3
 export const EROSION_MIN_FLOW = 0.0005; // water a step that moves no soil (rain films and seeps leave slopes alone)
 export const EROSION_MAX_SHARE = 0.1;   // a step never moves more than this share of the drop toward one neighbour
 export const EROSION_SPREAD = 0.4;      // share of each cell's change passed to its 4 neighbours (no one-cell rills); 0.6+ ripples
+// Q-021 placeholder (a): rock wears at a quarter of soil's pace under a river (measured in systems/erosion.md § rock).
+// (b) 0.5, (c) 0.1. Only the part of a cut that goes below the soil is slowed; without a soil layer all land wears alike.
+export const ROCK_WEAR = 0.25;
 export const LAND_SYNC_STEPS = 30;      // the Worker sends the worn land back once a season (Claude-led)
 export const LAND_REDRAW_DELTA = 0.002; // a block of the map is redrawn once its land has moved this much since last drawn (Claude-led)
 export const LAND_REDRAW_BLOCKS = 1;    // ... at most this many 16-cell blocks a frame, never with a water repaint (Claude-led)
