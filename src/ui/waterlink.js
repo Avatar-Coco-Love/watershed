@@ -6,9 +6,9 @@ import { makeWaterHost } from '../sim/worker.js';
 
 // `start`: { size, height, depth?, steps }. `onWater(reply)` gets each { steps, depth, flow, ... }.
 export function makeWaterLink(start, onWater) {
-  const link = { mode: 'worker', sent: start.steps, done: start.steps, busy: false, last: null };
+  const link = { mode: 'worker', sent: start.steps, done: start.steps, busy: false, last: null, seq: 0 };
   let worker = null, host = null;
-  const init = s => ({ type: 'init', size: s.size, height: s.height, depth: s.depth || null, steps: s.steps });
+  const init = s => ({ type: 'init', size: s.size, height: s.height, depth: s.depth || null, steps: s.steps, seq: link.seq });
   function useMainThread() {
     if (worker) { try { worker.terminate(); } catch (_) { /* already gone */ } worker = null; }
     link.mode = 'main'; host = makeWaterHost();
@@ -33,10 +33,11 @@ export function makeWaterLink(start, onWater) {
     else got(host({ type: 'steps', n }));
   };
   // The land changed: the water runs over the new heights from the next step on.
+  // `seq` counts the strokes sent, so land coming back from before the latest stroke is known to be old (D-211).
   link.land = height => {
-    start.height = height;
-    if (worker) worker.postMessage({ type: 'land', height });
-    else if (host) host({ type: 'land', height });
+    start.height = height; link.seq++;
+    if (worker) worker.postMessage({ type: 'land', height, seq: link.seq });
+    else if (host) host({ type: 'land', height, seq: link.seq });
   };
   return link;
 }

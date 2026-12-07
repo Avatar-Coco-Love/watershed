@@ -59,3 +59,15 @@ river out is the player's first job.
 CLAUDE.md's work loop says "up to **3 PRs** this conversation (hard cap, D-004)", but D-010 lets you name the count
 for a run (you asked for 6). `ORCHESTRATION.md` already says so; CLAUDE.md does not. (a, recommended) change the line
 to "up to 3 PRs, or the count you name (D-004, D-010)"; (b) leave CLAUDE.md as is (D-010 lives in the decisions file).
+
+## Q-012 How fast do rivers wear the land? (Shared: balance, PR 11)
+(a, recommended) over decades: the river's bed lowers about one contour line in 30 years, two in 100, and lakes slowly
+silt up, so a player sees the map change within one sitting at 10×; (b) slowly, over a century or more (a third as fast:
+the valley feels old and steady, changes show only in the time-lapse); (c) fast, within a few years (lively, but the
+player's own shaping is soon washed away). One line in `config.js` (`EROSION_RATE`: a 3, b 1, c 10).
+
+## Q-013 Does land you shape wear like any other? (Shared: mechanics, PR 11)
+(a, recommended) yes: the river wears a bank you raise and deepens a channel you dig, so working with the water pays
+and fighting it costs; (b) shaped land holds firm for some years, then wears like the rest; (c) your land never wears,
+only the valley's own (easier, but the river can't answer you). (a) needs nothing; (b) and (c) need the game to
+remember which cells you shaped (a save change).

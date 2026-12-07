@@ -17,7 +17,9 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 - [x] Water 1: rain falls by season; water flows downhill and pools; rivers and lakes appear on their own; saved
   (SAVE_FORMAT 2); driven by the clock in the Worker, drawn on the map (PR 7). Main river to the mouth ⏳ Q-010
 - [x] Water 2: the water overlay (depth in four steps, flow arrows) as a survey sheet; Water button and W key (PR 9)
-- [ ] Rivers erode and deposit: channels move over decades
+- [x] Rivers erode and deposit: fast water cuts its bed, slow water lays soil down; lakes silt up (PR 11,
+  `systems/erosion.md`). Rate ⏳ Q-012, shaped land ⏳ Q-013
+- [ ] Rivers swing sideways (meanders: cut the outer bank, build the inner); an erosion sheet in the overlay group
 - [ ] Floods: a wet year shows where the water goes
 - [ ] Learn: 3+ people play the water toy on phones; note what they try first
 
@@ -39,6 +41,8 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - At 390×844 the tool bar wraps to two rows since the Water button (PR 9); the map keeps its size. Claude: UI layout
 - At 390×844 the map fills only the middle ~44% of the screen at zoom 1 (seen again in Design 5). Claude: UI layout
+- Erosion (PR 11): on the water sheet at 10× our work p95 is 8.5 ms (budget 8; was 7.1 in PR 9): the worn land's
+  block redraws. If it matters: redraw a block only when on screen, or rebuild its lines in a quieter frame. Claude: code
 - At 10× the game's own work per frame is at its 8 ms budget (p95 8.1 ms, Audit 10); the water repaint every 0.2 s
   is the peak. If it creeps over: paint only the rows that changed, or skip the shore check. Claude: code
 - `?seed=` with a different seed replaces the saved valley at the next save (save.md). Waits on Q-006 (starting over).
