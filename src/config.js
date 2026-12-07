@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.0.3';
+export const VERSION = '0.0.4';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -34,3 +34,9 @@ export const CURSOR_STEP = 4;       // cells the keyboard brush moves per arrow 
 export const SEASON_SECONDS = 10;   // real seconds per season at 1×: a year is 40 s, 500 years ≈ 33 min at 10×
 export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
+
+// § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
+export const SAVE_FORMAT = 1;
+export const SAVE_KEY = 'watershed.valley';
+export const AUTOSAVE_SECONDS = 5;  // real seconds between saves while the clock runs; also saved when the page is hidden
+export const SAVE_MIN_GAP = 0.5;    // after a stroke, button or key, save once this many real seconds have passed since the last

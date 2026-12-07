@@ -8,7 +8,7 @@ keeps ready items above them.
 - [x] Setup: CLAUDE.md, docs, tests, CI, start-up hook, a seeded topographic map on screen (PR 1)
 - [x] Terrain toy: raise and lower land with a brush, contours redraw live; pause and speed, a season clock (PR 2)
 - [x] Phone controls pass: pinch zoom, two-finger pan; PC: wheel zoom, middle-button or Alt drag pan; sharp vector contours (PR 3). Real-thumb check waits on the owner
-- [ ] Save and load one valley (SAVE_FORMAT 1, upgrade path in place)
+- [x] Save and load one valley (SAVE_FORMAT 1, upgrade path in place) (PR 4). Starting over waits on Q-006
 - [ ] Performance budget: a 256×256 valley at 60 fps on a 4× throttled CPU; the sim tick moves to a Web Worker if needed
 
 ## M1 Water (0.1.x): the first real system

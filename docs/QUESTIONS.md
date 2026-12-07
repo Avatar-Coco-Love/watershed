@@ -25,3 +25,8 @@ At 1×, how many real seconds does one season last? It sets how long 500 years t
 placeholder. (a, recommended) 10 s: a year in 40 s, 500 years in about 33 minutes at 10×; (b) 5 s: 500 years in about
 17 minutes at 10×, faster to see change, harder to watch a single flood; (c) 20 s: 500 years in about 67 minutes at 10×,
 a slower, calmer valley.
+
+## Q-006 Starting over, and more than one valley? (Shared: mechanics)
+The game now keeps one valley. How does a player start again or try another? (a, recommended) a "New valley" button in a
+small menu, with a confirm step, that replaces the one save; (b) a few save slots, each a sheet you can return to;
+(c) leave it to the address (`?seed=`), as today, until scenarios arrive.

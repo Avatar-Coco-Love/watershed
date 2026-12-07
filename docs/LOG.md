@@ -49,3 +49,18 @@ Audits move entries older than the last audit word for word to `archive/`.
   follows the keyboard brush; zoomed, the map may fill the whole screen, under the plates and tool bar; contour lines
   0.75 px at 42% ink and index lines 1.3 px at 72%, the same width at every zoom; the brush stays 10 cells wide, so it
   looks bigger zoomed in.
+
+## PR 4 · v0.0.4 · Build: save and load one valley (2026-12-07)
+- **What:** `src/sim/save.js` (pure: makeSave, readSave, an UPGRADES chain) and `src/ui/store.js` (localStorage in
+  try/catch); `main.js` loads the save on start and saves after strokes, buttons and keys, every 5 s while time runs, and
+  on hide. `systems/save.md`, D-205. Tests: save (19): format round-trip, refusals, the upgrade chain with an injected
+  step; in the browser a reload brings back the shaped land, clock, speed and pause; blocked storage leaves the game running.
+  The browser checks fail on the old code (no save, nothing restored).
+- **Observed:** at 390×844 a raised mound and a dug pit come back after a reload, with the clock plate italic and the
+  button reading Play. A 256² save is 175 KB; one save costs ~10 ms on a 4× throttled CPU (every 5 s while time runs).
+- **Bugs:** none open. The test first caught that leaving a page saves it (pagehide), which overwrote a planted bad save;
+  the test now plants it before load.
+- **Queued:** Q-006 (starting over, more than one valley). Pages deploy still fails at configure-pages until Pages is on.
+- **Claude-led picks (change any with one line):** heights stored as 16-bit steps; the key `watershed.valley`; save 0.5 s
+  after a stroke, button or key, every 5 s while time runs, and on hide; the camera, tool and brush are not kept; pause
+  and speed are kept as left; a different `?seed=` starts fresh and replaces the save; no on-screen "saved" mark.

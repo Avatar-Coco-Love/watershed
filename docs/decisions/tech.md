@@ -18,6 +18,15 @@ counts at most 0.25 s, so a hidden tab or a stalled phone never jumps time. Not 
 (comes with the water simulation in M1, when the sim needs equal steps); brush strength scaled by game speed (10× would
 make the brush ten times harder to control).
 
+### D-205 One valley saved in localStorage as SAVE_FORMAT 1 (Claude-led, PR 4)
+`src/sim/save.js` (pure) writes JSON: format, version, seed, size, the clock, and the heights as base64 Uint16 (steps of
+1/65535; 175 KB for 256²). `src/ui/store.js` wraps localStorage in try/catch. Saved after a stroke, button or key (at
+most every 0.5 s), every 5 s while the clock runs, and when the page is hidden or closed. On start the save loads unless
+`?seed=` names another valley. Older formats pass through `UPGRADES[n]` step by step; newer or broken saves are refused
+and a fresh valley starts. Not chosen: Float32 heights (twice the size, no visible gain); only the seed plus a list of
+brush strokes (replay grows without end and breaks when brush numbers change); IndexedDB (async, more code, not needed
+at this size). Cost: ~10 ms per save on a 4× throttled CPU; move it into the sim worker if the budget PR needs it.
+
 ### D-204 Contours are vector lines at screen resolution (Claude-led, PR 3)
 `src/render/contours.js` traces each contour level with marching squares, caches segments in 16×16-cell chunks (a brush
 stroke forgets only the chunks it touches), and strokes them with a fixed CSS-pixel width into a screen-sized layer. The
