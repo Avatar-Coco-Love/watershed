@@ -52,5 +52,5 @@ same soil; bare rock spreads over 20 years; a novice bot keeps the soil sound; t
 loads; the sheet's steps; in the browser: an old save loads with soil, the Soil button and S, the soil survives a reload.
 
 ## § later (roadmap)
-Forest roots hold soil (wash × a share under trees); shade keeps moisture; deadwood adds soil; rock wears more slowly
+Specced in `forest.md` (Design 15): forest roots hold soil (wash × a share under trees); shade keeps moisture; deadwood adds soil; rock wears more slowly
 than soil under rivers; floods lay silt on the plain; a soil-loss sheet (where it went).

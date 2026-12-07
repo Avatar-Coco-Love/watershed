@@ -1,0 +1,69 @@
+# Forest: trees the player plants, that hold the soil and spread, age and die
+
+Status: **Proposed** (Design 15); not built. Open choices: Q-018 (how planting works), Q-019 (how fast forests grow,
+spread and die). The recommended option stands in as a one-line placeholder in `config.js`, as for soil. Code to come:
+`src/sim/forest.js` (pure, seeded, own salts), run in the Worker with the soil; the sheet `src/render/forest.js`.
+
+## What the player sees (the goal)
+Forests are M2's answer to the soil sheet's grey creep (soil.md): the first tool that is life, not land. You plant on a
+bare slope; over the years the woodland marks thicken, and on the Soil sheet the grey stops spreading there while the
+slope beside it keeps losing. Decades later the stand creeps onto the soil around it, grows old, and its dead trees
+feed the soil. Pillar 3 (slow cause, visible effect) in one tool.
+
+## § state (per cell)
+- `cover` 0 (none) to 1 (closed canopy). `age` of the stand in years (a cover-weighted average when stands mix).
+- `dead`: deadwood on the ground, in soil-depth units, waiting to rot into soil.
+- A new valley has no trees (Q-016 a: whole and bare). Saved as `SAVE_FORMAT` 4 (cover and age as 8 bits each, dead as
+  16 bits √): about +200 KB on a 256² save. A format-3 save upgrades with no trees.
+
+## § planting (Forest 1; Q-018 a placeholder)
+- A third land tool, **Plant** (button beside Raise and Lower, key P), with the same soft brush: holding it raises
+  `cover` toward `FOREST_SAPLING` (0.15) and sets young `age` where cover was below that. Free and unlimited, like the brush.
+- Saplings take only on soil (depth ≥ `SOIL_BARE`) and not under open water; on rock or in a lake the brush does nothing
+  there (the ring shows it: a dashed edge where nothing will take). Raise and Lower never clear trees; land lowered
+  under water drowns them in time (below).
+
+## § growth, roots and shade (Forest 1)
+- Measured (Design 15, seed 1, years 1 to 6): ~70% of the land reads dry (moisture < 0.2); only rivers, lakes and their
+  edges are damp. So growth must not need wet ground, or forests could only line the rivers.
+- **Grow:** once a season, `cover += FOREST_GROW × cover × (1 − cover) × fit`, where `fit` = (0.5 + 0.5 × moisture) ×
+  min(1, soil / `SOIL_DEEP`): thin, dry soil grows half as fast. With Q-019 a a sapling closes its canopy in ~30 years
+  on deep soil. `age` adds one a year.
+- **Roots hold soil:** the rain wash out of a cell (soil.md § the rule) is × (1 − `FOREST_HOLD` × cover); `FOREST_HOLD`
+  0.9, so a closed canopy loses a tenth of a bare slope's soil. Rivers still cut wooded banks (erosion is unchanged).
+- **Shade keeps moisture:** moisture eases toward max(wetness of the water, `FOREST_SHADE` × cover) instead of the
+  water alone; `FOREST_SHADE` 0.4, so a forest floor stays damp through a dry summer (and grows a little faster).
+- **Drowning:** a cell under open water (depth ≥ `SOIL_WET_DEPTH` × 4) loses `FOREST_DROWN` (a quarter) of its cover a
+  season: a flooded wood thins within a few years and leaves deadwood (pillar 4).
+
+## § spread, age and death (Forest 2)
+- **Spread:** once a year a cell with cover ≥ 0.6 seeds each of its 4 neighbours that has soil and no water, with
+  chance `FOREST_SPREAD` × its cover (a seeded draw from (seed, year, cell), own salt): a seeded neighbour gets cover
+  `FOREST_SAPLING` if it had less. Q-019 a: a wood's edge moves about one cell in 10 years onto good ground.
+- **Age and death:** past `FOREST_OLD` (120 years) a stand loses `FOREST_DIE` of its cover a year, rising with age;
+  what dies becomes `dead` (cover × `FOREST_WOOD`). Young growth in the gaps resets the stand's age as it fills in,
+  so an old wood renews itself in patches rather than all at once.
+- **Deadwood feeds the soil:** each year a share `FOREST_ROT` (1/20) of `dead` becomes soil depth on that cell (land
+  height rises with it, as soil does). Later: deadwood is what fire burns (Wildfire, roadmap).
+
+## § drawing (Claude-led look, within D-101)
+- **Map:** woodland as on a survey sheet: small tree marks (a short stem and a round head, ink green-grey) scattered
+  on a fixed per-cell pattern, more marks the higher the cover; none below 0.1. Drawn above the contour bands, under
+  the water; marks are vector at screen size like the contours, redrawn by block when cover changes a step.
+- **Forest sheet** (Forest 2; button "Forest", key F; one sheet at a time with Water and Soil): the land fades to pale
+  paper; cover in three greens (young, grown, old), deadwood as brown hatching, bare rock grey, water blue.
+
+## § the Worker, cost, tests
+- The Worker owns the forest with the soil; once a season its reply carries cover, age and dead. A Plant stroke is sent
+  like a land stroke (`{ type: 'plant' }`), so no stroke ever waits on the Worker. All of it runs once a season or once
+  a year: target < 0.5 ms a season unthrottled; `npm run perf` times it.
+- Tests (`tests/forest.test.cjs`): planting takes on soil, not on rock or water; growth is logistic and slower on thin,
+  dry soil; a wooded slope keeps more soil than a bare one over 30 years (seeds 1 to 3); shade keeps moisture; a lake
+  drowns trees into deadwood; spread is the same for any batching and for the same seed; old stands thin and leave
+  deadwood that becomes soil, kept exactly; the save round-trips and a format-3 save loads bare; a novice bot that
+  plants at random keeps the valley sound; in the browser: Plant button and P, cover survives a reload.
+
+## § slices
+1. **Forest 1** (one Build): Plant tool, growth, roots hold soil, shade keeps moisture, drowning, the map's tree
+   marks, `SAVE_FORMAT` 4. Playable end to end: plant a slope, watch the grey stop at its edge on the Soil sheet.
+2. **Forest 2** (one Build): spread, age, death, deadwood into soil, the Forest sheet.

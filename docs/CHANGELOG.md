@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.15 (2026-12-07)
+- Nothing new to play yet: this release plans what comes next. A small **Menu** with **New valley**, so you can start
+  over on a fresh valley (it asks once first), and forests: plant them on bare slopes, watch their roots hold the soil,
+  and see them spread, grow old and feed the ground as they fall.
+
 ## v0.2.14 (2026-12-07)
 - Soil. The land now has a living skin: deep on gentle ground, thin on steep slopes. Rain washes it down any bare
   slope, so over the decades ridges thin to rock and slope feet fill; rivers cut it first and lay it down where they slow.
