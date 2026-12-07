@@ -2,6 +2,7 @@
 // Water 1 (Build 7): rain and evaporation by season, flow downhill, pools, the open edges; run step by step from the
 // season clock (D-203), in the Worker (D-207) or, where a Worker can't start, on the main thread with the same steps.
 import * as C from '../config.js';
+import { stepErosion } from './erosion.js';
 
 // § state: depth per cell, four outflows (right, down, left, up) and the season-long average flow across each cell
 // (east and south; water sloshing to and fro in a lake cancels out, a river's steady run does not), the same size and
@@ -24,11 +25,13 @@ export function weatherOfStep(k) {
   const s = seasonOfStep(k);
   return { rain: C.RAIN[s] * C.RAIN_SCALE, evaporation: C.EVAPORATION[s] * C.RAIN_SCALE, film: C.FILM_EVAPORATION };
 }
-// Advance n steps with the weather of each step's own season, so batching never changes the valley.
-export function advanceWater(water, height, n) {
+// Advance n steps with the weather of each step's own season, so batching never changes the valley. With `erode`, the
+// running water wears the land every EROSION_EVERY steps (sim/erosion.js, by that step's flow), so `height` changes too.
+export function advanceWater(water, height, n, erode = false) {
   for (let i = 0; i < n; i++) {
     const { rain, evaporation, film } = weatherOfStep(water.steps);
     stepWater(water, height, rain, evaporation, film);
+    if (erode && water.steps % C.EROSION_EVERY === 0) stepErosion(water, height, C.EROSION_RATE * C.EROSION_EVERY);
   }
   return water;
 }

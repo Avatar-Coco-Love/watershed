@@ -38,12 +38,12 @@ async function run() {
       const got = new Promise(r => { wk.onmessage = e => r(e.data); });
       wk.postMessage({ type: 'init', size: t.size, height: t.height, steps: 0 });
       wk.postMessage({ type: 'steps', n: 30 });
-      const m = await got, w = makeWater(t.size);
-      advanceWater(w, t.height, 30);
+      const m = await got, w = makeWater(t.size), h = t.height.slice();
+      advanceWater(w, h, 30, true); // the Worker wears the land as it goes (D-211)
       wk.terminate();
-      return { steps: m.steps, equal: m.depth.every((d, i) => d === w.depth[i]), outflow: [m.outflow, w.outflow] };
+      return { steps: m.steps, equal: m.depth.every((d, i) => d === w.depth[i]) && !!m.height && m.height.every((v, i) => v === h[i]), outflow: [m.outflow, w.outflow] };
     });
-    check('the Worker runs the water step and gets exactly the main thread\'s water', same.steps === 30 && same.equal, JSON.stringify(same));
+    check('the Worker runs the water step and gets exactly the main thread\'s water and worn land', same.steps === 30 && same.equal, JSON.stringify(same));
 
     // A pinch scales the lines it already has; they are stroked again once, after the fingers rest.
     const cdp = await page.context().newCDPSession(page);

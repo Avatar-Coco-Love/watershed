@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.1.11 (2026-12-07)
+- Rivers now wear the land. Fast water on steep ground cuts its bed deeper, and where it slows (the foot of a slope, a
+  lake, the valley floor) it lays the soil down again. Watch the contour lines along a river creep over the decades,
+  and lakes slowly fill in. A channel you dig gets deepened by the water that takes it; a bank in the river's way wears down.
+
 ## v0.1.10 (2026-12-07)
 - On a small phone turned sideways, the map no longer hides under the title plate: it sits between the title and the
   clock.

@@ -50,6 +50,15 @@ view rests; brush frames repaint only the damaged screen box. Frame timing is a 
 on the main thread with fewer steps (changes the valley with speed, breaks D-206); a smaller valley (Q-003 is the
 owner's); re-stroking contours every pinch frame (184 ms p95 throttled); a timing test in CI (runners vary too much).
 
+### D-211 Erosion as stateless stream power, run in the Worker, the land sent back once a season (Claude-led, PR 11)
+Each water step a cell sends soil to each lower neighbour as rate × (flow that way − a trickle) × drop, capped at a
+share of the drop, every 3rd step, each change spread to the 4 neighbours; the mouth row is base level. No carried-sediment state, so no save change (`systems/erosion.md`).
+The Worker owns the wearing land and returns it once a season with the last stroke's number; the main thread takes it
+only between strokes and redraws only blocks that moved a visible amount. Not chosen: carried sediment with a capacity
+(more state to save and sync, same look at this scale); erosion on the main thread (the step is already off it, D-207);
+sending only brush deltas to the Worker (a cancelled pinch restores the whole land, so the whole land goes anyway);
+an open mouth that erodes like any edge (it dug itself to 0 on two of three seeds).
+
 ### D-210 The water sheet: depth in four steps, arrows found per screen square (Claude-led, PR 9)
 The overlay repaints the land faded and the depth as flat washes into the same one-pixel sheet (no second scaled image,
 per D-207's measure). Arrows are vector strokes at screen resolution: the visible cells are cut into ~30 px squares

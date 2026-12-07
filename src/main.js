@@ -12,6 +12,7 @@ import { loadText, saveText } from './ui/store.js';
 import { makeWaterLink } from './ui/waterlink.js';
 import { renderWater, renderDepthSheet } from './render/water.js';
 import { findArrows, drawArrows } from './render/arrows.js';
+import { changedBoxes } from './sim/erosion.js';
 
 // § setup
 const params = new URLSearchParams(location.search);
@@ -51,7 +52,19 @@ const waterSheet = document.createElement('canvas');
 waterSheet.width = waterSheet.height = terrain.size;
 const waterCtx = waterSheet.getContext('2d'), waterImg = waterCtx.createImageData(terrain.size, terrain.size);
 const link = makeWaterLink({ size: terrain.size, height: terrain.height, depth: water && water.depth, steps: water ? water.steps : waterTarget() },
-  r => { water = r; waterFresh = true; });
+  r => { water = r; waterFresh = true; if (r.height) wornLand(r); });
+// § worn land (systems/water.md § erosion, D-211): once a season the Worker sends back the land its rivers have worn.
+// It is taken only when no stroke is in hand or still on its way to the Worker (seq); then only the blocks whose land
+// has moved LAND_REDRAW_DELTA since they were last drawn are queued, and LAND_REDRAW_BLOCKS of them redrawn a frame (all
+// at once restroked most of the screen's lines in one frame: measured, the water sheet at 10× fell from 52 to 40 fps;
+// two scattered blocks still joined into one wide box of lines).
+const drawnHeight = terrain.height.slice();
+let worn = 0, wornQueue = [];
+function wornLand(r) {
+  if (r.seq !== link.seq || stroke || brush.key) return;
+  terrain.height.set(r.height); worn++;
+  wornQueue = changedBoxes(drawnHeight, terrain.height, terrain.size, C.CONTOUR_CHUNK, C.LAND_REDRAW_DELTA);
+}
 function paintWater() {
   const n = terrain.size * terrain.size;
   if (shownSheet === 'water') renderDepthSheet(waterImg, terrain.size, water.depth);
@@ -230,6 +243,7 @@ function screenBox(b, pad = 2) {
 const union = (a, b) => a ? { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } : { ...b };
 // Redraw a changed box of cells: the tint and shading image, and the contour chunks over it.
 function redraw(box) {
+  for (let y = box.y0; y <= box.y1; y++) drawnHeight.set(terrain.height.subarray(y * terrain.size + box.x0, y * terrain.size + box.x1 + 1), y * terrain.size + box.x0);
   const r = renderMapRegion(terrain, image, box.x0, box.y0, box.x1, box.y1, landFade());
   landCtx.putImageData(image, 0, 0, r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
   compose(r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
@@ -311,8 +325,10 @@ function frame(now) {
   if (game.sheet !== shownSheet) showSheet();
   link.tick(waterTarget());
   // Repaint the water once enough has changed: WATER_REDRAW_STEPS new steps, and not more often than WATER_REDRAW_SECONDS.
-  if (waterFresh && now - waterDrawnAt >= C.WATER_REDRAW_SECONDS * 1000 && (water.steps - waterDrawnSteps >= C.WATER_REDRAW_STEPS || !water.flow)) paintWater();
+  const paint = waterFresh && now - waterDrawnAt >= C.WATER_REDRAW_SECONDS * 1000 && (water.steps - waterDrawnSteps >= C.WATER_REDRAW_STEPS || !water.flow);
+  if (paint) paintWater();
   if (brush.pointer !== null || brush.key) shape(C.BRUSH_RATE * dt);
+  if (!paint) for (let k = 0; k < C.LAND_REDRAW_BLOCKS && wornQueue.length; k++) redraw(wornQueue.shift()); // not on top of a water repaint
   sinceSave = Math.min(sinceSave + dt, 1e6);
   if (brush.pointer === null && !brush.key && (changed && sinceSave >= C.SAVE_MIN_GAP || !game.clock.paused && sinceSave >= C.AUTOSAVE_SECONDS)) save();
   if (!dirty && layerStale() && now - viewMovedAt >= C.CONTOUR_SETTLE_MS) dirty = full = true; // the view rested: sharpen the lines
@@ -326,4 +342,4 @@ layout(); draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fullStrokes; }, draw: () => { dirty = full = true; } };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fullStrokes; }, get worn() { return worn; }, get wornQueue() { return wornQueue.length; }, draw: () => { dirty = full = true; } };

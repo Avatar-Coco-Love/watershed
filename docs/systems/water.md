@@ -79,4 +79,5 @@ behind it. Nothing is placed by hand: rivers and lakes appear on their own (pill
 ## § build order (each slice playable end to end)
 1. **Water 1 (Build 7):** rain by season, flow downhill, pools, the mouth; water drawn on the main map; saved.
 2. **Water 2 (Build 9):** the water overlay sheet (depth, flow arrows) and the W key.
-3. Then the roadmap's "Rivers erode and deposit" and "Floods", each with its own spec section here.
+3. **Erosion (Build 11):** rivers wear and lay down the land: its own page, `systems/erosion.md` (this one is near the cap).
+4. Then "Floods", with its own spec page.

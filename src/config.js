@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.1.10';
+export const VERSION = '0.1.11';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -60,6 +60,18 @@ export const RAIN_SCALE = 0.00002;   // depth of rain on every cell per water st
 // Measured on 5 seeds after 8 years: 5 to 6.5% open water in spring, 4.5 to 6% in summer, 4 to 5.5% river.
 export const EVAPORATION = [4, 8, 6, 3];
 export const FILM_EVAPORATION = 0.0015; // every cell also loses this share of what it holds per step (water soaking in)
+// § erosion (systems/erosion.md, D-211): soil moves to a lower neighbour as rate × (flow − trickle) × drop. Claude-led
+// numbers except the two placeholders. Q-012 placeholder (a): channels change over decades: measured on 4 seeds, the
+// deepest river beds lower 0.03 to 0.05 (about a contour step) in 30 years, ~0.08 in 100. (b) is 1, (c) is 10.
+export const EROSION_RATE = 3;
+// Q-013 placeholder (a): shaped land is plain land: rivers wear down or bury what the brush made, like anything else.
+export const EROSION_EVERY = 3;         // wear the land every 3rd water step, 3 times as hard (a phone's Worker: 18 → ~12 ms a step)
+export const EROSION_MIN_FLOW = 0.0005; // water a step that moves no soil (rain films and seeps leave slopes alone)
+export const EROSION_MAX_SHARE = 0.1;   // a step never moves more than this share of the drop toward one neighbour
+export const EROSION_SPREAD = 0.4;      // share of each cell's change passed to its 4 neighbours (no one-cell rills); 0.6+ ripples
+export const LAND_SYNC_STEPS = 30;      // the Worker sends the worn land back once a season (Claude-led)
+export const LAND_REDRAW_DELTA = 0.002; // a block of the map is redrawn once its land has moved this much since last drawn (Claude-led)
+export const LAND_REDRAW_BLOCKS = 1;    // ... at most this many 16-cell blocks a frame, never with a water repaint (Claude-led)
 // § water drawing. Claude-led look picks; change any with one line.
 export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map
 export const WATER_DEEP = 0.04;  // this deep or more is drawn at the full lake wash
