@@ -44,7 +44,13 @@ sheetCtx.drawImage(land, 0, 0);
 const contours = makeContours(terrain);
 // Contours are stroked once into a screen-sized layer, then only where the land changes or when the view moves.
 const layer = document.createElement('canvas'), layerCtx = layer.getContext('2d');
-let layerView = null, layerBox = null, viewMovedAt = -1e9, fullStrokes = 0, linesAt = -1e9;
+let layerView = null, layerBox = null, viewMovedAt = -1e9, fullStrokes = 0, linesAt = -1e9, drafted = null, drafts = 0, sharpQueue = [];
+// A box of cells cut into CONTOUR_CHUNK blocks (all of a stroke's draft lines at once cost 100 ms on a slow phone).
+function blocksOf(b, c = C.CONTOUR_CHUNK) {
+  const out = [];
+  for (let y = b.y0; y <= b.y1; y += c) for (let x = b.x0; x <= b.x1; x += c) out.push({ x0: x, y0: y, x1: Math.min(b.x1, x + c - 1), y1: Math.min(b.y1, y + c - 1) });
+  return out;
+}
 document.getElementById('version').textContent = C.VERSION;
 document.getElementById('seed').textContent = 'No. ' + seed;
 
@@ -183,7 +189,8 @@ function ringBox() {
 function draw() {
   const w = window.innerWidth, h = window.innerHeight, { x, y, side } = view;
   const moved = !drawnView || drawnView.x !== x || drawnView.y !== y || drawnView.side !== side, ring = ringBox();
-  const box = full || moved ? null : join(join(damage, lastRing), ring);
+  // Lines stroked this frame (a held brush's catch-up) cover land changed in earlier frames too: copy all of them (B-006).
+  const box = full || moved ? null : join(join(join(damage, lastRing), ring), linesDue() ? screenBox(layerBox) : null);
   full = false; damage = null; lastRing = ring; drawnView = { ...view }; dirty = false;
   ctx.save();
   if (box) {
@@ -229,6 +236,7 @@ function drawSheet(box) {
 // The contour layer: all of it when the view moved, else just the screen box where the land changed. While a pinch,
 // pan or wheel is still moving the view, the lines already drawn are scaled instead (re-stroking every line costs far
 // more than a frame on a slow phone), and stroked sharp again once the view has rested CONTOUR_SETTLE_MS (D-207).
+const linesDue = (now = performance.now()) => !!layerBox && !((brush.pointer !== null || brush.key) && now - linesAt < C.BRUSH_LINES_MS);
 const layerStale = () => !layerView || layerView.x !== view.x || layerView.y !== view.y || layerView.side !== view.side;
 function drawLayer(w, h, box) {
   const same = !layerStale();
@@ -239,10 +247,13 @@ function drawLayer(w, h, box) {
     return ctx.restore();
   }
   if (!same) fullStrokes++;
-  // Under a held brush the lines catch up BRUSH_LINES_MS apart, the shading every frame: stroking the lines over a
-  // growing hill is most of a slow phone's frame (B-001). They are drawn sharp as soon as the brush lifts.
+  // Under a held brush the lines catch up BRUSH_LINES_MS apart, the shading every frame, and as one-device-pixel
+  // drafts: stroking full-width lines over a growing hill was most of a slow phone's frame (B-001, Build 22). The
+  // drafted cells are stroked sharp as soon as the brush lifts (§ loop).
   const held = brush.pointer !== null || brush.key, now = performance.now();
-  if (same && (!layerBox || held && now - linesAt < C.BRUSH_LINES_MS)) return blitLayer(w, h, box);
+  if (same && !linesDue(now)) return blitLayer(w, h, box);
+  const draft = same && held;
+  if (draft) { drafted = union(drafted, layerBox); drafts++; }
   linesAt = now;
   // Lines over a changed cell run from the centre of the cell before it to the centre of the cell after it.
   const r = same ? screenBox(layerBox) : { x0: 0, y0: 0, x1: w, y1: h };
@@ -252,7 +263,7 @@ function drawLayer(w, h, box) {
   layerCtx.save();
   layerCtx.beginPath(); layerCtx.rect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0); layerCtx.clip();
   layerCtx.clearRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0);
-  drawContours(layerCtx, contours, view, r.x0, r.y0, r.x1, r.y1);
+  drawContours(layerCtx, contours, view, r.x0, r.y0, r.x1, r.y1, draft ? 1 / d : 0);
   drawTrees(layerCtx, forest, water && water.depth, view, r.x0, r.y0, r.x1, r.y1);
   layerCtx.restore();
   layerView = { ...view }; layerBox = null;
@@ -425,8 +436,10 @@ function frame(now) {
   const paint = waterFresh && now - waterDrawnAt >= C.WATER_REDRAW_SECONDS * 1000 && (water.steps - waterDrawnSteps >= C.WATER_REDRAW_STEPS || !water.flow);
   if (paint) paintWater();
   if (brush.pointer !== null || brush.key) shape(dt);
+  else if (drafted) { sharpQueue = blocksOf(drafted); drafted = null; } // the brush lifted: its drafts go sharp, a block a frame
   if (!paint) for (let k = 0; k < C.LAND_REDRAW_BLOCKS && wornQueue.length; k++) redraw(wornQueue.shift()); // not on top of a water repaint
   if (treeQueue.length) relines(treeQueue.shift()); // tree marks: lines and marks only, one block a frame
+  else if (sharpQueue.length) relines(sharpQueue.shift());
   sinceSave = Math.min(sinceSave + dt, 1e6);
   if (brush.pointer === null && !brush.key && (changed && sinceSave >= C.SAVE_MIN_GAP || !game.clock.paused && sinceSave >= C.AUTOSAVE_SECONDS)) save();
   if (!dirty && layerStale() && now - viewMovedAt >= C.CONTOUR_SETTLE_MS) dirty = full = true; // the view rested: sharpen the lines
@@ -440,4 +453,4 @@ layout(); draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fullStrokes; }, get worn() { return worn; }, hint, menu, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, draw: () => { dirty = full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fullStrokes; }, get drafts() { return drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return worn; }, hint, menu, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, draw: () => { dirty = full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

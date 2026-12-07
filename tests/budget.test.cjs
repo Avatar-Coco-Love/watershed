@@ -76,6 +76,27 @@ async function run() {
       return { worst, count };
     });
     check('after brush taps and ring moves, the partly repainted screen matches a full repaint (within 8 of 255)', diff.count === 0, JSON.stringify(diff));
+    // A held brush strokes its lines as one-pixel drafts (Build 22); once it lifts they are stroked sharp, block by
+    // block, until the screen matches a full repaint again.
+    const d0 = await page.evaluate(() => window.__ws.drafts);
+    await touch('touchStart', [[cx, cy]]);
+    for (let i = 0; i < 30; i++) { await touch('touchMove', [[cx + 20 * Math.sin(i / 4), cy + 20 * Math.cos(i / 5)]]); await page.waitForTimeout(20); }
+    const d1 = await page.evaluate(() => window.__ws.drafts);
+    await touch('touchEnd', []);
+    await page.waitForFunction(() => window.__ws.sharpQueue === 0, null, { timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(150);
+    const sharp = await page.evaluate(async () => {
+      const c = document.getElementById('map'), g = c.getContext('2d'), grab = () => g.getImageData(0, 0, c.width, c.height).data;
+      window.__ws.brush.visible = false; window.__ws.draw(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const a = grab(); window.__ws.relines(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const b = grab(); let worst = 0, count = 0;
+      for (let i = 0; i < a.length; i++) { const d = Math.abs(a[i] - b[i]); if (d > 8) count++; worst = Math.max(worst, d); }
+      return { worst, count };
+    });
+    check('a held brush draws its lines as drafts', d1 > d0, `${d0} → ${d1}`);
+    // Not pixel-exact: on a steep hill the canvas smooths a box's lines a little differently from the whole map's (40 or
+    // so pixels on a fresh valley; left as drafts, about 4000).
+    check('once the brush lifts, its draft lines are stroked sharp (all but a few pixels match a full restroke)', sharp.count < 400, JSON.stringify(sharp));
     check('no errors', errors.length === 0, errors.join(' | '));
     await page.close();
   } finally { await browser.close(); srv.close(); }

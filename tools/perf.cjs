@@ -53,6 +53,7 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
       const end = Date.now() + seconds * 1000; let i = 0;
       while (Date.now() < end) { await touch('touchMove', [[cx + 40 * Math.sin(i / 10), cy + 40 * Math.cos(i / 13)]]); i++; await page.waitForTimeout(16); }
       await touch('touchEnd', []);
+      await page.waitForTimeout(700); // and the lift: the draft lines are stroked sharp (Build 22)
     });
     await record('pinch and pan', async () => {
       await touch('touchStart', [[cx - 60, cy]]); await touch('touchStart', [[cx - 60, cy], [cx + 60, cy]]);

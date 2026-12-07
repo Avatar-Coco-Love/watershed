@@ -59,3 +59,11 @@ On a phone a 10-cell brush was 14 px, under the finger: holding seemed to do not
 `BRUSH_LINES_MS` and the shading every frame. Not chosen: a fixed larger cell radius (huge zoomed in); a faster rate
 alone (still hidden under the finger); joining contour pieces into long lines, or stroking straight onto the screen
 (measured: no faster, or slower).
+
+### D-218 A held brush draws its lines as one-pixel drafts, inked sharp after the lift (Claude-led, PR 22; extends D-209)
+Audit 20 measured the held brush at p95 23.4 ms of our work a frame (budget 8). The cost was stroking full-width lines
+over a steep brushed hill every `BRUSH_LINES_MS`. While held, the lines are now stroked one device pixel wide (the
+canvas's fast hairline path, about 5× cheaper), under the finger where they are hidden anyway; on release the drafted
+cells are restroked at full width, one block a frame. Measured p95 5.4–7.4 ms (256², 4× throttle). Not chosen: dropping
+crowded minor lines on steep ground (changes the map at rest); a longer `BRUSH_LINES_MS` (lines lag visibly); stroking
+in smaller paths or batches (measured slower); culling alone (10% faster: kept as well).
