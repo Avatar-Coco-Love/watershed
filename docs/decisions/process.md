@@ -50,3 +50,7 @@ Amends D-004. Not chosen: raising the default above 3.
 The PR 10 agent had no tool to start subagents, so it ran the four sweeps (correctness, performance, touch UX, docs
 and dead code) itself, one after another, checking each finding by hand. Fine while the code is small (~1,100 lines).
 Not chosen: skipping a sweep; waiting for the owner. Revisit when the code passes ~3,000 lines.
+
+### D-012 A milestone's minor version starts with its first Build (Claude: process, PR 13)
+The Learn PR that closes a milestone stays on the old minor (Learn 13 is 0.1.13); the next milestone's first Build
+takes 0.2.x. The patch still counts PRs and never resets. Not chosen: bumping the minor at the Learn PR.

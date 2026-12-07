@@ -15,3 +15,10 @@ Not chosen: one season per turn, real time plus "skip a decade" (still possible 
 
 ### D-104 Sandbox plus scenarios (owner)
 Not chosen: pure sandbox, a campaign of valleys.
+
+### D-105 First-minute hints: one plate under the map, two steps, then gone (Claude: UI wording and layout, PR 13)
+Learn 13's phone check found nothing tells a new player to touch the map. A dashed plate under the map (or under the
+title plate on a short landscape screen) says how to shape land, then after the first stroke how to pass the years and
+open Water; it ends when the water sheet opens or after 25 s, and is remembered under its own storage key (the save
+is unchanged). Not chosen: a tutorial overlay that blocks play; a help button (one more thing to find); a hint on
+every load; nothing (rely on the button labels).

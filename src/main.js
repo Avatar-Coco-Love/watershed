@@ -7,6 +7,7 @@ import { makeContours, invalidate, drawContours } from './render/contours.js';
 import { makeCamera, viewOf, setFit, keepInView } from './ui/camera.js';
 import { makeInput } from './ui/input.js';
 import { makeHud } from './ui/hud.js';
+import { makeHint } from './ui/hint.js';
 import { makeSave, readSave } from './sim/save.js';
 import { loadText, saveText } from './ui/store.js';
 import { makeWaterLink } from './ui/waterlink.js';
@@ -98,6 +99,7 @@ function compose(x, y, w, h) {
   sheetCtx.drawImage(land, x, y, w, h, x, y, w, h);
   sheetCtx.drawImage(waterSheet, x, y, w, h, x, y, w, h);
 }
+const hint = makeHint(); // first-minute hints (ui/hint.js)
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
 const cam = makeCamera();
@@ -115,6 +117,7 @@ function layout() {
   const side = Math.max(32, Math.min(w - 24, barTop - 24));
   setFit(cam, clearOfPlates({ x: (w - side) / 2, y: Math.max(12, (barTop - side) / 2), side }, w, barTop));
   view = viewOf(cam); dirty = true;
+  hint.place(viewOf(cam), barTop);
 }
 
 // The title and clock plates sit in the top corners. On a short landscape screen the centred map runs under them
@@ -270,7 +273,7 @@ const input = makeInput(canvas, cam, {
   },
   move(e) { toCells(e); dirty = true; },
   release(e) {
-    if (stroke && stroke.box) { changed = true; link.land(terrain.height); }
+    if (stroke && stroke.box) { changed = true; link.land(terrain.height); hint.shaped(); }
     brush.pointer = null; brush.invert = false; stroke = null;
     if (!e || e.pointerType !== 'mouse') brush.visible = false;
     dirty = true;
@@ -301,7 +304,7 @@ const hud = makeHud(game, (dx, dy, held) => {
   dirty = true;
 });
 // A held Enter or E ends when its key lifts, or when the page loses focus or is hidden, since that key-up never comes (B-002).
-function endKeyHold() { brush.key = false; changed = true; link.land(terrain.height); dirty = true; }
+function endKeyHold() { hint.shaped(); brush.key = false; changed = true; link.land(terrain.height); dirty = true; }
 window.addEventListener('blur', () => { if (brush.key) endKeyHold(); });
 // A tool change redraws the brush ring (solid to raise, dashed to lower).
 document.getElementById('bar').addEventListener('click', () => { dirty = true; changed = true; });
@@ -322,6 +325,7 @@ function frame(now) {
   const dt = Math.min(C.MAX_FRAME_SECONDS, Math.max(0, (now - last) / 1000));
   last = now;
   if (tickClock(game.clock, dt)) hud.updateClock();
+  hint.tick(dt, game);
   if (game.sheet !== shownSheet) showSheet();
   link.tick(waterTarget());
   // Repaint the water once enough has changed: WATER_REDRAW_STEPS new steps, and not more often than WATER_REDRAW_SECONDS.
@@ -342,4 +346,4 @@ layout(); draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fullStrokes; }, get worn() { return worn; }, get wornQueue() { return wornQueue.length; }, draw: () => { dirty = full = true; } };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fullStrokes; }, get worn() { return worn; }, hint, get wornQueue() { return wornQueue.length; }, draw: () => { dirty = full = true; } };

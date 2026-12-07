@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.1.13 (2026-12-07)
+- A first-time hint. Under the map a small note says what to do: hold a finger on the map to raise land, then tap 10×
+  to pass the years and Water to see where it runs. It goes once you open the water sheet and doesn't come back.
+- The water toy is ready for its first players: this is the version to share.
+
 ## v0.1.12 (2026-12-07)
 - Wet years. Every so often a year turns wet: the clock plate says **Wet year**, the spring rains hard, and the rivers
   rise and spread over the flat ground beside them while the lakes swell. Watch where the water goes, and what it

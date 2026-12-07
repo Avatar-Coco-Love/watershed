@@ -1,42 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`.
-
-## PR 9 · v0.1.9 · Build: Water 2, the water overlay sheet (2026-12-07)
-- **What:** a "Water" button (48 px, its own "Sheets" group) and the W key swap the map for the water sheet: the land
-  fades to pale paper (`renderMapRegion` takes a fade), depth shows in four steps (dry, damp, pooled, deep;
-  `renderDepthSheet`), and `render/arrows.js` draws flow arrows along the rivers. The Worker now also returns the
-  season-long flow east and south (fx, fy) for their direction. The brush works on either sheet. D-210. Tests: overlay
-  (15; the file fails on the old code); `npm run perf` gains a "10× on the water sheet" line. Process: D-010 (the owner
-  can set a run's PR count; asked for 6 this run, PRs 9 to 14), D-004 marked amended. LOG PR 4 to 5 archived.
-- **Observed:** seeds 1 and 3 after 6 years, spring: 16% of the valley damp or wetter, 5% pooled, 1 to 3% deep. At
-  390×844 after 3 years: ~40 arrows, none crowded; the bar wraps to two rows in portrait (the map keeps its size), one
-  row in landscape. Perf (4× throttle, 2× pixels) at 10× on the water sheet: 52 fps, our work p95 7.1 ms (budget 8).
-- **Bugs:** none open.
-- **Claude-led picks (change any with one line):** damp above 0.001, deep above 0.025; washes damp (150,178,196) 50%,
-  pooled (86,132,178) 82%, deep (36,74,128) 92%; land faded 78% toward paper (240,236,224); contours stay on the sheet;
-  one arrow per ~30 px square at most, on the strongest river cell, none closer than 21 px; arrows ink blue with a pale
-  halo, longer for stronger rivers; the sheet starts as the map on every load (not saved).
-
-## PR 10 · v0.1.10 · Audit 10 (2026-12-07)
-- **Sweeps** (run in this PR's own context: the PR's agent had no tool to start subagents; ~1,100 lines of code):
-  correctness, throttled-phone performance, touch and phone UX, docs drift and dead code. Each finding checked by hand.
-- **Fixed:** B-002 a held Enter or E kept raising land forever if the window lost focus (its key-up never came): now
-  ends on blur or hide. B-003 on a short landscape phone (568×320) the title plate covered the map's top-left corner: the
-  map now sits between the plates or below them, whichever is bigger (226 px there). Tests: controls +5 (both fail on
-  the old code). Docs: `water.md` (code exists, per-valley totals, 48 px button), `terrain.md` (36 px is the radius).
-  Dead code: `link.stop` (never called).
-- **Checked, fine:** touch targets 48 px at 320 to 844 wide; no sideways scroll; save upgrade path; pause stops water;
-  water mass balance; pinch grace; arrows clipped to the map.
-- **Perf (4× throttle, 2× pixels):** idle 59 fps; brush held work p95 19.7 ms (Debt, known); pinch 35 fps (Debt, known);
-  10× work p95 8.1 ms, at the 8 ms line (painting water: renderWater 0.64 ms unthrottled); water step p95 11.7 ms (ok).
-- **Logged under Debt:** 10× work p95 at the budget line; `?seed=` replaces the saved valley at the next save (Q-006).
-- **Workflow review:** too much: re-running the full 4-minute `npm run perf` in Builds that don't touch drawing.
-  Too little: a way for a PR's agent to fan out (no subagent tool here, D-011); CLAUDE.md's "hard cap, D-004" predates
-  D-010 (Q-011). No other change.
-- **Claude-led picks (change any with one line):** short landscape map goes beside the plates when that is bigger
-  than below them, 12 px from each plate; a held key ends on blur or hide (the land is sent to the water then).
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`.
 
 ## PR 11 · v0.1.11 · Build: rivers erode and deposit (2026-12-07)
 - **What:** `src/sim/erosion.js`: each 3rd water step soil moves to lower neighbours as rate × (flow − trickle) × drop,
@@ -72,3 +37,22 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   "Wet year", 13 px italic, survey blue (#2c5a80), on a second line so the plate never widens; no warning before a wet
   year; a wet year changes rain only, not evaporation. Shared placeholders: `WET_YEAR_CHANCE` 0.125, `WET_YEAR_RAIN`
   [3, 1, 2, 1] (Q-014 a).
+
+## PR 13 · v0.1.13 · Learn 13: M1 ready for strangers on phones (2026-12-07)
+- **What:** played v0.1.12 with Playwright at 390×844 (touch) as a first-time player, then 320×568, 844×390, 1280×800.
+  The one blocker found: nothing says to touch the map (the buttons say Raise and Lower, but not where). Fixed with
+  first-minute hints (`src/ui/hint.js`, D-105): a dashed plate under the map, "Hold a finger on the map to raise land"
+  (mouse wording on a PC), then "Tap 10× to pass the years, then Water to see where it runs"; gone once Water opens
+  or after 25 s, remembered under `watershed.hints` (not the save; SAVE_FORMAT unchanged). Share message and what to
+  watch for: `playtests/m1.md`. "Share it" heads Waiting on the owner. D-012: M2's minor starts with its first Build.
+  Tests: hint (22; 18 fail on the old code). LOG PR 9 to 10 archived.
+- **Observed:** no errors at any size; all buttons 48 px with word labels; Water and the speed buttons sit in plain
+  sight in the bar. At 1× a year takes 40 s, so a first minute at 1× shows little: the second hint points to 10×. On
+  valley No. 1 at 10×, the plate says Wet year ~30 s after tapping 10× (Year 9) and the main map shows the rivers
+  spread with no need for the water sheet. Already in Debt, not blockers: the map fills the middle ~44% of a tall
+  phone; the bar wraps to two rows in portrait. Not checked: a real thumb (that is what the playtest is for).
+- **Bugs:** none.
+- **Claude-led picks (change any with one line):** hint wording above (finger / mouse versions; keyboard keys named on a
+  PC); a dashed-border plate, 15 px italic, centred in the gap between the map and the bar, or under the title plate
+  on a short landscape screen, none if neither fits (56 px); two steps, the 2nd ends at the water sheet or 25 s
+  (`HINT_TIME_SECONDS`); shown once per browser; share message wording, 5-minute ask, 8 things to watch for.
