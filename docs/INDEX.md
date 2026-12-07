@@ -9,8 +9,8 @@
 | `decisions/process.md` | How we work (D-001+) | Changing the workflow |
 | `decisions/design.md` | Game decisions (D-100+) | Touching a mechanic or the look |
 | `decisions/tech.md` | Code and tool decisions (D-200+) | Touching architecture or tests |
-| `decisions/sim.md` | Simulation decisions: water, erosion, weather (D-206, D-208, D-211+) | Touching a sim system |
-| `systems/<name>.md` | One page of current rules per system (`terrain`, `time`, `save`, `water`, `erosion`, `floods`) | Working on that system |
+| `decisions/sim.md` | Simulation decisions: water, erosion, weather (D-206, D-208, D-211+), soil (D-213) | Touching a sim system |
+| `systems/<name>.md` | One page of current rules per system (`terrain`, `time`, `save`, `water`, `erosion`, `floods`, `soil`) | Working on that system |
 | `playtests/<milestone>.md` | A Learn step: the share message, what to watch for, results | Sharing a build, or results arrive |
 | `ORCHESTRATION.md` | PR types, subagent brief | A "continue" run, a Design, Audit or Learn PR |
 | `CHANGELOG.md` | Player-facing history | Writing the record (top entry only) |

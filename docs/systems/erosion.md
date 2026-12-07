@@ -49,5 +49,6 @@ the river's way is worn down. Nothing on screen says "erosion": the map just kee
 
 ## § later (roadmap)
 - Rivers that swing sideways (meanders: cut the outer bank, build the inner), not just deepen and fill.
-- Soil depth (M2): rivers can only carry soil that is there; bare slopes wash away; roots hold.
+- Soil depth (M2): built in PR 14 (`systems/soil.md`): rivers cut soil first, then rock (at the same rate for now);
+  bare slopes wash away. Still to come: rock wears more slowly than soil; roots hold.
 - An erosion sheet in the overlay group (where land was lost and gained).

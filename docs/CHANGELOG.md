@@ -2,6 +2,13 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.14 (2026-12-07)
+- Soil. The land now has a living skin: deep on gentle ground, thin on steep slopes. Rain washes it down any bare
+  slope, so over the decades ridges thin to rock and slope feet fill; rivers cut it first and lay it down where they slow.
+- A new **Soil** sheet (button, or S): bare rock grey, thin soil pale, deep soil brown, darker where the ground is
+  moist. Watch the grey creep along the ridges at 10×: nothing holds the soil yet. Forests are next.
+- Your saved valley carries over: its soil is laid on its land the first time it loads.
+
 ## v0.1.13 (2026-12-07)
 - A first-time hint. Under the map a small note says what to do: hold a finger on the map to raise land, then tap 10×
   to pass the years and Water to see where it runs. It goes once you open the water sheet and doesn't come back.

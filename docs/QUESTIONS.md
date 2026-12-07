@@ -79,3 +79,17 @@ with spring rain ×3 and autumn ×2: a few floods a century, each plain to see (
 (b) rare and big: one year in twenty, spring ×5 and autumn ×3 (a flood is an event the player remembers);
 (c) every year a little different (rain ±30%), with the odd wet one as in (a): the valley never quite settles.
 One line each in `config.js` (`WET_YEAR_CHANCE`, `WET_YEAR_RAIN`); (c) adds one more.
+
+## Q-015 How fast do bare slopes lose their soil? (Shared: balance, PR 14)
+Rain washes soil down any slope with nothing growing on it (forests come next). (a, recommended) over decades: bare rock
+grows from ~4% of a new valley to ~14% in 30 years and ~20% in 50, so planting soon pays; (b) slowly (a third as fast:
+~7% in 30 years, a gentle start); (c) fast (3×: ridges strip within a few decades). One line (`SOIL_WASH_RATE`).
+
+## Q-016 What soil does a new valley start with? (Shared: mechanics, PR 14)
+(a, recommended) whole and bare: deep soil on gentle ground, thin on steep, rock on cliffs, nothing growing yet;
+(b) a grass cover everywhere that halves the wash until fire or floods strip it (a new plant layer to build);
+(c) already worn: thin soil and bare ridges, so healing the valley is the game from the first minute (fits Q-004's scenario).
+
+## Q-017 When you raise or lower land, what moves: rock or soil? (Shared: mechanics, PR 14)
+(a, recommended) rock: the soil rides on top, so shaping never strips or buries soil; (b) raised land is bare rock and
+lowering digs the soil away first (shaping costs soil); (c) raised land is all loose soil (it washes fast until held).

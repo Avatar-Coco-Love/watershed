@@ -2,6 +2,15 @@
 
 Water, erosion and weather. Split from `tech.md` in PR 12, moved word for word; newest first.
 
+### D-213 Soil as the top of the land, a slope-wash pass in the Worker, saved as format 3 (Claude-led, PR 14)
+Soil is a depth per cell inside `height` (rock = height − soil), laid by slope on a new valley; every 15th water step
+rain washes it to lower neighbours by rain × drop, never more than a cell holds; rivers cut it first and deposit soil.
+Moisture eases toward the water and is not saved. The Worker sends soil and moisture with the land once a season;
+`SAVE_FORMAT` 3 keeps the soil, a format-2 save gets fresh soil laid on its land (`systems/soil.md`). Not chosen: soil
+as a layer on top of a separate rock height (two heights to sync and save for the same look); a wash driven by the
+running water (that is erosion, and it left slopes away from streams untouched); moisture saved (it returns within a
+season); wash every step (the same land, ~15× the cost).
+
 ### D-212 Wet years drawn from the seed, one rain multiplier, no new save (Claude-led, PR 12)
 A year is wet when `rand01(seed, 303, year) < WET_YEAR_CHANCE` (`sim/weather.js`); a wet year multiplies each season's
 rain by `WET_YEAR_RAIN`. From (seed, year) alone, so every speed, batch, reload and thread agree and `SAVE_FORMAT` stays

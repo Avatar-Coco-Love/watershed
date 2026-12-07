@@ -1,9 +1,10 @@
 // Save and load one valley (D-205): pure, no DOM. A save is a JSON string; storage lives in src/ui/store.js.
 import * as C from '../config.js';
 
-// § shape (SAVE_FORMAT 2)
-// { format: 2, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
-//   water: { steps, depth: base64 of Uint16 little-endian (√depth × 65535) } or null }
+// § shape (SAVE_FORMAT 3)
+// { format: 3, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
+//   water: { steps, depth: base64 of Uint16 little-endian (√depth × 65535) } or null,
+//   soil: base64 of Uint16 little-endian (√soil depth × 65535) or null }
 // Depth is stored as its square root, so a thin film keeps fine steps and a deep lake still fits.
 
 // § upgrades: UPGRADES[n] turns a format-n save into format n+1.
@@ -11,6 +12,8 @@ import * as C from '../config.js';
 export const UPGRADES = {
   // 1 → 2: water arrives. An old valley starts dry and fills over its first year (systems/water.md).
   1: s => ({ ...s, format: 2, water: null }),
+  // 2 → 3: soil arrives (systems/soil.md). An old valley's soil is laid on its land as on a new valley's.
+  2: s => ({ ...s, format: 3, soil: null }),
 };
 
 // § heights ↔ base64 (Uint16: steps of 1/65535, far finer than any brush stroke)
@@ -30,17 +33,19 @@ function decodeHeights(b64, n, f = v => v) {
 }
 const encodeDepth = depth => encodeHeights(depth, Math.sqrt), decodeDepth = (b64, n) => decodeHeights(b64, n, v => v * v);
 
-// § write. `water` is { steps, depth } (the water as last seen, and how many steps it has taken), or null.
-export function makeSave(terrain, clock, water = null) {
+// § write. `water` is { steps, depth } (the water as last seen, and how many steps it has taken), or null; `soil` a soil
+// depth per cell (as last seen), or null.
+export function makeSave(terrain, clock, water = null, soil = null) {
   return JSON.stringify({
     format: C.SAVE_FORMAT, version: C.VERSION, seed: terrain.seed, size: terrain.size,
     heights: encodeHeights(terrain.height),
     clock: { seasons: clock.seasons, speed: clock.speed, paused: clock.paused },
     water: water && water.depth ? { steps: water.steps, depth: encodeDepth(water.depth) } : null,
+    soil: soil ? encodeDepth(soil) : null,
   });
 }
 
-// § read: returns { seed, size, height, clock, water } or { error } (never throws). Older formats are upgraded step by step;
+// § read: returns { seed, size, height, clock, water, soil } or { error } (never throws). Older formats are upgraded step by step;
 // a save from a newer game, or a broken one, is refused so the caller starts a fresh valley instead of misreading it.
 export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
   let s;
@@ -71,5 +76,8 @@ export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
     try { depth = decodeDepth(w.depth, size * size); } catch (_) { depth = null; }
     if (depth) water = { steps: w.steps, depth };
   }
-  return { seed, size, height, clock, water };
+  // Soil that can't be read is laid afresh on the land (soil: null), like an upgraded save's.
+  let soil = null;
+  if (typeof s.soil === 'string') { try { soil = decodeDepth(s.soil, size * size); } catch (_) { soil = null; } }
+  return { seed, size, height, clock, water, soil };
 }

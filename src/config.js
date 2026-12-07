@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.1.13';
+export const VERSION = '0.2.14';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -41,7 +41,7 @@ export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
-export const SAVE_FORMAT = 2;   // 2: the valley's water is kept too (an older save starts dry)
+export const SAVE_FORMAT = 3;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213)
 export const SAVE_KEY = 'watershed.valley';
 
 // § first-minute hints (Learn 13). Claude-led picks; change any with one line.
@@ -84,6 +84,18 @@ export const LAND_REDRAW_BLOCKS = 1;    // ... at most this many 16-cell blocks 
 export const WET_YEAR_CHANCE = 0.125;
 export const WET_YEAR_RAIN = [3, 1, 2, 1]; // a wet year's rain by season, as a share of the usual (spring, summer, autumn, winter)
 export const FLOOD_FIRST_YEAR = 3;          // year index (0 = Year 1): no wet year before Year 4, so the rivers form first (Claude-led)
+// § soil (systems/soil.md, D-213): the loose top of the land; rain washes it down bare slopes. Measured numbers in the spec.
+export const SOIL_START = 0.02;       // soil on flat ground in a new valley: half a contour step (Claude-led)
+export const SOIL_BARE_SLOPE = 0.02;  // a drop to a neighbour this steep or more starts as bare rock; thinner soil between
+// Q-015 placeholder (a): bare slopes wash over decades: measured on seed 1, bare rock 4% → 14% of the valley in 30 years,
+// 20% in 50. (b) 0.0004 (7% in 30 years), (c) 0.004.
+export const SOIL_WASH_RATE = 0.0012; // share of the drop to a lower neighbour that a step of spring rain carries
+export const SOIL_WASH_EVERY = 15;    // wash every 15th water step, 15 times as hard (twice a season; Claude-led, for cost)
+export const SOIL_WASH_MAX_SHARE = 0.05; // a wash never moves more than this share of the drop toward one neighbour
+export const SOIL_WET_DEPTH = 0.002;  // water this deep or more is soaked ground (moisture 1); less is drier in proportion
+// The soil sheet's steps (Claude-led look picks): bare rock below SOIL_BARE, thin below SOIL_DEEP, deep above.
+export const SOIL_BARE = 0.002;
+export const SOIL_DEEP = 0.008;
 // § water drawing. Claude-led look picks; change any with one line.
 export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map
 export const WATER_DEEP = 0.04;  // this deep or more is drawn at the full lake wash

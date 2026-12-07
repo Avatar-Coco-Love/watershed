@@ -27,8 +27,9 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
   in the overlay group. Moved behind Learn in PR 12 so the milestone can close on what is built
 
 ## M2 Soil and forest (0.2.x)
-- [ ] Soil depth and moisture; bare slopes wash away (its Build writes the spec page `systems/soil.md` first; first
-  0.2.x, D-012)
+- [x] Soil depth and moisture; bare slopes wash away; the Soil sheet and S key; saved (SAVE_FORMAT 3) (PR 14,
+  `systems/soil.md`). Rate ⏳ Q-015, the starting valley ⏳ Q-016, the brush and soil ⏳ Q-017
+- [ ] Later in M2: rock wears more slowly than soil under rivers; floods lay silt on the plain
 - [ ] Plant forests (the first player tool besides land): roots hold soil, shade keeps moisture
 - [ ] Forests spread, age and die; deadwood feeds the soil
 - [ ] Learn step

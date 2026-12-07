@@ -46,7 +46,7 @@ export function makeHud(game, onKeyBrush) {
   // Keep a button press from also painting the map underneath.
   bar.addEventListener('pointerdown', e => e.stopPropagation());
 
-  // § keyboard: R raise, L lower, W the water sheet, Space pause, 1/2/3 speeds, arrows move the brush, Enter or E holds it down
+  // § keyboard: R raise, L lower, W the water sheet, S the soil sheet, Space pause, 1/2/3 speeds, arrows move the brush, Enter or E holds it down
   const SPEED_KEYS = { 1: 1, 2: 3, 3: 10 };
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -54,6 +54,7 @@ export function makeHud(game, onKeyBrush) {
     if (k === 'r' || k === 'R') actions.tool('raise');
     else if (k === 'l' || k === 'L') actions.tool('lower');
     else if (k === 'w' || k === 'W') actions.sheet('water');
+    else if (k === 's' || k === 'S') actions.sheet('soil');
     else if (k === ' ') { if (e.target.closest && e.target.closest('button')) return; actions.togglePause(); }
     else if (SPEED_KEYS[k]) actions.speed(SPEED_KEYS[k]);
     else if (k.startsWith('Arrow')) onKeyBrush(k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0, null);

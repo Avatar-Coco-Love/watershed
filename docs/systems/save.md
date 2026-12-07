@@ -2,11 +2,12 @@
 
 Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localStorage). Decision: D-205.
 
-- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 2: seed, size, every height, the clock
-  (seasons, speed, paused) and the water (its step count and every depth, stored as √depth in 16 bits). A 256² save
-  is ~350 KB. The camera, the tool and the brush are not kept.
+- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 3: seed, size, every height, the clock
+  (seasons, speed, paused), the water (its step count and every depth, stored as √depth in 16 bits) and the soil depth
+  (the same way; `systems/soil.md`). A 256² save is ~525 KB. The camera, the tool and the brush are not kept.
 - Format 1 (before water, PR 4 to 6) upgrades to 2 with no water: the valley starts dry from the current season.
-  Water that can't be read is dropped; the land still loads.
+  Water that can't be read is dropped; the land still loads. Format 2 (before soil, PR 7 to 13) upgrades to 3 with no
+  soil: it is laid on the land as on a new valley (so is soil that can't be read).
 - It saves `SAVE_MIN_GAP` (0.5 s) after a stroke is lifted or a button or key is pressed, every `AUTOSAVE_SECONDS` (5 s)
   while the clock runs, and when the page is hidden or closed. Never in the middle of a stroke, except on hide.
 - On start: the save loads, unless the address has a `?seed=` that differs from it (then that valley starts fresh and

@@ -14,6 +14,8 @@ import { makeWaterLink } from './ui/waterlink.js';
 import { renderWater, renderDepthSheet } from './render/water.js';
 import { findArrows, drawArrows } from './render/arrows.js';
 import { changedBoxes } from './sim/erosion.js';
+import { makeSoil } from './sim/soil.js';
+import { renderSoilSheet } from './render/soil.js';
 
 // § setup
 const params = new URLSearchParams(location.search);
@@ -52,8 +54,11 @@ let waterFresh = !!water, waterDrawnAt = -1e9, waterDrawnSteps = -1e9;
 const waterSheet = document.createElement('canvas');
 waterSheet.width = waterSheet.height = terrain.size;
 const waterCtx = waterSheet.getContext('2d'), waterImg = waterCtx.createImageData(terrain.size, terrain.size);
-const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, steps: water ? water.steps : waterTarget() },
-  r => { water = r; waterFresh = true; if (r.height) wornLand(r); });
+// § soil (systems/soil.md): the Worker owns it with the land; once a season its reply carries the soil depth and moisture.
+// A valley saved before soil existed has it laid on its land as a new valley does (sim/soil.js).
+const soil = makeSoil(terrain.height, terrain.size, resume && resume.soil, water && water.depth);
+const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, steps: water ? water.steps : waterTarget(), soil: soil.depth },
+  r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); });
 // § worn land (systems/water.md § erosion, D-211): once a season the Worker sends back the land its rivers have worn.
 // It is taken only when no stroke is in hand or still on its way to the Worker (seq); then only the blocks whose land
 // has moved LAND_REDRAW_DELTA since they were last drawn are queued, and LAND_REDRAW_BLOCKS of them redrawn a frame (all
@@ -69,16 +74,17 @@ function wornLand(r) {
 function paintWater() {
   const n = terrain.size * terrain.size;
   if (shownSheet === 'water') renderDepthSheet(waterImg, terrain.size, water.depth);
+  else if (shownSheet === 'soil') renderSoilSheet(waterImg, terrain.size, soil.depth, soil.moist, water.depth);
   else renderWater(waterImg, terrain.size, water.depth, water.flow || new Float32Array(n));
   waterCtx.putImageData(waterImg, 0, 0);
   compose(0, 0, terrain.size, terrain.size);
   waterFresh = false; waterDrawnAt = performance.now(); waterDrawnSteps = water.steps;
   damage = join(damage, { x0: view.x - 2, y0: view.y - 2, x1: view.x + view.side + 2, y1: view.y + view.side + 2 }); dirty = true;
 }
-// § sheets: the map, or the water overlay (systems/water.md § the water overlay): the land fades to pale paper, depth
-// shows in four blue steps and arrows run along the rivers. The brush works the same on either.
+// § sheets: the map, the water overlay (systems/water.md § the water overlay: the land fades to pale paper, depth
+// shows in four blue steps and arrows run along the rivers) or the soil overlay (systems/soil.md). The brush works on each.
 let shownSheet = 'map', arrows = [], arrowsKey = '';
-const landFade = () => shownSheet === 'water' ? C.OVERLAY_FADE : 0;
+const landFade = () => shownSheet === 'map' ? 0 : C.OVERLAY_FADE;
 function showSheet() {
   shownSheet = game.sheet;
   renderMapRegion(terrain, image, 0, 0, terrain.size - 1, terrain.size - 1, landFade());
@@ -315,7 +321,7 @@ window.addEventListener('keydown', () => { dirty = true; changed = true; });
 // a sandboxed frame): then the valley just isn't kept.
 function save() {
   changed = false; sinceSave = 0;
-  return saveText(makeSave(terrain, game.clock, water));
+  return saveText(makeSave(terrain, game.clock, water, soil.depth));
 }
 
 // § loop: real seconds drive both the clock (scaled by speed, stopped by pause) and the brush (always real time,
@@ -346,4 +352,4 @@ layout(); draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fullStrokes; }, get worn() { return worn; }, hint, get wornQueue() { return wornQueue.length; }, draw: () => { dirty = full = true; } };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, soil, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fullStrokes; }, get worn() { return worn; }, hint, get wornQueue() { return wornQueue.length; }, draw: () => { dirty = full = true; } };
