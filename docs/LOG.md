@@ -1,42 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`.
-
-## PR 11 · v0.1.11 · Build: rivers erode and deposit (2026-12-07)
-- **What:** `src/sim/erosion.js`: each 3rd water step soil moves to lower neighbours as rate × (flow − trickle) × drop,
-  capped, spread to the 4 neighbours; the mouth row is base level. The Worker owns the wearing land and sends it back
-  once a season with the last stroke's number; the main thread takes it between strokes and redraws changed blocks one
-  a frame. No save change. Spec `systems/erosion.md` (split from `water.md`, near its cap), D-211, Q-012, Q-013.
-  Tests: erosion (15; the file fails on the old code; the "stroke kept" check fails without the guard), budget's Worker
-  check now compares worn land. `npm run perf`'s water step now includes erosion on a 4-year valley.
-- **Observed:** seeds 1 to 4, 30 years: river beds lower 0.03 to 0.05, 2 to 3% of the valley moves 0.01; 100 years
-  (seed 4): 0.08, 9%. Year 35 at 390×844: gullies cut the steep valley walls, lakes edge in; ~15 blocks redrawn a season.
-  Perf (4× throttle, 2× pixels): 10× 52 fps, work p95 7.6 ms; water sheet 10× 52 fps, p95 8.5 (Debt); water step
-  on a throttled thread ~9.4 ms plain, ~18 with wearing, ~12 on average with every 3rd.
-- **Bugs found and fixed while building:** the open mouth dug itself to height 0 (now base level); one-cell rills combed
-  every contour on steep walls (now spread); spread 0.6+ ripples (0.4 chosen); all changed blocks redrawn in one frame
-  dropped the water sheet to 40 fps (now one a frame).
-- **Claude-led picks (change any with one line):** `EROSION_MIN_FLOW` 0.0005, `EROSION_MAX_SHARE` 0.1, `EROSION_SPREAD`
-  0.4, `EROSION_EVERY` 3, land sent back once a season, a block redrawn once it moves 0.002, one block a frame.
-  Shared placeholders: `EROSION_RATE` 3 (Q-012 a), shaped land wears like any other (Q-013 a).
-
-## PR 12 · v0.1.12 · Build: floods, wet years (2026-12-07)
-- **What:** `src/sim/weather.js`: a year is wet from (seed, year) alone (own salt 303), about 1 in 8, never before Year 4;
-  a wet year's rain by season ×3, ×1, ×2, ×1 (`weatherOfStep` takes the seed; `makeWater(size, seed)`; the Worker gets
-  the seed in `init`). The clock plate shows "Wet year" on a second line. No save change. Spec `systems/floods.md`,
-  D-212, Q-014. `decisions/tech.md` neared its cap: D-206, D-208, D-211 moved word for word to `decisions/sim.md`.
-  Roadmap: meanders and the erosion sheet moved behind M1's Learn step. Tests: floods (12; the file fails on the old code).
-- **Observed:** seeds 1 to 3 from Year 5: open water 4.5–5.5% → 7.5–9% in the wet year, river cells ~5% → 9–13%,
-  rivers still high the next year. At 390×844, summer of Year 9 (seed 1): rivers spread over the valley floor, the plate
-  grows down and stays clear of the title (also at 320 px). Water step 2.8 ms with or without a seed (Node). Perf (4×
-  throttle) ran noisy for both main and this branch alike (gap p95 27 to 34 ms at 10× on both); our work p95 at 10× on
-  the water sheet 6.6 ms on both. Frame cost unchanged.
-- **Bugs:** none.
-- **Claude-led picks (change any with one line):** no wet year before Year 4 (`FLOOD_FIRST_YEAR` 3); the plate line
-  "Wet year", 13 px italic, survey blue (#2c5a80), on a second line so the plate never widens; no warning before a wet
-  year; a wet year changes rain only, not evaporation. Shared placeholders: `WET_YEAR_CHANCE` 0.125, `WET_YEAR_RAIN`
-  [3, 1, 2, 1] (Q-014 a).
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`.
 
 ## PR 13 · v0.1.13 · Learn 13: M1 ready for strangers on phones (2026-12-07)
 - **What:** played v0.1.12 with Playwright at 390×844 (touch) as a first-time player, then 320×568, 844×390, 1280×800.
@@ -74,3 +39,24 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   `SOIL_WASH_MAX_SHARE` 0.05, `SOIL_WET_DEPTH` 0.002; moisture not saved; sheet steps 0.002 / 0.008, grey rock, pale
   tan thin, brown deep, 35% darker when moist, water blue; button "Soil" beside Water, key S. Shared placeholders:
   `SOIL_WASH_RATE` 0.0012 (Q-015 a), a whole bare valley at the start (Q-016 a), the brush moves rock (Q-017 a).
+
+## PR 15 · v0.2.15 · Design: forest specs, the main menu, New valley (2026-12-07)
+- **What:** no gameplay code. Played v0.2.14 with Playwright at 390×844 (touch): Soil sheet, 10×, to Year 31. Specs:
+  `systems/forest.md` (Forest 1: Plant tool, growth, roots hold soil, shade keeps moisture, drowning, tree marks,
+  SAVE_FORMAT 4; Forest 2: spread, age, death, deadwood into soil, Forest sheet) and `systems/menu.md` (Menu button
+  and Esc/M, Continue, New valley with a confirm step, a random seed, pause while open, a `?seed=` link asks first).
+  The owner's note answers Q-006 (a): D-106; Q-006 moved to `archive/QUESTIONS-ANSWERED.md`. QUESTIONS.md neared its
+  cap: sim questions split to `QUESTIONS-SIM.md`; the docs test now checks IDs across both and that an answered
+  question is not still open (fails with Q-006 put back). New: Q-018, Q-019 (forest), Q-020 (title screen). LOG PR 11
+  to 12 archived. Roadmap: Build 16 menu, then Forest 1 and 2.
+- **Observed:** seed 1 bare rock 3.6% → 6.2% (Year 10) → 10.0% (20) → 13.6% (30), as soil.md says; the grey reads
+  plainly along the steep walls on the sheet. Moisture (seed 1, years 1 to 6): ~70% of the land below 0.2, ~13% soaked:
+  so forest growth must not need wet ground (forest.md § growth). The title and clock plates leave ~65 px between
+  them at 390 px: room for a 48 px Menu button. No errors.
+- **Bugs:** none.
+- **Claude-led picks (change any with one line):** menu layout and wording (menu.md: button right of the title plate,
+  into the bar at 320 px; Continue / New valley; confirm "Keep this one" first and focused; 25% paper wash; plate ≤
+  320 px); a random seed 1 to 99 999 (not the next number); a new valley at 1×, on the map; menu pauses and restores;
+  tree marks and Forest sheet look (forest.md § drawing); forest rule shapes and placeholders `FOREST_SAPLING` 0.15,
+  `FOREST_HOLD` 0.9, `FOREST_SHADE` 0.4, drowning ¼ a season, `FOREST_OLD` 120, `FOREST_ROT` 1/20. Shared
+  placeholders: planting (Q-018 a), pace (Q-019 a), no title screen (Q-020 a).

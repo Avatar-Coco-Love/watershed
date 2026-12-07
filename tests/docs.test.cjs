@@ -35,8 +35,14 @@ async function run() {
   const dec = walk('docs/decisions').map(read).join('\n');
   const ids = [...dec.matchAll(/^### (D-\d{3})/gm)].map(m => m[1]);
   check('decision IDs are unique', ids.length > 0 && new Set(ids).size === ids.length, `${ids.length} decisions`);
-  const qs = [...read('docs/QUESTIONS.md').matchAll(/^## (Q-\d{3})/gm)].map(m => m[1]);
-  check('question IDs are unique', new Set(qs).size === qs.length);
+  // Open questions live in QUESTIONS*.md (split by topic, Design 15); answered ones move to the archive (never both).
+  const qFiles = fs.readdirSync(path.join(ROOT, 'docs')).filter(f => /^QUESTIONS.*\.md$/.test(f));
+  const qs = qFiles.flatMap(f => [...read('docs/' + f).matchAll(/^## (Q-\d{3})/gm)].map(m => m[1]));
+  check('question IDs are unique across the question files', qs.length > 0 && new Set(qs).size === qs.length, qFiles.join(', '));
+  const answeredFile = 'docs/archive/QUESTIONS-ANSWERED.md';
+  const answered = fs.existsSync(path.join(ROOT, answeredFile)) ? [...read(answeredFile).matchAll(/^## (Q-\d{3})/gm)].map(m => m[1]) : [];
+  const both = answered.filter(q => qs.includes(q));
+  check('an answered question is no longer open', both.length === 0, both.join(', '));
 
   const code = [...walk('src'), ...walk('tests')].filter(f => /\.c?js$/.test(f));
   const long = code.map(f => [f, read(f).split('\n').length]).filter(([, n]) => n > CODE_CAP);
