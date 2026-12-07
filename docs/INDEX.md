@@ -1,0 +1,17 @@
+# Docs index: what each file holds and when to read it
+
+| File | Holds | Read when |
+| --- | --- | --- |
+| `PROGRESS.md` | Counter, reins, Next up, waiting on the owner | Every conversation, first |
+| `VISION.md` | Pitch, confirmed choices, pillars | A design question, or unsure an idea fits |
+| `ROADMAP.md` | Milestones, ready items, debt | Picking or splitting work |
+| `QUESTIONS.md` | Open questions with options | Before asking the owner anything |
+| `decisions/process.md` | How we work (D-001+) | Changing the workflow |
+| `decisions/design.md` | Game decisions (D-100+) | Touching a mechanic or the look |
+| `decisions/tech.md` | Code and tool decisions (D-200+) | Touching architecture or tests |
+| `systems/<name>.md` | One page of current rules per system | Working on that system |
+| `ORCHESTRATION.md` | PR types, subagent brief | A "continue" run, a Design, Audit or Learn PR |
+| `CHANGELOG.md` | Player-facing history | Writing the record (top entry only) |
+| `LOG.md` | Per-PR notes, bugs (B-xxx), Claude-led picks | Grep only; read the newest entry |
+| `inbox/` | Owner drops notes, playtest results | Anything besides README there |
+| `archive/` | Older text, moved word for word | Grep only |

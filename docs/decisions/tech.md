@@ -1,0 +1,13 @@
+# Decisions: tech (D-200 to D-299)
+
+### D-200 Plain JS + Canvas 2D, no build step, no runtime dependencies (owner, 2026-12-06)
+The simulation runs in pure modules (`src/sim/`) that can move into a Web Worker. Not chosen: WebGL (kept as a later option if
+drawing gets slow), Godot (heavy web builds on phones, a build step).
+
+### D-201 Tests: Node's built-in runner style, Playwright for the browser
+`npm test` runs `tests/run.cjs`: every `tests/*.test.cjs`, one dot each, detail only on failure (Gloamdeep D-981: full output
+once put 436 KB into a conversation). Playwright is the only dev tool, installed in CI and already present in cloud sessions.
+
+### D-202 The map is a seeded heightmap drawn as contour bands
+`src/sim/terrain.js` makes the land from a seed (value noise, several octaves, a valley carved down the middle).
+`src/render/map.js` draws elevation tints, hill shading and contour lines every `CONTOUR_STEP`. Not chosen: tiles, sprites.

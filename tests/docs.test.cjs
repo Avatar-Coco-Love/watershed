@@ -1,0 +1,53 @@
+// Docs health (D-007): keeps the start-of-conversation read cheap and the records consistent.
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const DOC_CAP = 8192, PROGRESS_CAP = 4096, CODE_CAP = 500;
+const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const walk = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })
+  .flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
+
+async function run() {
+  const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
+
+  const docs = ['CLAUDE.md', ...walk('docs').filter(f => f.endsWith('.md') && !f.startsWith('docs/archive/'))];
+  const over = docs.map(f => [f, fs.statSync(path.join(ROOT, f)).size]).filter(([, n]) => n > DOC_CAP);
+  check(`docs under ${DOC_CAP} bytes (archive exempt)`, over.length === 0, over.map(([f, n]) => `${f}=${n}`).join(', '));
+
+  const prog = read('docs/PROGRESS.md');
+  check(`PROGRESS.md under ${PROGRESS_CAP} bytes`, Buffer.byteLength(prog) <= PROGRESS_CAP, `${Buffer.byteLength(prog)} bytes`);
+  check('PROGRESS.md has exactly one Next up', (prog.match(/^## Next up/gm) || []).length === 1);
+  // The Next up names the next PR's number and the type the rotation makes due (D-008).
+  const counter = +(prog.match(/^PR counter: (\d+)/m) || [])[1];
+  const next = (prog.split(/^## Next up.*$/m)[1] || '').match(/\b(Build|Design|Audit|Learn) (\d+)/);
+  const due = n => n % 10 === 0 ? 'Audit' : n % 5 === 0 ? 'Design' : 'Build';
+  check('Next up names PR counter + 1 and a type the rotation allows (Learn may replace a Build)',
+    !!counter && !!next && +next[2] === counter + 1 && (next[1] === due(counter + 1) || (next[1] === 'Learn' && due(counter + 1) === 'Build')),
+    next ? `counter ${counter}, next "${next[0]}", due ${due(counter + 1)}` : `counter ${counter}, no "Build n" in Next up`);
+  check('PROGRESS.md has a Reins table', /^## Reins/m.test(prog) && /\| (Owner|Shared|Claude) \|/.test(prog));
+
+  const version = (read('src/config.js').match(/VERSION = '([^']+)'/) || [])[1];
+  const versions = [...read('docs/CHANGELOG.md').matchAll(/^## v(\S+)/gm)].map(m => m[1]);
+  check('VERSION matches the top changelog entry', !!version && versions[0] === version, `config ${version}, changelog ${versions[0]}`);
+  check('PROGRESS.md version matches VERSION', prog.includes(`Version: ${version}`));
+  check('changelog versions are unique', new Set(versions).size === versions.length);
+
+  const dec = walk('docs/decisions').map(read).join('\n');
+  const ids = [...dec.matchAll(/^### (D-\d{3})/gm)].map(m => m[1]);
+  check('decision IDs are unique', ids.length > 0 && new Set(ids).size === ids.length, `${ids.length} decisions`);
+  const qs = [...read('docs/QUESTIONS.md').matchAll(/^## (Q-\d{3})/gm)].map(m => m[1]);
+  check('question IDs are unique', new Set(qs).size === qs.length);
+
+  const code = [...walk('src'), ...walk('tests')].filter(f => /\.c?js$/.test(f));
+  const long = code.map(f => [f, read(f).split('\n').length]).filter(([, n]) => n > CODE_CAP);
+  check(`code files under ${CODE_CAP} lines`, long.length === 0, long.map(([f, n]) => `${f}=${n}`).join(', '));
+  const pasted = walk('tests').filter(f => f.endsWith('.cjs') && !f.endsWith('serve.cjs')).filter(f => /createServer\s*\(/.test(read(f)));
+  check('tests serve through tests/serve.cjs', pasted.length === 0, pasted.join(', '));
+  const simDom = walk('src/sim').filter(f => /\b(document|window|canvas)\b/.test(read(f)));
+  check('src/sim has no DOM access (CLAUDE.md)', simDom.length === 0, simDom.join(', '));
+
+  const inbox = fs.readdirSync(path.join(ROOT, 'docs/inbox')).filter(f => f !== 'README.md');
+  check('inbox processed (only README left)', inbox.length === 0, inbox.join(', '));
+  return out;
+}
+module.exports = { run };

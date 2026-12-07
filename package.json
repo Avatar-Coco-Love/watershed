@@ -1,0 +1,10 @@
+{
+  "name": "watershed",
+  "private": true,
+  "description": "Shape a living river valley over 500 years.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node tests/run.cjs",
+    "start": "node -e \"require('./tests/serve.cjs').serve().then(s => console.log('Open ' + s.url))\""
+  }
+}
