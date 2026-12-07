@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.21 (2026-12-07)
+- Floods now leave silt. In a wet year, where the flood water spreads and stands still beside a river, it drops a skin
+  of new soil: the plain beside the river slowly builds up, and lakes fed by a river slowly fill. Watch the **Soil**
+  sheet after a wet year. The river itself runs too fast to drop any.
+
 ## v0.2.20 (2026-12-07)
 - Fix: pressing Enter on a button (or on Continue in the menu) no longer skips the first hint, "hold a finger on the
   map", before you have shaped any land.
