@@ -38,3 +38,14 @@ Each cell keeps a depth and four outflows to its neighbours, driven by the drop 
 steps per season keeps every speed the same valley (spec: `systems/water.md`). Not chosen: flow lines traced straight
 downhill from each cell (fast, but no pooling or backing up behind a bank); the full shallow-water equations (closer to
 real, too heavy for a phone at 10×); water as moving particles (pretty, but noisy and hard to keep deterministic).
+
+### D-207 A performance budget, the water step in a Web Worker, lines scaled while the view moves (Claude-led, PR 6)
+`npm run perf` (`tools/perf.cjs`) measures the game at 390×844, 2× pixels, on a 4× throttled CPU: idle, brush held,
+pinch and pan, 10×, and 10× with the water step. Budgets live in `config.js`: frame gap p95 ≤ 20 ms, the game's own
+JavaScript p95 ≤ 8 ms a frame, one 256² water step ≤ 16 ms. Measured: a step costs 8 to 12 ms there, so 30 a second at
+10× on the main thread puts our work p95 at 13 ms; in a module Worker (`src/sim/worker.js`) the main thread stays at
+0.8 ms and the Worker keeps up. So the water step runs in the Worker; the clock and brush stay on the main thread.
+While a pinch, pan or wheel moves the view, the contour layer is scaled as an image and re-stroked sharp 150 ms after the
+view rests; brush frames repaint only the damaged screen box. Frame timing is a tool, not a CI test. Not chosen: water
+on the main thread with fewer steps (changes the valley with speed, breaks D-206); a smaller valley (Q-003 is the
+owner's); re-stroking contours every pinch frame (184 ms p95 throttled); a timing test in CI (runners vary too much).

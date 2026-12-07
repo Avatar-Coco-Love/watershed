@@ -1,0 +1,50 @@
+# Log: PR 1 to PR 3
+
+Moved word for word from `docs/LOG.md` in PR 6 (the log neared its 8 KB cap).
+
+## PR 1 · v0.0.1 · Setup (2026-12-06)
+- **What:** project setup from the brainstorm conversation. CLAUDE.md, docs by topic, tests (docs health, terrain, browser
+  smoke at 3 sizes), CI and Pages workflows, start-up hook, and the first screen: a seeded valley as a topographic map.
+- **Why this shape:** lessons from the owner's seven earlier repos, gathered by three research subagents; the decisions that
+  came from them are D-002 to D-008, each citing its source.
+- **Owner's picks:** Watershed; phone first; plain JS + Canvas; reins split by area; up to 3 PRs a conversation, Claude merges;
+  unseen force; real time with speeds; living topographic map; sandbox plus scenarios.
+- **Claude-led picks (change any with one line):** survey-paper palette (green lowlands, ochre slopes, pale summits); a serif
+  title plate; contours every 0.04 of height with every 5th heavier; a 256×256 valley carved down the middle and tilted
+  toward the bottom edge; PR types Build / Design every 5th / Audit every 10th; docs caps 8 KB, PROGRESS 4 KB, code 500 lines.
+- **Observed:** at 390×844 the sheet reads as a survey map: the valley runs down the middle, index contours stand out,
+  hill shading works. Two things for the terrain toy: the map fills only the middle 45% of a portrait phone (zoom and pan fix
+  it), and contours look soft because a 256 px image is scaled up (draw contours at screen resolution when zoomed).
+
+## PR 2 · v0.0.2 · Build: the terrain toy (2026-12-07)
+- **What:** a soft brush raises or lowers the land (tap, hold, right-click, keyboard), contours redraw live for just the
+  changed cells; a season clock (Spring, Year 1) with Pause and 1× / 3× / 10×; a tool bar at the bottom; the map now fits
+  above it. New: `src/sim/clock.js`, `src/ui/hud.js`, `applyBrush` and `renderMapRegion`; `systems/terrain.md`, `systems/time.md`.
+  Tests: brush (8), clock (12), browser toy (21, touch + mouse + keyboard + layout at 3 sizes). Each failed on the old code.
+- **Observed:** at 390×844 a hill and a dug pit read clearly with closed contour rings; holding for ~1 s makes a visible
+  mound. At 10× a season passes each second. At 320 px wide the clock plate touched the title plate: smaller title type
+  under 360 px fixed it, now checked by a test. Still true from PR 1: the map uses under half a portrait phone, and contours
+  look soft when scaled up (both are the Next up).
+- **Bugs:** none open.
+- **Queued:** Q-005 (season length; placeholder 10 s). Pages deploy fails at configure-pages until the owner turns Pages on.
+- **Claude-led picks (change any with one line):** brush radius 10 cells, 0.3 height a second held, 0.025 a tap; the brush
+  works while paused (D-203); right-click or Shift reverses the tool; keys R, L, Space, 1/2/3, arrows + Enter/E; a solid ring
+  with + to raise, a dashed ring with − to lower; tool bar of two framed groups (Raise | Lower, Pause | 1× | 3× | 10×) on
+  paper plates, the chosen one inked dark; the clock plate top right, italic while paused; the Pause button reads Play.
+
+## PR 3 · v0.0.3 · Build: the phone controls pass (2026-12-07)
+- **What:** a camera (`src/ui/camera.js`, pure) and input (`src/ui/input.js`): pinch zoom and two-finger pan, wheel zoom
+  about the cursor, middle-button or Alt drag pan, + / − / 0. Contours moved out of the 256 px image into vector lines
+  (`src/render/contours.js`, D-204). Tests: camera + contour tracer (12), browser controls (18). The controls tests fail on
+  the old code (no camera); the pinch test fails with no take-back, and the sharpness test fails with image-only contours
+  (largest pixel step 1 vs 30+).
+- **Observed:** at 390×844 the vector contours are crisp at zoom 1 and at 3.4×; index lines read clearly. Headless, 4×
+  CPU throttle: holding the brush runs at 60 fps (only the changed box of contours is redrawn). A full contour redraw
+  (every frame of a pinch or pan) costs ~35 ms in headless software rendering, 19k segments: watch it in the performance
+  budget PR on a real phone.
+- **Bugs:** none open.
+- **Claude-led picks (change any with one line):** zoom 1× to 12×; wheel 0.0015 per pixel; + / − by 1.5×; a second finger
+  within 250 ms takes back the first touch; middle button or Alt + drag pans on a PC (left drag still shapes); the view
+  follows the keyboard brush; zoomed, the map may fill the whole screen, under the plates and tool bar; contour lines
+  0.75 px at 42% ink and index lines 1.3 px at 72%, the same width at every zoom; the brush stays 10 cells wide, so it
+  looks bigger zoomed in.

@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.0.6 (2026-12-07)
+- Smoother pinch and pan on slower phones: the map's lines stretch with your fingers and sharpen the moment you stop.
+- Shaping the land redraws only the spot you touch, so holding the brush stays smooth.
+- Behind the scenes: the coming water gets its own thread, so rivers will not slow your fingers down, even at 10×.
+
 ## v0.0.5 (2026-12-07)
 - Nothing new to play yet: this release plans the water. Rain by season, rivers that find their own way down the valley,
   lakes that fill the hollows, and a water sheet to read them by are drawn up and ready to build.

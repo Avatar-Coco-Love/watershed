@@ -9,12 +9,13 @@ keeps ready items above them.
 - [x] Terrain toy: raise and lower land with a brush, contours redraw live; pause and speed, a season clock (PR 2)
 - [x] Phone controls pass: pinch zoom, two-finger pan; PC: wheel zoom, middle-button or Alt drag pan; sharp vector contours (PR 3). Real-thumb check waits on the owner
 - [x] Save and load one valley (SAVE_FORMAT 1, upgrade path in place) (PR 4). Starting over waits on Q-006
-- [ ] Performance budget: a 256×256 valley at 60 fps on a 4× throttled CPU; the sim tick moves to a Web Worker if needed.
-  Budget the water step too (spec in `systems/water.md`: ~30 steps a real second at 10×, ~2.8 ms a step on a desktop)
+- [x] Performance budget: `npm run perf`, budgets in `config.js`; the water step runs in a Web Worker (D-207); pinch
+  scales the lines until the view rests; brush frames repaint only what changed (PR 6)
 
 ## M1 Water (0.1.x): the first real system
 Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 until answered.
-- [ ] Water 1: rain falls by season; water flows downhill and pools; rivers and lakes appear on their own; saved
+- [ ] Water 1: rain falls by season; water flows downhill and pools; rivers and lakes appear on their own; saved.
+  The step and its Worker exist (`src/sim/water.js`, `worker.js`); Water 1 drives them from the clock and draws them
 - [ ] Water 2: the water overlay (depth, flow) drawn as a survey sheet, W key
 - [ ] Rivers erode and deposit: channels move over decades
 - [ ] Floods: a wet year shows where the water goes
@@ -34,3 +35,5 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 
 ## Debt
 - At 390×844 the map fills only the middle ~44% of the screen at zoom 1 (seen again in Design 5). Claude: UI layout
+- Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
+  real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
