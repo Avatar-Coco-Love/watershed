@@ -1,8 +1,8 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 19
-Version: 0.2.19
-Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18); rock wears slowly (PR 19). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
+PR counter: 20
+Version: 0.2.20
+Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18); rock wears slowly (PR 19); Audit 20. M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -17,13 +17,13 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Audit 20 (`ORCHESTRATION.md` § Audit): 4 parallel sweeps, fixes, docs trimmed (`LOG.md` archived). Also re-measure bare
-rock at 30 years (PR 19 saw 32–45% at 128², `soil.md` says 14%). Then Build 21 (ready): floods lay silt (ROADMAP M2).
+Build 21 (ready): floods lay silt on the plain (ROADMAP M2): spec it first in `floods.md` § later; the amount a
+placeholder in `config.js` with a Shared question. Measure at 256² (D-013).
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m1.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/` (what to watch for is in the same file). Closes M1's Learn step.
-- Play 0.2.19: 10× for a century on the **Soil** sheet. Rivers cut the brown soil fast, then slow at the grey rock.
+- Play 0.2.20 (Audit: two small fixes, see CHANGELOG). Play 0.2.19: 10× for a century on the **Soil** sheet. Rivers cut the brown soil fast, then slow at the grey rock.
   Do the river beds hold their shape at a pace you like (Q-021)?
 - Play 0.2.18: plant a wood, then 10× for a century or two and tap **Forest** (or F). Does it spread and renew at a
   pace you like (Q-019)? Do the three greens read as young, grown, old?

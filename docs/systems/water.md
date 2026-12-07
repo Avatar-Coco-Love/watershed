@@ -14,7 +14,7 @@ behind it. Nothing is placed by hand: rivers and lakes appear on their own (pill
 - Per cell: `water` (depth, in the same units as height, 0..1 of the valley's full relief) and four outflows
   (right, down, left, up). Kept beside `terrain.height`, same size and order.
 - Per valley: running totals `rainIn`, `evaporated` and `outflow` (water that left by the mouth), for the mass-balance tests.
-- Saved with the valley (`SAVE_FORMAT` 2, upgrade step: an old save starts dry and fills over its first year).
+- Saved with the valley (since `SAVE_FORMAT` 2, upgrade step: an old save starts dry and fills over its first year).
 
 ## § time: fixed steps per season
 - Water moves in `WATER_STEPS_PER_SEASON` fixed steps per season (start at 30), driven by the season clock, not by

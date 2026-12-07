@@ -65,6 +65,9 @@ async function run() {
   advanceWater(wb, big.height, 120 * 20, true, sb);
   const bare20 = S.soilShares(sb).bare;
   check('over 20 years bare rock spreads on the slopes', bare20 > bare0 * 1.3, `${(bare0 * 100).toFixed(1)}% → ${(bare20 * 100).toFixed(1)}%`);
+  // The spec's shares are at the game's size: the slope is per cell, so a smaller test grid starts far barer (Audit 20).
+  const start = [1, 2, 3].map(s => S.soilShares(S.makeSoil(makeTerrain(s).height, C.MAP_SIZE)).bare);
+  check('at the game\'s size a new valley starts 3 to 8% bare rock (soil.md)', start.every(b => b > 0.03 && b < 0.08), start.map(b => (b * 100).toFixed(1) + '%').join(' '));
   check('the land stays sound under wash and rivers', big.height.every(v => v >= 0 && v <= 1) && sb.depth.every((d, i) => d >= 0 && d <= big.height[i] + 1e-6));
 
   // § a novice bot: random strokes on a small valley for 5 years; the soil stays sound
