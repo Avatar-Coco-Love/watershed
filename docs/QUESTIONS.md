@@ -30,3 +30,19 @@ a slower, calmer valley.
 The game now keeps one valley. How does a player start again or try another? (a, recommended) a "New valley" button in a
 small menu, with a confirm step, that replaces the one save; (b) a few save slots, each a sheet you can return to;
 (c) leave it to the address (`?seed=`), as today, until scenarios arrive.
+
+## Q-007 Where does water leave the valley? (Shared: mechanics)
+Rain has to go somewhere. (a, recommended) only the bottom edge is open, as the valley's mouth: one river leaves there,
+and the other edges are ridges that hold water in; (b) every edge is open, so water can drain off any side (more small
+streams, fewer lakes); (c) the mouth plus any low gap in the side ridges, found from the land itself.
+
+## Q-008 How does rain change through the year? (Shared: balance)
+(a, recommended) spring wettest, autumn wet, winter middling, summer driest (1.0 / 0.4 / 0.8 / 0.6 of the spring
+rain), the same each year until floods and droughts arrive; (b) the same rain every season (simpler, but the seasons
+change nothing yet); (c) each year drawn at random around that pattern from the start, so some years are wet and some dry.
+
+## Q-009 How much of the valley is lake? (Shared: balance)
+About 200 hollows in each valley could hold water; filled, they would cover about a seventh of the land.
+(a, recommended) a few lakes: evaporation keeps small hollows as damp ground, and about 2 to 5% of the valley is open
+water in spring, mostly in a few big basins; (b) a land of lakes: most hollows fill (about 10 to 15% water);
+(c) almost dry: only the river and one or two lakes, so every pond the player makes stands out.

@@ -32,3 +32,9 @@ at this size). Cost: ~10 ms per save on a 4× throttled CPU; move it into the si
 stroke forgets only the chunks it touches), and strokes them with a fixed CSS-pixel width into a screen-sized layer. The
 256 px image now holds only tints and shading. Not chosen: a larger contour image (memory grows with the square of zoom,
 still blurs past it); redrawing contours per frame without a layer (about 35 ms a frame in headless software rendering).
+
+### D-206 Water moves as "virtual pipes" in fixed steps per season (Claude-led, PR 5, Proposed)
+Each cell keeps a depth and four outflows to its neighbours, driven by the drop in water surface; a fixed number of
+steps per season keeps every speed the same valley (spec: `systems/water.md`). Not chosen: flow lines traced straight
+downhill from each cell (fast, but no pooling or backing up behind a bank); the full shallow-water equations (closer to
+real, too heavy for a phone at 10×); water as moving particles (pretty, but noisy and hard to keep deterministic).
