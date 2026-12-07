@@ -29,12 +29,12 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 ## M2 Soil and forest (0.2.x)
 - [x] Soil depth and moisture; bare slopes wash away; the Soil sheet and S key; saved (SAVE_FORMAT 3) (PR 14,
   `systems/soil.md`). Rate ⏳ Q-015, the starting valley ⏳ Q-016, the brush and soil ⏳ Q-017
-- [ ] Later in M2: rock wears more slowly than soil under rivers; floods lay silt on the plain
+- [ ] Later in M2: rock wears more slowly than soil under rivers (Build 19); floods lay silt on the plain
 - [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
   valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020
 - [x] Forest 1 (PR 17, D-214): plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded
   woods drown; tree marks on the map; `SAVE_FORMAT` 4 (`systems/forest.md` § slices). Planting ⏳ Q-018, pace ⏳ Q-019
-- [ ] Forest 2: forests spread, age and die; deadwood feeds the soil; the Forest sheet and F key
+- [x] Forest 2 (PR 18, D-215): forests spread, age and die in patches; deadwood feeds the soil; the Forest sheet and F key
 - [ ] Learn step
 
 ## Later (order to be decided in Design PRs)
@@ -54,5 +54,7 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 - At 10× the game's own work per frame is at its 8 ms budget (p95 8.1 ms, Audit 10); the water repaint every 0.2 s
   is the peak. If it creeps over: paint only the rows that changed, or skip the shore check. Claude: code
 - ~~`?seed=` with a different seed replaces the saved valley at the next save (save.md).~~ Fixed in Build 16 (PR 16): the link asks first.
+- `yearForest` takes 2.9 ms once a year on a fully wooded 256² valley (Worker, unthrottled; PR 18), over the 0.5 ms a
+  season target when averaged. If the Worker falls behind at 10×: skip cells with no cover and no deadwood. Claude: code
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code

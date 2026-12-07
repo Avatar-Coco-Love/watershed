@@ -1,28 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`.
-
-## PR 15 · v0.2.15 · Design: forest specs, the main menu, New valley (2026-12-07)
-- **What:** no gameplay code. Played v0.2.14 with Playwright at 390×844 (touch): Soil sheet, 10×, to Year 31. Specs:
-  `systems/forest.md` (Forest 1: Plant tool, growth, roots hold soil, shade keeps moisture, drowning, tree marks,
-  SAVE_FORMAT 4; Forest 2: spread, age, death, deadwood into soil, Forest sheet) and `systems/menu.md` (Menu button
-  and Esc/M, Continue, New valley with a confirm step, a random seed, pause while open, a `?seed=` link asks first).
-  The owner's note answers Q-006 (a): D-106; Q-006 moved to `archive/QUESTIONS-ANSWERED.md`. QUESTIONS.md neared its
-  cap: sim questions split to `QUESTIONS-SIM.md`; the docs test now checks IDs across both and that an answered
-  question is not still open (fails with Q-006 put back). New: Q-018, Q-019 (forest), Q-020 (title screen). LOG PR 11
-  to 12 archived. Roadmap: Build 16 menu, then Forest 1 and 2.
-- **Observed:** seed 1 bare rock 3.6% → 6.2% (Year 10) → 10.0% (20) → 13.6% (30), as soil.md says; the grey reads
-  plainly along the steep walls on the sheet. Moisture (seed 1, years 1 to 6): ~70% of the land below 0.2, ~13% soaked:
-  so forest growth must not need wet ground (forest.md § growth). The title and clock plates leave ~65 px between
-  them at 390 px: room for a 48 px Menu button. No errors.
-- **Bugs:** none.
-- **Claude-led picks (change any with one line):** menu layout and wording (menu.md: button right of the title plate,
-  into the bar at 320 px; Continue / New valley; confirm "Keep this one" first and focused; 25% paper wash; plate ≤
-  320 px); a random seed 1 to 99 999 (not the next number); a new valley at 1×, on the map; menu pauses and restores;
-  tree marks and Forest sheet look (forest.md § drawing); forest rule shapes and placeholders `FOREST_SAPLING` 0.15,
-  `FOREST_HOLD` 0.9, `FOREST_SHADE` 0.4, drowning ¼ a season, `FOREST_OLD` 120, `FOREST_ROT` 1/20. Shared
-  placeholders: planting (Q-018 a), pace (Q-019 a), no title screen (Q-020 a).
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`.
 
 ## PR 16 · v0.2.16 · Build: the main menu and New valley (2026-12-07)
 - **What:** `src/ui/menu.js` (Menu button, Esc/M, Continue, New valley with a confirm step, random seed 1 to 99 999
@@ -61,3 +40,23 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   rgba(62,78,58,.85), density 25% at cover 0.1 to 100% closed, none on open water, marks on every sheet; ring dashed in
   parts over rock or water, a small tree at its centre; Plant ignores right button/Shift; bar gap 6 px, padding 8 px
   under 600 px; growth in every season. Shared placeholders: planting (Q-018 a), pace (Q-019 a).
+
+## PR 18 · v0.2.18 · Build: Forest 2, spread, age and death, the Forest sheet (2026-12-07)
+- **What:** `yearForest` in `src/sim/forest.js`, run at each year's end inside `advanceWater`: woods seed their 4
+  neighbours (seeded draw per cell, year and side, salt 801), old stands fall in gaps (salt 802) and young trees take
+  the gap (age mixed down), deadwood rots into soil and land height. The Forest sheet (`renderForestSheet`, button and
+  F): three greens by age, deadwood hatched, rock grey, water blue; planting repaints it at once, even paused. D-215.
+  Tests: forest2 (22, new; fail on the old code: no `yearForest`).
+- **Observed:** with the spec's seed cover 0.6 the edge moved a cell in ~20 years (saplings take ~16 years to 0.6 on
+  dry ground, fit ≈ 0.6); 0.25 and a chance of 0.5 × cover give ~10 (seeds 1 to 3). Death as a steady thinning pinned
+  every old cell at age 120, cover 0.88, uniform: no patches, no old green; falls of half the canopy give patches (age
+  61 to 217 over 600 years, cover 0.5 to 1, mean 0.9). A 16² wood adds ~2.6e-5 soil a year (a third of `SOIL_DEEP` a
+  century). `yearForest` 2.9 ms a year at 256², fully wooded worst case (unthrottled, in the Worker; 0.7 ms a season
+  averaged, over the 0.5 ms target: logged, not fixed). The eleventh button wrapped the bar at 568×320 (controls and
+  hint tests): buttons 44 px min, padding 5 px, 14 px text under 600 px keeps one row.
+- **Bugs:** none shipped.
+- **Claude-led picks (change any with one line):** `FOREST_FALL` 0.5 (gaps, not thinning); `FOREST_YOUNG` 30 and
+  `FOREST_OLD` for the sheet's greens; greens rgb(150,178,104) / (84,128,70) / (44,82,52), alpha by cover; deadwood
+  brown every third diagonal from 0.0005 (`FOREST_DEAD_SHOW`); rock grey; tree marks stay on the Forest sheet; bar
+  under 600 px as above. Shared placeholders (Q-019 a): `FOREST_SEED_COVER` 0.25, `FOREST_SPREAD` 0.5, `FOREST_OLD`
+  120, `FOREST_DIE` 0.03, `FOREST_ROT` 1/20.

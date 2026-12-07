@@ -1,8 +1,12 @@
-// Forest (spec: docs/systems/forest.md, Forest 1). Pure: no DOM, deterministic, no randomness yet (spread, Forest 2,
-// will draw with its own salt). Trees the player plants on soil: they grow once a season, their roots hold the soil
+// Forest (spec: docs/systems/forest.md, Forests 1 and 2). Pure: no DOM, deterministic and seeded (spread and death draw
+// with their own salts). Trees the player plants on soil: they grow once a season, their roots hold the soil
 // against the rain (sim/soil.js reads `cover` in its wash) and their shade keeps the ground moist; open water drowns
-// them into deadwood. The Worker owns the forest with the soil; a Plant stroke reaches it as dabs (sim/worker.js).
+// them into deadwood. Once a year a wood seeds its edge, old stands thin, and deadwood rots into soil.
+// The Worker owns the forest with the soil; a Plant stroke reaches it as dabs (sim/worker.js).
 import * as C from '../config.js';
+import { hash32 } from './rng.js';
+
+const SALT_SPREAD = 801, SALT_DIE = 802;
 
 // § state per cell: cover 0 (none) to 1 (closed canopy), the stand's age in years (cover-weighted when stands mix),
 // and deadwood on the ground in soil-depth units. A new valley has no trees.
@@ -57,6 +61,48 @@ export function stepForest(forest, soil, water) {
     cover[i] = Math.min(1, c);
   }
   forest.drowned += drowned;
+  return forest;
+}
+
+// § a year (Forest 2), at the end of each year's last season: spread, age and death, deadwood into soil.
+// `soil` { depth }, `height` the land (deadwood that rots raises it, as soil does), `water` the depth now, `year` the
+// year just ended. Every draw is seeded from (seed, salt, year, cell), so batching and order never change the valley.
+export function yearForest(forest, soil, height, water, seed, year) {
+  const { size, cover, age, dead } = forest, depth = soil.depth, n = size * size;
+  // § spread: a wood (cover ≥ FOREST_SEED_COVER) seeds each of its 4 neighbours with soil and no water, with chance
+  // FOREST_SPREAD × its cover; a seeded neighbour gets a sapling (age 0, mixed in) if it had less. A seeded cell is
+  // never a seeder the same year (a sapling is far below FOREST_SEED_COVER), so the order of cells never matters.
+  let seeded = 0;
+  for (let i = 0; i < n; i++) {
+    const c = cover[i];
+    if (!(c >= C.FOREST_SEED_COVER)) continue;
+    const x = i % size;
+    for (let d = 0; d < 4; d++) {
+      const j = d === 0 ? (x < size - 1 ? i + 1 : -1) : d === 1 ? (x > 0 ? i - 1 : -1) : d === 2 ? i + size : i - size;
+      if (j < 0 || j >= n || cover[j] >= C.FOREST_SAPLING || !canTake(depth, water, j)) continue;
+      if (hash32(seed, SALT_SPREAD, year, i, d) / 4294967296 >= C.FOREST_SPREAD * c) continue;
+      const was = cover[j]; cover[j] = C.FOREST_SAPLING; age[j] = age[j] * was / C.FOREST_SAPLING; seeded++;
+    }
+  }
+  // § age and death: past FOREST_OLD an old stand falls in gaps: each year, by a seeded draw per cell and year, it loses
+  // FOREST_FALL of its cover with chance FOREST_DIE × (age / FOREST_OLD) / FOREST_FALL, so on average FOREST_DIE × (age /
+  // FOREST_OLD) a year, rising with age. What falls becomes deadwood; young trees take the gap at once (age 0, mixed in),
+  // so the cell's age drops and it regrows: an old wood renews itself in patches, not all at once.
+  // § rot: a share FOREST_ROT of the deadwood becomes soil (and land height) on its cell. Both kept exactly.
+  let died = 0, rotted = 0;
+  for (let i = 0; i < n; i++) {
+    const c = cover[i];
+    if (c > 0 && age[i] > C.FOREST_OLD && hash32(seed, SALT_DIE, year, i) / 4294967296 < C.FOREST_DIE * age[i] / C.FOREST_OLD / C.FOREST_FALL) {
+      const lost = c * C.FOREST_FALL;
+      cover[i] = c - lost; age[i] *= 1 - C.FOREST_FALL; dead[i] += lost * C.FOREST_WOOD; died += lost;
+    }
+    const dw = dead[i];
+    if (dw > 0) {
+      const r = dw < 1e-9 ? dw : dw * C.FOREST_ROT;
+      dead[i] = dw - r; depth[i] += r; if (height) height[i] += r; rotted += r;
+    }
+  }
+  forest.seeded = (forest.seeded || 0) + seeded; forest.died = (forest.died || 0) + died; forest.rotted = (forest.rotted || 0) + rotted;
   return forest;
 }
 

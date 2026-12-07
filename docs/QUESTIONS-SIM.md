@@ -69,3 +69,4 @@ soil, not rock or water; (b) the same, but planting draws on a slowly refilling 
 ## Q-019 How fast do forests grow, spread and die? (Shared: balance, Design 15)
 (a, recommended) a sapling closes its canopy in ~30 years, a wood's edge moves ~1 cell in 10 years, old stands thin
 after 120 years; (b) slow: twice those times (a forest is a lifetime's work); (c) fast: half (a wood in one sitting).
+Built on (a) (PR 18): meeting "a cell in 10 years" took a seed cover of 0.25, not the spec's 0.6 (D-215).
