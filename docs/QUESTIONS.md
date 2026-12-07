@@ -71,3 +71,11 @@ player's own shaping is soon washed away). One line in `config.js` (`EROSION_RAT
 and fighting it costs; (b) shaped land holds firm for some years, then wears like the rest; (c) your land never wears,
 only the valley's own (easier, but the river can't answer you). (a) needs nothing; (b) and (c) need the game to
 remember which cells you shaped (a save change).
+
+## Q-014 How often do wet years come, and how big are they? (Shared: balance, PR 12)
+A wet year rains harder, so the rivers rise and spread over the flat ground beside them and lakes swell; it shows the
+player where the water goes, and the extra flow cuts and lays down more soil. (a, recommended) about one year in eight,
+with spring rain ×3 and autumn ×2: a few floods a century, each plain to see (rivers ~2× wider for a year);
+(b) rare and big: one year in twenty, spring ×5 and autumn ×3 (a flood is an event the player remembers);
+(c) every year a little different (rain ±30%), with the odd wet one as in (a): the valley never quite settles.
+One line each in `config.js` (`WET_YEAR_CHANCE`, `WET_YEAR_RAIN`); (c) adds one more.

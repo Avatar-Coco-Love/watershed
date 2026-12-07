@@ -4,11 +4,11 @@
 import * as C from '../config.js';
 import { makeWaterHost } from '../sim/worker.js';
 
-// `start`: { size, height, depth?, steps }. `onWater(reply)` gets each { steps, depth, flow, ... }.
+// `start`: { size, seed, height, depth?, steps }. `onWater(reply)` gets each { steps, depth, flow, ... }.
 export function makeWaterLink(start, onWater) {
   const link = { mode: 'worker', sent: start.steps, done: start.steps, busy: false, last: null, seq: 0 };
   let worker = null, host = null;
-  const init = s => ({ type: 'init', size: s.size, height: s.height, depth: s.depth || null, steps: s.steps, seq: link.seq });
+  const init = s => ({ type: 'init', size: s.size, seed: start.seed || 0, height: s.height, depth: s.depth || null, steps: s.steps, seq: link.seq });
   function useMainThread() {
     if (worker) { try { worker.terminate(); } catch (_) { /* already gone */ } worker = null; }
     link.mode = 'main'; host = makeWaterHost();

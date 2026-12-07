@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.1.12 (2026-12-07)
+- Wet years. Every so often a year turns wet: the clock plate says **Wet year**, the spring rains hard, and the rivers
+  rise and spread over the flat ground beside them while the lakes swell. Watch where the water goes, and what it
+  leaves behind once it falls back. On valley No. 1 the first wet year is Year 9.
+
 ## v0.1.11 (2026-12-07)
 - Rivers now wear the land. Fast water on steep ground cuts its bed deeper, and where it slows (the foot of a slope, a
   lake, the valley floor) it lays the soil down again. Watch the contour lines along a river creep over the decades,

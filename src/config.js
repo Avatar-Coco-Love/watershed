@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.1.11';
+export const VERSION = '0.1.12';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -72,6 +72,13 @@ export const EROSION_SPREAD = 0.4;      // share of each cell's change passed to
 export const LAND_SYNC_STEPS = 30;      // the Worker sends the worn land back once a season (Claude-led)
 export const LAND_REDRAW_DELTA = 0.002; // a block of the map is redrawn once its land has moved this much since last drawn (Claude-led)
 export const LAND_REDRAW_BLOCKS = 1;    // ... at most this many 16-cell blocks a frame, never with a water repaint (Claude-led)
+// § floods (systems/floods.md, D-212): some years are wet, drawn from the seed with their own salt. Q-014 placeholder (a):
+// about one year in eight is wet; its spring rains three times the usual and its autumn twice. Measured on seeds 1 to 3
+// in year 5: open water 4.5–5.5% → 7.5–9%, river cells ~5% → 9–13%; the rivers stay high into the next year. (b) 1 in 20 at
+// 5× and 3×; (c) every year varies ±30% with the odd wet one.
+export const WET_YEAR_CHANCE = 0.125;
+export const WET_YEAR_RAIN = [3, 1, 2, 1]; // a wet year's rain by season, as a share of the usual (spring, summer, autumn, winter)
+export const FLOOD_FIRST_YEAR = 3;          // year index (0 = Year 1): no wet year before Year 4, so the rivers form first (Claude-led)
 // § water drawing. Claude-led look picks; change any with one line.
 export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map
 export const WATER_DEEP = 0.04;  // this deep or more is drawn at the full lake wash

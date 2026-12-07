@@ -1,5 +1,6 @@
 // The simulation's own thread (D-207): water steps run here, off the thread that draws and listens to fingers.
-// Messages in:  { type: 'init', size, height, depth?, steps?, seq? }  a valley (heights copied in; a saved depth and step count)
+// Messages in:  { type: 'init', size, seed, height, depth?, steps?, seq? }  a valley (heights copied in; a saved depth and step
+//                                                   count; the seed picks the wet years)
 //               { type: 'land', height, seq }       the land changed (after a brush stroke); seq counts the strokes sent
 //               { type: 'steps', n }                advance n fixed water steps (each with its own season's weather)
 // Message out:  { type: 'water', steps, ms, depth, flow, fx, fy, rainIn, evaporated, outflow, height?, seq }  after each
@@ -14,7 +15,7 @@ export function makeWaterHost() {
   let height = null, water = null, seq = 0;
   return function handle(m) {
     if (m.type === 'init') {
-      height = Float32Array.from(m.height); water = makeWater(m.size); seq = m.seq | 0;
+      height = Float32Array.from(m.height); water = makeWater(m.size, m.seed || 0); seq = m.seq | 0;
       if (m.depth && m.depth.length === water.depth.length) water.depth.set(m.depth);
       water.steps = m.steps | 0;
     } else if (m.type === 'land' && height) { height.set(m.height); seq = m.seq | 0; }

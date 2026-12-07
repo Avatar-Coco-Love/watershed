@@ -1,0 +1,34 @@
+# Decisions: the simulation's systems (D-2xx, shared numbering with `tech.md`)
+
+Water, erosion and weather. Split from `tech.md` in PR 12, moved word for word; newest first.
+
+### D-212 Wet years drawn from the seed, one rain multiplier, no new save (Claude-led, PR 12)
+A year is wet when `rand01(seed, 303, year) < WET_YEAR_CHANCE` (`sim/weather.js`); a wet year multiplies each season's
+rain by `WET_YEAR_RAIN`. From (seed, year) alone, so every speed, batch, reload and thread agree and `SAVE_FORMAT` stays
+2; the Worker gets the seed in its `init`. The clock plate shows "Wet year" on a second line. How often and how big: Q-014.
+Not chosen: a storm pulse inside the season (sharper crest, but the wet spring already lifts rivers ~2×, measured); a
+weather state carried year to year (needs a save change, waits for Drought years); a flood shown as its own map mark
+(the open water already redraws; a flood sheet can join the overlay group later).
+
+### D-211 Erosion as stateless stream power, run in the Worker, the land sent back once a season (Claude-led, PR 11)
+Each water step a cell sends soil to each lower neighbour as rate × (flow that way − a trickle) × drop, capped at a
+share of the drop, every 3rd step, each change spread to the 4 neighbours; the mouth row is base level. No carried-sediment state, so no save change (`systems/erosion.md`).
+The Worker owns the wearing land and returns it once a season with the last stroke's number; the main thread takes it
+only between strokes and redraws only blocks that moved a visible amount. Not chosen: carried sediment with a capacity
+(more state to save and sync, same look at this scale); erosion on the main thread (the step is already off it, D-207);
+sending only brush deltas to the Worker (a cancelled pinch restores the whole land, so the whole land goes anyway);
+an open mouth that erodes like any edge (it dug itself to 0 on two of three seeds).
+
+### D-208 Evaporation by standing water, flow as a season average, water in the map sheet (Claude-led, PR 7)
+Standing water loses a fixed depth a step (`EVAPORATION`, by season), water on the move hardly any, and every cell a
+small share of what it holds (`FILM_EVAPORATION`): so a pond lasts only while its slopes bring in more than its surface
+loses, while streams keep running. A river is a cell whose season-averaged net flow passes `RIVER_FLOW` (sloshing in
+a lake cancels out). The water is painted into the same one-pixel-per-cell sheet as the land, so a frame scales one
+image. Supersedes the "share of depth" evaporation line in `systems/water.md`. Not chosen: evaporation as a share of
+depth (measured: half the valley turned to water, or every lake stayed shallow and wide); a fixed depth from every wet
+cell (every thin film dried, no streams at all); a second scaled water image per frame (10× fell to 43 fps throttled).
+### D-206 Water moves as "virtual pipes" in fixed steps per season (Claude-led, PR 5, Proposed)
+Each cell keeps a depth and four outflows to its neighbours, driven by the drop in water surface; a fixed number of
+steps per season keeps every speed the same valley (spec: `systems/water.md`). Not chosen: flow lines traced straight
+downhill from each cell (fast, but no pooling or backing up behind a bank); the full shallow-water equations (closer to
+real, too heavy for a phone at 10×); water as moving particles (pretty, but noisy and hard to keep deterministic).

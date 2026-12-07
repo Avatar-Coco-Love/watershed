@@ -19,9 +19,11 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 - [x] Water 2: the water overlay (depth in four steps, flow arrows) as a survey sheet; Water button and W key (PR 9)
 - [x] Rivers erode and deposit: fast water cuts its bed, slow water lays soil down; lakes silt up (PR 11,
   `systems/erosion.md`). Rate ⏳ Q-012, shaped land ⏳ Q-013
-- [ ] Rivers swing sideways (meanders: cut the outer bank, build the inner); an erosion sheet in the overlay group
-- [ ] Floods: a wet year shows where the water goes
+- [x] Floods: wet years from the seed; spring rain ×3, the plate says "Wet year" (PR 12, `systems/floods.md`). How
+  often, how big ⏳ Q-014. Later: drought years, a flood sheet in the overlay group, floods laying silt (M2)
 - [ ] Learn: 3+ people play the water toy on phones; note what they try first
+- [ ] After Learn (or in M2): rivers swing sideways (meanders: cut the outer bank, build the inner); an erosion sheet
+  in the overlay group. Moved behind Learn in PR 12 so the milestone can close on what is built
 
 ## M2 Soil and forest (0.2.x)
 - [ ] Soil depth and moisture; bare slopes wash away
