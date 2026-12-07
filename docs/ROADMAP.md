@@ -39,5 +39,8 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - At 390×844 the tool bar wraps to two rows since the Water button (PR 9); the map keeps its size. Claude: UI layout
 - At 390×844 the map fills only the middle ~44% of the screen at zoom 1 (seen again in Design 5). Claude: UI layout
+- At 10× the game's own work per frame is at its 8 ms budget (p95 8.1 ms, Audit 10); the water repaint every 0.2 s
+  is the peak. If it creeps over: paint only the rows that changed, or skip the shore check. Claude: code
+- `?seed=` with a different seed replaces the saved valley at the next save (save.md). Waits on Q-006 (starting over).
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code

@@ -54,3 +54,8 @@ of rain and drown a fifth of the land). (a, recommended) when a valley is made, 
 valley floor so the main river always finds the mouth (new valleys only; saved ones keep their land); (b) more water
 (Q-009 b), so the hollows fill and spill; (c) keep it: the chain of lakes is the valley's character, and digging the
 river out is the player's first job.
+
+## Q-011 Should CLAUDE.md's PR cap mention D-010? (Owner: how we work, Audit 10)
+CLAUDE.md's work loop says "up to **3 PRs** this conversation (hard cap, D-004)", but D-010 lets you name the count
+for a run (you asked for 6). `ORCHESTRATION.md` already says so; CLAUDE.md does not. (a, recommended) change the line
+to "up to 3 PRs, or the count you name (D-004, D-010)"; (b) leave CLAUDE.md as is (D-010 lives in the decisions file).

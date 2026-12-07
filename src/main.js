@@ -100,8 +100,21 @@ function layout() {
   layerView = null; full = true;
   const barTop = document.getElementById('bar').getBoundingClientRect().top || h;
   const side = Math.max(32, Math.min(w - 24, barTop - 24));
-  setFit(cam, { x: (w - side) / 2, y: Math.max(12, (barTop - side) / 2), side });
+  setFit(cam, clearOfPlates({ x: (w - side) / 2, y: Math.max(12, (barTop - side) / 2), side }, w, barTop));
   view = viewOf(cam); dirty = true;
+}
+
+// The title and clock plates sit in the top corners. On a short landscape screen the centred map runs under them
+// (B-003): then it goes between the plates or below them, whichever leaves the bigger map.
+function clearOfPlates(fit, w, barTop) {
+  const t = document.getElementById('title').getBoundingClientRect(), c = document.getElementById('clock').getBoundingClientRect();
+  const hits = r => fit.x < r.right && fit.x + fit.side > r.left && fit.y < r.bottom && fit.y + fit.side > r.top;
+  if (!hits(t) && !hits(c)) return fit;
+  const gap = c.left - t.right - 24, beside = Math.min(gap, barTop - 24);
+  const top = Math.max(t.bottom, c.bottom) + 12, below = Math.min(w - 24, barTop - 12 - top);
+  if (Math.max(beside, below) < 32) return fit;
+  if (beside >= below) return { x: t.right + 12 + (gap - beside) / 2, y: Math.max(12, (barTop - beside) / 2), side: beside };
+  return { x: (w - below) / 2, y: top + (barTop - 12 - top - below) / 2, side: below };
 }
 
 // § draw. The whole screen when the view moved; otherwise only the damaged box (land that changed, the brush ring
@@ -270,9 +283,12 @@ const hud = makeHud(game, (dx, dy, held) => {
   keepInView(cam, brush.x / terrain.size, brush.y / terrain.size, brushRadius() * view.side / terrain.size + 8);
   view = viewOf(cam);
   if (held === true && !brush.key) { brush.key = true; shape(C.BRUSH_TAP); }
-  if (held === false) { brush.key = false; changed = true; link.land(terrain.height); }
+  if (held === false) endKeyHold();
   dirty = true;
 });
+// A held Enter or E ends when its key lifts, or when the page loses focus or is hidden, since that key-up never comes (B-002).
+function endKeyHold() { brush.key = false; changed = true; link.land(terrain.height); dirty = true; }
+window.addEventListener('blur', () => { if (brush.key) endKeyHold(); });
 // A tool change redraws the brush ring (solid to raise, dashed to lower).
 document.getElementById('bar').addEventListener('click', () => { dirty = true; changed = true; });
 window.addEventListener('keydown', () => { dirty = true; changed = true; });
@@ -303,7 +319,7 @@ function frame(now) {
   if (dirty) draw();
   requestAnimationFrame(frame);
 }
-document.addEventListener('visibilitychange', () => { last = performance.now(); if (document.hidden) save(); });
+document.addEventListener('visibilitychange', () => { last = performance.now(); if (document.hidden) { if (brush.key) endKeyHold(); save(); } });
 window.addEventListener('pagehide', save);
 window.addEventListener('resize', layout);
 layout(); draw();

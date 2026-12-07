@@ -2,7 +2,7 @@
 
 Status: **Proposed**; Water 1 built in PR 7 (D-208), the water overlay in PR 9 (D-210). Open choices are in `QUESTIONS.md` (Q-005, Q-007 to Q-009); the
 recommended option stands in as a placeholder until the owner answers, like the season length does today.
-Code to come: `src/sim/water.js` (pure), drawn by `src/render/water.js`. Model: D-206.
+Code: `src/sim/water.js` (pure), run by `src/sim/worker.js`, drawn by `src/render/water.js` and `src/render/arrows.js`. Model: D-206.
 
 ## What the player sees (the goal)
 Rain falls on the valley by season. It runs downhill, gathers into streams, and the streams join into a river that
@@ -13,7 +13,7 @@ behind it. Nothing is placed by hand: rivers and lakes appear on their own (pill
 ## § state
 - Per cell: `water` (depth, in the same units as height, 0..1 of the valley's full relief) and four outflows
   (right, down, left, up). Kept beside `terrain.height`, same size and order.
-- Per valley: `rainThisSeason` and a running `outflow` total (water that left by the mouth), for tests and the overlay.
+- Per valley: running totals `rainIn`, `evaporated` and `outflow` (water that left by the mouth), for the mass-balance tests.
 - Saved with the valley (`SAVE_FORMAT` 2, upgrade step: an old save starts dry and fills over its first year).
 
 ## § time: fixed steps per season
@@ -60,7 +60,7 @@ behind it. Nothing is placed by hand: rivers and lakes appear on their own (pill
 - No numbers on screen. The clock plate is unchanged.
 
 ## § the water overlay (a survey sheet)
-- A button on the tool bar ("Water", 44 px) swaps the sheet for the water sheet: the land fades to pale paper, depth
+- A button on the tool bar ("Water", 48 px) swaps the sheet for the water sheet: the land fades to pale paper, depth
   is a blue wash in a few steps (dry, damp, pooled, deep), and flow is short arrows along the rivers, spaced so they
   never crowd at phone size. Tap again (or W) to go back. The brush still works on the overlay.
 - One overlay at a time; later sheets (soil, life, erosion) join the same button group.

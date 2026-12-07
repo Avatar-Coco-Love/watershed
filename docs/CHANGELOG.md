@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.1.10 (2026-12-07)
+- On a small phone turned sideways, the map no longer hides under the title plate: it sits between the title and the
+  clock.
+- On a computer, holding Enter (or E) to raise land and then switching to another window no longer leaves the land
+  rising on its own.
+
 ## v0.1.9 (2026-12-07)
 - A water sheet. Tap **Water** (or press W) and the map turns into a survey of the valley's water: dry land pales,
   damp ground, pools and deep water show in deepening blues, and small arrows show which way each river runs.
