@@ -7,13 +7,20 @@ import { makeContours, invalidate, drawContours } from './render/contours.js';
 import { makeCamera, viewOf, setFit, keepInView } from './ui/camera.js';
 import { makeInput } from './ui/input.js';
 import { makeHud } from './ui/hud.js';
+import { makeSave, readSave } from './sim/save.js';
+import { loadText, saveText } from './ui/store.js';
 
 // § setup
 const params = new URLSearchParams(location.search);
-const seed = Number(params.get('seed')) || 1;
+// The saved valley comes back on start (D-205), unless the address asks for a different seed.
+const saved = readSave(loadText() || '');
+const asked = Number(params.get('seed')) || 0;
+const resume = !saved.error && saved.size === C.MAP_SIZE && (!asked || asked === saved.seed) ? saved : null;
+const seed = resume ? resume.seed : asked || 1;
 const canvas = document.getElementById('map');
 const ctx = canvas.getContext('2d');
 const terrain = makeTerrain(seed);
+if (resume) terrain.height.set(resume.height);
 const sheet = document.createElement('canvas');
 sheet.width = sheet.height = terrain.size;
 const sheetCtx = sheet.getContext('2d');
@@ -26,10 +33,11 @@ let layerView = null, layerBox = null;
 document.getElementById('version').textContent = C.VERSION;
 document.getElementById('seed').textContent = 'No. ' + seed;
 
-const game = { clock: makeClock(), tool: 'raise' };
+const game = { clock: resume ? Object.assign(makeClock(), resume.clock) : makeClock(), tool: 'raise', resumed: !!resume };
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
 const cam = makeCamera();
+let changed = false, sinceSave = 0; // save state (§ save)
 let view = viewOf(cam), dirty = true;
 
 // § layout: at zoom 1 the whole valley fits the space above the tool bar, on survey-paper margins (ui/camera.js)
@@ -124,12 +132,14 @@ const input = makeInput(canvas, cam, {
   },
   move(e) { toCells(e); dirty = true; },
   release(e) {
+    if (stroke && stroke.box) changed = true;
     brush.pointer = null; brush.invert = false; stroke = null;
     if (!e || e.pointerType !== 'mouse') brush.visible = false;
     dirty = true;
   },
   cancel() {
     if (stroke && stroke.box) {
+      changed = true;
       terrain.height.set(stroke.before);
       redraw(stroke.box);
     }
@@ -148,12 +158,20 @@ const hud = makeHud(game, (dx, dy, held) => {
   keepInView(cam, brush.x / terrain.size, brush.y / terrain.size, C.BRUSH_RADIUS * view.side / terrain.size + 8);
   view = viewOf(cam);
   if (held === true && !brush.key) { brush.key = true; shape(C.BRUSH_TAP); }
-  if (held === false) brush.key = false;
+  if (held === false) { brush.key = false; changed = true; }
   dirty = true;
 });
 // A tool change redraws the brush ring (solid to raise, dashed to lower).
-document.getElementById('bar').addEventListener('click', () => { dirty = true; });
-window.addEventListener('keydown', () => { dirty = true; });
+document.getElementById('bar').addEventListener('click', () => { dirty = true; changed = true; });
+window.addEventListener('keydown', () => { dirty = true; changed = true; });
+
+// § save: soon after a stroke is lifted or a button or key is pressed (at most once per SAVE_MIN_GAP), every
+// AUTOSAVE_SECONDS while the clock runs, and when the page is hidden or closed. Storage may be missing (private mode,
+// a sandboxed frame): then the valley just isn't kept.
+function save() {
+  changed = false; sinceSave = 0;
+  return saveText(makeSave(terrain, game.clock));
+}
 
 // § loop: real seconds drive both the clock (scaled by speed, stopped by pause) and the brush (always real time,
 // so shaping works while paused). A long gap (tab hidden) counts as one short frame.
@@ -163,13 +181,16 @@ function frame(now) {
   last = now;
   if (tickClock(game.clock, dt)) hud.updateClock();
   if (brush.pointer !== null || brush.key) shape(C.BRUSH_RATE * dt);
+  sinceSave = Math.min(sinceSave + dt, 1e6);
+  if (brush.pointer === null && !brush.key && (changed && sinceSave >= C.SAVE_MIN_GAP || !game.clock.paused && sinceSave >= C.AUTOSAVE_SECONDS)) save();
   if (dirty) draw();
   requestAnimationFrame(frame);
 }
-document.addEventListener('visibilitychange', () => { last = performance.now(); });
+document.addEventListener('visibilitychange', () => { last = performance.now(); if (document.hidden) save(); });
+window.addEventListener('pagehide', save);
 window.addEventListener('resize', layout);
 layout(); draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, hud, cam, input, contours, get view() { return view; }, draw: () => { dirty = true; } };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, hud, cam, input, contours, save, get view() { return view; }, draw: () => { dirty = true; } };

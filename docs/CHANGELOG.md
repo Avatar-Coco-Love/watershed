@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.0.4 (2026-12-07)
+- Your valley is kept: close the page and come back, and the land you shaped, the season and year, the speed and pause are
+  all where you left them. It saves on its own as you play. A `?seed=` with a different number starts that valley fresh.
+
 ## v0.0.3 (2026-12-07)
 - Zoom in on the valley: pinch with two fingers on a phone, or use the mouse wheel (or + and −) on a PC. Drag with two
   fingers, the middle mouse button, or Alt + drag to move around; 0 shows the whole valley again. One finger still shapes.
