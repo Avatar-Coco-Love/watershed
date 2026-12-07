@@ -63,7 +63,8 @@ async function run() {
     await page.goto(srv.url); await ready(page);
     check('browser: with no seed in the address, the saved valley loads', await page.evaluate(() => window.__ws.seed === 5 && window.__ws.game.resumed));
     await page.goto(srv.url + '?seed=9'); await ready(page);
-    check('browser: a different seed in the address starts that valley fresh', await page.evaluate(() => window.__ws.seed === 9 && !window.__ws.game.resumed));
+    check('browser: a link for a different seed resumes the save and asks first (systems/menu.md)',
+      await page.evaluate(() => window.__ws.seed === 5 && window.__ws.game.resumed && window.__ws.menu.open && window.__ws.menu.step === 'link'));
     check('browser: no errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
 

@@ -1,0 +1,99 @@
+// The main menu (systems/menu.md, D-106): a Menu button (or Esc / M) opens a plate with Continue and New valley; New
+// valley asks once, then starts over on a fresh seed. A `?seed=` link for another valley asks the same way first.
+// While open the menu is modal: the clock is paused, the map and the bar take nothing, Tab stays inside the plate.
+import * as C from '../config.js';
+import { clockLabel } from '../sim/clock.js';
+
+// § seed: a random whole number from 1 to NEW_SEED_MAX, never the current one. Not part of the simulation (no salt).
+export function newSeed(current, rand = randomInt) {
+  for (let i = 0; i < 20; i++) { const n = 1 + rand(C.NEW_SEED_MAX); if (n !== current) return n; }
+  return current % C.NEW_SEED_MAX + 1;
+}
+function randomInt(n) {
+  try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (_) { return Math.floor(Math.random() * n); }
+}
+
+// § wiring. `game` holds the seed and clock; hooks: hud (sync), opened() (save, end a held brush), start(seed) (load
+// the page again on that seed, as a new valley), kept() (a link was refused: tidy the address).
+export function makeMenu(game, hooks) {
+  const $ = id => document.getElementById(id);
+  const btn = $('menu-btn'), root = $('menu'), main = $('menu-main'), confirm = $('menu-confirm');
+  const ask = $('menu-ask'), go = $('menu-go');
+  let open = false, step = 'main', wasPaused = false, linkSeed = 0;
+  $('menu-version').textContent = 'v' + C.VERSION;
+
+  const sheet = () => { const { year } = clockLabel(game.clock); return { name: 'Survey sheet No. ' + game.seed, year }; };
+  function show(to) {
+    step = to;
+    main.hidden = to !== 'main'; confirm.hidden = to === 'main';
+    const s = sheet();
+    if (to === 'main') { $('menu-line').textContent = `${s.name} · Year ${s.year}`; $('menu-continue').focus(); return; }
+    ask.textContent = to === 'link'
+      ? `Start survey sheet No. ${linkSeed}? ${s.name} (Year ${s.year}) will be gone.`
+      : `Start a new valley? ${s.name} (Year ${s.year}) will be gone.`;
+    go.textContent = to === 'link' ? 'Start No. ' + linkSeed : 'New valley';
+    $('menu-keep').focus();
+  }
+  function openMenu(to = 'main') {
+    if (!open) {
+      open = true; wasPaused = game.clock.paused; game.clock.paused = true; hooks.hud.sync();
+      root.hidden = false; btn.setAttribute('aria-expanded', 'true');
+      hooks.opened();
+    }
+    show(to);
+  }
+  function close() {
+    if (!open) return;
+    open = false; root.hidden = true; btn.setAttribute('aria-expanded', 'false');
+    game.clock.paused = wasPaused; hooks.hud.sync();
+    if (step === 'link') hooks.kept();
+    step = 'main'; btn.focus({ preventScroll: true });
+  }
+  // Esc, M, Keep this one and a tap outside: one step back (the confirm step goes back to the menu; a link's confirm
+  // and the menu itself close).
+  function back() { if (step === 'confirm') show('main'); else close(); }
+
+  // § buttons (touch, mouse, and Enter or Space on a focused button)
+  btn.addEventListener('click', () => open ? close() : openMenu());
+  $('menu-continue').addEventListener('click', close);
+  $('menu-new').addEventListener('click', () => show('confirm'));
+  $('menu-keep').addEventListener('click', back);
+  go.addEventListener('click', () => hooks.start(step === 'link' ? linkSeed : newSeed(game.seed)));
+  root.addEventListener('click', e => { if (e.target === root) close(); });
+  root.addEventListener('pointerdown', e => e.stopPropagation());
+  btn.addEventListener('pointerdown', e => e.stopPropagation());
+
+  // § keys. A capture listener runs before the bar's and the map's, so while open none of theirs see a key.
+  window.addEventListener('keydown', e => {
+    const k = e.key, toggle = !e.ctrlKey && !e.metaKey && !e.altKey && (k === 'Escape' || k === 'm' || k === 'M');
+    if (!open) { if (toggle) { e.preventDefault(); e.stopImmediatePropagation(); openMenu(); } return; }
+    e.stopImmediatePropagation();
+    if (toggle) { e.preventDefault(); back(); }
+    else if (k === 'Tab') { // keep Tab inside the plate's buttons
+      const list = [...root.querySelectorAll('button')].filter(b => !b.closest('[hidden]'));
+      const i = list.indexOf(document.activeElement), n = list.length;
+      e.preventDefault(); list[((i < 0 ? (e.shiftKey ? 0 : -1) : i) + (e.shiftKey ? -1 : 1) + n) % n].focus();
+    } else if (!(k === 'Enter' || k === ' ')) e.preventDefault();
+  }, true);
+  window.addEventListener('keyup', e => { if (open) e.stopImmediatePropagation(); }, true);
+
+  // § place: just right of the title plate, level with it, or at the end of the tool bar. layout() in main.js tries both
+  // and keeps the one that leaves the bigger map; the top needs room left for the clock plate's widest year.
+  function place(where) {
+    const t = $('title').getBoundingClientRect(), c = $('clock').getBoundingClientRect();
+    if (where === 'top' && c.left - C.CLOCK_GROWTH_PX - t.right < C.MENU_BUTTON_GAP_PX) return false;
+    btn.classList.toggle('in-bar', where !== 'top');
+    if (where !== 'top') { btn.style.cssText = ''; $('bar').appendChild(btn); return true; }
+    document.body.insertBefore(btn, $('clock'));
+    Object.assign(btn.style, { left: t.right + 8 + 'px', top: t.top + 'px', height: Math.max(48, t.height) + 'px' });
+    return true;
+  }
+  const placed = () => btn.classList.contains('in-bar') ? null : btn.getBoundingClientRect();
+
+  return {
+    get open() { return open; }, get step() { return step; },
+    openMenu, close, place, placed,
+    // A link for another valley than the save: ask first (systems/menu.md § what happens on New valley).
+    askLink(seed) { linkSeed = seed; openMenu('link'); },
+  };
+}

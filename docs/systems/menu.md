@@ -1,20 +1,24 @@
 # Menu: a small main menu; New valley starts over
 
-Status: **Proposed** (Design 15); not built. Decision: D-106 (the owner's answer to Q-006: a "New valley" button with
+Status: **Proposed** (Design 15); built in Build 16 (`src/ui/menu.js`, `tests/menu.test.cjs`). Decision: D-106 (the owner's answer to Q-006: a "New valley" button with
 a confirm step that replaces the one save, reached from a small main menu). Layout and wording are Claude-led (change
 any with one line). Code to come: `src/ui/menu.js`, markup in `index.html`, styles in `style.css`.
 
 ## What the player sees (the goal)
-A **Menu** button sits at the top of the screen. It opens a plate over the map with **Continue** and **New valley**.
+A **Menu** button sits by the title plate (on a phone, at the end of the tool bar). It opens a plate over the map with **Continue** and **New valley**.
 New valley asks once ("This valley will be gone") and then draws a fresh valley, with a new survey number, in its
-place. Nothing else changes: the hints, the controls, the speed you like.
+place. Nothing else changes: the hints and the controls.
 
 ## § opening and closing
 - **Opens:** the **Menu** button (a word label like every other button, at least 48 × 48 px), or the **Esc** or **M**
   key. On the map, M and Esc do nothing else today, so neither steals a key.
-- **Where the button sits:** at the top, just right of the title plate, level with it, so it never joins the tool bar
-  (which already wraps to two rows on a phone, Debt). If the title plate and the clock plate leave less than 56 px
-  between them (the narrowest phones, 320 px), the button goes at the right end of the bar's first row instead.
+- **Where the button sits (as built, Build 16):** just right of the title plate, level with it, or at the end of the
+  tool bar, whichever leaves the bigger map (a tie: the top). The top needs 56 px between the title plate and the clock
+  plate after keeping 28 px for the clock's widest label ("Autumn · Year 500" is 24 px wider than "Spring · Year 1"),
+  so on portrait phones (320 to 430 px: only 44 px left at 390) the button sits at the end of the bar's second row,
+  beside 10×, which adds no row; on a short landscape phone (568×320) it goes in the bar too, since beside the title it
+  shrank the map to 166 px. Landscape phones from 844 px and PCs: beside the title. Superseded wording: "right of the
+  title plate; into the bar's first row only at 320 px" (Design 15 measured 65 px at 390, before the clock grows).
 - **Closes:** Continue, Esc, M, or a tap on the dimmed map around the plate. The menu is modal: while it is open the
   map takes no strokes, pinches or brush keys, and Tab moves only between the menu's buttons.
 - Focus goes to Continue on opening and back to the Menu button on closing, so the keyboard alone reaches all of it.
@@ -41,7 +45,7 @@ Every button full plate width, at least 48 px tall, 8 px apart.
   same valleys in the same order); letting the player type a seed (a later Settings row; `?seed=` already does it).
 
 ## § what happens on New valley
-- The game loads the page again with `?seed=N&new=1`. The fresh valley is saved **at once** on start, which replaces
+- The game loads the page again with `?seed=N&new=1` (`location.replace`, so Back does not return to the old one). The fresh valley is saved **at once** on start, which replaces
   the old save; until then the old save stays, so a failed reload never leaves nothing kept.
 - After any start, the address is tidied back to the plain page (`history.replaceState`), so a later reload resumes
   the save, not the link.

@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.16 (2026-12-07)
+- A **Menu** (button, or M or Esc). It pauses the valley while open and shows **Continue** and **New valley**.
+- **New valley** starts over: it asks once ("will be gone"), then draws a fresh valley with a new survey number. Your
+  hints and controls stay as they were. On a phone the Menu button sits beside 10×; on a wide screen, by the title.
+- A shared link to another valley now asks before it replaces yours, instead of quietly taking its place.
+
 ## v0.2.15 (2026-12-07)
 - Nothing new to play yet: this release plans what comes next. A small **Menu** with **New valley**, so you can start
   over on a fresh valley (it asks once first), and forests: plant them on bare slopes, watch their roots hold the soil,

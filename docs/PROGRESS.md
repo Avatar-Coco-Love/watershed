@@ -1,8 +1,8 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 15
-Version: 0.2.15
-Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests and the menu specced (Design 15). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
+PR counter: 16
+Version: 0.2.16
+Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -17,13 +17,13 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 16: the main menu with New valley (reset), per `systems/menu.md` (D-106): a Menu button and Esc/M, Continue,
-New valley with a confirm step and a fresh seed, the menu pauses while open, a `?seed=` link for another valley asks
-first. Needs nothing from the owner (no title screen: Q-020 a). After it: Forest 1 (`systems/forest.md` § slices).
+Build 17: Forest 1, per `systems/forest.md` § slices (Plant tool, growth, roots hold soil, shade keeps moisture,
+drowning, tree marks, SAVE_FORMAT 4). Built on the recommended placeholders for Q-018 and Q-019; needs nothing new.
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m1.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/` (what to watch for is in the same file). Closes M1's Learn step.
+- Play 0.2.16: tap **Menu** (or M), then **New valley**. Is it easy to find on your phone (it sits after 10×)?
 - Play 0.2.14: tap **Soil** (or S), then 10× for a few decades. Can you see the grey rock creep along the ridges (Q-015)?
 - Play 0.1.12 at 10× to Year 9 (valley No. 1): the plate says **Wet year**. Can you see where the water goes (Q-014)?
 - Play 0.1.11 at 10× for a few decades: do you see the rivers cut in and the lakes fill? Too fast, too slow (Q-012)?
