@@ -49,3 +49,12 @@ While a pinch, pan or wheel moves the view, the contour layer is scaled as an im
 view rests; brush frames repaint only the damaged screen box. Frame timing is a tool, not a CI test. Not chosen: water
 on the main thread with fewer steps (changes the valley with speed, breaks D-206); a smaller valley (Q-003 is the
 owner's); re-stroking contours every pinch frame (184 ms p95 throttled); a timing test in CI (runners vary too much).
+
+### D-208 Evaporation by standing water, flow as a season average, water in the map sheet (Claude-led, PR 7)
+Standing water loses a fixed depth a step (`EVAPORATION`, by season), water on the move hardly any, and every cell a
+small share of what it holds (`FILM_EVAPORATION`): so a pond lasts only while its slopes bring in more than its surface
+loses, while streams keep running. A river is a cell whose season-averaged net flow passes `RIVER_FLOW` (sloshing in
+a lake cancels out). The water is painted into the same one-pixel-per-cell sheet as the land, so a frame scales one
+image. Supersedes the "share of depth" evaporation line in `systems/water.md`. Not chosen: evaporation as a share of
+depth (measured: half the valley turned to water, or every lake stayed shallow and wide); a fixed depth from every wet
+cell (every thin film dried, no streams at all); a second scaled water image per frame (10× fell to 43 fps throttled).

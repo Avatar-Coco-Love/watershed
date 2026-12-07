@@ -47,3 +47,20 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Claude-led picks (change any with one line):** frame gap p95 ≤ 20 ms; our work p95 ≤ 8 ms; a water step ≤ 16 ms in
   the Worker; lines sharpen 150 ms after the view rests; pipes rate 0.2, flow kept 0.9 a step; the Worker gets the
   heights after each stroke and returns a copy of the depths; frame timing stays a tool, not a CI test (machines vary).
+
+## PR 7 · v0.1.7 · Build: Water 1 (2026-12-07)
+- **What:** rain by season, flow downhill, pools and the mouth (`src/sim/water.js`: `advanceWater` picks each step's
+  season weather; open edges, evaporation and the flow average in config). The clock owes 30 steps a season; `ui/waterlink.js`
+  sends them to the Worker (one batch in flight, a year at most) or runs them on the main thread if no Worker starts.
+  Land goes to the Worker after each stroke. Water painted into the map sheet (`render/water.js`). SAVE_FORMAT 2 with an
+  upgrade from 1. D-208. Tests: water (23), budget and save updated. The water test file fails on the old code.
+- **Observed:** 5 seeds, 8 years: 5 to 6.5% open water in spring (above Q-009 a's 2 to 5%), 4 to 5.5% river; lakes
+  settle by year 5. Only 2 to 11% of the rain reaches the mouth: deep hollows on the valley floor hold the river (Q-010).
+  Perf (4× throttle, 2× pixels): idle 60 fps, 10× with water 52 fps (gap p95 36 ms, our work p95 4.9 ms; 60 fps at
+  1× pixels), Worker keeps 30 steps a second; a step is ~10 ms throttled. Painting water as a second scaled image
+  dropped 10× to 43 fps, so it is now painted into the map sheet.
+- **Bugs:** none open.
+- **Claude-led picks (change any with one line):** rain 0.00002 a step; evaporation 4/8/6/3 rain units by season, films
+  0.15% a step; open water above 0.01 deep, full wash at 0.04; river above 0.0015 flow, darkest at 0.006; water repainted
+  at most every 0.2 s and 6 steps; colours lake (86,132,178), shore (52,92,140), river (36,74,128); depth saved as √depth
+  in 16 bits; a format-1 save starts dry from today; the main-thread fallback runs at most 2 steps a frame.

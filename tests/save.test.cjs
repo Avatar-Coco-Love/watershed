@@ -33,7 +33,7 @@ async function run() {
   const up = { [C.SAVE_FORMAT - 1]: o => { const n = { ...o, format: o.format + 1, heights: o.ground }; delete n.ground; return n; } };
   const upgraded = readSave(JSON.stringify(old), up);
   check('an older format is upgraded step by step, then read', !upgraded.error && upgraded.seed === 7, upgraded.error);
-  check('an older format with no upgrade step is refused, not misread', /no upgrade/.test(readSave(JSON.stringify(old)).error || ''));
+  check('an older format with no upgrade step is refused, not misread', /no upgrade/.test(readSave(JSON.stringify(old), {}).error || ''));
 
   // § browser
   let chromium;

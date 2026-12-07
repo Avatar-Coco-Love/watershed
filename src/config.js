@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.0.6';
+export const VERSION = '0.1.7';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -37,15 +37,34 @@ export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
-export const SAVE_FORMAT = 1;
+export const SAVE_FORMAT = 2;   // 2: the valley's water is kept too (an older save starts dry)
 export const SAVE_KEY = 'watershed.valley';
 export const AUTOSAVE_SECONDS = 5;  // real seconds between saves while the clock runs; also saved when the page is hidden
 export const SAVE_MIN_GAP = 0.5;    // after a stroke, button or key, save once this many real seconds have passed since the last
 
-// § water (D-206, spec docs/systems/water.md). Stand-in numbers until Water 1 tunes them.
+// § water (D-206, spec docs/systems/water.md). Water 1 numbers; the three placeholders stand in for open questions.
 export const WATER_STEPS_PER_SEASON = 30; // fixed steps per season, driven by the clock (so every speed gives the same valley)
 export const PIPE_RATE = 0.2;       // share of the surface drop that starts flowing to a neighbour each step
 export const PIPE_KEEP = 0.9;       // share of last step's flow that carries on (water keeps moving)
+// Q-007 placeholder (a): only the bottom edge is open, as the valley's mouth. Set any edge true to let water leave there.
+export const OPEN_EDGES = { bottom: true, top: false, left: false, right: false };
+// Q-008 placeholder (a): rain by season (spring, summer, autumn, winter) as a share of spring's, the same every year.
+export const RAIN = [1.0, 0.4, 0.8, 0.6];
+export const RAIN_SCALE = 0.00002;   // depth of rain on every cell per water step at the full spring share
+// Q-009 placeholder (a): depth that evaporates from standing water per step, in units of RAIN_SCALE (most in summer). It
+// sets how many hollows hold water: a hollow stays a pond only while its slopes bring in more than its surface loses.
+// Measured on 5 seeds after 8 years: 5 to 6.5% open water in spring, 4.5 to 6% in summer, 4 to 5.5% river.
+export const EVAPORATION = [4, 8, 6, 3];
+export const FILM_EVAPORATION = 0.0015; // every cell also loses this share of what it holds per step (water soaking in)
+// § water drawing. Claude-led look picks; change any with one line.
+export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map
+export const WATER_DEEP = 0.04;  // this deep or more is drawn at the full lake wash
+export const RIVER_FLOW = 0.0015;  // a season-long average flow through a cell above this draws it as river
+export const RIVER_FULL = 0.006;  // flow at which a river line is drawn at its darkest
+export const WATER_REDRAW_SECONDS = 0.2; // the water on the map is repainted at most this often (real seconds)
+export const WATER_REDRAW_STEPS = 6;     // ... and only once this many steps have passed (a fifth of a season)
+export const WATER_BATCH_MAX = 120;  // most steps sent to the Worker in one message (a year; catching up after a load)
+export const WATER_MAIN_STEPS_PER_FRAME = 2; // where no Worker can run, at most this many steps a frame on the main thread
 
 // § performance budget (D-207), checked by `npm run perf` at 390×844 on a 4× throttled CPU. Claude-led; change any with one line.
 export const FRAME_BUDGET_MS = 20;     // p95 gap between frames: 60 fps with the odd late frame

@@ -64,26 +64,29 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
       await touch('touchEnd', []);
     });
     await page.evaluate(() => window.__ws.hud.actions.speed(10));
-    await record('10×', wait);
+    const s0 = await page.evaluate(() => window.__ws.link.done);
+    await record('10× (the game: water in its Worker)', wait);
+    const s1 = await page.evaluate(() => ({ done: window.__ws.link.done, mode: window.__ws.link.mode }));
+    results['the game\'s water steps'] = { perSecond: (s1.done - s0) / seconds, mode: s1.mode };
 
     // § the stand-in water step, timed on the throttled main thread (what a phone core would spend per step)
     const step = await page.evaluate(async () => {
-      const { makeWater, stepWater } = await import('./src/sim/water.js');
+      const { makeWater, advanceWater } = await import('./src/sim/water.js');
       const t = window.__ws.terrain, w = makeWater(t.size);
-      for (let i = 0; i < 20; i++) stepWater(w, t.height, 0.0005, 0.002);
+      for (let i = 0; i < 20; i++) advanceWater(w, t.height, 1);
       const times = [];
-      for (let i = 0; i < 40; i++) { const a = performance.now(); stepWater(w, t.height, 0.0005, 0.002); times.push(performance.now() - a); }
+      for (let i = 0; i < 40; i++) { const a = performance.now(); advanceWater(w, t.height, 1); times.push(performance.now() - a); }
       times.sort((a, b) => a - b); return { med: times[20], p95: times[38] };
     });
     results['water step'] = step;
     // § 10× with water: the steps the clock asks for (30 a second at 10×), on the main thread, then in the Worker
     await page.evaluate(async () => {
-      const { makeWater, stepWater } = await import('./src/sim/water.js'), c = await import('./src/config.js');
+      const { makeWater, advanceWater } = await import('./src/sim/water.js'), c = await import('./src/config.js');
       const t = window.__ws.terrain, w = makeWater(t.size), clock = window.__ws.game.clock;
       let owed = 0, last = clock.seasons;
       window.__perf.extra = () => {
         owed += (clock.seasons - last) * c.WATER_STEPS_PER_SEASON; last = clock.seasons;
-        while (owed >= 1) { stepWater(w, t.height, 0.0005, 0.002); owed--; }
+        while (owed >= 1) { advanceWater(w, t.height, 1); owed--; }
       };
     });
     await record('10× + water, main thread', wait);
@@ -91,11 +94,11 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
       const c = await import('./src/config.js'), t = window.__ws.terrain, clock = window.__ws.game.clock;
       const wk = new Worker('./src/sim/worker.js', { type: 'module' }), got = window.__wk = { steps: 0, ms: 0, replies: 0 };
       wk.onmessage = ({ data }) => { got.steps = data.steps; got.ms += data.ms; got.replies++; };
-      wk.postMessage({ type: 'init', size: t.size, height: t.height });
+      wk.postMessage({ type: 'init', size: t.size, height: t.height, steps: 0 });
       let owed = 0, last = clock.seasons;
       window.__perf.extra = () => {
         owed += (clock.seasons - last) * c.WATER_STEPS_PER_SEASON; last = clock.seasons;
-        const n = Math.floor(owed); if (n) { owed -= n; wk.postMessage({ type: 'steps', n, rain: 0.0005, evaporation: 0.002 }); }
+        const n = Math.floor(owed); if (n) { owed -= n; wk.postMessage({ type: 'steps', n }); }
       };
     });
     await record('10× + water, Worker', wait);
@@ -114,6 +117,7 @@ function report({ results, budget }) {
   for (const [k, r] of Object.entries(results)) {
     if (k === 'throttle') continue;
     if (k.startsWith('water steps done')) { lines.push(`${k.padEnd(32)} ${f(r.perSecond)} a second (${(budget.steps * 10 / budget.season).toFixed(0)} asked), ${r.ms.toFixed(1)} ms each (unthrottled there)`); continue; }
+    if (k === 'the game\'s water steps') { lines.push(`${k.padEnd(32)} ${f(r.perSecond)} a second (${(budget.steps * 10 / budget.season).toFixed(0)} asked), in the ${r.mode === 'worker' ? 'Worker' : 'main thread'}`); continue; }
     if (k === 'water step') { lines.push(`${k.padEnd(32)} median ${f(r.med)} ms, p95 ${f(r.p95)} ms ${r.p95 <= budget.water ? 'ok' : 'OVER'}`); continue; }
     const ok = r.gapP95 <= budget.frame && r.workP95 <= budget.work;
     lines.push(`${k.padEnd(32)} ${f(r.fps)} fps, gap p95 ${f(r.gapP95)} ms, work median ${f(r.workMed)} p95 ${f(r.workP95)} ms ${ok ? 'ok' : 'OVER'}`);

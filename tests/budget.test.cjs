@@ -33,13 +33,13 @@ async function run() {
     await page.goto(srv.url + '?seed=3');
     await page.waitForFunction(() => window.__ws && window.__ws.game, null, { timeout: 10000 });
     const same = await page.evaluate(async () => {
-      const { makeWater, stepWater } = await import('./src/sim/water.js'), t = window.__ws.terrain;
+      const { makeWater, advanceWater } = await import('./src/sim/water.js'), t = window.__ws.terrain;
       const wk = new Worker('./src/sim/worker.js', { type: 'module' });
       const got = new Promise(r => { wk.onmessage = e => r(e.data); });
-      wk.postMessage({ type: 'init', size: t.size, height: t.height });
-      wk.postMessage({ type: 'steps', n: 30, rain: 0.0005, evaporation: 0.002 });
+      wk.postMessage({ type: 'init', size: t.size, height: t.height, steps: 0 });
+      wk.postMessage({ type: 'steps', n: 30 });
       const m = await got, w = makeWater(t.size);
-      for (let i = 0; i < 30; i++) stepWater(w, t.height, 0.0005, 0.002);
+      advanceWater(w, t.height, 30);
       wk.terminate();
       return { steps: m.steps, equal: m.depth.every((d, i) => d === w.depth[i]), outflow: [m.outflow, w.outflow] };
     });
@@ -60,7 +60,7 @@ async function run() {
     check('the lines are stroked sharp again once the pinch rests', s2 > s1, `${s0} → ${s1} → ${s2}`);
 
     // Brush strokes repaint only the damaged box; the result must match a full repaint pixel for pixel (no seams, no trails).
-    await page.evaluate(() => { window.__ws.brush.visible = false; window.__ws.draw(); });
+    await page.evaluate(() => { window.__ws.hud.actions.togglePause(); window.__ws.brush.visible = false; window.__ws.draw(); }); // still water
     await page.waitForTimeout(100);
     const v2 = await page.evaluate(() => window.__ws.view);
     for (const [fx, fy] of [[0.3, 0.4], [0.6, 0.5], [0.45, 0.7]]) await page.touchscreen.tap(v2.x + v2.side * fx, v2.y + v2.side * fy);

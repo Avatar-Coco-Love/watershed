@@ -1,0 +1,43 @@
+// Runs the valley's water off the main thread (D-207): starts the Worker, asks it for the steps the season clock owes,
+// and hands back what it returns. Where a Worker can't start (an old browser, a sandboxed page), the same host runs
+// here on the main thread instead, a few steps a frame, so the valley's water is the same either way.
+import * as C from '../config.js';
+import { makeWaterHost } from '../sim/worker.js';
+
+// `start`: { size, height, depth?, steps }. `onWater(reply)` gets each { steps, depth, flow, ... }.
+export function makeWaterLink(start, onWater) {
+  const link = { mode: 'worker', sent: start.steps, done: start.steps, busy: false, last: null };
+  let worker = null, host = null;
+  const init = s => ({ type: 'init', size: s.size, height: s.height, depth: s.depth || null, steps: s.steps });
+  function useMainThread() {
+    if (worker) { try { worker.terminate(); } catch (_) { /* already gone */ } worker = null; }
+    link.mode = 'main'; host = makeWaterHost();
+    // Pick up from the last water seen (or the start), so nothing is lost or counted twice.
+    const from = link.last ? { size: start.size, height: start.height, depth: link.last.depth, steps: link.last.steps } : start;
+    host(init(from)); link.sent = link.done = from.steps; link.busy = false;
+  }
+  function got(r) { link.busy = false; link.done = r.steps; link.last = r; onWater(r); }
+  try {
+    worker = new Worker(new URL('../sim/worker.js', import.meta.url), { type: 'module' });
+    worker.onmessage = e => got(e.data);
+    worker.onerror = e => { if (e && e.preventDefault) e.preventDefault(); useMainThread(); };
+    worker.postMessage(init(start));
+  } catch (_) { useMainThread(); }
+
+  // Ask for the steps owed up to `target` (one batch in flight at a time; at most WATER_BATCH_MAX in one go).
+  link.tick = target => {
+    if (link.busy || target <= link.sent) return;
+    const n = Math.min(target - link.sent, link.mode === 'main' ? C.WATER_MAIN_STEPS_PER_FRAME : C.WATER_BATCH_MAX);
+    link.sent += n; link.busy = true;
+    if (worker) worker.postMessage({ type: 'steps', n });
+    else got(host({ type: 'steps', n }));
+  };
+  // The land changed: the water runs over the new heights from the next step on.
+  link.land = height => {
+    start.height = height;
+    if (worker) worker.postMessage({ type: 'land', height });
+    else if (host) host({ type: 'land', height });
+  };
+  link.stop = () => { if (worker) worker.terminate(); worker = null; };
+  return link;
+}
