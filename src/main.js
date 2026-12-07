@@ -373,7 +373,7 @@ const hud = makeHud(game, (dx, dy, held) => {
   keepInView(cam, brush.x / terrain.size, brush.y / terrain.size, brushRadius() * view.side / terrain.size + 8);
   view = viewOf(cam);
   if (held === true && !brush.key) { brush.key = true; shape(null); }
-  if (held === false) endKeyHold();
+  if (held === false && brush.key) endKeyHold(); // a key-up with no hold (Enter on a button) is not a stroke (B-004)
   dirty = true;
 });
 // A held Enter or E ends when its key lifts, or when the page loses focus or is hidden, since that key-up never comes (B-002).

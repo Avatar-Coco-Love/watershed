@@ -4,7 +4,7 @@ Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localSt
 
 - One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 4: seed, size, every height, the clock
   (seasons, speed, paused), the water (its step count and every depth, stored as √depth in 16 bits), the soil depth
-  (the same way; `systems/soil.md`) and the trees (cover and age in 8 bits, deadwood as soil; `systems/forest.md`).
+  (the same way; `systems/soil.md`) and the trees (cover and age, to the nearest year, in 8 bits, deadwood as soil; `systems/forest.md`).
   A 256² save is ~875 KB. The camera, the tool and the brush are not kept.
 - Format 1 (before water, PR 4 to 6) upgrades to 2 with no water: the valley starts dry from the current season.
   Water that can't be read is dropped; the land still loads. Format 2 (before soil, PR 7 to 13) upgrades to 3 with no

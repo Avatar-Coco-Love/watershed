@@ -60,3 +60,10 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
   season target when averaged. If the Worker falls behind at 10×: skip cells with no cover and no deadwood. Claude: code
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
+- `src/main.js` is at 443 of 500 lines (Audit 20). Before it passes the cap: move § draw (draw, drawSheet, drawLayer,
+  blitLayer) into `src/render/frame.js`. Claude: code
+- Brush held: our work p95 23.4 ms on a 4× throttled CPU (Audit 20; 19.7 in Audit 10, budget 8). The lines catch up
+  every `BRUSH_LINES_MS` with the tree marks now in the layer. Check on a real phone first. Claude: code
+- The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
+  20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
+- Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code

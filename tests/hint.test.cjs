@@ -30,6 +30,11 @@ async function run() {
       check(`${label}: the hint covers neither the map nor the tool bar`, a.clear);
       check(`${label}: the hint is worded for ${touch ? 'a finger' : 'a mouse'}`, touch ? /finger/.test(a.text) : /mouse/.test(a.text), a.text);
       if (label === 'phone portrait' || label === 'PC') {
+        if (!touch) { // Enter on a focused button is a click, not a stroke: its key-up must not end the first hint (B-004)
+          await page.focus('[data-tool="raise"]'); await page.keyboard.press('Enter'); await page.waitForTimeout(50);
+          check(`${label}: Enter on a button does not count as shaping`, (await hint(page)).step === 'shape', (await hint(page)).step);
+          await page.evaluate(() => document.activeElement && document.activeElement.blur());
+        }
         const v = await page.evaluate(() => window.__ws.view), cx = v.x + v.side / 2, cy = v.y + v.side / 2;
         if (touch) await page.touchscreen.tap(cx, cy); else { await page.mouse.move(cx, cy); await page.mouse.down(); await page.waitForTimeout(80); await page.mouse.up(); }
         await page.waitForTimeout(50);

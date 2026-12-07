@@ -13,7 +13,7 @@ feed the soil. Pillar 3 (slow cause, visible effect) in one tool.
 ## § state (per cell)
 - `cover` 0 (none) to 1 (closed canopy). `age` of the stand in years (a cover-weighted average when stands mix).
 - `dead`: deadwood on the ground, in soil-depth units, waiting to rot into soil.
-- A new valley has no trees (Q-016 a: whole and bare). Saved as `SAVE_FORMAT` 4 (cover and age as 8 bits each, dead as
+- A new valley has no trees (Q-016 a: whole and bare). Saved as `SAVE_FORMAT` 4 (cover and age to the nearest year as 8 bits each, dead as
   16 bits √): about +350 KB on a 256² save (measured; ~875 KB in all). A format-3 save upgrades with no trees.
 
 ## § planting (Forest 1; Q-018 a placeholder)

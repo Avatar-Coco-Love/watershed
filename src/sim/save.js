@@ -2,10 +2,10 @@
 import * as C from '../config.js';
 
 // § shape (SAVE_FORMAT 4)
-// { format: 3, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
+// { format: 4, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
 //   water: { steps, depth: base64 of Uint16 little-endian (√depth × 65535) } or null,
 //   soil: base64 of Uint16 little-endian (√soil depth × 65535) or null,
-//   forest: { cover: base64 of Uint8 (cover × 255), age: base64 of Uint8 (whole years, at most 255), dead: as soil } or null }
+//   forest: { cover: base64 of Uint8 (cover × 255), age: base64 of Uint8 (nearest whole year, at most 255), dead: as soil } or null }
 // Depth is stored as its square root, so a thin film keeps fine steps and a deep lake still fits.
 
 // § upgrades: UPGRADES[n] turns a format-n save into format n+1.
@@ -60,7 +60,7 @@ export function makeSave(terrain, clock, water = null, soil = null, forest = nul
     clock: { seasons: clock.seasons, speed: clock.speed, paused: clock.paused },
     water: water && water.depth ? { steps: water.steps, depth: encodeDepth(water.depth) } : null,
     soil: soil ? encodeDepth(soil) : null,
-    forest: forest ? { cover: encodeBytes(forest.cover, c => c * 255), age: encodeBytes(forest.age, Math.floor), dead: encodeDepth(forest.dead) } : null,
+    forest: forest ? { cover: encodeBytes(forest.cover, c => c * 255), age: encodeBytes(forest.age, Math.round), dead: encodeDepth(forest.dead) } : null,
   });
 }
 

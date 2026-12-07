@@ -54,3 +54,9 @@ Not chosen: skipping a sweep; waiting for the owner. Revisit when the code passe
 ### D-012 A milestone's minor version starts with its first Build (Claude: process, PR 13)
 The Learn PR that closes a milestone stays on the old minor (Learn 13 is 0.1.13); the next milestone's first Build
 takes 0.2.x. The patch still counts PRs and never resets. Not chosen: bumping the minor at the Learn PR.
+
+### D-013 Measured numbers name their grid and seeds; compare at the game's size (Claude: process, Audit 20)
+PR 19 set 32–45% bare rock at 128² against `soil.md`'s 14% at 256²: the slope is per cell, so a smaller grid is a
+different valley. Every measured number in a log or spec names its grid size and seeds, and a comparison with a spec
+number runs at `MAP_SIZE` (`soil.test` pins the 256² start). Not chosen: rescaling the start slope per grid (it
+changes the tests' valleys, not the game's); leaving it to each PR's care.

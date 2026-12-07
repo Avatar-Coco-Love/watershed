@@ -32,12 +32,15 @@ bare rock grey, thin soil pale tan, deep soil brown, darker where the ground is 
 | 0.0004 (Q-015 b) | 3.6% → 4.5% → 7.1% → 9.9% |
 | **0.0012 (a, placeholder)** | 3.6% → 6.2% → 13.6% → 19.5% |
 Rivers and lakes are unchanged (open water ~5%, river ~7% at year 30). (c) is 0.004.
+Re-measured in Audit 20 (with rivers, rock wear, no trees; 256², the game's size): seed 1 3.6 → 6.3 → 13.7 → 19.7%,
+seed 2 6.7 → 10.1 → 18.2 → 24.1%, seed 3 5.6 → 8.4 → 16.0 → 23.3%. Measure at `MAP_SIZE`: the slope is per cell, so a
+128² grid starts 23–36% bare and reaches 32–45% by year 30 (PR 19's runs), and 64² is barer still.
 
 ## § the Worker, the save
 - The Worker owns the soil with the land. Once a season its reply carries the soil depth and the moisture beside the
   land (`LAND_SYNC_STEPS`); the main thread takes them for the sheet and the save. No stroke changes the soil.
 - Cost: unthrottled ~0.4 ms more per water step on average (a wash every 15th step); `npm run perf` times it.
-- `SAVE_FORMAT` 3 keeps the soil depth (as √depth in 16 bits, like water). A format-2 save gets its soil laid on its
+- The save keeps the soil depth since `SAVE_FORMAT` 3 (as √depth in 16 bits, like water). A format-2 save gets its soil laid on its
   land as a new valley does; soil that can't be read is laid afresh too. Moisture is not saved: it starts from the water.
 
 ## § the soil sheet (Claude-led look)
@@ -52,5 +55,5 @@ same soil; bare rock spreads over 20 years; a novice bot keeps the soil sound; t
 loads; the sheet's steps; in the browser: an old save loads with soil, the Soil button and S, the soil survives a reload.
 
 ## § later (roadmap)
-Specced in `forest.md` (Design 15): forest roots hold soil (wash × a share under trees); shade keeps moisture; deadwood adds soil; rock wears more slowly
-than soil under rivers; floods lay silt on the plain; a soil-loss sheet (where it went).
+Specced in `forest.md` (Design 15). Built: roots hold soil, shade keeps moisture, deadwood adds soil (PRs 17, 18); rock
+wears more slowly than soil under rivers (PR 19). Still to come: floods lay silt on the plain; a soil-loss sheet.

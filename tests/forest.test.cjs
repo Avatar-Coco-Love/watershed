@@ -94,11 +94,11 @@ async function run() {
 
   // § save: format 4 keeps the trees; a format-3 save loads bare; broken trees are dropped, the land still loads
   const ts = makeTerrain(7), so7 = S.makeSoil(ts.height, ts.size), fo7 = F.makeForest(ts.size), clock = makeClock();
-  F.plantDab(fo7, so7.depth, null, 128, 128, 40, 1); for (let i = 0; i < fo7.cover.length; i += 7) { fo7.age[i] = 37.25; fo7.dead[i] = 0.001; }
+  F.plantDab(fo7, so7.depth, null, 128, 128, 40, 1); for (let i = 0; i < fo7.cover.length; i += 7) { fo7.age[i] = i % 14 ? 37.25 : 37.75; fo7.dead[i] = 0.001; }
   const text = makeSave(ts, clock, null, so7.depth, fo7), back = readSave(text);
   let wc = 0, wa = 0, wd = 0;
-  if (back.forest) for (let i = 0; i < fo7.cover.length; i++) { wc = Math.max(wc, Math.abs(back.forest.cover[i] - fo7.cover[i])); wa = Math.max(wa, Math.abs(back.forest.age[i] - Math.floor(fo7.age[i]))); wd = Math.max(wd, Math.abs(back.forest.dead[i] - fo7.dead[i])); }
-  check('a save round-trips the trees (cover within 1/255, age in whole years, deadwood within 1e-5)', !back.error && !!back.forest && wc <= 0.5 / 255 + 1e-6 && wa === 0 && wd < 1e-5, back.error || `${wc} ${wa} ${wd}`);
+  if (back.forest) for (let i = 0; i < fo7.cover.length; i++) { wc = Math.max(wc, Math.abs(back.forest.cover[i] - fo7.cover[i])); wa = Math.max(wa, Math.abs(back.forest.age[i] - Math.round(fo7.age[i]))); wd = Math.max(wd, Math.abs(back.forest.dead[i] - fo7.dead[i])); }
+  check('a save round-trips the trees (cover within 1/255, age to the nearest year (B-005), deadwood within 1e-5)', !back.error && !!back.forest && wc <= 0.5 / 255 + 1e-6 && wa === 0 && wd < 1e-5, back.error || `${wc} ${wa} ${wd}`);
   check('the trees add about 350 KB at most to a 256² save', text.length - makeSave(ts, clock, null, so7.depth).length < 360000, `${text.length - makeSave(ts, clock, null, so7.depth).length}`);
   const v3 = JSON.parse(makeSave(ts, clock, null, so7.depth)); v3.format = 3; delete v3.forest;
   const up = readSave(JSON.stringify(v3));
