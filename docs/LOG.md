@@ -32,3 +32,20 @@ Audits move entries older than the last audit word for word to `archive/`.
   works while paused (D-203); right-click or Shift reverses the tool; keys R, L, Space, 1/2/3, arrows + Enter/E; a solid ring
   with + to raise, a dashed ring with − to lower; tool bar of two framed groups (Raise | Lower, Pause | 1× | 3× | 10×) on
   paper plates, the chosen one inked dark; the clock plate top right, italic while paused; the Pause button reads Play.
+
+## PR 3 · v0.0.3 · Build: the phone controls pass (2026-12-07)
+- **What:** a camera (`src/ui/camera.js`, pure) and input (`src/ui/input.js`): pinch zoom and two-finger pan, wheel zoom
+  about the cursor, middle-button or Alt drag pan, + / − / 0. Contours moved out of the 256 px image into vector lines
+  (`src/render/contours.js`, D-204). Tests: camera + contour tracer (12), browser controls (18). The controls tests fail on
+  the old code (no camera); the pinch test fails with no take-back, and the sharpness test fails with image-only contours
+  (largest pixel step 1 vs 30+).
+- **Observed:** at 390×844 the vector contours are crisp at zoom 1 and at 3.4×; index lines read clearly. Headless, 4×
+  CPU throttle: holding the brush runs at 60 fps (only the changed box of contours is redrawn). A full contour redraw
+  (every frame of a pinch or pan) costs ~35 ms in headless software rendering, 19k segments: watch it in the performance
+  budget PR on a real phone.
+- **Bugs:** none open.
+- **Claude-led picks (change any with one line):** zoom 1× to 12×; wheel 0.0015 per pixel; + / − by 1.5×; a second finger
+  within 250 ms takes back the first touch; middle button or Alt + drag pans on a PC (left drag still shapes); the view
+  follows the keyboard brush; zoomed, the map may fill the whole screen, under the plates and tool bar; contour lines
+  0.75 px at 42% ink and index lines 1.3 px at 72%, the same width at every zoom; the brush stays 10 cells wide, so it
+  looks bigger zoomed in.

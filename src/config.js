@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.0.2';
+export const VERSION = '0.0.3';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -13,6 +13,16 @@ export const VALLEY_WANDER = 0.12;  // how far the valley line meanders sideways
 export const CONTOUR_STEP = 0.04;   // height between contour lines (0..1 range)
 export const INDEX_EVERY = 5;       // every 5th contour is a heavier "index" line, as on survey maps
 export const SHADE_STRENGTH = 2.2;  // hill shading from the north-west
+// Contours are vector lines at screen resolution (D-204). Claude-led look picks; change any with one line.
+export const CONTOUR_CHUNK = 16;    // cells per side of a cached block of contour lines
+export const CONTOUR_MINOR = { color: 'rgba(70, 52, 30, 0.42)', width: 0.75 }; // CSS px, the same at every zoom
+export const CONTOUR_INDEX = { color: 'rgba(70, 52, 30, 0.72)', width: 1.3 };
+
+// § camera (phone controls pass). Claude-led feel picks; change any with one line.
+export const MAX_ZOOM = 12;         // 12× the fitted valley: a cell is about 17 px on a 390 px phone
+export const WHEEL_ZOOM = 0.0015;   // zoom per wheel pixel (one notch of 100 px ≈ 1.16×)
+export const KEY_ZOOM = 1.5;        // + and − zoom by this much
+export const PINCH_GRACE_MS = 250;  // a second finger this soon after the first takes the first touch's shaping back
 
 // § brush (terrain toy). Claude-led feel picks; change any with one line.
 export const BRUSH_RADIUS = 10;     // cells from the centre to the soft edge
