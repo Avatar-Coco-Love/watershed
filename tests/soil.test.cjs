@@ -83,7 +83,7 @@ async function run() {
   check('a save round-trips the soil (within 1e-5)', !back.error && !!back.soil && worst < 1e-5, back.error || `worst ${worst}`);
   const v2 = JSON.parse(makeSave(ts, clock)); v2.format = 2; delete v2.soil;
   const up = readSave(JSON.stringify(v2));
-  check('a format-2 save (before soil) loads, with its soil to be laid on its land', C.SAVE_FORMAT === 3 && !!UPGRADES[2] && !up.error && up.soil === null && up.seed === 7, up.error);
+  check('a format-2 save (before soil) loads, with its soil to be laid on its land', C.SAVE_FORMAT >= 3 && !!UPGRADES[2] && !up.error && up.soil === null && up.seed === 7, up.error);
   check('broken soil is dropped, the land still loads', (o => !o.error && o.soil === null)(readSave(JSON.stringify({ ...JSON.parse(makeSave(ts, clock, null, ss.depth)), soil: '!!!' }))));
 
   // § the soil sheet: three steps, darker where moist, water stays blue

@@ -17,6 +17,8 @@ import { changedBoxes } from './sim/erosion.js';
 import { makeSoil } from './sim/soil.js';
 import { renderSoilSheet } from './render/soil.js';
 import { makeMenu } from './ui/menu.js';
+import { makeForest, plantDab, canTake } from './sim/forest.js';
+import { drawTrees, drawPlantRing } from './render/forest.js';
 
 // § setup
 const params = new URLSearchParams(location.search);
@@ -60,8 +62,22 @@ const waterCtx = waterSheet.getContext('2d'), waterImg = waterCtx.createImageDat
 // § soil (systems/soil.md): the Worker owns it with the land; once a season its reply carries the soil depth and moisture.
 // A valley saved before soil existed has it laid on its land as a new valley does (sim/soil.js).
 const soil = makeSoil(terrain.height, terrain.size, resume && resume.soil, water && water.depth);
-const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, steps: water ? water.steps : waterTarget(), soil: soil.depth },
-  r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); });
+// § forest (systems/forest.md): the Worker owns the trees with the soil; a Plant stroke plants here at once (for the
+// marks) and its dabs go to the Worker on release, as a land stroke does. Once a season its trees come back, taken on
+// the same terms as the worn land; tree marks are redrawn by block where some cell's cover crossed a FOREST_MARK_STEP.
+const forest = makeForest(terrain.size, resume && resume.forest);
+const markStep = c => Math.floor(c / C.FOREST_MARK_STEP);
+let drawnMarks = Uint8Array.from(forest.cover, markStep), treeQueue = [], dabs = [];
+const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
+  r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); });
+function grownTrees(r) {
+  if (r.seq !== link.seq || stroke || brush.key) return;
+  forest.cover = r.cover; forest.age = r.age; forest.dead = r.dead;
+  const now = Uint8Array.from(forest.cover, markStep);
+  treeQueue = changedBoxes(drawnMarks, now, terrain.size, C.CONTOUR_CHUNK, 0.5); drawnMarks = now;
+}
+// Redraw only the lines and marks over a box of cells (the land under it is unchanged).
+function relines(box) { layerBox = union(layerBox, box); damage = join(damage, screenBox(box)); dirty = true; }
 // § worn land (systems/water.md § erosion, D-211): once a season the Worker sends back the land its rivers have worn.
 // It is taken only when no stroke is in hand or still on its way to the Worker (seq); then only the blocks whose land
 // has moved LAND_REDRAW_DELTA since they were last drawn are queued, and LAND_REDRAW_BLOCKS of them redrawn a frame (all
@@ -184,11 +200,16 @@ function draw() {
     const lowering = (game.tool === 'lower') !== brush.invert;
     ctx.save();
     ctx.beginPath(); ctx.rect(x, y, side, side); ctx.clip();
-    ctx.strokeStyle = 'rgba(59, 52, 40, 0.8)'; ctx.lineWidth = 1.5; ctx.setLineDash(lowering ? [4, 4] : []);
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-    ctx.setLineDash([]); ctx.beginPath();
-    ctx.moveTo(cx - 5, cy); ctx.lineTo(cx + 5, cy); if (!lowering) { ctx.moveTo(cx, cy - 5); ctx.lineTo(cx, cy + 5); }
-    ctx.stroke(); ctx.restore();
+    ctx.strokeStyle = 'rgba(59, 52, 40, 0.8)'; ctx.lineWidth = 1.5;
+    if (game.tool === 'plant') drawPlantRing(ctx, cx, cy, r, takesAt);
+    else {
+      ctx.setLineDash(lowering ? [4, 4] : []);
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]); ctx.beginPath();
+      ctx.moveTo(cx - 5, cy); ctx.lineTo(cx + 5, cy); if (!lowering) { ctx.moveTo(cx, cy - 5); ctx.lineTo(cx, cy + 5); }
+      ctx.stroke();
+    }
+    ctx.restore();
   }
   ctx.restore();
 }
@@ -230,6 +251,7 @@ function drawLayer(w, h, box) {
   layerCtx.beginPath(); layerCtx.rect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0); layerCtx.clip();
   layerCtx.clearRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0);
   drawContours(layerCtx, contours, view, r.x0, r.y0, r.x1, r.y1);
+  drawTrees(layerCtx, forest, water && water.depth, view, r.x0, r.y0, r.x1, r.y1);
   layerCtx.restore();
   layerView = { ...view }; layerBox = null;
   blitLayer(w, h, box);
@@ -249,14 +271,35 @@ function brushRadius() {
   const cells = C.BRUSH_SCREEN_PX * terrain.size / view.side;
   return Math.min(C.BRUSH_MAX_CELLS, Math.max(C.BRUSH_MIN_CELLS, cells));
 }
-function shape(amount) {
+// `dt`: real seconds the brush was held, or null for a single tap. The Plant tool plants saplings instead (sim/forest.js).
+function shape(dt) {
+  if (game.tool === 'plant') return plant(dt === null ? C.PLANT_TAP : C.PLANT_RATE * dt);
   const sign = (game.tool === 'lower') !== brush.invert ? -1 : 1;
-  const box = applyBrush(terrain, brush.x, brush.y, brushRadius(), sign * amount);
+  const box = applyBrush(terrain, brush.x, brush.y, brushRadius(), sign * (dt === null ? C.BRUSH_TAP : C.BRUSH_RATE * dt));
   if (!box) return;
-  if (stroke) {
-    stroke.box = union(stroke.box, box);
-  }
+  if (stroke) stroke.box = union(stroke.box, box);
+  landMoved = true;
   redraw(box);
+}
+let landMoved = false;
+function plant(amount) {
+  const r = brushRadius(), box = plantDab(forest, soil.depth, water && water.depth, brush.x, brush.y, r, amount);
+  if (!box) return;
+  dabs.push([brush.x, brush.y, r, amount]);
+  if (stroke) stroke.box = union(stroke.box, box);
+  for (let y = box.y0; y <= box.y1; y++) for (let x = box.x0; x <= box.x1; x++) { const i = y * terrain.size + x; drawnMarks[i] = markStep(forest.cover[i]); }
+  relines(box);
+}
+// Will saplings take under this screen point? (The Plant ring is dashed where they won't.)
+function takesAt(px, py) {
+  const k = terrain.size / view.side, x = Math.floor((px - view.x) * k), y = Math.floor((py - view.y) * k);
+  return x >= 0 && y >= 0 && x < terrain.size && y < terrain.size && canTake(soil.depth, water && water.depth, y * terrain.size + x);
+}
+// A stroke is over: the Worker gets the new land, or the stroke's dabs to plant.
+function sendStroke() {
+  if (landMoved) link.land(terrain.height);
+  if (dabs.length) link.plant(dabs.splice(0));
+  landMoved = false;
 }
 // The screen box a changed cell box can touch: lines over a cell run to the centres of the cells either side.
 function screenBox(b, pad = 2) {
@@ -288,12 +331,12 @@ const input = makeInput(canvas, cam, {
   onMap,
   press(e, invert) {
     brush.pointer = e.pointerId; brush.invert = invert;
-    stroke = { before: terrain.height.slice(), box: null };
-    toCells(e); brush.visible = true; shape(C.BRUSH_TAP);
+    stroke = { before: terrain.height.slice(), cover: forest.cover.slice(), age: forest.age.slice(), box: null };
+    toCells(e); brush.visible = true; shape(null);
   },
   move(e) { toCells(e); dirty = true; },
   release(e) {
-    if (stroke && stroke.box) { changed = true; link.land(terrain.height); hint.shaped(); }
+    if (stroke && stroke.box) { changed = true; sendStroke(); hint.shaped(); }
     brush.pointer = null; brush.invert = false; stroke = null;
     if (!e || e.pointerType !== 'mouse') brush.visible = false;
     dirty = true;
@@ -301,10 +344,12 @@ const input = makeInput(canvas, cam, {
   cancel() {
     if (stroke && stroke.box) {
       changed = true;
-      terrain.height.set(stroke.before);
+      terrain.height.set(stroke.before); forest.cover.set(stroke.cover); forest.age.set(stroke.age);
+      drawnMarks = Uint8Array.from(forest.cover, markStep);
       redraw(stroke.box);
-      link.land(terrain.height);
+      if (landMoved) link.land(terrain.height);
     }
+    dabs = []; landMoved = false;
     stroke = null; brush.pointer = null; brush.invert = false; brush.visible = false; dirty = true;
   },
   hover(e) { if (e) toCells(e); brush.visible = !!e && onMap(e); dirty = true; },
@@ -319,12 +364,12 @@ const hud = makeHud(game, (dx, dy, held) => {
   brush.visible = true;
   keepInView(cam, brush.x / terrain.size, brush.y / terrain.size, brushRadius() * view.side / terrain.size + 8);
   view = viewOf(cam);
-  if (held === true && !brush.key) { brush.key = true; shape(C.BRUSH_TAP); }
+  if (held === true && !brush.key) { brush.key = true; shape(null); }
   if (held === false) endKeyHold();
   dirty = true;
 });
 // A held Enter or E ends when its key lifts, or when the page loses focus or is hidden, since that key-up never comes (B-002).
-function endKeyHold() { hint.shaped(); brush.key = false; changed = true; link.land(terrain.height); dirty = true; }
+function endKeyHold() { hint.shaped(); brush.key = false; changed = true; sendStroke(); dirty = true; }
 window.addEventListener('blur', () => { if (brush.key) endKeyHold(); });
 // A tool change redraws the brush ring (solid to raise, dashed to lower).
 document.getElementById('bar').addEventListener('click', () => { dirty = true; changed = true; });
@@ -335,7 +380,7 @@ window.addEventListener('keydown', () => { dirty = true; changed = true; });
 // a sandboxed frame): then the valley just isn't kept.
 function save() {
   changed = false; sinceSave = 0;
-  return saveText(makeSave(terrain, game.clock, water, soil.depth));
+  return saveText(makeSave(terrain, game.clock, water, soil.depth, forest));
 }
 
 // § menu (systems/menu.md): opening it pauses (ui/menu.js) and saves; a held brush or stroke ends first.
@@ -343,7 +388,7 @@ const menu = makeMenu(game, {
   hud,
   opened() {
     if (brush.key) endKeyHold();
-    if (brush.pointer !== null) { if (stroke && stroke.box) { link.land(terrain.height); hint.shaped(); } brush.pointer = null; stroke = null; }
+    if (brush.pointer !== null) { if (stroke && stroke.box) { sendStroke(); hint.shaped(); } brush.pointer = null; stroke = null; }
     brush.visible = false; dirty = true; save();
   },
   // New valley: load the page again on the new seed. Until it starts, the old save stays (a failed load keeps it).
@@ -371,8 +416,9 @@ function frame(now) {
   // Repaint the water once enough has changed: WATER_REDRAW_STEPS new steps, and not more often than WATER_REDRAW_SECONDS.
   const paint = waterFresh && now - waterDrawnAt >= C.WATER_REDRAW_SECONDS * 1000 && (water.steps - waterDrawnSteps >= C.WATER_REDRAW_STEPS || !water.flow);
   if (paint) paintWater();
-  if (brush.pointer !== null || brush.key) shape(C.BRUSH_RATE * dt);
+  if (brush.pointer !== null || brush.key) shape(dt);
   if (!paint) for (let k = 0; k < C.LAND_REDRAW_BLOCKS && wornQueue.length; k++) redraw(wornQueue.shift()); // not on top of a water repaint
+  if (treeQueue.length) relines(treeQueue.shift()); // tree marks: lines and marks only, one block a frame
   sinceSave = Math.min(sinceSave + dt, 1e6);
   if (brush.pointer === null && !brush.key && (changed && sinceSave >= C.SAVE_MIN_GAP || !game.clock.paused && sinceSave >= C.AUTOSAVE_SECONDS)) save();
   if (!dirty && layerStale() && now - viewMovedAt >= C.CONTOUR_SETTLE_MS) dirty = full = true; // the view rested: sharpen the lines
@@ -386,4 +432,4 @@ layout(); draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, soil, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fullStrokes; }, get worn() { return worn; }, hint, menu, get wornQueue() { return wornQueue.length; }, draw: () => { dirty = full = true; } };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fullStrokes; }, get worn() { return worn; }, hint, menu, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, draw: () => { dirty = full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

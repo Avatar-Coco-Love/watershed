@@ -1,25 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`.
-
-## PR 14 · v0.2.14 · Build: soil depth and moisture; bare slopes wash away (2026-12-07)
-- **What:** spec `systems/soil.md` first, then `src/sim/soil.js`: soil is a depth inside the land, laid by slope on a
-  new valley; every 15th water step rain washes it to lower neighbours (rain × drop, never more than held); rivers cut
-  it first and lay down soil (`erosion.js`); moisture follows the water. The Worker sends soil and moisture once a
-  season. Soil sheet (`src/render/soil.js`), Soil button and S key. `SAVE_FORMAT` 3 with a 2 → 3 upgrade (soil laid on
-  the old land); D-213. Perf's water step now includes the soil. Tests: soil (27; the browser and Worker checks fail
-  on the old code); budget's Worker-equals-main check now covers soil.
-- **Observed:** seed 1, bare rock 3.6% → 13.6% in 30 years, 19.5% in 50; rivers and lakes as before. Unthrottled the
-  step costs ~0.4 ms more on average (2.8–3.9 → 3.4–4.2 ms). `npm run perf` in this container is over budget on the same
-  lines before and after (origin/main: 10× 53.6 fps, Worker 30 steps/s at 7.5 ms; now 51.3 fps, 30 steps/s at 7.7 ms):
-  container noise, no change from soil. A first soil sheet with deep above 0.012 was a speckle of tan and brown at the
-  terrain's own grain; at 0.008, thin soil traces the steep slopes and reads as a pattern.
-- **Bugs:** none.
-- **Claude-led picks (change any with one line):** `SOIL_START` 0.02, `SOIL_BARE_SLOPE` 0.02, wash every 15 steps,
-  `SOIL_WASH_MAX_SHARE` 0.05, `SOIL_WET_DEPTH` 0.002; moisture not saved; sheet steps 0.002 / 0.008, grey rock, pale
-  tan thin, brown deep, 35% darker when moist, water blue; button "Soil" beside Water, key S. Shared placeholders:
-  `SOIL_WASH_RATE` 0.0012 (Q-015 a), a whole bare valley at the start (Q-016 a), the brush moves rock (Q-017 a).
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`.
 
 ## PR 15 · v0.2.15 · Design: forest specs, the main menu, New valley (2026-12-07)
 - **What:** no gameplay code. Played v0.2.14 with Playwright at 390×844 (touch): Soil sheet, 10×, to Year 31. Specs:
@@ -60,3 +42,22 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   "Start No. N"; outside tap and Esc on a link's question keep the save; M works like Esc everywhere; plate on paper
   with a soft shadow; `NEW_SEED_MAX` 99 999, `MENU_BUTTON_GAP_PX` 56, `CLOCK_GROWTH_PX` 28; `location.replace` for the
   reload (Back does not return to the old valley).
+
+## PR 17 · v0.2.17 · Build: Forest 1, the Plant tool (2026-12-07)
+- **What:** `src/sim/forest.js` (cover, age, deadwood; plant dabs; a season's growth and drowning), grown in the Worker
+  at each season's end inside `advanceWater`; `stepWash` takes the cover (roots hold soil, shade keeps moisture). Plant
+  button and P; plant strokes go to the Worker as dabs (`link.plant`); trees come back once a season. Tree marks and the
+  Plant ring (`src/render/forest.js`), stroked into the contour layer, redrawn by block. `SAVE_FORMAT` 4 with a 3 → 4
+  upgrade; D-214. Tests: forest (37, new; fail on the old code: no forest module); soil's format check now `>= 3`.
+- **Observed:** sapling to 0.9 cover in 29.75 years on deep soil, 59 on thin. 64² valleys over 30 years, planted end to
+  end vs bare: bare rock 47.0 → 45.9%, 48.7 → 47.7%, 41.9 → 41.0% (seeds 1 to 3); seed 1 at 256², a 14-cell disk on a
+  slope: 6.4% bare unplanted vs 5.7% planted after 30 years. Saplings hold little until grown, and rivers still cut:
+  a modest effect at Q-019 a pace. `stepForest` 0.12 ms a season at 256². Perf (container, over budget on the same lines as main): pinch 47.9 →
+  43.4 fps with the marks hashing every spot of an empty valley; a cell scan first brought it to 49.4. Save 524 → 874 KB. The tenth button wrapped the
+  bar at 568×320 (map 172 px, controls test): a tighter bar under 600 px keeps one row (map 226 px).
+- **Bugs:** none shipped (in progress: a plant that approached the sapling cover by a share never reached it; linear now).
+- **Claude-led picks (change any with one line):** `PLANT_TAP` 0.5, `PLANT_RATE` 2, `FOREST_GROW` 0.055 (to meet Q-019 a),
+  `FOREST_WOOD` 0.004, `FOREST_GONE` 0.01; marks ~7 px apart (`FOREST_MARK_PX`), head 2.3 px, stem 2.6 px, ink
+  rgba(62,78,58,.85), density 25% at cover 0.1 to 100% closed, none on open water, marks on every sheet; ring dashed in
+  parts over rock or water, a small tree at its centre; Plant ignores right button/Shift; bar gap 6 px, padding 8 px
+  under 600 px; growth in every season. Shared placeholders: planting (Q-018 a), pace (Q-019 a).

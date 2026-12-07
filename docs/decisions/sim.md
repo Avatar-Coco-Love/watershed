@@ -2,6 +2,16 @@
 
 Water, erosion and weather. Split from `tech.md` in PR 12, moved word for word; newest first.
 
+### D-214 Trees as cover per cell, grown in the Worker each season, planted as dabs, saved as format 4 (Claude-led, PR 17)
+Each cell has `cover`, `age` and `dead` (`src/sim/forest.js`, no randomness yet). The Worker grows them at the end of
+each season inside `advanceWater` (so batching never changes them); the soil wash reads `cover` (roots, shade). A
+Plant stroke plants at once on the main thread for the marks and sends its dabs `[x, y, radius, amount]` on release;
+the trees come back once a season, taken only when no stroke was sent since (the land's `seq`). Tree marks are found
+per screen grid spot (a power-of-two number of cells ~7 px apart, a fixed hash per spot) and stroked into the contour
+layer. `SAVE_FORMAT` 4: cover and age 8 bits, dead as √ 16 bits (+350 KB). Not chosen: sending the whole cover after a
+stroke (it would undo up to a season of the Worker's growth); planting only in the Worker (no marks until the next
+season); one mark per cell (unreadable zoomed out: 1.4 px cells); marks in the pixel sheet (blurred when zoomed in).
+
 ### D-213 Soil as the top of the land, a slope-wash pass in the Worker, saved as format 3 (Claude-led, PR 14)
 Soil is a depth per cell inside `height` (rock = height − soil), laid by slope on a new valley; every 15th water step
 rain washes it to lower neighbours by rain × drop, never more than a cell holds; rivers cut it first and deposit soil.

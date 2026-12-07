@@ -32,7 +32,7 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 - [ ] Later in M2: rock wears more slowly than soil under rivers; floods lay silt on the plain
 - [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
   valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020
-- [ ] Forest 1: plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded
+- [x] Forest 1 (PR 17, D-214): plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded
   woods drown; tree marks on the map; `SAVE_FORMAT` 4 (`systems/forest.md` § slices). Planting ⏳ Q-018, pace ⏳ Q-019
 - [ ] Forest 2: forests spread, age and die; deadwood feeds the soil; the Forest sheet and F key
 - [ ] Learn step

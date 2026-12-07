@@ -1,7 +1,8 @@
 // The simulation's own thread (D-207): water steps run here, off the thread that draws and listens to fingers.
-// Messages in:  { type: 'init', size, seed, height, depth?, steps?, seq?, soil? }  a valley (heights copied in; a saved depth,
-//                                                   step count and soil depth; the seed picks the wet years)
+// Messages in:  { type: 'init', size, seed, height, depth?, steps?, seq?, soil?, forest? }  a valley (heights copied in; a
+//                                                   saved depth, step count, soil depth and trees; the seed picks the wet years)
 //               { type: 'land', height, seq }       the land changed (after a brush stroke); seq counts the strokes sent
+//               { type: 'plant', dabs, seq }        a Plant stroke: dabs [x, y, radius, amount], planted as on the main thread
 //               { type: 'steps', n }                advance n fixed water steps (each with its own season's weather)
 // Message out:  { type: 'water', steps, ms, depth, flow, fx, fy, rainIn, evaporated, outflow, height?, seq }  after each
 //               'steps' (copies; fx, fy: the season-long flow east and south, for the overlay's arrows). The running water
@@ -12,25 +13,29 @@
 import * as C from '../config.js';
 import { makeWater, advanceWater, flowAt } from './water.js';
 import { makeSoil, fitSoil } from './soil.js';
+import { makeForest, plantDab } from './forest.js';
 
 export function makeWaterHost() {
-  let height = null, water = null, soil = null, seq = 0;
+  let height = null, water = null, soil = null, forest = null, seq = 0;
   return function handle(m) {
     if (m.type === 'init') {
       height = Float32Array.from(m.height); water = makeWater(m.size, m.seed || 0); seq = m.seq | 0;
       if (m.depth && m.depth.length === water.depth.length) water.depth.set(m.depth);
       water.steps = m.steps | 0;
       soil = makeSoil(height, m.size, m.soil || null, water.depth);
+      forest = makeForest(m.size, m.forest || null);
     } else if (m.type === 'land' && height) { height.set(m.height); fitSoil(soil, height); seq = m.seq | 0; }
+    else if (m.type === 'plant' && forest) { for (const d of m.dabs) plantDab(forest, soil.depth, water.depth, d[0], d[1], d[2], d[3]); seq = m.seq | 0; }
     else if (m.type === 'steps' && water) {
       const t = performance.now(), from = water.steps;
-      advanceWater(water, height, m.n, true, soil);
+      advanceWater(water, height, m.n, true, soil, forest);
       const depth = water.depth.slice(), flow = new Float32Array(depth.length);
       for (let i = 0; i < flow.length; i++) flow[i] = flowAt(water, i);
       const sync = Math.floor(water.steps / C.LAND_SYNC_STEPS) !== Math.floor(from / C.LAND_SYNC_STEPS);
       return { type: 'water', steps: water.steps, ms: performance.now() - t, depth, flow, fx: water.fx.slice(), fy: water.fy.slice(),
         rainIn: water.rainIn, evaporated: water.evaporated, outflow: water.outflow, soilOut: water.soilOut || 0,
-        height: sync ? height.slice() : null, soil: sync ? soil.depth.slice() : null, moist: sync ? soil.moist.slice() : null, seq };
+        height: sync ? height.slice() : null, soil: sync ? soil.depth.slice() : null, moist: sync ? soil.moist.slice() : null,
+        cover: sync ? forest.cover.slice() : null, age: sync ? forest.age.slice() : null, dead: sync ? forest.dead.slice() : null, seq };
     }
     return null;
   };
@@ -41,6 +46,6 @@ if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScop
   const handle = makeWaterHost();
   self.onmessage = ({ data }) => {
     const r = handle(data);
-    if (r) self.postMessage(r, [r.depth.buffer, r.flow.buffer, r.fx.buffer, r.fy.buffer, ...(r.height ? [r.height.buffer, r.soil.buffer, r.moist.buffer] : [])]);
+    if (r) self.postMessage(r, [r.depth.buffer, r.flow.buffer, r.fx.buffer, r.fy.buffer, ...(r.height ? [r.height.buffer, r.soil.buffer, r.moist.buffer, r.cover.buffer, r.age.buffer, r.dead.buffer] : [])]);
   };
 }
