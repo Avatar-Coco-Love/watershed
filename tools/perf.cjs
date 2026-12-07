@@ -1,0 +1,127 @@
+// The performance budget check (Build 6, D-207). Opens the game at phone size (390×844) on a throttled CPU and
+// measures each scenario: frame gaps (what the player sees) and the game's own work per frame (our JavaScript).
+// Also times the stand-in water step there. Run: `npm run perf` (add a number to change the throttle, e.g. 6;
+// DPR=1 npm run perf draws at 1× pixels).
+// Headless Chromium draws in software, so the frame numbers are worse than a real phone's GPU: a fair upper bound.
+const { serve } = require('../tests/serve.cjs');
+const C = { budget: null };
+
+// § in-page: time every animation-frame callback and the gap between frames
+const RECORDER = () => {
+  const raf = window.requestAnimationFrame.bind(window);
+  const rec = window.__perf = { work: [], gaps: [], last: 0, on: false, extra: null };
+  // Only the game's own frame loop is timed; `extra` runs inside it (stand-in sim work, as if main.js did it).
+  window.requestAnimationFrame = cb => raf(t => {
+    const a = performance.now(); cb(t); if (rec.extra && cb.name === 'frame') rec.extra(); const b = performance.now();
+    if (cb.name !== 'frame') return;
+    if (rec.on) { rec.work.push(b - a); if (rec.last) rec.gaps.push(a - rec.last); }
+    rec.last = a;
+  });
+};
+
+const q = (xs, p) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : 0; };
+const stats = r => ({ frames: r.gaps.length, fps: r.gaps.length ? 1000 / (r.gaps.reduce((a, b) => a + b, 0) / r.gaps.length) : 0,
+  gapP95: q(r.gaps, 0.95), workMed: q(r.work, 0.5), workP95: q(r.work, 0.95) });
+
+async function measure({ throttle = 4, seconds = 3 } = {}) {
+  const { chromium } = require('playwright');
+  const srv = await serve(), browser = await chromium.launch();
+  const results = {};
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: +(process.env.DPR || 2) });
+    await page.addInitScript(RECORDER);
+    await page.goto(srv.url + '?seed=1');
+    await page.waitForFunction(() => window.__ws && window.__ws.game, null, { timeout: 10000 });
+    const budget = await page.evaluate(() => import('./src/config.js').then(c => ({ frame: c.FRAME_BUDGET_MS, work: c.FRAME_WORK_BUDGET_MS, water: c.WATER_STEP_BUDGET_MS, steps: c.WATER_STEPS_PER_SEASON, season: c.SEASON_SECONDS })));
+    C.budget = budget;
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
+    const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
+    const v = await page.evaluate(() => window.__ws.view), cx = v.x + v.side / 2, cy = v.y + v.side / 2;
+    const record = async (name, during) => {
+      await page.evaluate(() => { const r = window.__perf; r.work = []; r.gaps = []; r.last = 0; r.on = true; });
+      await during();
+      results[name] = stats(await page.evaluate(() => { const r = window.__perf; r.on = false; return { work: r.work, gaps: r.gaps }; }));
+    };
+    const wait = () => page.waitForTimeout(seconds * 1000);
+
+    // § scenarios
+    await page.evaluate(() => window.__ws.hud.actions.speed(1));
+    await record('idle 1×', wait);
+    await record('brush held', async () => {
+      await touch('touchStart', [[cx, cy]]);
+      const end = Date.now() + seconds * 1000; let i = 0;
+      while (Date.now() < end) { await touch('touchMove', [[cx + 40 * Math.sin(i / 10), cy + 40 * Math.cos(i / 13)]]); i++; await page.waitForTimeout(16); }
+      await touch('touchEnd', []);
+    });
+    await record('pinch and pan', async () => {
+      await touch('touchStart', [[cx - 60, cy]]); await touch('touchStart', [[cx - 60, cy], [cx + 60, cy]]);
+      const end = Date.now() + seconds * 1000; let i = 0;
+      while (Date.now() < end) {
+        const s = 60 + 50 * Math.sin(i / 15), dx = 30 * Math.sin(i / 23), dy = 30 * Math.cos(i / 19);
+        await touch('touchMove', [[cx - s + dx, cy + dy], [cx + s + dx, cy + dy]]); i++; await page.waitForTimeout(16);
+      }
+      await touch('touchEnd', []);
+    });
+    await page.evaluate(() => window.__ws.hud.actions.speed(10));
+    await record('10×', wait);
+
+    // § the stand-in water step, timed on the throttled main thread (what a phone core would spend per step)
+    const step = await page.evaluate(async () => {
+      const { makeWater, stepWater } = await import('./src/sim/water.js');
+      const t = window.__ws.terrain, w = makeWater(t.size);
+      for (let i = 0; i < 20; i++) stepWater(w, t.height, 0.0005, 0.002);
+      const times = [];
+      for (let i = 0; i < 40; i++) { const a = performance.now(); stepWater(w, t.height, 0.0005, 0.002); times.push(performance.now() - a); }
+      times.sort((a, b) => a - b); return { med: times[20], p95: times[38] };
+    });
+    results['water step'] = step;
+    // § 10× with water: the steps the clock asks for (30 a second at 10×), on the main thread, then in the Worker
+    await page.evaluate(async () => {
+      const { makeWater, stepWater } = await import('./src/sim/water.js'), c = await import('./src/config.js');
+      const t = window.__ws.terrain, w = makeWater(t.size), clock = window.__ws.game.clock;
+      let owed = 0, last = clock.seasons;
+      window.__perf.extra = () => {
+        owed += (clock.seasons - last) * c.WATER_STEPS_PER_SEASON; last = clock.seasons;
+        while (owed >= 1) { stepWater(w, t.height, 0.0005, 0.002); owed--; }
+      };
+    });
+    await record('10× + water, main thread', wait);
+    await page.evaluate(async () => {
+      const c = await import('./src/config.js'), t = window.__ws.terrain, clock = window.__ws.game.clock;
+      const wk = new Worker('./src/sim/worker.js', { type: 'module' }), got = window.__wk = { steps: 0, ms: 0, replies: 0 };
+      wk.onmessage = ({ data }) => { got.steps = data.steps; got.ms += data.ms; got.replies++; };
+      wk.postMessage({ type: 'init', size: t.size, height: t.height });
+      let owed = 0, last = clock.seasons;
+      window.__perf.extra = () => {
+        owed += (clock.seasons - last) * c.WATER_STEPS_PER_SEASON; last = clock.seasons;
+        const n = Math.floor(owed); if (n) { owed -= n; wk.postMessage({ type: 'steps', n, rain: 0.0005, evaporation: 0.002 }); }
+      };
+    });
+    await record('10× + water, Worker', wait);
+    const wk = await page.evaluate(() => { window.__perf.extra = null; return window.__wk; });
+    results['water steps done in the Worker'] = { steps: wk.steps, perSecond: wk.steps / seconds, ms: wk.ms / Math.max(1, wk.steps) };
+    results.throttle = throttle;
+    await page.close();
+  } finally { await browser.close(); srv.close(); }
+  return { results, budget: C.budget };
+}
+
+// § report: one line per scenario against the budgets in config.js
+function report({ results, budget }) {
+  const f = n => n.toFixed(1).padStart(5);
+  const lines = [`CPU throttled ${results.throttle}×, 390×844 at 2× pixels. Budgets: frame gap p95 ≤ ${budget.frame} ms, our work p95 ≤ ${budget.work} ms, water step ≤ ${budget.water} ms`];
+  for (const [k, r] of Object.entries(results)) {
+    if (k === 'throttle') continue;
+    if (k.startsWith('water steps done')) { lines.push(`${k.padEnd(32)} ${f(r.perSecond)} a second (${(budget.steps * 10 / budget.season).toFixed(0)} asked), ${r.ms.toFixed(1)} ms each (unthrottled there)`); continue; }
+    if (k === 'water step') { lines.push(`${k.padEnd(32)} median ${f(r.med)} ms, p95 ${f(r.p95)} ms ${r.p95 <= budget.water ? 'ok' : 'OVER'}`); continue; }
+    const ok = r.gapP95 <= budget.frame && r.workP95 <= budget.work;
+    lines.push(`${k.padEnd(32)} ${f(r.fps)} fps, gap p95 ${f(r.gapP95)} ms, work median ${f(r.workMed)} p95 ${f(r.workP95)} ms ${ok ? 'ok' : 'OVER'}`);
+  }
+  return lines.join('\n');
+}
+
+if (require.main === module) {
+  measure({ throttle: +process.argv[2] || 4 }).then(r => console.log(report(r)), e => { console.error(e); process.exit(1); });
+}
+module.exports = { measure, report };

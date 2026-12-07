@@ -29,7 +29,7 @@ sheetCtx.putImageData(image, 0, 0);
 const contours = makeContours(terrain);
 // Contours are stroked once into a screen-sized layer, then only where the land changes or when the view moves.
 const layer = document.createElement('canvas'), layerCtx = layer.getContext('2d');
-let layerView = null, layerBox = null;
+let layerView = null, layerBox = null, viewMovedAt = -1e9, fullStrokes = 0;
 document.getElementById('version').textContent = C.VERSION;
 document.getElementById('seed').textContent = 'No. ' + seed;
 
@@ -46,21 +46,37 @@ function layout() {
   const w = window.innerWidth, h = window.innerHeight;
   canvas.width = layer.width = Math.round(w * dpr); canvas.height = layer.height = Math.round(h * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); layerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  layerView = null;
+  layerView = null; full = true;
   const barTop = document.getElementById('bar').getBoundingClientRect().top || h;
   const side = Math.max(32, Math.min(w - 24, barTop - 24));
   setFit(cam, { x: (w - side) / 2, y: Math.max(12, (barTop - side) / 2), side });
   view = viewOf(cam); dirty = true;
 }
 
-// § draw
+// § draw. The whole screen when the view moved; otherwise only the damaged box (land that changed, the brush ring
+// before and after), since filling every pixel twice over at 2× is most of a slow phone's frame (D-207).
+let full = true, damage = null, lastRing = null, drawnView = null;
+const join = (a, b) => !a ? b : !b ? a : union(a, b);
+function ringBox() {
+  if (!brush.visible) return null;
+  const k = view.side / terrain.size, cx = view.x + brush.x * k, cy = view.y + brush.y * k, r = Math.max(C.BRUSH_RADIUS * k, 5) + 3;
+  return { x0: cx - r, y0: cy - r, x1: cx + r, y1: cy + r };
+}
 function draw() {
   const w = window.innerWidth, h = window.innerHeight, { x, y, side } = view;
+  const moved = !drawnView || drawnView.x !== x || drawnView.y !== y || drawnView.side !== side, ring = ringBox();
+  const box = full || moved ? null : join(join(damage, lastRing), ring);
+  full = false; damage = null; lastRing = ring; drawnView = { ...view }; dirty = false;
+  ctx.save();
+  if (box) {
+    if (box.x1 < 0 || box.y1 < 0 || box.x0 > w || box.y0 > h) return ctx.restore();
+    const d = canvas.width / w, lo = v => Math.floor(v * d) / d, hi = v => Math.ceil(v * d) / d;
+    ctx.beginPath(); ctx.rect(lo(box.x0), lo(box.y0), hi(box.x1) - lo(box.x0), hi(box.y1) - lo(box.y0)); ctx.clip();
+  }
   ctx.fillStyle = '#e9e2cf'; ctx.fillRect(0, 0, w, h);
   ctx.imageSmoothingEnabled = true;
   ctx.drawImage(sheet, x, y, side, side);
   drawLayer(w, h);
-  ctx.drawImage(layer, 0, 0, w, h);
   ctx.strokeStyle = '#3b3428'; ctx.lineWidth = 1.5; ctx.strokeRect(x - 0.5, y - 0.5, side + 1, side + 1);
   if (brush.visible) {
     const k = side / terrain.size, cx = x + brush.x * k, cy = y + brush.y * k, r = C.BRUSH_RADIUS * k;
@@ -73,17 +89,25 @@ function draw() {
     ctx.moveTo(cx - 5, cy); ctx.lineTo(cx + 5, cy); if (!lowering) { ctx.moveTo(cx, cy - 5); ctx.lineTo(cx, cy + 5); }
     ctx.stroke(); ctx.restore();
   }
-  dirty = false;
+  ctx.restore();
 }
 
-// The contour layer: all of it when the view moved, else just the screen box where the land changed.
+// The contour layer: all of it when the view moved, else just the screen box where the land changed. While a pinch,
+// pan or wheel is still moving the view, the lines already drawn are scaled instead (re-stroking every line costs far
+// more than a frame on a slow phone), and stroked sharp again once the view has rested CONTOUR_SETTLE_MS (D-207).
+const layerStale = () => !layerView || layerView.x !== view.x || layerView.y !== view.y || layerView.side !== view.side;
 function drawLayer(w, h) {
-  const same = layerView && layerView.x === view.x && layerView.y === view.y && layerView.side === view.side;
-  if (same && !layerBox) return;
+  const same = !layerStale();
+  if (!same && !layerBox && layerView && performance.now() - viewMovedAt < C.CONTOUR_SETTLE_MS) {
+    const s = view.side / layerView.side;
+    ctx.save(); ctx.beginPath(); ctx.rect(view.x, view.y, view.side, view.side); ctx.clip();
+    ctx.drawImage(layer, view.x - layerView.x * s, view.y - layerView.y * s, w * s, h * s);
+    return ctx.restore();
+  }
+  if (!same) fullStrokes++;
+  if (same && !layerBox) return blitLayer(w, h);
   // Lines over a changed cell run from the centre of the cell before it to the centre of the cell after it.
-  const k = view.side / terrain.size, pad = 2, b = layerBox;
-  const r = same ? { x0: view.x + (b.x0 - 1) * k - pad, y0: view.y + (b.y0 - 1) * k - pad,
-    x1: view.x + (b.x1 + 2) * k + pad, y1: view.y + (b.y1 + 2) * k + pad } : { x0: 0, y0: 0, x1: w, y1: h };
+  const r = same ? screenBox(layerBox) : { x0: 0, y0: 0, x1: w, y1: h };
   // Snap the box to whole device pixels, so a partial redraw leaves no faint seam at its edge.
   const d = layer.width / w, lo = v => Math.floor(v * d) / d, hi = v => Math.ceil(v * d) / d;
   r.x0 = lo(r.x0); r.y0 = lo(r.y0); r.x1 = hi(r.x1); r.y1 = hi(r.y1);
@@ -93,6 +117,13 @@ function drawLayer(w, h) {
   drawContours(layerCtx, contours, view, r.x0, r.y0, r.x1, r.y1);
   layerCtx.restore();
   layerView = { ...view }; layerBox = null;
+  blitLayer(w, h);
+}
+// Copy only the part of the layer over the map: lines never leave it, and every pixel copied costs a slow phone.
+function blitLayer(w, h) {
+  const d = layer.width / w, x0 = Math.max(0, Math.floor(view.x * d)), y0 = Math.max(0, Math.floor(view.y * d));
+  const x1 = Math.min(layer.width, Math.ceil((view.x + view.side) * d)), y1 = Math.min(layer.height, Math.ceil((view.y + view.side) * d));
+  if (x1 > x0 && y1 > y0) ctx.drawImage(layer, x0, y0, x1 - x0, y1 - y0, x0 / d, y0 / d, (x1 - x0) / d, (y1 - y0) / d);
 }
 
 // § shaping the land: a soft brush, the full amount at the centre (sim/terrain.js), redrawn only where it changed
@@ -105,6 +136,11 @@ function shape(amount) {
   }
   redraw(box);
 }
+// The screen box a changed cell box can touch: lines over a cell run to the centres of the cells either side.
+function screenBox(b, pad = 2) {
+  const k = view.side / terrain.size;
+  return { x0: view.x + (b.x0 - 1) * k - pad, y0: view.y + (b.y0 - 1) * k - pad, x1: view.x + (b.x1 + 2) * k + pad, y1: view.y + (b.y1 + 2) * k + pad };
+}
 const union = (a, b) => a ? { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } : { ...b };
 // Redraw a changed box of cells: the tint and shading image, and the contour chunks over it.
 function redraw(box) {
@@ -112,6 +148,7 @@ function redraw(box) {
   sheetCtx.putImageData(image, 0, 0, r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
   invalidate(contours, box.x0, box.y0, box.x1, box.y1);
   layerBox = union(layerBox, box);
+  damage = join(damage, screenBox(box));
   dirty = true;
 }
 function toCells(e) {
@@ -146,7 +183,7 @@ const input = makeInput(canvas, cam, {
     stroke = null; brush.pointer = null; brush.invert = false; brush.visible = false; dirty = true;
   },
   hover(e) { if (e) toCells(e); brush.visible = !!e && onMap(e); dirty = true; },
-  view() { view = viewOf(cam); dirty = true; },
+  view() { view = viewOf(cam); viewMovedAt = performance.now(); dirty = true; },
 });
 
 // § keyboard brush: arrows move it, Enter or E holds it down
@@ -183,6 +220,7 @@ function frame(now) {
   if (brush.pointer !== null || brush.key) shape(C.BRUSH_RATE * dt);
   sinceSave = Math.min(sinceSave + dt, 1e6);
   if (brush.pointer === null && !brush.key && (changed && sinceSave >= C.SAVE_MIN_GAP || !game.clock.paused && sinceSave >= C.AUTOSAVE_SECONDS)) save();
+  if (!dirty && layerStale() && now - viewMovedAt >= C.CONTOUR_SETTLE_MS) dirty = full = true; // the view rested: sharpen the lines
   if (dirty) draw();
   requestAnimationFrame(frame);
 }
@@ -193,4 +231,4 @@ layout(); draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, hud, cam, input, contours, save, get view() { return view; }, draw: () => { dirty = true; } };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, hud, cam, input, contours, save, get view() { return view; }, get fullStrokes() { return fullStrokes; }, draw: () => { dirty = full = true; } };

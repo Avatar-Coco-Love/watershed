@@ -1,0 +1,82 @@
+// The performance budget (Build 6, D-207): the stand-in water step keeps its mass and runs the same in the Worker;
+// a pinch scales the contour lines instead of re-stroking them; a partial repaint looks the same as a full one.
+// Frame times themselves are measured by `npm run perf` (tools/perf.cjs), not here: CI machines vary too much.
+const { serve } = require('./serve.cjs');
+
+async function run() {
+  const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
+  const { makeWater, stepWater, waterTotal } = await import('../src/sim/water.js');
+  const { makeTerrain } = await import('../src/sim/terrain.js');
+
+  // § the water step (headless)
+  const t = makeTerrain(5, 64), w = makeWater(64);
+  for (let i = 0; i < 200; i++) stepWater(w, t.height, 0.001, 0.003);
+  const bal = waterTotal(w) - (w.rainIn - w.evaporated - w.outflow);
+  check('water mass balance: held = rain − evaporation − outflow (200 steps)', Math.abs(bal) < 1e-4 * w.rainIn, `off by ${bal.toExponential(2)} of ${w.rainIn.toFixed(2)}`);
+  check('water leaves by the mouth and nothing goes negative', w.outflow > 0 && w.depth.every(d => d >= 0), `outflow ${w.outflow.toFixed(3)}`);
+  const w2 = makeWater(64); for (let i = 0; i < 200; i++) stepWater(w2, t.height, 0.001, 0.003);
+  check('same land, same steps → the same water', w.depth.every((d, i) => d === w2.depth[i]));
+  // A bowl (the mouth row raised into a rim): only the rain on the rim itself leaves; the rest gathers at the middle.
+  const n = 32, bowl = new Float32Array(n * n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) bowl[y * n + x] = Math.hypot(x - n / 2, y - n / 2) / n + (y === n - 1 ? 1 : 0);
+  const wb = makeWater(n); for (let i = 0; i < 700; i++) stepWater(wb, bowl, i < 100 ? 0.001 : 0, 0);
+  const mid = wb.depth[(n / 2) * n + n / 2], rim = wb.depth[2 * n + 2], onRim = n * 0.001 * 100;
+  check('a bowl holds its rain and pools at the middle', wb.outflow <= onRim + 1e-6 && mid > rim * 10, `mid ${mid.toFixed(3)} rim ${rim.toFixed(4)} out ${wb.outflow.toFixed(3)} (rim rain ${onRim})`);
+
+  // § browser: the Worker, the pinch, the partial repaint
+  let chromium;
+  try { ({ chromium } = require('playwright')); } catch (_) { out.push({ name: 'playwright is available', ok: false, detail: 'npm i --no-save playwright' }); return out; }
+  const srv = await serve(), browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.goto(srv.url + '?seed=3');
+    await page.waitForFunction(() => window.__ws && window.__ws.game, null, { timeout: 10000 });
+    const same = await page.evaluate(async () => {
+      const { makeWater, stepWater } = await import('./src/sim/water.js'), t = window.__ws.terrain;
+      const wk = new Worker('./src/sim/worker.js', { type: 'module' });
+      const got = new Promise(r => { wk.onmessage = e => r(e.data); });
+      wk.postMessage({ type: 'init', size: t.size, height: t.height });
+      wk.postMessage({ type: 'steps', n: 30, rain: 0.0005, evaporation: 0.002 });
+      const m = await got, w = makeWater(t.size);
+      for (let i = 0; i < 30; i++) stepWater(w, t.height, 0.0005, 0.002);
+      wk.terminate();
+      return { steps: m.steps, equal: m.depth.every((d, i) => d === w.depth[i]), outflow: [m.outflow, w.outflow] };
+    });
+    check('the Worker runs the water step and gets exactly the main thread\'s water', same.steps === 30 && same.equal, JSON.stringify(same));
+
+    // A pinch scales the lines it already has; they are stroked again once, after the fingers rest.
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
+    const v = await page.evaluate(() => window.__ws.view), cx = v.x + v.side / 2, cy = v.y + v.side / 2;
+    await page.waitForTimeout(300);
+    const s0 = await page.evaluate(() => window.__ws.fullStrokes);
+    await touch('touchStart', [[cx - 30, cy], [cx + 30, cy]]);
+    for (let i = 1; i <= 8; i++) { await touch('touchMove', [[cx - 30 - i * 12, cy], [cx + 30 + i * 12, cy]]); await page.waitForTimeout(20); }
+    const s1 = await page.evaluate(() => window.__ws.fullStrokes);
+    await touch('touchEnd', []); await page.waitForTimeout(400);
+    const s2 = await page.evaluate(() => window.__ws.fullStrokes);
+    check('a pinch does not re-stroke every contour line on each move', s1 - s0 <= 1, `${s1 - s0} full strokes in 8 moves`);
+    check('the lines are stroked sharp again once the pinch rests', s2 > s1, `${s0} → ${s1} → ${s2}`);
+
+    // Brush strokes repaint only the damaged box; the result must match a full repaint pixel for pixel (no seams, no trails).
+    await page.evaluate(() => { window.__ws.brush.visible = false; window.__ws.draw(); });
+    await page.waitForTimeout(100);
+    const v2 = await page.evaluate(() => window.__ws.view);
+    for (const [fx, fy] of [[0.3, 0.4], [0.6, 0.5], [0.45, 0.7]]) await page.touchscreen.tap(v2.x + v2.side * fx, v2.y + v2.side * fy);
+    for (const k of ['ArrowRight', 'ArrowRight', 'ArrowDown', 'ArrowLeft']) { await page.keyboard.press(k); await page.waitForTimeout(30); } // the ring moves, no land changes
+    await page.waitForTimeout(100);
+    const diff = await page.evaluate(async () => {
+      const c = document.getElementById('map'), g = c.getContext('2d'), grab = () => g.getImageData(0, 0, c.width, c.height).data;
+      const a = grab(); window.__ws.draw(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const b = grab(); let worst = 0, count = 0;
+      for (let i = 0; i < a.length; i++) { const d = Math.abs(a[i] - b[i]); if (d > 8) count++; worst = Math.max(worst, d); }
+      return { worst, count };
+    });
+    check('after brush taps and ring moves, the partly repainted screen matches a full repaint (within 8 of 255)', diff.count === 0, JSON.stringify(diff));
+    check('no errors', errors.length === 0, errors.join(' | '));
+    await page.close();
+  } finally { await browser.close(); srv.close(); }
+  return out;
+}
+module.exports = { run };

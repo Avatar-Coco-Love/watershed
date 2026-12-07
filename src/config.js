@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.0.5';
+export const VERSION = '0.0.6';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -17,6 +17,7 @@ export const SHADE_STRENGTH = 2.2;  // hill shading from the north-west
 export const CONTOUR_CHUNK = 16;    // cells per side of a cached block of contour lines
 export const CONTOUR_MINOR = { color: 'rgba(70, 52, 30, 0.42)', width: 0.75 }; // CSS px, the same at every zoom
 export const CONTOUR_INDEX = { color: 'rgba(70, 52, 30, 0.72)', width: 1.3 };
+export const CONTOUR_SETTLE_MS = 150; // while the view moves, lines are scaled; this long after it rests they are re-stroked sharp
 
 // § camera (phone controls pass). Claude-led feel picks; change any with one line.
 export const MAX_ZOOM = 12;         // 12× the fitted valley: a cell is about 17 px on a 390 px phone
@@ -40,3 +41,13 @@ export const SAVE_FORMAT = 1;
 export const SAVE_KEY = 'watershed.valley';
 export const AUTOSAVE_SECONDS = 5;  // real seconds between saves while the clock runs; also saved when the page is hidden
 export const SAVE_MIN_GAP = 0.5;    // after a stroke, button or key, save once this many real seconds have passed since the last
+
+// § water (D-206, spec docs/systems/water.md). Stand-in numbers until Water 1 tunes them.
+export const WATER_STEPS_PER_SEASON = 30; // fixed steps per season, driven by the clock (so every speed gives the same valley)
+export const PIPE_RATE = 0.2;       // share of the surface drop that starts flowing to a neighbour each step
+export const PIPE_KEEP = 0.9;       // share of last step's flow that carries on (water keeps moving)
+
+// § performance budget (D-207), checked by `npm run perf` at 390×844 on a 4× throttled CPU. Claude-led; change any with one line.
+export const FRAME_BUDGET_MS = 20;     // p95 gap between frames: 60 fps with the odd late frame
+export const FRAME_WORK_BUDGET_MS = 8; // p95 of the game's own JavaScript per frame: half a frame, the rest is the browser's
+export const WATER_STEP_BUDGET_MS = 16; // one 256² water step, run in the Worker: 30 a second at 10× then fills half its core

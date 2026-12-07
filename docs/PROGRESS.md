@@ -1,10 +1,10 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 5
-Version: 0.0.5
-Milestone: M0 Foundations (see `ROADMAP.md`)
+PR counter: 6
+Version: 0.0.6
+Milestone: M0 Foundations done; M1 Water (0.1.x) starts with PR 7 (see `ROADMAP.md`)
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
-Live site: not yet (Pages is off; waiting on the owner, below)
+Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
 ## Reins
 | Area | Who leads | Notes |
@@ -17,13 +17,13 @@ Live site: not yet (Pages is off; waiting on the owner, below)
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 6: the performance budget. Measure frame time at 390×844 on a 4× throttled CPU (idle, brush held, pinch/pan,
-10×); set budgets in `config.js`; budget a stand-in water step (~30 steps a real second at 10×, `systems/water.md`
-§ time) and move the sim tick to a Web Worker if it doesn't fit. Read `ROADMAP.md`, `systems/water.md`, D-203, D-204.
+Build 7: Water 1. Rain by season, water flows downhill and pools, the mouth at the bottom edge, drawn on the main map,
+saved (SAVE_FORMAT 2). Drive the existing step and Worker (`src/sim/water.js`, `worker.js`) from the clock; check it
+with `npm run perf`. Read `systems/water.md`, D-206, D-207. Placeholders stand in for Q-007 to Q-009.
 
 ## Waiting on the owner
-- Turn on Pages when you want the game live: Settings → Pages → Source: GitHub Actions. Until then the deploy step fails.
-- Try the new controls on your phone: pinch to zoom, two fingers to move, one finger to shape. Does it feel right?
+- Try the controls on your phone: pinch to zoom, two fingers to move, one finger to shape. Does it feel right?
+  New in 0.0.6: does pinching feel smooth, and do the lines look sharp a moment after you stop?
 - Close the game and open it again: your valley should still be there (the playtest may not keep it if storage is blocked).
 - Q-001 to Q-009 in `QUESTIONS.md` (new: Q-007 to Q-009, where water leaves, rain by season, how much lake).
   None blocks the next step; water will be built on the recommended options until you answer.

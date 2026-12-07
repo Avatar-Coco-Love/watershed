@@ -5,6 +5,7 @@
   "type": "commonjs",
   "scripts": {
     "test": "node tests/run.cjs",
-    "start": "node -e \"require('./tests/serve.cjs').serve().then(s => console.log('Open ' + s.url))\""
+    "start": "node -e \"require('./tests/serve.cjs').serve().then(s => console.log('Open ' + s.url))\"",
+    "perf": "node tools/perf.cjs"
   }
 }

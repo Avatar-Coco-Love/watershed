@@ -87,7 +87,7 @@ async function run() {
     check('PC: zoomed in, the map follows the keyboard brush', kb.sx < kb.fit.x + kb.fit.side && kb.sx > kb.fit.x, `${Math.round(kb.sx)} in ${Math.round(kb.fit.x)}..${Math.round(kb.fit.x + kb.fit.side)}`);
     // Sharp contours: zoomed all the way in (brush hidden), a contour line is a crisp step between neighbouring pixels, not a blur.
     await pc.page.mouse.move(f.x + f.side / 2, f.y + f.side / 2); await pc.page.mouse.wheel(0, -5000);
-    await pc.page.evaluate(() => { window.__ws.brush.visible = false; window.__ws.draw(); }); await pc.page.waitForTimeout(100);
+    await pc.page.evaluate(() => { window.__ws.brush.visible = false; window.__ws.draw(); }); await pc.page.waitForTimeout(400); // lines re-stroke once the view rests (D-207)
     const step = await pc.page.evaluate(() => {
       const c = document.getElementById('map'), g = c.getContext('2d'), { fit } = window.__ws.cam, dpr = c.width / innerWidth;
       let best = 0;
