@@ -21,7 +21,7 @@ bare rock grey, thin soil pale tan, deep soil brown, darker where the ground is 
   of the drop and never more than it holds. Bare rock gives nothing. Land and soil change together, kept exactly, except
   that soil reaching the mouth's row leaves with the river (as in erosion). Every slope is bare until forests come
   (roots will hold it: the next item).
-- **Rivers** (erosion.md) cut soil first, then rock; what they lay down is soil.
+- **Rivers** (erosion.md) cut soil first, then rock, `ROCK_WEAR` (0.25) as fast (PR 19); what they lay down is soil.
 - **Moisture** (0 dry to 1 soaked) eases toward the water on each cell (`SOIL_WET_DEPTH` 0.002 or more is soaked),
   about three quarters of the way in a season. It changes nothing yet: forests will grow on it and shade will keep it.
 - **The brush** moves rock (Q-017 a): the soil rides on top; lowering a cell below its soil thins the soil to fit.

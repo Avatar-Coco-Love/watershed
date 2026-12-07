@@ -1,26 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`.
-
-## PR 16 · v0.2.16 · Build: the main menu and New valley (2026-12-07)
-- **What:** `src/ui/menu.js` (Menu button, Esc/M, Continue, New valley with a confirm step, random seed 1 to 99 999
-  never the current one; modal: a capture key listener keeps keys from the bar and map, Tab stays in the plate, a tap
-  outside closes; opening pauses and saves, ends a held brush, closing restores the pause). `main.js`: `?seed=N&new=1`
-  starts N and saves at once; a link for another valley resumes the save and asks first; the address is tidied after
-  a start (kept as `?seed=N` when storage is blocked); layout tries the button by the title and in the bar and keeps
-  the bigger map. Tests: menu (39, all fail on the old code: no menu); save's "a different seed starts fresh" now
-  checks that the link asks first. Docs: menu.md (as built), save.md start rules, ROADMAP Debt line closed.
-- **Observed (Playwright 390×844 touch, 1280×800 keys):** open, New valley, confirm: a different valley at Year 1, the
-  save replaced, plain address; reload keeps it; Keep this one leaves the save byte for byte; a format-2 save resumes
-  and New valley replaces it; no storage works for the visit. The spec's spot beside the title does not fit portrait
-  phones once the clock reads "Autumn · Year 500" (+24 px): 44 px left at 390, so the button sits after 10× (no new
-  bar row at 320, 360, 390). At 568×320 the button by the title shrank the map to 166 px (controls test): bar there too.
-- **Bugs:** none shipped (in progress: the menu object's `open` method hid its `open` getter; renamed `openMenu`).
-- **Claude-led picks (change any with one line):** the button's place (above); a link's confirm button says
-  "Start No. N"; outside tap and Esc on a link's question keep the save; M works like Esc everywhere; plate on paper
-  with a soft shadow; `NEW_SEED_MAX` 99 999, `MENU_BUTTON_GAP_PX` 56, `CLOCK_GROWTH_PX` 28; `location.replace` for the
-  reload (Back does not return to the old valley).
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`.
 
 ## PR 17 · v0.2.17 · Build: Forest 1, the Plant tool (2026-12-07)
 - **What:** `src/sim/forest.js` (cover, age, deadwood; plant dabs; a season's growth and drowning), grown in the Worker
@@ -60,3 +41,15 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   brown every third diagonal from 0.0005 (`FOREST_DEAD_SHOW`); rock grey; tree marks stay on the Forest sheet; bar
   under 600 px as above. Shared placeholders (Q-019 a): `FOREST_SEED_COVER` 0.25, `FOREST_SPREAD` 0.5, `FOREST_OLD`
   120, `FOREST_DIE` 0.03, `FOREST_ROT` 1/20.
+
+## PR 19 · v0.2.19 · Build: rock wears more slowly than soil (2026-12-07)
+- **What:** `stepErosion` counts each cell's cut against its soil: the soil goes at the full rate, the rest from the
+  rock at `ROCK_WEAR` (Q-021 placeholder a: 0.25). Deposits stay soil; no save change. Spec `erosion.md` § rock, D-216.
+  Tests: erosion +4 (two fail on the old code: bare rock cut as fast as soil). PR 16's log entry moved to `archive/`.
+- **Observed (seeds 1 to 4, 128², rain and wash):** deepest 30-year cut 0.05–0.08 → 0.016–0.036; rock worn a quarter
+  or less; 100 years 0.08–0.13 → 0.05–0.08; river-moved soil ~25% less; bare-rock share within 2 points. (b) 0.5 and
+  (c) 0.1 measured for Q-021. Note: in this run bare rock reaches 32–45% in 30 years at 128² with no forest, above
+  `soil.md`'s 14% (seed 1, other setup); for the Audit to re-measure.
+- **Bugs:** none.
+- **Claude-led picks (change any with one line):** the cut is counted per cell before the slump spread (a slump can
+  move a touch of rock at full rate); no soil layer means all land wears alike; `ROCK_WEAR` 0.25 placeholder (Shared).

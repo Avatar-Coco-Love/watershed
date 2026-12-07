@@ -1,6 +1,6 @@
 # Erosion: rivers wear the land and lay it down again
 
-Status: **Proposed**; built in PR 11 (D-211). Split from `water.md` (near its 8 KB cap). Open choices: Q-012 (how fast),
+Status: **Proposed**; built in PR 11 (D-211); rock wears slowly since PR 19 (D-216, § rock). Split from `water.md` (near its 8 KB cap). Open choices: Q-012 (how fast),
 Q-013 (does shaped land wear like any other); the recommended option stands in as a one-line placeholder in `config.js`.
 Code: `src/sim/erosion.js` (pure), run after each water step in the Worker (`src/sim/worker.js`).
 
@@ -32,6 +32,17 @@ the river's way is worn down. Nothing on screen says "erosion": the map just kee
 - Cost: the wearing runs every `EROSION_EVERY` (3) water steps, 3 times as hard (measured: the same land to 3 figures).
   On a 4× throttled thread a 4-year valley's step is ~9.4 ms plain and ~18 ms with wearing: ~12 ms a step on average.
 
+## § rock (Build 19, D-216; Q-021 a placeholder, `ROCK_WEAR` = 0.25)
+- A river's cut takes a cell's soil at the full rate; whatever it would take beyond that, from the rock beneath, is
+  only `ROCK_WEAR` as much. Deposits are soil, as before. With no soil layer (old tests, tools) all land wears alike.
+- Each cell's cut is counted against its soil as it sends to each neighbour in turn, before the slump spread; a cell
+  can thus lose a touch of rock to a neighbour's slump at the full rate. Too small to see; kept exactly as before.
+- Measured on seeds 1 to 4 (128², rain and wash, no forest), rock as soft as soil → `ROCK_WEAR` 0.25: in 30 years the
+  deepest cut 0.05–0.08 → 0.016–0.036 and rock worn away falls to a quarter or less (cells losing over 0.01 of rock:
+  0.4–2.3% → 0–0.7%); in 100 years 0.08–0.13 → 0.05–0.08. Soil moved by rivers falls ~25%; bare rock share unchanged
+  (±2 points). So rivers now cut quickly through soil, then slow at the rock: valleys keep their shape for centuries.
+- Q-021 (b) 0.5: deepest 30-year cut 0.027–0.05; (c) 0.1: 0.016–0.022 (rock barely wears). Same cost: one branch a cell.
+
 ## § the Worker and the map
 - The Worker owns the wearing land. Once a season (`LAND_SYNC_STEPS`) its reply carries the land, with the number of the
   last stroke it has applied. The main thread takes it only when no stroke is in hand and none is still on its way, so
@@ -42,6 +53,8 @@ the river's way is worn down. Nothing on screen says "erosion": the map just kee
 
 ## § tests
 - Soil kept; land in 0..1; the same steps in any batches give the same land; no erosion without the flag.
+- Rock: a river over bare rock cuts `ROCK_WEAR` as much as over deep soil; through thin soil, the soil at the full
+  rate and the rest slowly; `ROCK_WEAR` 1 or no soil wears as before; still kept exactly.
 - A steep slope onto a flat: the slope is cut and at least a third of it settles at the foot; the mouth holds.
 - A rain film and dry land move nothing. Changed blocks only past the redraw step. The Worker sends the land once a season.
 - A novice bot (random strokes for 10 years with erosion): the land stays sound and water still runs.
@@ -50,5 +63,5 @@ the river's way is worn down. Nothing on screen says "erosion": the map just kee
 ## § later (roadmap)
 - Rivers that swing sideways (meanders: cut the outer bank, build the inner), not just deepen and fill.
 - Soil depth (M2): built in PR 14 (`systems/soil.md`): rivers cut soil first, then rock (at the same rate for now);
-  bare slopes wash away. Still to come: rock wears more slowly than soil; roots hold.
+  bare slopes wash away. Rock wears more slowly than soil: built in PR 19 (§ rock). Roots hold: built in PR 17.
 - An erosion sheet in the overlay group (where land was lost and gained).

@@ -1,8 +1,8 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 18
-Version: 0.2.18
-Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
+PR counter: 19
+Version: 0.2.19
+Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18); rock wears slowly (PR 19). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -17,12 +17,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 19: rivers wear rock more slowly than soil (ROADMAP M2 "Later"). Spec it first in `systems/erosion.md` § later;
-the rate is a placeholder in `config.js` with a Shared question. Needs nothing from the owner.
+Audit 20 (`ORCHESTRATION.md` § Audit): 4 parallel sweeps, fixes, docs trimmed (`LOG.md` archived). Also re-measure bare
+rock at 30 years (PR 19 saw 32–45% at 128², `soil.md` says 14%). Then Build 21 (ready): floods lay silt (ROADMAP M2).
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m1.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/` (what to watch for is in the same file). Closes M1's Learn step.
+- Play 0.2.19: 10× for a century on the **Soil** sheet. Rivers cut the brown soil fast, then slow at the grey rock.
+  Do the river beds hold their shape at a pace you like (Q-021)?
 - Play 0.2.18: plant a wood, then 10× for a century or two and tap **Forest** (or F). Does it spread and renew at a
   pace you like (Q-019)? Do the three greens read as young, grown, old?
 - Play 0.2.17: tap **Plant** (or P) and hold it on a slope, then 10× for a few decades. Do the tree marks read as
@@ -34,7 +36,7 @@ the rate is a placeholder in `config.js` with a Shared question. Needs nothing f
 - Play 0.1.9: tap **Water** (or W) after two or three years at 10×. Can you read where water pools and which way rivers run?
 - Play 0.1.8's brush: hold a finger on the map. Is it quick enough now, and the right size?
 - Try the controls: pinch to zoom, two fingers to move, one finger to shape. Does it feel right?
-- Open questions in `QUESTIONS.md` (game, UI) and `QUESTIONS-SIM.md` (systems). New: Q-018 (how planting works),
-  Q-019 (how fast forests grow), Q-020 (a title screen on first launch?). Q-006 answered: New valley (D-106).
+- Open questions in `QUESTIONS.md` (game, UI) and `QUESTIONS-SIM.md` (systems). New: Q-021 (how hard is rock).
+  Also Q-018 (planting), Q-019 (forest pace), Q-020 (a title screen?). Q-006 answered: New valley (D-106).
   Systems are built on the recommended options: one line each in `config.js`.
   None blocks the next PRs.

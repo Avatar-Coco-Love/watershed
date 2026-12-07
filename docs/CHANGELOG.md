@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.19 (2026-12-07)
+- Rock is harder than soil. Rivers still cut quickly through soil, but once they reach the rock beneath they wear it
+  only a quarter as fast, so river beds settle and the valley keeps its shape for centuries instead of sinking.
+
 ## v0.2.18 (2026-12-07)
 - Woods now live on their own. A grown wood seeds the bare soil around it, its edge creeping about a cell every ten
   years; after 120 years old trees fall in patches and young ones fill the gaps, so an old wood renews itself.
