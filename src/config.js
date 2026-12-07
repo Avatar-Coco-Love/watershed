@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.17';
+export const VERSION = '0.2.18';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -110,6 +110,13 @@ export const FOREST_SHADE = 0.4;    // shade: a forest floor's moisture never ea
 export const FOREST_DROWN = 0.25;   // a season under open water (≥ SOIL_WET_DEPTH × 4) kills this share of the cover
 export const FOREST_WOOD = 0.004;   // deadwood (soil-depth units) left by a full cover of dead trees (Claude-led)
 export const FOREST_GONE = 0.01;    // cover below this is gone (its last trees become deadwood) (Claude-led)
+// Forest 2 (Q-019 a placeholders): a wood's edge moves about a cell in 10 years onto good ground; old stands thin after 120.
+export const FOREST_SEED_COVER = 0.25; // a cell this wooded or more seeds its 4 neighbours once a year
+export const FOREST_SPREAD = 0.5;   // ... each with chance SPREAD × its cover (a sapling, FOREST_SAPLING)
+export const FOREST_OLD = 120;      // past this age (years) a stand thins
+export const FOREST_DIE = 0.03;     // ... losing on average DIE × (age / OLD) of its cover a year
+export const FOREST_FALL = 0.5;     // ... in gaps: when an old stand falls it loses this share at once (Claude-led)
+export const FOREST_ROT = 0.05;     // a year, this share of the deadwood rots into soil (1/20)
 // The Plant brush and the map's tree marks. Claude-led feel and look picks; change any with one line.
 export const PLANT_TAP = 0.5;       // a single tap plants this share of a sapling at the brush centre
 export const PLANT_RATE = 2;        // ... and holding plants this many saplings a second (a quarter second more to full)
@@ -117,6 +124,10 @@ export const FOREST_MARK_MIN = 0.1; // no tree marks below this cover
 export const FOREST_MARK_PX = 7;    // tree marks: about one spot in each square this many CSS px wide (5 to 10 px), at any zoom
 export const FOREST_MARK_STEP = 0.05; // a block's marks are redrawn once some cell's cover crosses a step this size
 export const FOREST_INK = 'rgba(62, 78, 58, 0.85)'; // ink green-grey
+// The Forest sheet's steps (Claude-led look picks): young below FOREST_YOUNG years (a canopy closes in ~30), old from
+// FOREST_OLD; deadwood hatched from FOREST_DEAD_SHOW (a fallen half-canopy leaves 0.002: hatched for ~28 years).
+export const FOREST_YOUNG = 30;
+export const FOREST_DEAD_SHOW = 0.0005;
 // § water drawing. Claude-led look picks; change any with one line.
 export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map
 export const WATER_DEEP = 0.04;  // this deep or more is drawn at the full lake wash

@@ -68,3 +68,28 @@ export function drawPlantRing(ctx, cx, cy, r, takes) {
   ctx.beginPath(); ctx.moveTo(cx, cy + 5); ctx.lineTo(cx, cy); ctx.stroke();
   ctx.beginPath(); ctx.arc(cx, cy - 2.5, 2.5, 0, Math.PI * 2); ctx.stroke();
 }
+
+// § the Forest sheet (systems/forest.md § drawing, Forest 2): over pale land, cover in three greens by the stand's age
+// (young, grown, old), stronger the higher the cover; deadwood as brown hatching (every third diagonal of cells); bare
+// rock grey, open water blue, the rest left pale. One pixel per cell; with a box (cells), only that part is painted.
+// Palette: Claude-led look picks; change any with one line. [r, g, b, alpha at full cover].
+const GREENS = [[150, 178, 104, 0.85], [84, 128, 70, 0.9], [44, 82, 52, 0.95]];
+const DEADWOOD = [122, 84, 50, 0.85], ROCK = [136, 132, 124, 0.55], SHEET_WATER = [86, 132, 178, 0.85];
+export const ageStep = a => a < C.FOREST_YOUNG ? 0 : a < C.FOREST_OLD ? 1 : 2;
+export function renderForestSheet(img, size, forest, soil, water, box = null) {
+  const px = img.data, { cover, age, dead } = forest;
+  const x0 = box ? box.x0 : 0, x1 = box ? box.x1 : size - 1, y0 = box ? box.y0 : 0, y1 = box ? box.y1 : size - 1;
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      const i = y * size + x, o = i * 4, c = cover[i];
+      let col = null, a = 0;
+      if (water && water[i] > C.WATER_SHOW) { col = SHEET_WATER; a = col[3]; }
+      else if (dead[i] >= C.FOREST_DEAD_SHOW && (x + y) % 3 === 0) { col = DEADWOOD; a = col[3]; }
+      else if (c >= C.FOREST_MARK_MIN) { col = GREENS[ageStep(age[i])]; a = col[3] * (0.35 + 0.65 * c); }
+      else if (soil[i] < C.SOIL_BARE) { col = ROCK; a = col[3]; }
+      if (col) { px[o] = col[0]; px[o + 1] = col[1]; px[o + 2] = col[2]; px[o + 3] = Math.round(a * 255); }
+      else px[o + 3] = 0;
+    }
+  }
+  return img;
+}

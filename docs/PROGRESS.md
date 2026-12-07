@@ -1,8 +1,8 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 17
-Version: 0.2.17
-Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forest 1 built (PR 17). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
+PR counter: 18
+Version: 0.2.18
+Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -17,12 +17,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 18: Forest 2, per `systems/forest.md` § slices (spread, age and death, deadwood into soil, the Forest sheet and
-F key). Built on the recommended placeholders for Q-019; needs nothing new.
+Build 19: rivers wear rock more slowly than soil (ROADMAP M2 "Later"). Spec it first in `systems/erosion.md` § later;
+the rate is a placeholder in `config.js` with a Shared question. Needs nothing from the owner.
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m1.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/` (what to watch for is in the same file). Closes M1's Learn step.
+- Play 0.2.18: plant a wood, then 10× for a century or two and tap **Forest** (or F). Does it spread and renew at a
+  pace you like (Q-019)? Do the three greens read as young, grown, old?
 - Play 0.2.17: tap **Plant** (or P) and hold it on a slope, then 10× for a few decades. Do the tree marks read as
   woods? On the **Soil** sheet, does the grey stop at the wood's edge (Q-018, Q-019)?
 - Play 0.2.16: tap **Menu** (or M), then **New valley**. Is it easy to find on your phone (it sits after 10×)?

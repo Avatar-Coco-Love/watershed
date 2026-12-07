@@ -5,7 +5,7 @@ import * as C from '../config.js';
 import { stepErosion } from './erosion.js';
 import { rainShare } from './weather.js';
 import { stepWash } from './soil.js';
-import { stepForest } from './forest.js';
+import { stepForest, yearForest } from './forest.js';
 
 // § state: depth per cell, four outflows (right, down, left, up) and the season-long average flow across each cell
 // (east and south; water sloshing to and fro in a lake cancels out, a river's steady run does not), the same size and
@@ -32,7 +32,8 @@ export function weatherOfStep(k, seed = 0) {
 // Advance n steps with the weather of each step's own season, so batching never changes the valley. With `erode`, the
 // running water wears the land every EROSION_EVERY steps (sim/erosion.js, by that step's flow), so `height` changes too.
 // With `soil` (sim/soil.js) too, rivers cut its soil first, and every SOIL_WASH_EVERY steps rain washes it down slopes.
-// With `forest` (sim/forest.js) and soil, roots hold the washing soil, and at the end of every season the trees grow.
+// With `forest` (sim/forest.js) and soil, roots hold the washing soil, at the end of every season the trees grow, and at
+// the end of every year woods spread, old stands thin and deadwood rots into soil.
 export function advanceWater(water, height, n, erode = false, soil = null, forest = null) {
   for (let i = 0; i < n; i++) {
     const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed);
@@ -40,6 +41,7 @@ export function advanceWater(water, height, n, erode = false, soil = null, fores
     if (erode && water.steps % C.EROSION_EVERY === 0) stepErosion(water, height, C.EROSION_RATE * C.EROSION_EVERY, undefined, undefined, soil);
     if (soil && water.steps % C.SOIL_WASH_EVERY === 0) stepWash(soil, height, water.depth, rain / C.RAIN_SCALE, C.SOIL_WASH_EVERY, undefined, forest && forest.cover);
     if (soil && forest && water.steps % C.WATER_STEPS_PER_SEASON === 0) stepForest(forest, soil, water.depth);
+    if (soil && forest && water.steps % (4 * C.WATER_STEPS_PER_SEASON) === 0) yearForest(forest, soil, height, water.depth, water.seed, yearOfStep(water.steps) - 1);
   }
   return water;
 }

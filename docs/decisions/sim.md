@@ -2,6 +2,13 @@
 
 Water, erosion and weather. Split from `tech.md` in PR 12, moved word for word; newest first.
 
+### D-215 Woods spread and fall once a year, seeded per cell; seed cover 0.25; old stands fall in gaps (Claude-led, PR 18)
+At each year's end inside `advanceWater`, `yearForest` seeds neighbours (a draw from seed, year, cell and side), lets
+old stands fall and rots deadwood into soil, so batching never changes the valley. The spec's seed cover 0.6 moved an
+edge a cell in ~20 years on dry ground; 0.25 meets Q-019 a's ~10 (still a placeholder). Death comes as falls of half a
+canopy (expected loss `FOREST_DIE` × age / `FOREST_OLD` a year, as specced) with the gap's age reset. Not chosen:
+steady thinning (measured: every old cell pinned at age 120, uniform, no patches); faster growth (would break Forest
+1's 30-year canopy); seeding two cells away (no longer the spec's 4 neighbours).
 ### D-214 Trees as cover per cell, grown in the Worker each season, planted as dabs, saved as format 4 (Claude-led, PR 17)
 Each cell has `cover`, `age` and `dead` (`src/sim/forest.js`, no randomness yet). The Worker grows them at the end of
 each season inside `advanceWater` (so batching never changes them); the soil wash reads `cover` (roots, shade). A

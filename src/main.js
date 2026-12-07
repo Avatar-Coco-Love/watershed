@@ -18,7 +18,7 @@ import { makeSoil } from './sim/soil.js';
 import { renderSoilSheet } from './render/soil.js';
 import { makeMenu } from './ui/menu.js';
 import { makeForest, plantDab, canTake } from './sim/forest.js';
-import { drawTrees, drawPlantRing } from './render/forest.js';
+import { drawTrees, drawPlantRing, renderForestSheet } from './render/forest.js';
 
 // § setup
 const params = new URLSearchParams(location.search);
@@ -94,6 +94,7 @@ function paintWater() {
   const n = terrain.size * terrain.size;
   if (shownSheet === 'water') renderDepthSheet(waterImg, terrain.size, water.depth);
   else if (shownSheet === 'soil') renderSoilSheet(waterImg, terrain.size, soil.depth, soil.moist, water.depth);
+  else if (shownSheet === 'forest') renderForestSheet(waterImg, terrain.size, forest, soil.depth, water.depth);
   else renderWater(waterImg, terrain.size, water.depth, water.flow || new Float32Array(n));
   waterCtx.putImageData(waterImg, 0, 0);
   compose(0, 0, terrain.size, terrain.size);
@@ -101,7 +102,8 @@ function paintWater() {
   damage = join(damage, { x0: view.x - 2, y0: view.y - 2, x1: view.x + view.side + 2, y1: view.y + view.side + 2 }); dirty = true;
 }
 // § sheets: the map, the water overlay (systems/water.md § the water overlay: the land fades to pale paper, depth
-// shows in four blue steps and arrows run along the rivers) or the soil overlay (systems/soil.md). The brush works on each.
+// shows in four blue steps and arrows run along the rivers), the soil overlay (systems/soil.md) or the forest overlay
+// (systems/forest.md § drawing). The brush works on each.
 let shownSheet = 'map', arrows = [], arrowsKey = '';
 const landFade = () => shownSheet === 'map' ? 0 : C.OVERLAY_FADE;
 function showSheet() {
@@ -288,6 +290,11 @@ function plant(amount) {
   dabs.push([brush.x, brush.y, r, amount]);
   if (stroke) stroke.box = union(stroke.box, box);
   for (let y = box.y0; y <= box.y1; y++) for (let x = box.x0; x <= box.x1; x++) { const i = y * terrain.size + x; drawnMarks[i] = markStep(forest.cover[i]); }
+  if (shownSheet === 'forest' && water) { // the Forest sheet shows the saplings at once, even paused
+    const w = box.x1 - box.x0 + 1, h = box.y1 - box.y0 + 1;
+    renderForestSheet(waterImg, terrain.size, forest, soil.depth, water.depth, box);
+    waterCtx.putImageData(waterImg, 0, 0, box.x0, box.y0, w, h); compose(box.x0, box.y0, w, h);
+  }
   relines(box);
 }
 // Will saplings take under this screen point? (The Plant ring is dashed where they won't.)
@@ -346,6 +353,7 @@ const input = makeInput(canvas, cam, {
       changed = true;
       terrain.height.set(stroke.before); forest.cover.set(stroke.cover); forest.age.set(stroke.age);
       drawnMarks = Uint8Array.from(forest.cover, markStep);
+      if (shownSheet === 'forest' && water) paintWater();
       redraw(stroke.box);
       if (landMoved) link.land(terrain.height);
     }

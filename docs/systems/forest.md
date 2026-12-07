@@ -1,6 +1,6 @@
 # Forest: trees the player plants, that hold the soil and spread, age and die
 
-Status: **Proposed** (Design 15). Forest 1 built (PR 17, D-214); Forest 2 to come. Open choices: Q-018 (how planting
+Status: **Proposed** (Design 15). Forest 1 built (PR 17, D-214); Forest 2 built (PR 18, D-215). Open choices: Q-018 (how planting
 works), Q-019 (how fast forests grow, spread and die); the recommended options stand in as placeholders in `config.js`.
 Code: `src/sim/forest.js` (pure), run in the Worker with the soil; tree marks and the Plant ring `src/render/forest.js`.
 
@@ -38,13 +38,14 @@ feed the soil. Pillar 3 (slow cause, visible effect) in one tool.
   season: a flooded wood thins within a few years and leaves deadwood (pillar 4).
 
 ## § spread, age and death (Forest 2)
-- **Spread:** once a year a cell with cover ≥ 0.6 seeds each of its 4 neighbours that has soil and no water, with
+- **Spread:** once a year a cell with cover ≥ `FOREST_SEED_COVER` (0.25; 0.6 measured a cell in ~20 years) seeds each of its 4 neighbours that has soil and no water, with
   chance `FOREST_SPREAD` × its cover (a seeded draw from (seed, year, cell), own salt): a seeded neighbour gets cover
   `FOREST_SAPLING` if it had less. Q-019 a: a wood's edge moves about one cell in 10 years onto good ground.
-- **Age and death:** past `FOREST_OLD` (120 years) a stand loses `FOREST_DIE` of its cover a year, rising with age;
-  what dies becomes `dead` (cover × `FOREST_WOOD`). Young growth in the gaps resets the stand's age as it fills in,
-  so an old wood renews itself in patches rather than all at once.
-- **Deadwood feeds the soil:** each year a share `FOREST_ROT` (1/20) of `dead` becomes soil depth on that cell (land
+- **Age and death:** past `FOREST_OLD` (120 years) a stand loses on average `FOREST_DIE` × age / `FOREST_OLD` of its
+  cover a year, as falls of `FOREST_FALL` (half) by a seeded draw; what falls becomes `dead` (cover × `FOREST_WOOD`) and
+  young trees take the gap (age × 0.5), so an old wood renews itself in patches rather than all at once (D-215).
+- **Deadwood feeds the soil:** each year a share `FOREST_ROT` (1/20) of `dead` becomes soil depth (a wood adds about a
+  third of `SOIL_DEEP` a century) on that cell (land
   height rises with it, as soil does). Later: deadwood is what fire burns (Wildfire, roadmap).
 
 ## § drawing (Claude-led look, within D-101)
@@ -53,7 +54,8 @@ feed the soil. Pillar 3 (slow cause, visible effect) in one tool.
   fixed draw against the cover), more marks the higher the cover; none below 0.1. Drawn above the contour bands, under
   the water; marks are vector at screen size like the contours, redrawn by block when cover changes a step.
 - **Forest sheet** (Forest 2; button "Forest", key F; one sheet at a time with Water and Soil): the land fades to pale
-  paper; cover in three greens (young, grown, old), deadwood as brown hatching, bare rock grey, water blue.
+  paper; cover in three greens (young < `FOREST_YOUNG` 30 years, grown, old ≥ `FOREST_OLD`), deadwood as brown
+  hatching (every third diagonal, from `FOREST_DEAD_SHOW`), bare rock grey, water blue; tree marks stay on top.
 
 ## § the Worker, cost, tests
 - The Worker owns the forest with the soil; once a season its reply carries cover, age and dead. A Plant stroke is sent

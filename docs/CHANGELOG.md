@@ -2,6 +2,13 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.18 (2026-12-07)
+- Woods now live on their own. A grown wood seeds the bare soil around it, its edge creeping about a cell every ten
+  years; after 120 years old trees fall in patches and young ones fill the gaps, so an old wood renews itself.
+- Fallen trees lie as deadwood and slowly rot into new soil: an old forest thickens the ground it stands on.
+- A new **Forest** sheet (button beside Soil, or F): young, grown and old woods in three greens, deadwood hatched brown,
+  bare rock grey. Plant on it and the saplings show at once.
+
 ## v0.2.17 (2026-12-07)
 - Forests. A new **Plant** tool (button beside Lower, or P): hold it on the map to plant saplings. They take on soil
   only; the brush ring turns dashed over bare rock and water, where nothing will grow.
