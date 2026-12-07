@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.1.7 (2026-12-07)
+- Water comes to the valley. Rain falls by season (wettest in spring, driest in summer), runs downhill into streams,
+  fills hollows into lakes and leaves by the bottom edge. Give it a year or two: lakes and rivers grow on the map.
+- Shape the land and the water answers: dig a channel and a stream takes it; raise a bank and water backs up behind it.
+- Your valley's water is saved with it. A valley saved before this version starts dry and fills over the coming years.
+
 ## v0.0.6 (2026-12-07)
 - Smoother pinch and pan on slower phones: the map's lines stretch with your fingers and sharpen the moment you stop.
 - Shaping the land redraws only the spot you touch, so holding the brush stays smooth.

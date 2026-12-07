@@ -1,39 +1,46 @@
 // Save and load one valley (D-205): pure, no DOM. A save is a JSON string; storage lives in src/ui/store.js.
 import * as C from '../config.js';
 
-// § shape (SAVE_FORMAT 1)
-// { format: 1, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused } }
+// § shape (SAVE_FORMAT 2)
+// { format: 2, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
+//   water: { steps, depth: base64 of Uint16 little-endian (√depth × 65535) } or null }
+// Depth is stored as its square root, so a thin film keeps fine steps and a deep lake still fits.
 
-// § upgrades: UPGRADES[n] turns a format-n save into format n+1. Format 1 is the first, so there are none yet.
+// § upgrades: UPGRADES[n] turns a format-n save into format n+1.
 // When the save shape changes: bump SAVE_FORMAT in config.js, add UPGRADES[old] here, and a test that loads an old save.
-export const UPGRADES = {};
+export const UPGRADES = {
+  // 1 → 2: water arrives. An old valley starts dry and fills over its first year (systems/water.md).
+  1: s => ({ ...s, format: 2, water: null }),
+};
 
 // § heights ↔ base64 (Uint16: steps of 1/65535, far finer than any brush stroke)
-function encodeHeights(height) {
+function encodeHeights(height, f = v => v) {
   const bytes = new Uint8Array(height.length * 2), dv = new DataView(bytes.buffer);
-  for (let i = 0; i < height.length; i++) dv.setUint16(i * 2, Math.round(Math.min(1, Math.max(0, height[i])) * 65535), true);
+  for (let i = 0; i < height.length; i++) dv.setUint16(i * 2, Math.round(Math.min(1, Math.max(0, f(height[i]))) * 65535), true);
   let s = '';
   for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   return btoa(s);
 }
-function decodeHeights(b64, n) {
+function decodeHeights(b64, n, f = v => v) {
   const s = atob(b64);
   if (s.length !== n * 2) return null;
   const out = new Float32Array(n);
-  for (let i = 0; i < n; i++) out[i] = (s.charCodeAt(i * 2) | (s.charCodeAt(i * 2 + 1) << 8)) / 65535;
+  for (let i = 0; i < n; i++) out[i] = f((s.charCodeAt(i * 2) | (s.charCodeAt(i * 2 + 1) << 8)) / 65535);
   return out;
 }
+const encodeDepth = depth => encodeHeights(depth, Math.sqrt), decodeDepth = (b64, n) => decodeHeights(b64, n, v => v * v);
 
-// § write
-export function makeSave(terrain, clock) {
+// § write. `water` is { steps, depth } (the water as last seen, and how many steps it has taken), or null.
+export function makeSave(terrain, clock, water = null) {
   return JSON.stringify({
     format: C.SAVE_FORMAT, version: C.VERSION, seed: terrain.seed, size: terrain.size,
     heights: encodeHeights(terrain.height),
     clock: { seasons: clock.seasons, speed: clock.speed, paused: clock.paused },
+    water: water && water.depth ? { steps: water.steps, depth: encodeDepth(water.depth) } : null,
   });
 }
 
-// § read: returns { seed, size, height, clock } or { error } (never throws). Older formats are upgraded step by step;
+// § read: returns { seed, size, height, clock, water } or { error } (never throws). Older formats are upgraded step by step;
 // a save from a newer game, or a broken one, is refused so the caller starts a fresh valley instead of misreading it.
 export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
   let s;
@@ -56,5 +63,13 @@ export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
     speed: C.SPEEDS.includes(c.speed) ? c.speed : 1,
     paused: c.paused === true,
   };
-  return { seed, size, height, clock };
+  // Water that can't be read is dropped (the valley starts dry), never a reason to lose the land.
+  let water = null;
+  const w = s.water;
+  if (w && Number.isInteger(w.steps) && w.steps >= 0 && typeof w.depth === 'string') {
+    let depth = null;
+    try { depth = decodeDepth(w.depth, size * size); } catch (_) { depth = null; }
+    if (depth) water = { steps: w.steps, depth };
+  }
+  return { seed, size, height, clock, water };
 }

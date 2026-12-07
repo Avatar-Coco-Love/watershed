@@ -1,8 +1,8 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 6
-Version: 0.0.6
-Milestone: M0 Foundations done; M1 Water (0.1.x) starts with PR 7 (see `ROADMAP.md`)
+PR counter: 7
+Version: 0.1.7
+Milestone: M1 Water (0.1.x): Water 1 done (PR 7); Water 2 next (see `ROADMAP.md`)
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -17,13 +17,12 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 7: Water 1. Rain by season, water flows downhill and pools, the mouth at the bottom edge, drawn on the main map,
-saved (SAVE_FORMAT 2). Drive the existing step and Worker (`src/sim/water.js`, `worker.js`) from the clock; check it
-with `npm run perf`. Read `systems/water.md`, D-206, D-207. Placeholders stand in for Q-007 to Q-009.
+Build 8: Water 2. The water overlay sheet: a "Water" button (44 px) and the W key swap the map for depth in a few
+blue steps (dry, damp, pooled, deep) and flow arrows along the rivers; the brush still works on it. Read
+`systems/water.md` (§ the water overlay, § tests). Depth and flow already arrive from the Worker (`window.__ws.water`).
 
 ## Waiting on the owner
-- Try the controls on your phone: pinch to zoom, two fingers to move, one finger to shape. Does it feel right?
-  New in 0.0.6: does pinching feel smooth, and do the lines look sharp a moment after you stop?
-- Close the game and open it again: your valley should still be there (the playtest may not keep it if storage is blocked).
-- Q-001 to Q-009 in `QUESTIONS.md` (new: Q-007 to Q-009, where water leaves, rain by season, how much lake).
-  None blocks the next step; water will be built on the recommended options until you answer.
+- Play 0.1.7 on your phone: press 10× and watch two or three years. Do the lakes and rivers look right on the map?
+- Try the controls: pinch to zoom, two fingers to move, one finger to shape. Does it feel right?
+- Q-001 to Q-010 in `QUESTIONS.md`. New: Q-010 (deep hollows on the valley floor stop most rivers before the mouth).
+  Water is built on the recommended options of Q-007 to Q-009; each is one line in `config.js`. None blocks Build 8.

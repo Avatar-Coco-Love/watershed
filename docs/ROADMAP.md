@@ -14,8 +14,8 @@ keeps ready items above them.
 
 ## M1 Water (0.1.x): the first real system
 Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 until answered.
-- [ ] Water 1: rain falls by season; water flows downhill and pools; rivers and lakes appear on their own; saved.
-  The step and its Worker exist (`src/sim/water.js`, `worker.js`); Water 1 drives them from the clock and draws them
+- [x] Water 1: rain falls by season; water flows downhill and pools; rivers and lakes appear on their own; saved
+  (SAVE_FORMAT 2); driven by the clock in the Worker, drawn on the map (PR 7). Main river to the mouth ⏳ Q-010
 - [ ] Water 2: the water overlay (depth, flow) drawn as a survey sheet, W key
 - [ ] Rivers erode and deposit: channels move over decades
 - [ ] Floods: a wet year shows where the water goes
@@ -34,6 +34,9 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 - Sound: wind, rain, river (Web Audio)
 
 ## Debt
+- Water is drawn one pixel per cell, scaled up: shores look soft and blocky when zoomed in. Vector shore lines and river
+  lines that widen with flow (spec § drawing) when Water 2 or a look pass comes. Claude: visual details
+- Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - At 390×844 the map fills only the middle ~44% of the screen at zoom 1 (seen again in Design 5). Claude: UI layout
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code

@@ -9,6 +9,8 @@ import { makeInput } from './ui/input.js';
 import { makeHud } from './ui/hud.js';
 import { makeSave, readSave } from './sim/save.js';
 import { loadText, saveText } from './ui/store.js';
+import { makeWaterLink } from './ui/waterlink.js';
+import { renderWater } from './render/water.js';
 
 // § setup
 const params = new URLSearchParams(location.search);
@@ -21,11 +23,14 @@ const canvas = document.getElementById('map');
 const ctx = canvas.getContext('2d');
 const terrain = makeTerrain(seed);
 if (resume) terrain.height.set(resume.height);
-const sheet = document.createElement('canvas');
-sheet.width = sheet.height = terrain.size;
-const sheetCtx = sheet.getContext('2d');
+// The sheet drawn on screen (one pixel per cell) is the land's tints and shading with the water painted over it, so a
+// frame scales one image, not two (D-207). The land image is kept apart, to repaint the sheet where either changes.
+const sheet = document.createElement('canvas'), land = document.createElement('canvas');
+sheet.width = sheet.height = land.width = land.height = terrain.size;
+const sheetCtx = sheet.getContext('2d'), landCtx = land.getContext('2d');
 const image = renderMapImage(terrain);
-sheetCtx.putImageData(image, 0, 0);
+landCtx.putImageData(image, 0, 0);
+sheetCtx.drawImage(land, 0, 0);
 const contours = makeContours(terrain);
 // Contours are stroked once into a screen-sized layer, then only where the land changes or when the view moves.
 const layer = document.createElement('canvas'), layerCtx = layer.getContext('2d');
@@ -34,6 +39,31 @@ document.getElementById('version').textContent = C.VERSION;
 document.getElementById('seed').textContent = 'No. ' + seed;
 
 const game = { clock: resume ? Object.assign(makeClock(), resume.clock) : makeClock(), tool: 'raise', resumed: !!resume };
+
+// § water (systems/water.md): the clock owes WATER_STEPS_PER_SEASON steps a season; the Worker runs them (ui/waterlink.js)
+// and sends back depth and flow, painted into a one-pixel-per-cell layer over the map. A valley saved before water
+// existed starts dry from today, not from year 1.
+const waterTarget = () => Math.floor(game.clock.seasons * C.WATER_STEPS_PER_SEASON + 1e-9);
+let water = resume && resume.water ? { steps: resume.water.steps, depth: resume.water.depth, flow: null } : null;
+let waterFresh = !!water, waterDrawnAt = -1e9, waterDrawnSteps = -1e9;
+const waterSheet = document.createElement('canvas');
+waterSheet.width = waterSheet.height = terrain.size;
+const waterCtx = waterSheet.getContext('2d'), waterImg = waterCtx.createImageData(terrain.size, terrain.size);
+const link = makeWaterLink({ size: terrain.size, height: terrain.height, depth: water && water.depth, steps: water ? water.steps : waterTarget() },
+  r => { water = r; waterFresh = true; });
+function paintWater() {
+  const n = terrain.size * terrain.size;
+  renderWater(waterImg, terrain.size, water.depth, water.flow || new Float32Array(n));
+  waterCtx.putImageData(waterImg, 0, 0);
+  compose(0, 0, terrain.size, terrain.size);
+  waterFresh = false; waterDrawnAt = performance.now(); waterDrawnSteps = water.steps;
+  damage = join(damage, { x0: view.x - 2, y0: view.y - 2, x1: view.x + view.side + 2, y1: view.y + view.side + 2 }); dirty = true;
+}
+// Repaint a box of the on-screen sheet (cells x, y, w, h): the land, then the water over it.
+function compose(x, y, w, h) {
+  sheetCtx.drawImage(land, x, y, w, h, x, y, w, h);
+  sheetCtx.drawImage(waterSheet, x, y, w, h, x, y, w, h);
+}
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
 const cam = makeCamera();
@@ -145,7 +175,8 @@ const union = (a, b) => a ? { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0)
 // Redraw a changed box of cells: the tint and shading image, and the contour chunks over it.
 function redraw(box) {
   const r = renderMapRegion(terrain, image, box.x0, box.y0, box.x1, box.y1);
-  sheetCtx.putImageData(image, 0, 0, r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
+  landCtx.putImageData(image, 0, 0, r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
+  compose(r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
   invalidate(contours, box.x0, box.y0, box.x1, box.y1);
   layerBox = union(layerBox, box);
   damage = join(damage, screenBox(box));
@@ -169,7 +200,7 @@ const input = makeInput(canvas, cam, {
   },
   move(e) { toCells(e); dirty = true; },
   release(e) {
-    if (stroke && stroke.box) changed = true;
+    if (stroke && stroke.box) { changed = true; link.land(terrain.height); }
     brush.pointer = null; brush.invert = false; stroke = null;
     if (!e || e.pointerType !== 'mouse') brush.visible = false;
     dirty = true;
@@ -179,6 +210,7 @@ const input = makeInput(canvas, cam, {
       changed = true;
       terrain.height.set(stroke.before);
       redraw(stroke.box);
+      link.land(terrain.height);
     }
     stroke = null; brush.pointer = null; brush.invert = false; brush.visible = false; dirty = true;
   },
@@ -195,7 +227,7 @@ const hud = makeHud(game, (dx, dy, held) => {
   keepInView(cam, brush.x / terrain.size, brush.y / terrain.size, C.BRUSH_RADIUS * view.side / terrain.size + 8);
   view = viewOf(cam);
   if (held === true && !brush.key) { brush.key = true; shape(C.BRUSH_TAP); }
-  if (held === false) { brush.key = false; changed = true; }
+  if (held === false) { brush.key = false; changed = true; link.land(terrain.height); }
   dirty = true;
 });
 // A tool change redraws the brush ring (solid to raise, dashed to lower).
@@ -207,7 +239,7 @@ window.addEventListener('keydown', () => { dirty = true; changed = true; });
 // a sandboxed frame): then the valley just isn't kept.
 function save() {
   changed = false; sinceSave = 0;
-  return saveText(makeSave(terrain, game.clock));
+  return saveText(makeSave(terrain, game.clock, water));
 }
 
 // § loop: real seconds drive both the clock (scaled by speed, stopped by pause) and the brush (always real time,
@@ -217,6 +249,9 @@ function frame(now) {
   const dt = Math.min(C.MAX_FRAME_SECONDS, Math.max(0, (now - last) / 1000));
   last = now;
   if (tickClock(game.clock, dt)) hud.updateClock();
+  link.tick(waterTarget());
+  // Repaint the water once enough has changed: WATER_REDRAW_STEPS new steps, and not more often than WATER_REDRAW_SECONDS.
+  if (waterFresh && now - waterDrawnAt >= C.WATER_REDRAW_SECONDS * 1000 && (water.steps - waterDrawnSteps >= C.WATER_REDRAW_STEPS || !water.flow)) paintWater();
   if (brush.pointer !== null || brush.key) shape(C.BRUSH_RATE * dt);
   sinceSave = Math.min(sinceSave + dt, 1e6);
   if (brush.pointer === null && !brush.key && (changed && sinceSave >= C.SAVE_MIN_GAP || !game.clock.paused && sinceSave >= C.AUTOSAVE_SECONDS)) save();
@@ -231,4 +266,4 @@ layout(); draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, hud, cam, input, contours, save, get view() { return view; }, get fullStrokes() { return fullStrokes; }, draw: () => { dirty = full = true; } };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, hud, cam, input, contours, save, link, get water() { return water; }, get view() { return view; }, get fullStrokes() { return fullStrokes; }, draw: () => { dirty = full = true; } };

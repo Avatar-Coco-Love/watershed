@@ -1,6 +1,6 @@
 # Water: the spec for M1's first items
 
-Status: **Proposed** (Design 5, not built yet). Open choices are in `QUESTIONS.md` (Q-005, Q-007 to Q-009); the
+Status: **Proposed**; Water 1 built in PR 7 (D-208). Open choices are in `QUESTIONS.md` (Q-005, Q-007 to Q-009); the
 recommended option stands in as a placeholder until the owner answers, like the season length does today.
 Code to come: `src/sim/water.js` (pure), drawn by `src/render/water.js`. Model: D-206.
 
@@ -31,17 +31,18 @@ behind it. Nothing is placed by hand: rivers and lakes appear on their own (pill
 - Each season adds rain spread evenly over every cell, a little each step: `RAIN[season] * RAIN_SCALE`.
 - Placeholder pattern (Q-008 a): spring 1.0, summer 0.4, autumn 0.8, winter 0.6 (snow comes later, in "Seasons and
   snowmelt"). The same rain every year for now; wet and dry years arrive with Floods and Drought years.
-- Evaporation takes `EVAPORATION[season]` of depth each step from every wet cell (more in summer). It is what keeps
-  small hollows from all becoming lakes (Q-009).
+- Evaporation (D-208): standing water loses `EVAPORATION[season] × RAIN_SCALE` of depth a step (more in summer), water
+  on the move hardly any, and every cell `FILM_EVAPORATION` of what it holds. It keeps small hollows from all becoming
+  lakes (Q-009). Measured, 5 seeds after 8 years: 5 to 6.5% open water in spring, 4 to 5.5% river.
 - Seeded randomness is not needed yet. When wet and dry years come, each year's draw uses its own salt.
 
 ## § flow downhill (virtual pipes)
 - Each step, each cell pushes water to its four neighbours in proportion to the drop in water surface
   (height + water), never more than it holds. Then every cell takes what flowed in. Water mass is kept exactly, apart
   from rain in, evaporation out, and the mouth.
-- Streams and rivers are not drawn by hand: a cell is "river" when the flow through it stays above `RIVER_FLOW` for a
-  season. Most valleys should grow one main river down the carved line, with side streams from the slopes.
-- **The edges (Q-007 a):** only the bottom edge is open, as the valley's mouth; water reaching it leaves. The other
+- Streams and rivers are not drawn by hand: a cell is "river" when its net flow, averaged over a season, stays above
+  `RIVER_FLOW`. Most valleys should grow one main river down the carved line, with side streams from the slopes.
+- **The edges (Q-007 a, `OPEN_EDGES`):** only the bottom edge is open, as the valley's mouth; water reaching it leaves. The other
   three edges act as walls (ridges). Measured on 5 seeds: the bottom edge is the lowest (mean 0.35 to 0.58 against 0.52
   to 0.73 for the others), so the river finds it.
 
@@ -53,8 +54,9 @@ behind it. Nothing is placed by hand: rivers and lakes appear on their own (pill
 - Pools give later systems their ground: wet soil (M2), wetlands and beavers (Q-002).
 
 ## § drawing on the main map
-- Water deeper than `WATER_SHOW` is drawn on the sheet in survey blue: lakes as flat washes with a fine shore line,
-  rivers as ink lines whose width grows with flow. It redraws only the chunks where water changed (as contours do, D-204).
+- Water deeper than `WATER_SHOW` is drawn on the sheet in survey blue: lakes as flat washes with a darker shore cell,
+  rivers as darker ink that deepens with flow, one pixel per cell in the map sheet (Water 1). Repainted at most every
+  `WATER_REDRAW_SECONDS` once `WATER_REDRAW_STEPS` have passed. Vector shore and river lines come later (Debt).
 - No numbers on screen. The clock plate is unchanged.
 
 ## § the water overlay (a survey sheet)

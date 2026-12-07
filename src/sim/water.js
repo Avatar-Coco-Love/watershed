@@ -1,62 +1,98 @@
 // Water as "virtual pipes" (D-206, spec: docs/systems/water.md). Pure: no DOM, deterministic, no randomness yet.
-// Build 6 ships only the step itself, as the stand-in the performance budget measures (D-207). Rain by season,
-// saving and drawing come with Water 1 (Build 7).
+// Water 1 (Build 7): rain and evaporation by season, flow downhill, pools, the open edges; run step by step from the
+// season clock (D-203), in the Worker (D-207) or, where a Worker can't start, on the main thread with the same steps.
 import * as C from '../config.js';
 
-// § state: depth per cell plus four outflows (right, down, left, up), the same size and order as terrain.height.
+// § state: depth per cell, four outflows (right, down, left, up) and the season-long average flow across each cell
+// (east and south; water sloshing to and fro in a lake cancels out, a river's steady run does not), the same size and
+// order as terrain.height. `steps` counts every step taken.
 export function makeWater(size) {
   const n = size * size, f = () => new Float32Array(n);
-  return { size, depth: f(), out: [f(), f(), f(), f()], rainIn: 0, evaporated: 0, outflow: 0 };
+  return { size, depth: f(), out: [f(), f(), f(), f()], fx: f(), fy: f(), steps: 0, rainIn: 0, evaporated: 0, outflow: 0 };
 }
+// How much water runs across a cell, averaged over a season (what tells a river from a trickle).
+export function flowAt(water, i) { return Math.hypot(water.fx[i], water.fy[i]); }
 
 // Total water in the valley (summed in double precision, for the mass-balance check).
 export function waterTotal(water) {
   let s = 0; for (const d of water.depth) s += d; return s;
 }
 
+// § seasons: step k of the valley's life falls in season floor(k / WATER_STEPS_PER_SEASON) % 4 (0 = spring).
+export function seasonOfStep(k) { return Math.floor(k / C.WATER_STEPS_PER_SEASON) % 4; }
+export function weatherOfStep(k) {
+  const s = seasonOfStep(k);
+  return { rain: C.RAIN[s] * C.RAIN_SCALE, evaporation: C.EVAPORATION[s] * C.RAIN_SCALE, film: C.FILM_EVAPORATION };
+}
+// Advance n steps with the weather of each step's own season, so batching never changes the valley.
+export function advanceWater(water, height, n) {
+  for (let i = 0; i < n; i++) {
+    const { rain, evaporation, film } = weatherOfStep(water.steps);
+    stepWater(water, height, rain, evaporation, film);
+  }
+  return water;
+}
+
 // § step: rain on every cell, push water downhill along the drop in water surface, then evaporate.
-// Only the bottom edge is open (the mouth, Q-007 a); the other three edges are walls.
-export function stepWater(water, height, rain = 0, evaporation = 0) {
-  const { size, depth, out } = water, [oR, oD, oL, oU] = out, n = size * size;
-  const keep = C.PIPE_KEEP, rate = C.PIPE_RATE;
-  if (rain > 0) { for (let i = 0; i < n; i++) depth[i] += rain; water.rainIn += rain * n; }
+// `evaporation` is the depth a cell of standing water loses per step; `film` the share of its water any cell loses.
+// Open edges (Q-007, OPEN_EDGES in config.js; the placeholder opens only the bottom, the mouth) let water leave:
+// beyond them the ground keeps falling at the same slope as the last step down. Closed edges are walls (ridges).
+export function stepWater(water, height, rain = 0, evaporation = 0, film = 0, open = C.OPEN_EDGES) {
+  const { size, depth, out, fx, fy } = water, [oR, oD, oL, oU] = out, n = size * size;
+  const keep = C.PIPE_KEEP, rate = C.PIPE_RATE, last = size - 1;
+  const eR = !!open.right, eD = !!open.bottom, eL = !!open.left, eU = !!open.top;
+  // Rain, and the water surface (land + water) each cell's neighbours compare against.
+  const surf = water.surf || (water.surf = new Float32Array(n));
+  for (let i = 0; i < n; i++) { depth[i] += rain; surf[i] = height[i] + depth[i]; }
+  water.rainIn += rain * n;
   // Outflows: keep part of last step's flow, add more where the neighbour's surface is lower; never more than held.
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      const i = y * size + x, d = depth[i], s = height[i] + d;
+      const i = y * size + x, d = depth[i], s = surf[i];
       let r = 0, dn = 0, l = 0, u = 0;
       if (d > 0) {
-        if (x < size - 1) r = Math.max(0, oR[i] * keep + rate * (s - height[i + 1] - depth[i + 1]));
-        if (x > 0) l = Math.max(0, oL[i] * keep + rate * (s - height[i - 1] - depth[i - 1]));
-        if (y > 0) u = Math.max(0, oU[i] * keep + rate * (s - height[i - size] - depth[i - size]));
-        // The mouth: below the bottom row the ground keeps falling at the same slope as the last step down.
-        dn = y < size - 1 ? Math.max(0, oD[i] * keep + rate * (s - height[i + size] - depth[i + size]))
-          : Math.max(0, oD[i] * keep + rate * d);
+        r = x < last ? Math.max(0, oR[i] * keep + rate * (s - surf[i + 1])) : eR ? Math.max(0, oR[i] * keep + rate * d) : 0;
+        l = x > 0 ? Math.max(0, oL[i] * keep + rate * (s - surf[i - 1])) : eL ? Math.max(0, oL[i] * keep + rate * d) : 0;
+        u = y > 0 ? Math.max(0, oU[i] * keep + rate * (s - surf[i - size])) : eU ? Math.max(0, oU[i] * keep + rate * d) : 0;
+        dn = y < last ? Math.max(0, oD[i] * keep + rate * (s - surf[i + size])) : eD ? Math.max(0, oD[i] * keep + rate * d) : 0;
         const sum = r + dn + l + u;
         if (sum > d) { const k = d / sum; r *= k; dn *= k; l *= k; u *= k; }
       }
       oR[i] = r; oD[i] = dn; oL[i] = l; oU[i] = u;
     }
   }
-  // Apply: each cell loses its outflows and gains its neighbours' outflows toward it.
-  let left = 0;
+  // Apply: each cell loses its outflows and gains its neighbours' outflows toward it; what crosses an edge has left.
+  // Then evaporation: standing water loses up to `evaporation` a step (a pond lasts only while its slopes bring in more
+  // than its surface loses), water on the move hardly any; every cell also loses `film` of what it holds.
+  let left = 0, gone = 0;
+  const avg = 1 / C.WATER_STEPS_PER_SEASON;
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      const i = y * size + x;
-      let gain = 0;
-      if (x > 0) gain += oR[i - 1];
-      if (x < size - 1) gain += oL[i + 1];
-      if (y > 0) gain += oD[i - size];
-      if (y < size - 1) gain += oU[i + size];
-      else left += oD[i];
-      depth[i] = Math.max(0, depth[i] - oR[i] - oD[i] - oL[i] - oU[i] + gain);
+      const i = y * size + x, d0 = depth[i], r = oR[i], dn = oD[i], l = oL[i], u = oU[i], lose = r + dn + l + u;
+      // What comes in from each side (east-going from the west, south-going from the north, and so on).
+      const fromW = x > 0 ? oR[i - 1] : 0, fromE = x < last ? oL[i + 1] : 0;
+      const fromN = y > 0 ? oD[i - size] : 0, fromS = y < last ? oU[i + size] : 0;
+      if (x === 0) left += l; if (x === last) left += r; if (y === 0) left += u; if (y === last) left += dn;
+      const d = Math.max(0, d0 - lose + fromW + fromE + fromN + fromS);
+      const still = d0 > 0 ? 1 - lose / d0 : 1, e = Math.min(d, d * film + evaporation * still);
+      depth[i] = d - e; gone += e;
+      // Net flow across the cell (signed, east and south): the mean of what crosses its two sides each way.
+      fx[i] += ((r - l + fromW - fromE) * 0.5 - fx[i]) * avg;
+      fy[i] += ((dn - u + fromN - fromS) * 0.5 - fy[i]) * avg;
     }
   }
-  water.outflow += left;
-  if (evaporation > 0) {
-    let gone = 0;
-    for (let i = 0; i < n; i++) { const e = depth[i] * evaporation; depth[i] -= e; gone += e; }
-    water.evaporated += gone;
-  }
+  water.outflow += left; water.evaporated += gone;
+  water.steps++;
   return water;
+}
+
+// § reading the water: how much of the valley is open water (deeper than WATER_SHOW), and how much is river.
+export function waterShare(water) {
+  let open = 0, river = 0;
+  for (let i = 0; i < water.depth.length; i++) {
+    if (water.depth[i] > C.WATER_SHOW) open++;
+    if (flowAt(water, i) > C.RIVER_FLOW) river++;
+  }
+  const n = water.depth.length;
+  return { open: open / n, river: river / n };
 }
