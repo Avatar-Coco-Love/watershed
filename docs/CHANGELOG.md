@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.1.9 (2026-12-07)
+- A water sheet. Tap **Water** (or press W) and the map turns into a survey of the valley's water: dry land pales,
+  damp ground, pools and deep water show in deepening blues, and small arrows show which way each river runs.
+  Tap Water again (or W) to go back. You can still raise and lower land on the water sheet and watch the water answer.
+
 ## v0.1.8 (2026-12-07)
 - Raising and lowering land is much quicker to see. The brush was smaller than a fingertip on a phone, so each push
   hid under your finger. Now it keeps the same size on screen (a little wider than a fingertip) at any zoom, and

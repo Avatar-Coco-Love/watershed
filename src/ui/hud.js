@@ -1,7 +1,7 @@
 // The tool bar, clock plate and keyboard: turns taps, clicks and keys into actions on the game state.
 import { setSpeed, clockLabel } from '../sim/clock.js';
 
-// § wiring. `game` holds { clock, tool }; `onKeyBrush(dx, dy, held)` moves the keyboard brush.
+// § wiring. `game` holds { clock, tool, sheet }; `onKeyBrush(dx, dy, held)` moves the keyboard brush.
 export function makeHud(game, onKeyBrush) {
   const bar = document.getElementById('bar');
   const pauseBtn = document.getElementById('pause');
@@ -12,11 +12,14 @@ export function makeHud(game, onKeyBrush) {
     tool(name) { game.tool = name; sync(); },
     togglePause() { game.clock.paused = !game.clock.paused; sync(); },
     speed(s) { setSpeed(game.clock, s); sync(); },
+    // One overlay sheet at a time: pressing the one showing goes back to the map (systems/water.md § the water overlay).
+    sheet(name) { game.sheet = game.sheet === name ? 'map' : name; sync(); },
   };
 
   // § sync: buttons and the clock plate always reflect the state
   function sync() {
     for (const b of bar.querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', String(b.dataset.tool === game.tool));
+    for (const b of bar.querySelectorAll('[data-sheet]')) b.setAttribute('aria-pressed', String(b.dataset.sheet === game.sheet));
     for (const b of bar.querySelectorAll('[data-speed]')) b.setAttribute('aria-pressed', String(+b.dataset.speed === game.clock.speed));
     pauseBtn.setAttribute('aria-pressed', String(game.clock.paused));
     pauseBtn.textContent = game.clock.paused ? 'Play' : 'Pause';
@@ -34,18 +37,20 @@ export function makeHud(game, onKeyBrush) {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.tool) actions.tool(b.dataset.tool);
     else if (b.dataset.speed) actions.speed(+b.dataset.speed);
+    else if (b.dataset.sheet) actions.sheet(b.dataset.sheet);
     else if (b === pauseBtn) actions.togglePause();
   });
   // Keep a button press from also painting the map underneath.
   bar.addEventListener('pointerdown', e => e.stopPropagation());
 
-  // § keyboard: R raise, L lower, Space pause, 1/2/3 speeds, arrows move the brush, Enter or E holds it down
+  // § keyboard: R raise, L lower, W the water sheet, Space pause, 1/2/3 speeds, arrows move the brush, Enter or E holds it down
   const SPEED_KEYS = { 1: 1, 2: 3, 3: 10 };
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
     if (k === 'r' || k === 'R') actions.tool('raise');
     else if (k === 'l' || k === 'L') actions.tool('lower');
+    else if (k === 'w' || k === 'W') actions.sheet('water');
     else if (k === ' ') { if (e.target.closest && e.target.closest('button')) return; actions.togglePause(); }
     else if (SPEED_KEYS[k]) actions.speed(SPEED_KEYS[k]);
     else if (k.startsWith('Arrow')) onKeyBrush(k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0, null);

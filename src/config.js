@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.1.8';
+export const VERSION = '0.1.9';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -69,6 +69,14 @@ export const WATER_REDRAW_SECONDS = 0.2; // the water on the map is repainted at
 export const WATER_REDRAW_STEPS = 6;     // ... and only once this many steps have passed (a fifth of a season)
 export const WATER_BATCH_MAX = 120;  // most steps sent to the Worker in one message (a year; catching up after a load)
 export const WATER_MAIN_STEPS_PER_FRAME = 2; // where no Worker can run, at most this many steps a frame on the main thread
+
+// § the water overlay sheet (systems/water.md § the water overlay). Claude-led look picks; change any with one line.
+// Depth in four steps: dry, damp (above OVERLAY_DAMP), pooled (above WATER_SHOW), deep (above OVERLAY_DEEP).
+// Measured on seeds 1 and 3 after 6 years, in spring: about 16% of the valley is damp or wetter, 5% pooled, 1 to 3% deep.
+export const OVERLAY_DAMP = 0.001;
+export const OVERLAY_DEEP = 0.025;
+export const OVERLAY_FADE = 0.78;    // how far the land fades toward pale paper under the water sheet (0 none, 1 blank)
+export const ARROW_SPACING_PX = 30;  // flow arrows: at most one in each square this many CSS px wide, at any zoom
 
 // § performance budget (D-207), checked by `npm run perf` at 390×844 on a 4× throttled CPU. Claude-led; change any with one line.
 export const FRAME_BUDGET_MS = 20;     // p95 gap between frames: 60 fps with the odd late frame

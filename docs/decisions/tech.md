@@ -50,6 +50,13 @@ view rests; brush frames repaint only the damaged screen box. Frame timing is a 
 on the main thread with fewer steps (changes the valley with speed, breaks D-206); a smaller valley (Q-003 is the
 owner's); re-stroking contours every pinch frame (184 ms p95 throttled); a timing test in CI (runners vary too much).
 
+### D-210 The water sheet: depth in four steps, arrows found per screen square (Claude-led, PR 9)
+The overlay repaints the land faded and the depth as flat washes into the same one-pixel sheet (no second scaled image,
+per D-207's measure). Arrows are vector strokes at screen resolution: the visible cells are cut into ~30 px squares
+aligned to the map, and the strongest river cell in each gets an arrow along the season-long flow, which the Worker now
+returns. Not chosen: arrows on a fixed cell grid (crowd when zoomed out, miss thin rivers); arrows from the current
+step's flow (flicker as lakes slosh); drawing the arrows into the cached contour layer (they change every repaint).
+
 ### D-209 The brush keeps one size on screen; its lines catch up every 100 ms while held (Claude-led, PR 8)
 On a phone a 10-cell brush was 14 px, under the finger: holding seemed to do nothing. Now 36 px on screen (4 to 28 cells),
 0.45 a second. Stroking lines over a growing hill is most of a slow phone's frame, so while held they redraw every
