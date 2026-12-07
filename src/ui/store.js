@@ -8,3 +8,11 @@ export function loadText() {
 export function saveText(text) {
   try { window.localStorage.setItem(C.SAVE_KEY, text); return true; } catch (_) { return false; }
 }
+
+// Small flags kept beside the save (first-minute hints): the same try/catch rule.
+export function loadFlag(key) {
+  try { return window.localStorage.getItem(key); } catch (_) { return null; }
+}
+export function saveFlag(key, value) {
+  try { window.localStorage.setItem(key, value); return true; } catch (_) { return false; }
+}

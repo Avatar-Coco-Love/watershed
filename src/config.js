@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.1.12';
+export const VERSION = '0.1.13';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -43,6 +43,11 @@ export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
 export const SAVE_FORMAT = 2;   // 2: the valley's water is kept too (an older save starts dry)
 export const SAVE_KEY = 'watershed.valley';
+
+// § first-minute hints (Learn 13). Claude-led picks; change any with one line.
+export const HINT_KEY = 'watershed.hints';  // its own storage key, so the save shape is unchanged
+export const HINT_MIN_HEIGHT = 56;           // CSS px a hint needs (two lines on a narrow phone)
+export const HINT_TIME_SECONDS = 25;         // the second hint goes after this long even if Water is never tapped
 export const AUTOSAVE_SECONDS = 5;  // real seconds between saves while the clock runs; also saved when the page is hidden
 export const SAVE_MIN_GAP = 0.5;    // after a stroke, button or key, save once this many real seconds have passed since the last
 
