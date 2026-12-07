@@ -1,11 +1,13 @@
 // The tool bar, clock plate and keyboard: turns taps, clicks and keys into actions on the game state.
 import { setSpeed, clockLabel } from '../sim/clock.js';
+import { isWetYear } from '../sim/weather.js';
 
-// § wiring. `game` holds { clock, tool, sheet }; `onKeyBrush(dx, dy, held)` moves the keyboard brush.
+// § wiring. `game` holds { seed, clock, tool, sheet }; `onKeyBrush(dx, dy, held)` moves the keyboard brush.
 export function makeHud(game, onKeyBrush) {
   const bar = document.getElementById('bar');
   const pauseBtn = document.getElementById('pause');
   const plate = document.getElementById('clock'), seasonEl = document.getElementById('season'), yearEl = document.getElementById('year');
+  const wetEl = document.getElementById('wet');
   let shown = '';
 
   const actions = {
@@ -30,6 +32,7 @@ export function makeHud(game, onKeyBrush) {
     const { season, year } = clockLabel(game.clock), key = season + year;
     if (key === shown) return;
     shown = key; seasonEl.textContent = season; yearEl.textContent = year;
+    wetEl.hidden = !isWetYear(game.seed, year - 1); // a wet year (floods.md): the plate says so all year
   }
 
   // § buttons (touch and mouse)

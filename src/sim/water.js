@@ -1,15 +1,16 @@
-// Water as "virtual pipes" (D-206, spec: docs/systems/water.md). Pure: no DOM, deterministic, no randomness yet.
+// Water as "virtual pipes" (D-206, spec: docs/systems/water.md). Pure: no DOM, deterministic (wet years come from the seed).
 // Water 1 (Build 7): rain and evaporation by season, flow downhill, pools, the open edges; run step by step from the
 // season clock (D-203), in the Worker (D-207) or, where a Worker can't start, on the main thread with the same steps.
 import * as C from '../config.js';
 import { stepErosion } from './erosion.js';
+import { rainShare } from './weather.js';
 
 // § state: depth per cell, four outflows (right, down, left, up) and the season-long average flow across each cell
 // (east and south; water sloshing to and fro in a lake cancels out, a river's steady run does not), the same size and
-// order as terrain.height. `steps` counts every step taken.
-export function makeWater(size) {
+// order as terrain.height. `steps` counts every step taken. `seed` picks the wet years (sim/weather.js; 0: none).
+export function makeWater(size, seed = 0) {
   const n = size * size, f = () => new Float32Array(n);
-  return { size, depth: f(), out: [f(), f(), f(), f()], fx: f(), fy: f(), steps: 0, rainIn: 0, evaporated: 0, outflow: 0 };
+  return { size, seed, depth: f(), out: [f(), f(), f(), f()], fx: f(), fy: f(), steps: 0, rainIn: 0, evaporated: 0, outflow: 0 };
 }
 // How much water runs across a cell, averaged over a season (what tells a river from a trickle).
 export function flowAt(water, i) { return Math.hypot(water.fx[i], water.fy[i]); }
@@ -21,15 +22,16 @@ export function waterTotal(water) {
 
 // § seasons: step k of the valley's life falls in season floor(k / WATER_STEPS_PER_SEASON) % 4 (0 = spring).
 export function seasonOfStep(k) { return Math.floor(k / C.WATER_STEPS_PER_SEASON) % 4; }
-export function weatherOfStep(k) {
+export function yearOfStep(k) { return Math.floor(k / (4 * C.WATER_STEPS_PER_SEASON)); }
+export function weatherOfStep(k, seed = 0) {
   const s = seasonOfStep(k);
-  return { rain: C.RAIN[s] * C.RAIN_SCALE, evaporation: C.EVAPORATION[s] * C.RAIN_SCALE, film: C.FILM_EVAPORATION };
+  return { rain: C.RAIN[s] * C.RAIN_SCALE * rainShare(seed, yearOfStep(k), s), evaporation: C.EVAPORATION[s] * C.RAIN_SCALE, film: C.FILM_EVAPORATION };
 }
 // Advance n steps with the weather of each step's own season, so batching never changes the valley. With `erode`, the
 // running water wears the land every EROSION_EVERY steps (sim/erosion.js, by that step's flow), so `height` changes too.
 export function advanceWater(water, height, n, erode = false) {
   for (let i = 0; i < n; i++) {
-    const { rain, evaporation, film } = weatherOfStep(water.steps);
+    const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed);
     stepWater(water, height, rain, evaporation, film);
     if (erode && water.steps % C.EROSION_EVERY === 0) stepErosion(water, height, C.EROSION_RATE * C.EROSION_EVERY);
   }

@@ -1,5 +1,7 @@
 # Decisions: tech (D-200 to D-299)
 
+The simulation's systems (water, erosion, weather) moved word for word to `sim.md` in PR 12 (this file neared its cap).
+
 ### D-200 Plain JS + Canvas 2D, no build step, no runtime dependencies (owner, 2026-12-06)
 The simulation runs in pure modules (`src/sim/`) that can move into a Web Worker. Not chosen: WebGL (kept as a later option if
 drawing gets slow), Godot (heavy web builds on phones, a build step).
@@ -33,12 +35,6 @@ stroke forgets only the chunks it touches), and strokes them with a fixed CSS-pi
 256 px image now holds only tints and shading. Not chosen: a larger contour image (memory grows with the square of zoom,
 still blurs past it); redrawing contours per frame without a layer (about 35 ms a frame in headless software rendering).
 
-### D-206 Water moves as "virtual pipes" in fixed steps per season (Claude-led, PR 5, Proposed)
-Each cell keeps a depth and four outflows to its neighbours, driven by the drop in water surface; a fixed number of
-steps per season keeps every speed the same valley (spec: `systems/water.md`). Not chosen: flow lines traced straight
-downhill from each cell (fast, but no pooling or backing up behind a bank); the full shallow-water equations (closer to
-real, too heavy for a phone at 10×); water as moving particles (pretty, but noisy and hard to keep deterministic).
-
 ### D-207 A performance budget, the water step in a Web Worker, lines scaled while the view moves (Claude-led, PR 6)
 `npm run perf` (`tools/perf.cjs`) measures the game at 390×844, 2× pixels, on a 4× throttled CPU: idle, brush held,
 pinch and pan, 10×, and 10× with the water step. Budgets live in `config.js`: frame gap p95 ≤ 20 ms, the game's own
@@ -49,15 +45,6 @@ While a pinch, pan or wheel moves the view, the contour layer is scaled as an im
 view rests; brush frames repaint only the damaged screen box. Frame timing is a tool, not a CI test. Not chosen: water
 on the main thread with fewer steps (changes the valley with speed, breaks D-206); a smaller valley (Q-003 is the
 owner's); re-stroking contours every pinch frame (184 ms p95 throttled); a timing test in CI (runners vary too much).
-
-### D-211 Erosion as stateless stream power, run in the Worker, the land sent back once a season (Claude-led, PR 11)
-Each water step a cell sends soil to each lower neighbour as rate × (flow that way − a trickle) × drop, capped at a
-share of the drop, every 3rd step, each change spread to the 4 neighbours; the mouth row is base level. No carried-sediment state, so no save change (`systems/erosion.md`).
-The Worker owns the wearing land and returns it once a season with the last stroke's number; the main thread takes it
-only between strokes and redraws only blocks that moved a visible amount. Not chosen: carried sediment with a capacity
-(more state to save and sync, same look at this scale); erosion on the main thread (the step is already off it, D-207);
-sending only brush deltas to the Worker (a cancelled pinch restores the whole land, so the whole land goes anyway);
-an open mouth that erodes like any edge (it dug itself to 0 on two of three seeds).
 
 ### D-210 The water sheet: depth in four steps, arrows found per screen square (Claude-led, PR 9)
 The overlay repaints the land faded and the depth as flat washes into the same one-pixel sheet (no second scaled image,
@@ -72,12 +59,3 @@ On a phone a 10-cell brush was 14 px, under the finger: holding seemed to do not
 `BRUSH_LINES_MS` and the shading every frame. Not chosen: a fixed larger cell radius (huge zoomed in); a faster rate
 alone (still hidden under the finger); joining contour pieces into long lines, or stroking straight onto the screen
 (measured: no faster, or slower).
-
-### D-208 Evaporation by standing water, flow as a season average, water in the map sheet (Claude-led, PR 7)
-Standing water loses a fixed depth a step (`EVAPORATION`, by season), water on the move hardly any, and every cell a
-small share of what it holds (`FILM_EVAPORATION`): so a pond lasts only while its slopes bring in more than its surface
-loses, while streams keep running. A river is a cell whose season-averaged net flow passes `RIVER_FLOW` (sloshing in
-a lake cancels out). The water is painted into the same one-pixel-per-cell sheet as the land, so a frame scales one
-image. Supersedes the "share of depth" evaporation line in `systems/water.md`. Not chosen: evaporation as a share of
-depth (measured: half the valley turned to water, or every lake stayed shallow and wide); a fixed depth from every wet
-cell (every thin film dried, no streams at all); a second scaled water image per frame (10× fell to 43 fps throttled).

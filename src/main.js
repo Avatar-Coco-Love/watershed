@@ -40,7 +40,7 @@ let layerView = null, layerBox = null, viewMovedAt = -1e9, fullStrokes = 0, line
 document.getElementById('version').textContent = C.VERSION;
 document.getElementById('seed').textContent = 'No. ' + seed;
 
-const game = { clock: resume ? Object.assign(makeClock(), resume.clock) : makeClock(), tool: 'raise', sheet: 'map', resumed: !!resume };
+const game = { seed, clock: resume ? Object.assign(makeClock(), resume.clock) : makeClock(), tool: 'raise', sheet: 'map', resumed: !!resume };
 
 // § water (systems/water.md): the clock owes WATER_STEPS_PER_SEASON steps a season; the Worker runs them (ui/waterlink.js)
 // and sends back depth and flow, painted into a one-pixel-per-cell layer over the map. A valley saved before water
@@ -51,7 +51,7 @@ let waterFresh = !!water, waterDrawnAt = -1e9, waterDrawnSteps = -1e9;
 const waterSheet = document.createElement('canvas');
 waterSheet.width = waterSheet.height = terrain.size;
 const waterCtx = waterSheet.getContext('2d'), waterImg = waterCtx.createImageData(terrain.size, terrain.size);
-const link = makeWaterLink({ size: terrain.size, height: terrain.height, depth: water && water.depth, steps: water ? water.steps : waterTarget() },
+const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, steps: water ? water.steps : waterTarget() },
   r => { water = r; waterFresh = true; if (r.height) wornLand(r); });
 // § worn land (systems/water.md § erosion, D-211): once a season the Worker sends back the land its rivers have worn.
 // It is taken only when no stroke is in hand or still on its way to the Worker (seq); then only the blocks whose land
