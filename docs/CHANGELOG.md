@@ -2,6 +2,14 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.17 (2026-12-07)
+- Forests. A new **Plant** tool (button beside Lower, or P): hold it on the map to plant saplings. They take on soil
+  only; the brush ring turns dashed over bare rock and water, where nothing will grow.
+- Small tree marks show the woods on the map, thickening over the decades as the saplings close their canopy (about 30
+  years on deep soil, slower on thin or dry ground). Roots hold the soil, so a wooded slope keeps it while the bare
+  slope beside it washes to rock (watch on the **Soil** sheet), and shade keeps the forest floor damp.
+- A lake that rises over a wood drowns it within a few years. Your saved valley carries over, with no trees yet.
+
 ## v0.2.16 (2026-12-07)
 - A **Menu** (button, or M or Esc). It pauses the valley while open and shows **Continue** and **New valley**.
 - **New valley** starts over: it asks once ("will be gone"), then draws a fresh valley with a new survey number. Your

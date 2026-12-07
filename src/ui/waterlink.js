@@ -4,16 +4,16 @@
 import * as C from '../config.js';
 import { makeWaterHost } from '../sim/worker.js';
 
-// `start`: { size, seed, height, depth?, steps, soil? }. `onWater(reply)` gets each { steps, depth, flow, ... }.
+// `start`: { size, seed, height, depth?, steps, soil?, forest? } (forest: the main thread's own trees, kept up to date). `onWater(reply)` gets each { steps, depth, flow, ... }.
 export function makeWaterLink(start, onWater) {
   const link = { mode: 'worker', sent: start.steps, done: start.steps, busy: false, last: null, seq: 0 };
   let worker = null, host = null;
-  const init = s => ({ type: 'init', size: s.size, seed: start.seed || 0, height: s.height, depth: s.depth || null, steps: s.steps, soil: s.soil || null, seq: link.seq });
+  const init = s => ({ type: 'init', size: s.size, seed: start.seed || 0, height: s.height, depth: s.depth || null, steps: s.steps, soil: s.soil || null, forest: s.forest || null, seq: link.seq });
   function useMainThread() {
     if (worker) { try { worker.terminate(); } catch (_) { /* already gone */ } worker = null; }
     link.mode = 'main'; host = makeWaterHost();
     // Pick up from the last water seen (or the start), so nothing is lost or counted twice.
-    const from = link.last ? { size: start.size, height: start.height, depth: link.last.depth, steps: link.last.steps, soil: link.soil || start.soil } : start;
+    const from = link.last ? { size: start.size, height: start.height, depth: link.last.depth, steps: link.last.steps, soil: link.soil || start.soil, forest: start.forest } : start;
     host(init(from)); link.sent = link.done = from.steps; link.busy = false;
   }
   function got(r) { link.busy = false; link.done = r.steps; link.last = r; if (r.soil) link.soil = r.soil; onWater(r); }
@@ -38,6 +38,12 @@ export function makeWaterLink(start, onWater) {
     start.height = height; link.seq++;
     if (worker) worker.postMessage({ type: 'land', height, seq: link.seq });
     else if (host) host({ type: 'land', height, seq: link.seq });
+  };
+  // A Plant stroke: the same dabs the main thread planted, so the Worker's trees match (systems/forest.md).
+  link.plant = dabs => {
+    link.seq++;
+    if (worker) worker.postMessage({ type: 'plant', dabs, seq: link.seq });
+    else if (host) host({ type: 'plant', dabs, seq: link.seq });
   };
   return link;
 }

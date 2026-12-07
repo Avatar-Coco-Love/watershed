@@ -1,10 +1,11 @@
 // Save and load one valley (D-205): pure, no DOM. A save is a JSON string; storage lives in src/ui/store.js.
 import * as C from '../config.js';
 
-// § shape (SAVE_FORMAT 3)
+// § shape (SAVE_FORMAT 4)
 // { format: 3, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
 //   water: { steps, depth: base64 of Uint16 little-endian (√depth × 65535) } or null,
-//   soil: base64 of Uint16 little-endian (√soil depth × 65535) or null }
+//   soil: base64 of Uint16 little-endian (√soil depth × 65535) or null,
+//   forest: { cover: base64 of Uint8 (cover × 255), age: base64 of Uint8 (whole years, at most 255), dead: as soil } or null }
 // Depth is stored as its square root, so a thin film keeps fine steps and a deep lake still fits.
 
 // § upgrades: UPGRADES[n] turns a format-n save into format n+1.
@@ -14,6 +15,8 @@ export const UPGRADES = {
   1: s => ({ ...s, format: 2, water: null }),
   // 2 → 3: soil arrives (systems/soil.md). An old valley's soil is laid on its land as on a new valley's.
   2: s => ({ ...s, format: 3, soil: null }),
+  // 3 → 4: trees arrive (systems/forest.md). An old valley has none yet, as a new one.
+  3: s => ({ ...s, format: 4, forest: null }),
 };
 
 // § heights ↔ base64 (Uint16: steps of 1/65535, far finer than any brush stroke)
@@ -31,21 +34,37 @@ function decodeHeights(b64, n, f = v => v) {
   for (let i = 0; i < n; i++) out[i] = f((s.charCodeAt(i * 2) | (s.charCodeAt(i * 2 + 1) << 8)) / 65535);
   return out;
 }
+// § bytes ↔ base64 (Uint8: cover in steps of 1/255, age in whole years)
+function encodeBytes(a, f) {
+  const bytes = new Uint8Array(a.length);
+  for (let i = 0; i < a.length; i++) bytes[i] = Math.round(Math.min(255, Math.max(0, f(a[i]))));
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function decodeBytes(b64, n, f) {
+  const s = atob(b64);
+  if (s.length !== n) return null;
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) out[i] = f(s.charCodeAt(i));
+  return out;
+}
 const encodeDepth = depth => encodeHeights(depth, Math.sqrt), decodeDepth = (b64, n) => decodeHeights(b64, n, v => v * v);
 
 // § write. `water` is { steps, depth } (the water as last seen, and how many steps it has taken), or null; `soil` a soil
-// depth per cell (as last seen), or null.
-export function makeSave(terrain, clock, water = null, soil = null) {
+// depth per cell (as last seen), or null; `forest` sim/forest.js's { cover, age, dead }, or null.
+export function makeSave(terrain, clock, water = null, soil = null, forest = null) {
   return JSON.stringify({
     format: C.SAVE_FORMAT, version: C.VERSION, seed: terrain.seed, size: terrain.size,
     heights: encodeHeights(terrain.height),
     clock: { seasons: clock.seasons, speed: clock.speed, paused: clock.paused },
     water: water && water.depth ? { steps: water.steps, depth: encodeDepth(water.depth) } : null,
     soil: soil ? encodeDepth(soil) : null,
+    forest: forest ? { cover: encodeBytes(forest.cover, c => c * 255), age: encodeBytes(forest.age, Math.floor), dead: encodeDepth(forest.dead) } : null,
   });
 }
 
-// § read: returns { seed, size, height, clock, water, soil } or { error } (never throws). Older formats are upgraded step by step;
+// § read: returns { seed, size, height, clock, water, soil, forest } or { error } (never throws). Older formats are upgraded step by step;
 // a save from a newer game, or a broken one, is refused so the caller starts a fresh valley instead of misreading it.
 export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
   let s;
@@ -79,5 +98,14 @@ export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
   // Soil that can't be read is laid afresh on the land (soil: null), like an upgraded save's.
   let soil = null;
   if (typeof s.soil === 'string') { try { soil = decodeDepth(s.soil, size * size); } catch (_) { soil = null; } }
-  return { seed, size, height, clock, water, soil };
+  // Trees that can't be read are dropped (the valley is bare of trees), never a reason to lose the land.
+  let forest = null;
+  const f = s.forest;
+  if (f && typeof f.cover === 'string' && typeof f.age === 'string' && typeof f.dead === 'string') {
+    try {
+      const cover = decodeBytes(f.cover, size * size, v => v / 255), age = decodeBytes(f.age, size * size, v => v), dead = decodeDepth(f.dead, size * size);
+      if (cover && age && dead) forest = { cover, age, dead };
+    } catch (_) { forest = null; }
+  }
+  return { seed, size, height, clock, water, soil, forest };
 }

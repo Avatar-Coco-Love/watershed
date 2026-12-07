@@ -1,8 +1,8 @@
 # Forest: trees the player plants, that hold the soil and spread, age and die
 
-Status: **Proposed** (Design 15); not built. Open choices: Q-018 (how planting works), Q-019 (how fast forests grow,
-spread and die). The recommended option stands in as a one-line placeholder in `config.js`, as for soil. Code to come:
-`src/sim/forest.js` (pure, seeded, own salts), run in the Worker with the soil; the sheet `src/render/forest.js`.
+Status: **Proposed** (Design 15). Forest 1 built (PR 17, D-214); Forest 2 to come. Open choices: Q-018 (how planting
+works), Q-019 (how fast forests grow, spread and die); the recommended options stand in as placeholders in `config.js`.
+Code: `src/sim/forest.js` (pure), run in the Worker with the soil; tree marks and the Plant ring `src/render/forest.js`.
 
 ## What the player sees (the goal)
 Forests are M2's answer to the soil sheet's grey creep (soil.md): the first tool that is life, not land. You plant on a
@@ -14,11 +14,12 @@ feed the soil. Pillar 3 (slow cause, visible effect) in one tool.
 - `cover` 0 (none) to 1 (closed canopy). `age` of the stand in years (a cover-weighted average when stands mix).
 - `dead`: deadwood on the ground, in soil-depth units, waiting to rot into soil.
 - A new valley has no trees (Q-016 a: whole and bare). Saved as `SAVE_FORMAT` 4 (cover and age as 8 bits each, dead as
-  16 bits √): about +200 KB on a 256² save. A format-3 save upgrades with no trees.
+  16 bits √): about +350 KB on a 256² save (measured; ~875 KB in all). A format-3 save upgrades with no trees.
 
 ## § planting (Forest 1; Q-018 a placeholder)
-- A third land tool, **Plant** (button beside Raise and Lower, key P), with the same soft brush: holding it raises
-  `cover` toward `FOREST_SAPLING` (0.15) and sets young `age` where cover was below that. Free and unlimited, like the brush.
+- A third land tool, **Plant** (button beside Raise and Lower, key P), with the same soft brush: a tap plants
+  `PLANT_TAP` (half) a sapling at the centre, holding `PLANT_RATE` (2) saplings a second, never past `FOREST_SAPLING`
+  (0.15); the new growth is age 0 (a cover-weighted mix where trees stood). Free and unlimited, like the brush.
 - Saplings take only on soil (depth ≥ `SOIL_BARE`) and not under open water; on rock or in a lake the brush does nothing
   there (the ring shows it: a dashed edge where nothing will take). Raise and Lower never clear trees; land lowered
   under water drowns them in time (below).
@@ -28,7 +29,7 @@ feed the soil. Pillar 3 (slow cause, visible effect) in one tool.
   edges are damp. So growth must not need wet ground, or forests could only line the rivers.
 - **Grow:** once a season, `cover += FOREST_GROW × cover × (1 − cover) × fit`, where `fit` = (0.5 + 0.5 × moisture) ×
   min(1, soil / `SOIL_DEEP`): thin, dry soil grows half as fast. With Q-019 a a sapling closes its canopy in ~30 years
-  on deep soil. `age` adds one a year.
+  on deep soil (`FOREST_GROW` 0.055: 0.9 in 30 years measured, 59 on thin soil). `age` adds one a year.
 - **Roots hold soil:** the rain wash out of a cell (soil.md § the rule) is × (1 − `FOREST_HOLD` × cover); `FOREST_HOLD`
   0.9, so a closed canopy loses a tenth of a bare slope's soil. Rivers still cut wooded banks (erosion is unchanged).
 - **Shade keeps moisture:** moisture eases toward max(wetness of the water, `FOREST_SHADE` × cover) instead of the
@@ -48,7 +49,8 @@ feed the soil. Pillar 3 (slow cause, visible effect) in one tool.
 
 ## § drawing (Claude-led look, within D-101)
 - **Map:** woodland as on a survey sheet: small tree marks (a short stem and a round head, ink green-grey) scattered
-  on a fixed per-cell pattern, more marks the higher the cover; none below 0.1. Drawn above the contour bands, under
+  on a fixed pattern (spots on a grid ~7 px apart on screen, a power-of-two number of cells, each kept by its own
+  fixed draw against the cover), more marks the higher the cover; none below 0.1. Drawn above the contour bands, under
   the water; marks are vector at screen size like the contours, redrawn by block when cover changes a step.
 - **Forest sheet** (Forest 2; button "Forest", key F; one sheet at a time with Water and Soil): the land fades to pale
   paper; cover in three greens (young, grown, old), deadwood as brown hatching, bare rock grey, water blue.

@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.16';
+export const VERSION = '0.2.17';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -41,7 +41,7 @@ export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
-export const SAVE_FORMAT = 3;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213)
+export const SAVE_FORMAT = 4;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees
 export const SAVE_KEY = 'watershed.valley';
 
 // § first-minute hints (Learn 13). Claude-led picks; change any with one line.
@@ -100,6 +100,23 @@ export const SOIL_WET_DEPTH = 0.002;  // water this deep or more is soaked groun
 // The soil sheet's steps (Claude-led look picks): bare rock below SOIL_BARE, thin below SOIL_DEEP, deep above.
 export const SOIL_BARE = 0.002;
 export const SOIL_DEEP = 0.008;
+// § forest (systems/forest.md, Forest 1). Q-018 placeholder (a): a Plant brush, free and unlimited, saplings take only on
+// soil, not rock or open water. Q-019 placeholder (a): a sapling closes its canopy in ~30 years on deep soil (measured
+// in tests/forest.test.cjs); (b) halves FOREST_GROW, (c) doubles it.
+export const FOREST_SAPLING = 0.15; // the Plant brush raises cover toward this (a young stand)
+export const FOREST_GROW = 0.055;   // logistic growth a season: cover += GROW × cover × (1 − cover) × fit (fit ≤ 1)
+export const FOREST_HOLD = 0.9;     // roots: a closed canopy lets the rain wash out a tenth of a bare slope's soil
+export const FOREST_SHADE = 0.4;    // shade: a forest floor's moisture never eases below SHADE × cover
+export const FOREST_DROWN = 0.25;   // a season under open water (≥ SOIL_WET_DEPTH × 4) kills this share of the cover
+export const FOREST_WOOD = 0.004;   // deadwood (soil-depth units) left by a full cover of dead trees (Claude-led)
+export const FOREST_GONE = 0.01;    // cover below this is gone (its last trees become deadwood) (Claude-led)
+// The Plant brush and the map's tree marks. Claude-led feel and look picks; change any with one line.
+export const PLANT_TAP = 0.5;       // a single tap plants this share of a sapling at the brush centre
+export const PLANT_RATE = 2;        // ... and holding plants this many saplings a second (a quarter second more to full)
+export const FOREST_MARK_MIN = 0.1; // no tree marks below this cover
+export const FOREST_MARK_PX = 7;    // tree marks: about one spot in each square this many CSS px wide (5 to 10 px), at any zoom
+export const FOREST_MARK_STEP = 0.05; // a block's marks are redrawn once some cell's cover crosses a step this size
+export const FOREST_INK = 'rgba(62, 78, 58, 0.85)'; // ink green-grey
 // § water drawing. Claude-led look picks; change any with one line.
 export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map
 export const WATER_DEEP = 0.04;  // this deep or more is drawn at the full lake wash
