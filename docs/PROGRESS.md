@@ -1,7 +1,7 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 4
-Version: 0.0.4
+PR counter: 5
+Version: 0.0.5
 Milestone: M0 Foundations (see `ROADMAP.md`)
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: not yet (Pages is off; waiting on the owner, below)
@@ -17,12 +17,13 @@ Live site: not yet (Pages is off; waiting on the owner, below)
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Design 5: no gameplay code. Play the M0 build (Playwright, 390×844 screenshots); spec M1 Water's first items (rain by
-season, flow downhill, pools, the water overlay) in a new `systems/water.md`; queue the Shared mechanics and balance
-questions they raise; then set Build 6 = the performance budget. Read `ROADMAP.md`, `VISION.md`, `systems/terrain.md`.
+Build 6: the performance budget. Measure frame time at 390×844 on a 4× throttled CPU (idle, brush held, pinch/pan,
+10×); set budgets in `config.js`; budget a stand-in water step (~30 steps a real second at 10×, `systems/water.md`
+§ time) and move the sim tick to a Web Worker if it doesn't fit. Read `ROADMAP.md`, `systems/water.md`, D-203, D-204.
 
 ## Waiting on the owner
 - Turn on Pages when you want the game live: Settings → Pages → Source: GitHub Actions. Until then the deploy step fails.
 - Try the new controls on your phone: pinch to zoom, two fingers to move, one finger to shape. Does it feel right?
 - Close the game and open it again: your valley should still be there (the playtest may not keep it if storage is blocked).
-- Q-001 to Q-006 in `QUESTIONS.md` (new: Q-006, how to start over). None of them blocks the next step.
+- Q-001 to Q-009 in `QUESTIONS.md` (new: Q-007 to Q-009, where water leaves, rain by season, how much lake).
+  None blocks the next step; water will be built on the recommended options until you answer.

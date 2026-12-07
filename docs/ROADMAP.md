@@ -9,12 +9,14 @@ keeps ready items above them.
 - [x] Terrain toy: raise and lower land with a brush, contours redraw live; pause and speed, a season clock (PR 2)
 - [x] Phone controls pass: pinch zoom, two-finger pan; PC: wheel zoom, middle-button or Alt drag pan; sharp vector contours (PR 3). Real-thumb check waits on the owner
 - [x] Save and load one valley (SAVE_FORMAT 1, upgrade path in place) (PR 4). Starting over waits on Q-006
-- [ ] Performance budget: a 256×256 valley at 60 fps on a 4× throttled CPU; the sim tick moves to a Web Worker if needed
+- [ ] Performance budget: a 256×256 valley at 60 fps on a 4× throttled CPU; the sim tick moves to a Web Worker if needed.
+  Budget the water step too (spec in `systems/water.md`: ~30 steps a real second at 10×, ~2.8 ms a step on a desktop)
 
 ## M1 Water (0.1.x): the first real system
-- [ ] Rain falls by season; water flows downhill and pools; rivers and lakes appear on their own
+Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 until answered.
+- [ ] Water 1: rain falls by season; water flows downhill and pools; rivers and lakes appear on their own; saved
+- [ ] Water 2: the water overlay (depth, flow) drawn as a survey sheet, W key
 - [ ] Rivers erode and deposit: channels move over decades
-- [ ] Water overlay (depth, flow) drawn as a survey sheet
 - [ ] Floods: a wet year shows where the water goes
 - [ ] Learn: 3+ people play the water toy on phones; note what they try first
 
@@ -31,4 +33,4 @@ keeps ready items above them.
 - Sound: wind, rain, river (Web Audio)
 
 ## Debt
-(none yet)
+- At 390×844 the map fills only the middle ~44% of the screen at zoom 1 (seen again in Design 5). Claude: UI layout

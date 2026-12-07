@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.0.5 (2026-12-07)
+- Nothing new to play yet: this release plans the water. Rain by season, rivers that find their own way down the valley,
+  lakes that fill the hollows, and a water sheet to read them by are drawn up and ready to build.
+
 ## v0.0.4 (2026-12-07)
 - Your valley is kept: close the page and come back, and the land you shaped, the season and year, the speed and pause are
   all where you left them. It saves on its own as you play. A `?seed=` with a different number starts that valley fresh.

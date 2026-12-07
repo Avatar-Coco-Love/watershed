@@ -9,7 +9,7 @@
 | `decisions/process.md` | How we work (D-001+) | Changing the workflow |
 | `decisions/design.md` | Game decisions (D-100+) | Touching a mechanic or the look |
 | `decisions/tech.md` | Code and tool decisions (D-200+) | Touching architecture or tests |
-| `systems/<name>.md` | One page of current rules per system (`terrain`, `time`, `save`) | Working on that system |
+| `systems/<name>.md` | One page of current rules per system (`terrain`, `time`, `save`, `water`) | Working on that system |
 | `ORCHESTRATION.md` | PR types, subagent brief | A "continue" run, a Design, Audit or Learn PR |
 | `CHANGELOG.md` | Player-facing history | Writing the record (top entry only) |
 | `LOG.md` | Per-PR notes, bugs (B-xxx), Claude-led picks | Grep only; read the newest entry |

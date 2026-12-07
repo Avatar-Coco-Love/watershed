@@ -64,3 +64,17 @@ Audits move entries older than the last audit word for word to `archive/`.
 - **Claude-led picks (change any with one line):** heights stored as 16-bit steps; the key `watershed.valley`; save 0.5 s
   after a stroke, button or key, every 5 s while time runs, and on hide; the camera, tool and brush are not kept; pause
   and speed are kept as left; a different `?seed=` starts fresh and replaces the save; no on-screen "saved" mark.
+
+## PR 5 · v0.0.5 · Design: the water spec (2026-12-07)
+- **What:** no gameplay code. Played v0.0.4 at 390×844 (seed 7: shaped, no console errors). Wrote `systems/water.md`
+  (rain by season, flow downhill, pools, the mouth, drawing, the water overlay, tests, build order), D-206 (virtual
+  pipes, fixed steps per season), Q-007 to Q-009. Roadmap: M1 split into Water 1 and Water 2; Build 6 = the budget.
+- **Observed:** 5 seeds have ~200 hollows each, 11 to 15% of the land in one, so evaporation must keep most dry
+  (Q-009). The bottom edge is the lowest on every seed: a good mouth (Q-007). A stand-in 256² pipes step costs
+  ~2.8 ms in Node on a desktop; at 10× that is 30 steps a second, so the Worker question is real for Build 6.
+  The map still fills only ~44% of a portrait phone at zoom 1 (logged under Debt).
+- **Bugs:** none open.
+- **Claude-led picks (change any with one line):** the virtual-pipes model (D-206); 30 water steps per season; a cell
+  is "river" above a flow threshold held for a season; lakes as flat blue washes with a fine shore line, rivers as
+  lines that widen with flow; a "Water" button and W key swap to the water sheet (dry, damp, pooled, deep, plus flow
+  arrows); old saves start dry and fill over their first year.
