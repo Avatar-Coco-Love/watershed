@@ -64,3 +64,17 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   0.15% a step; open water above 0.01 deep, full wash at 0.04; river above 0.0015 flow, darkest at 0.006; water repainted
   at most every 0.2 s and 6 steps; colours lake (86,132,178), shore (52,92,140), river (36,74,128); depth saved as √depth
   in 16 bits; a format-1 save starts dry from today; the main-thread fallback runs at most 2 steps a frame.
+
+## PR 8 · v0.1.8 · Build: a brush you can see (owner feedback) (2026-12-07)
+- **What:** the owner said raising and lowering takes far too long, as if almost nothing happens. Measured: the land rose
+  at the planned 0.3 a second, but the brush was 10 cells = 14 px radius on a 390 px phone, under the fingertip (B-001).
+  The brush now keeps `BRUSH_SCREEN_PX` (36 px) on screen, 4 to 28 cells; `BRUSH_RATE` 0.3 → 0.45. Toy test: 3 new
+  checks (ring ≥ 30 px, a 1 s hold lifts 24 px out and the centre by 0.35); all 3 fail on the old numbers.
+- **Observed:** perf (4× throttle, 2× pixels), brush held: old 60 fps, work p95 5 ms; bigger brush 55 fps, p95 19 ms,
+  all of it stroking contour lines over the growing hill (lines off: p95 5 ms). Tried: copying only the damaged box of
+  the sheet and layer (no change, kept: less copied); stroking straight onto the screen (the cost moved to the browser,
+  32 fps); joining pieces into long lines (no faster to draw, slow to join). Chosen: under a held brush the lines catch
+  up every 100 ms, shading every frame: 59 fps, work median 3 ms, p95 18 ms (one frame in six). Over budget, logged.
+- **Bugs:** B-001 fixed (brush hidden under the finger). Debt: brush-held work p95 18 ms vs 8 ms on a 4× throttled CPU.
+- **Claude-led picks (change any with one line):** brush 36 px on screen, 4 to 28 cells; 0.45 a second; lines under a
+  held brush every 100 ms.

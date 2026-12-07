@@ -43,6 +43,16 @@ async function run() {
     await page.tap('[data-speed="10"]'); await page.waitForTimeout(1300);
     const st = await page.evaluate(() => ({ s: window.__ws.game.clock.speed, p: window.__ws.game.clock.paused, label: document.getElementById('season').textContent }));
     check('phone: 10× plays again and the season turns within seconds', st.s === 10 && !st.p && st.label !== 'Spring', JSON.stringify(st));
+    // B-001: the brush was 14 px across on a phone, hidden under the finger, so holding seemed to do almost nothing.
+    const ring = await page.evaluate(() => window.__ws.brushRadius() * window.__ws.view.side / window.__ws.terrain.size);
+    check('phone: the brush reaches past a fingertip (≥ 30 px radius on screen)', ring >= 30, `${ring.toFixed(1)} px`);
+    await page.tap('[data-tool=raise]');
+    const qx = v.x + v.side * 0.3, qy = v.y + v.side * 0.7, ex = qx + 24;
+    const e0 = await heightAt(page, ex, qy), c0 = await heightAt(page, qx, qy);
+    await page.mouse.move(qx, qy); await page.mouse.down(); await page.waitForTimeout(1000); await page.mouse.up();
+    const e1 = await heightAt(page, ex, qy), c1 = await heightAt(page, qx, qy);
+    check('phone: a one-second hold lifts the land well past the finger (24 px out)', e1 - e0 > 0.08, `${e0.toFixed(3)} → ${e1.toFixed(3)}`);
+    check('phone: a one-second hold lifts the centre by over 0.35', c1 - c0 > 0.35 || c1 === 1, `${c0.toFixed(3)} → ${c1.toFixed(3)}`);
     check('phone: no errors', errors.length === 0, errors.join(' | '));
     await page.close();
 

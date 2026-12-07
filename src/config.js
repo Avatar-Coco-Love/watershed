@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.1.7';
+export const VERSION = '0.1.8';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -26,8 +26,12 @@ export const KEY_ZOOM = 1.5;        // + and − zoom by this much
 export const PINCH_GRACE_MS = 250;  // a second finger this soon after the first takes the first touch's shaping back
 
 // § brush (terrain toy). Claude-led feel picks; change any with one line.
-export const BRUSH_RADIUS = 10;     // cells from the centre to the soft edge
-export const BRUSH_RATE = 0.3;      // height per second at the centre while held (0..1 range)
+// The brush keeps one size on screen, so it always shows past a fingertip; in cells it shrinks as you zoom in (B-001).
+export const BRUSH_SCREEN_PX = 36;  // CSS px from the centre to the soft edge (wider than a fingertip)
+export const BRUSH_MIN_CELLS = 4;   // zoomed right in, the brush is never smaller than this many cells
+export const BRUSH_MAX_CELLS = 28;  // zoomed out on a big screen, never larger than this
+export const BRUSH_RATE = 0.45;     // height per second at the centre while held (0..1 range)
+export const BRUSH_LINES_MS = 100; // while held, contour lines under the brush are redrawn this often (shading every frame)
 export const BRUSH_TAP = 0.025;     // a single tap or click lifts this much at once
 export const CURSOR_STEP = 4;       // cells the keyboard brush moves per arrow press
 
