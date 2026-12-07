@@ -16,3 +16,19 @@ Audits move entries older than the last audit word for word to `archive/`.
 - **Observed:** at 390×844 the sheet reads as a survey map: the valley runs down the middle, index contours stand out,
   hill shading works. Two things for the terrain toy: the map fills only the middle 45% of a portrait phone (zoom and pan fix
   it), and contours look soft because a 256 px image is scaled up (draw contours at screen resolution when zoomed).
+
+## PR 2 · v0.0.2 · Build: the terrain toy (2026-12-07)
+- **What:** a soft brush raises or lowers the land (tap, hold, right-click, keyboard), contours redraw live for just the
+  changed cells; a season clock (Spring, Year 1) with Pause and 1× / 3× / 10×; a tool bar at the bottom; the map now fits
+  above it. New: `src/sim/clock.js`, `src/ui/hud.js`, `applyBrush` and `renderMapRegion`; `systems/terrain.md`, `systems/time.md`.
+  Tests: brush (8), clock (12), browser toy (21, touch + mouse + keyboard + layout at 3 sizes). Each failed on the old code.
+- **Observed:** at 390×844 a hill and a dug pit read clearly with closed contour rings; holding for ~1 s makes a visible
+  mound. At 10× a season passes each second. At 320 px wide the clock plate touched the title plate: smaller title type
+  under 360 px fixed it, now checked by a test. Still true from PR 1: the map uses under half a portrait phone, and contours
+  look soft when scaled up (both are the Next up).
+- **Bugs:** none open.
+- **Queued:** Q-005 (season length; placeholder 10 s). Pages deploy fails at configure-pages until the owner turns Pages on.
+- **Claude-led picks (change any with one line):** brush radius 10 cells, 0.3 height a second held, 0.025 a tap; the brush
+  works while paused (D-203); right-click or Shift reverses the tool; keys R, L, Space, 1/2/3, arrows + Enter/E; a solid ring
+  with + to raise, a dashed ring with − to lower; tool bar of two framed groups (Raise | Lower, Pause | 1× | 3× | 10×) on
+  paper plates, the chosen one inked dark; the clock plate top right, italic while paused; the Pause button reads Play.

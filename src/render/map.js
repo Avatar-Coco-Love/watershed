@@ -15,11 +15,19 @@ function tint(h) {
 
 // § draw one image of the whole map (one pixel per cell); the canvas scales it up
 export function renderMapImage(terrain) {
-  const { size, height } = terrain;
-  const img = new ImageData(size, size), px = img.data;
+  const img = new ImageData(terrain.size, terrain.size);
+  renderMapRegion(terrain, img, 0, 0, terrain.size - 1, terrain.size - 1);
+  return img;
+}
+
+// § redraw part of the map after the land changes (a box of cells, inclusive). Shading reads the left and upper
+// neighbours and contours the right and lower ones, so the box grows by one cell each way.
+export function renderMapRegion(terrain, img, x0, y0, x1, y1) {
+  const { size, height } = terrain, px = img.data;
   const band = h => Math.floor(h / C.CONTOUR_STEP);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
+  x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(size - 1, x1 + 1); y1 = Math.min(size - 1, y1 + 1);
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
       const i = y * size + x, h = height[i];
       const hl = height[y * size + Math.max(0, x - 1)], hu = height[Math.max(0, y - 1) * size + x];
       const shade = 1 + ((h - hl) + (h - hu)) * C.SHADE_STRENGTH * 4;
@@ -36,5 +44,5 @@ export function renderMapImage(terrain) {
       px[o] = r; px[o + 1] = g; px[o + 2] = b; px[o + 3] = 255;
     }
   }
-  return img;
+  return { x0, y0, x1, y1 };
 }

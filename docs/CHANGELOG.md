@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.0.2 (2026-12-07)
+- Shape the land: tap, click or hold on the map to raise it, or pick Lower to dig. The contours redraw as you go.
+  On a PC, right-click does the opposite; R and L pick the tool; arrows and Enter shape with the keyboard.
+- Time passes: a season and year clock (top right), with Pause and 1×, 3× and 10× buttons (Space and 1, 2, 3 on a keyboard).
+
 ## v0.0.1 (2026-12-06)
 - The first survey sheet: a valley made from a seed, drawn as a topographic map with contour lines and hill shading.
   Try a different valley with `?seed=` and any number.

@@ -39,3 +39,21 @@ export function makeTerrain(seed, size = C.MAP_SIZE) {
   }
   return { size, seed, height };
 }
+
+// § brush: a soft round brush that raises (amount > 0) or lowers (amount < 0) the land.
+// The full amount at the centre, fading smoothly to nothing at the radius. Returns the changed cell box, or null.
+export function applyBrush(terrain, cx, cy, radius, amount) {
+  const { size, height } = terrain;
+  const x0 = Math.max(0, Math.ceil(cx - radius)), x1 = Math.min(size - 1, Math.floor(cx + radius));
+  const y0 = Math.max(0, Math.ceil(cy - radius)), y1 = Math.min(size - 1, Math.floor(cy + radius));
+  if (x0 > x1 || y0 > y1 || !amount) return null;
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      const d = Math.hypot(x - cx, y - cy) / radius;
+      if (d >= 1) continue;
+      const i = y * size + x;
+      height[i] = Math.min(1, Math.max(0, height[i] + amount * (1 - smooth(d))));
+    }
+  }
+  return { x0, y0, x1, y1 };
+}

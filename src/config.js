@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.0.1';
+export const VERSION = '0.0.2';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -13,3 +13,14 @@ export const VALLEY_WANDER = 0.12;  // how far the valley line meanders sideways
 export const CONTOUR_STEP = 0.04;   // height between contour lines (0..1 range)
 export const INDEX_EVERY = 5;       // every 5th contour is a heavier "index" line, as on survey maps
 export const SHADE_STRENGTH = 2.2;  // hill shading from the north-west
+
+// § brush (terrain toy). Claude-led feel picks; change any with one line.
+export const BRUSH_RADIUS = 10;     // cells from the centre to the soft edge
+export const BRUSH_RATE = 0.3;      // height per second at the centre while held (0..1 range)
+export const BRUSH_TAP = 0.025;     // a single tap or click lifts this much at once
+export const CURSOR_STEP = 4;       // cells the keyboard brush moves per arrow press
+
+// § time (D-103). SEASON_SECONDS is a placeholder until Q-005 is answered.
+export const SEASON_SECONDS = 10;   // real seconds per season at 1×: a year is 40 s, 500 years ≈ 33 min at 10×
+export const SPEEDS = [1, 3, 10];
+export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
