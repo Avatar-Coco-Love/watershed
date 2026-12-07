@@ -1,8 +1,8 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 9
-Version: 0.1.9
-Milestone: M1 Water (0.1.x): Water 1 (PR 7), brush fix (PR 8), Water 2 overlay (PR 9) done; next: erosion (see `ROADMAP.md`)
+PR counter: 10
+Version: 0.1.10
+Milestone: M1 Water (0.1.x): Water 1 (PR 7), brush fix (PR 8), Water 2 overlay (PR 9), Audit (PR 10) done; next: erosion (see `ROADMAP.md`)
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -17,13 +17,13 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Audit 10: the Audit in `ORCHESTRATION.md` (4 parallel subagents: correctness, throttled-phone performance, touch and
-phone UX, docs drift and dead code). Fix the top findings in one PR, log the rest under Debt, archive older LOG
-entries, write the 3-line workflow review. Needs nothing from the owner.
+Build 11: Rivers erode and deposit (`ROADMAP.md` M1): fast water carries soil off steep cells and drops it where it
+slows, so channels move over decades. Write the short spec section in `systems/water.md` first (Claude-led numbers in
+`config.js`, any balance range as a Shared question). Needs nothing from the owner.
 
 ## Waiting on the owner
 - Play 0.1.9: tap **Water** (or W) after two or three years at 10×. Can you read where water pools and which way rivers run?
 - Play 0.1.8's brush: hold a finger on the map. Is it quick enough now, and the right size?
 - Try the controls: pinch to zoom, two fingers to move, one finger to shape. Does it feel right?
-- Q-001 to Q-010 in `QUESTIONS.md`. New: Q-010 (deep hollows on the valley floor stop most rivers before the mouth).
+- Q-001 to Q-011 in `QUESTIONS.md`. New: Q-011 (should CLAUDE.md's 3-PR cap mention D-010?).
   Water is built on the recommended options of Q-007 to Q-009; each is one line in `config.js`. None blocks the next PRs.

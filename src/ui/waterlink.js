@@ -38,6 +38,5 @@ export function makeWaterLink(start, onWater) {
     if (worker) worker.postMessage({ type: 'land', height });
     else if (host) host({ type: 'land', height });
   };
-  link.stop = () => { if (worker) worker.terminate(); worker = null; };
   return link;
 }

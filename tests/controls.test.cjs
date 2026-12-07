@@ -100,6 +100,28 @@ async function run() {
     check('PC: zoomed in 12×, contour lines are sharp (a step of 30+ between neighbouring pixels)', step >= 30, `largest step ${step.toFixed(1)}`);
     check('PC: no errors', pc.errors.length === 0, pc.errors.join(' | '));
     await pc.page.close();
+    // § audit 10: a short landscape phone keeps the map clear of the plates (B-003); a held key brush ends when the page
+    // loses focus, since its key-up never comes (B-002).
+    for (const [w, h] of [[568, 320], [844, 390], [390, 844], [320, 568]]) {
+      const sm = await open(w, h, { hasTouch: true, isMobile: true });
+      const r = await sm.page.evaluate(() => {
+        const f = window.__ws.cam.fit, over = id => { const b = document.getElementById(id).getBoundingClientRect();
+          return f.x < b.right && f.x + f.side > b.left && f.y < b.bottom && f.y + f.side > b.top; };
+        return { title: over('title'), clock: over('clock'), side: f.side };
+      });
+      check(`${w}×${h}: the map is clear of the title and clock plates`, !r.title && !r.clock && r.side >= 200, JSON.stringify(r));
+      await sm.page.close();
+    }
+    const kh = await open(390, 844);
+    const held = await kh.page.evaluate(async () => {
+      const ws = window.__ws, i = Math.floor(ws.brush.y) * 256 + Math.floor(ws.brush.x), wait = ms => new Promise(r => setTimeout(r, ms));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); await wait(150);
+      window.dispatchEvent(new Event('blur')); await wait(50);
+      const h0 = ws.terrain.height[i]; await wait(400);
+      return { key: ws.brush.key, rose: ws.terrain.height[i] - h0 };
+    });
+    check('PC: a held Enter ends when the window loses focus (B-002)', !held.key && held.rose === 0, JSON.stringify(held));
+    await kh.page.close();
   } finally { await browser.close(); srv.close(); }
   return out;
 }

@@ -45,3 +45,8 @@ With 3 PRs per conversation, every 10th keeps one audit about every 3 conversati
 ### D-010 The owner can set a run's PR count in their message (owner, 2026-12-07)
 Asked for 6 (PRs 9 to 14); each PR still goes to a fresh subagent; D-004's 3 stays the default for a bare "continue".
 Amends D-004. Not chosen: raising the default above 3.
+
+### D-011 An Audit's sweeps run inline when its agent can't start subagents (Claude, Audit 10, 2026-12-07)
+The PR 10 agent had no tool to start subagents, so it ran the four sweeps (correctness, performance, touch UX, docs
+and dead code) itself, one after another, checking each finding by hand. Fine while the code is small (~1,100 lines).
+Not chosen: skipping a sweep; waiting for the owner. Revisit when the code passes ~3,000 lines.

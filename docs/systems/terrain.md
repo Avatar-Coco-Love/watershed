@@ -3,14 +3,15 @@
 Status: **Proposed** unless marked. Code: `src/sim/terrain.js` (pure), drawn by `src/render/map.js`.
 
 - The land is a heightmap, `MAP_SIZE`² cells (256², Q-003), heights 0..1, made from the seed (D-202).
-- **Brush (terrain toy, PR 2):** a soft round brush `BRUSH_SCREEN_PX` (36 px) across on screen at any zoom, held between `BRUSH_MIN_CELLS` and `BRUSH_MAX_CELLS` cells (PR 8, B-001). Full effect at the centre, fading smoothly to
+- **Brush (terrain toy, PR 2):** a soft round brush of radius `BRUSH_SCREEN_PX` (36 px) on screen at any zoom, held between `BRUSH_MIN_CELLS` and `BRUSH_MAX_CELLS` cells (PR 8, B-001). Full effect at the centre, fading smoothly to
   nothing at the edge. Heights clamp to 0..1. A tap or click shapes `BRUSH_TAP` at once; holding adds `BRUSH_RATE` per real
   second. Raise and Lower are the two tools (the toy form of Q-001's "hands"; Q-001 still decides the real tool set).
 - Shaping runs on real seconds, not game time, so it works the same while paused and at any speed (D-203).
 - Only the changed box of cells (plus one cell around it) is redrawn.
 - Controls: tap or click (hold to keep going); right-click or Shift+click does the opposite tool; R / L pick the tool;
-  arrows move a keyboard brush, Enter or E holds it down.
-- **Camera (PR 3):** zoom 1 fits the whole valley above the tool bar; up to `MAX_ZOOM` (12×). Two fingers pinch to zoom
+  arrows move a keyboard brush, Enter or E holds it down (until the key lifts or the window loses focus, B-002).
+- **Camera (PR 3):** zoom 1 fits the whole valley above the tool bar, clear of the title and clock plates (on a short landscape
+  screen it sits between them, B-003); up to `MAX_ZOOM` (12×). Two fingers pinch to zoom
   and move together to pan; one finger always shapes. A second finger within `PINCH_GRACE_MS` (250 ms) of the first takes
   back the first finger's shaping (it was the start of a pinch). PC: the wheel zooms about the cursor (a trackpad pinch
   too), the middle button or Alt + drag pans, + / − zoom, 0 fits. Zoomed in, the map never leaves a paper gap inside the
