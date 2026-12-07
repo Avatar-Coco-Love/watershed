@@ -50,6 +50,13 @@ view rests; brush frames repaint only the damaged screen box. Frame timing is a 
 on the main thread with fewer steps (changes the valley with speed, breaks D-206); a smaller valley (Q-003 is the
 owner's); re-stroking contours every pinch frame (184 ms p95 throttled); a timing test in CI (runners vary too much).
 
+### D-209 The brush keeps one size on screen; its lines catch up every 100 ms while held (Claude-led, PR 8)
+On a phone a 10-cell brush was 14 px, under the finger: holding seemed to do nothing. Now 36 px on screen (4 to 28 cells),
+0.45 a second. Stroking lines over a growing hill is most of a slow phone's frame, so while held they redraw every
+`BRUSH_LINES_MS` and the shading every frame. Not chosen: a fixed larger cell radius (huge zoomed in); a faster rate
+alone (still hidden under the finger); joining contour pieces into long lines, or stroking straight onto the screen
+(measured: no faster, or slower).
+
 ### D-208 Evaporation by standing water, flow as a season average, water in the map sheet (Claude-led, PR 7)
 Standing water loses a fixed depth a step (`EVAPORATION`, by season), water on the move hardly any, and every cell a
 small share of what it holds (`FILM_EVAPORATION`): so a pond lasts only while its slopes bring in more than its surface

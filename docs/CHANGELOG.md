@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.1.8 (2026-12-07)
+- Raising and lowering land is much quicker to see. The brush was smaller than a fingertip on a phone, so each push
+  hid under your finger. Now it keeps the same size on screen (a little wider than a fingertip) at any zoom, and
+  holding shapes half again as fast. Zoom in for fine work: the brush covers less land the closer you are.
+
 ## v0.1.7 (2026-12-07)
 - Water comes to the valley. Rain falls by season (wettest in spring, driest in summer), runs downhill into streams,
   fills hollows into lakes and leaves by the bottom edge. Give it a year or two: lakes and rivers grow on the map.
