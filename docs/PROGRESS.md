@@ -1,10 +1,10 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 1
-Version: 0.0.1
+PR counter: 2
+Version: 0.0.2
 Milestone: M0 Foundations (see `ROADMAP.md`)
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
-Live site: not yet (waiting on the owner, below)
+Live site: not yet (Pages is off; waiting on the owner, below)
 
 ## Reins
 | Area | Who leads | Notes |
@@ -17,10 +17,10 @@ Live site: not yet (waiting on the owner, below)
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 2: M0 slice 2, the terrain toy. Tap or click to raise or lower land with a soft brush; contours redraw live.
-Pause and speed buttons (1×, 3×, 10×) with a season and year counter that ticks. Read `ROADMAP.md` M0, `VISION.md`.
+Build 3: M0 slice 3, the phone controls pass. Pinch zoom and two-finger pan on phones (one finger still shapes the land);
+wheel zoom and drag pan on PC; contours drawn sharp at screen resolution when zoomed in. Read `ROADMAP.md` M0,
+`systems/terrain.md`.
 
 ## Waiting on the owner
-- Create the GitHub repo `watershed` and give the Claude GitHub App access to it (D-005). Then any session can push.
-- Make the repo public and turn on Pages (Settings → Pages → Source: GitHub Actions) when you want it live.
-- Q-001 to Q-004 in `QUESTIONS.md`: the first mechanics questions. None of them blocks the next step.
+- Turn on Pages when you want the game live: Settings → Pages → Source: GitHub Actions. Until then the deploy step fails.
+- Q-001 to Q-005 in `QUESTIONS.md`. New: Q-005, how long a season lasts (10 s for now). None of them blocks the next step.

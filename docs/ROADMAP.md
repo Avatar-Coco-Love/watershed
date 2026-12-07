@@ -6,8 +6,8 @@ keeps ready items above them.
 
 ## M0 Foundations (0.0.x)
 - [x] Setup: CLAUDE.md, docs, tests, CI, start-up hook, a seeded topographic map on screen (PR 1)
-- [ ] Terrain toy: raise and lower land with a brush, contours redraw live; pause and speed, a season clock
-- [ ] Phone controls pass: pinch zoom, two-finger pan, a tool bar sized for thumbs; PC: wheel zoom, drag pan, keys
+- [x] Terrain toy: raise and lower land with a brush, contours redraw live; pause and speed, a season clock (PR 2)
+- [ ] Phone controls pass: pinch zoom, two-finger pan, the tool bar (PR 2) checked on real thumbs; PC: wheel zoom, drag pan; contours drawn sharp when zoomed in
 - [ ] Save and load one valley (SAVE_FORMAT 1, upgrade path in place)
 - [ ] Performance budget: a 256×256 valley at 60 fps on a 4× throttled CPU; the sim tick moves to a Web Worker if needed
 

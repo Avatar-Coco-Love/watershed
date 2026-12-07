@@ -1,0 +1,12 @@
+# Terrain: current rules
+
+Status: **Proposed** unless marked. Code: `src/sim/terrain.js` (pure), drawn by `src/render/map.js`.
+
+- The land is a heightmap, `MAP_SIZE`² cells (256², Q-003), heights 0..1, made from the seed (D-202).
+- **Brush (terrain toy, PR 2):** a soft round brush, `BRUSH_RADIUS` cells. Full effect at the centre, fading smoothly to
+  nothing at the edge. Heights clamp to 0..1. A tap or click shapes `BRUSH_TAP` at once; holding adds `BRUSH_RATE` per real
+  second. Raise and Lower are the two tools (the toy form of Q-001's "hands"; Q-001 still decides the real tool set).
+- Shaping runs on real seconds, not game time, so it works the same while paused and at any speed (D-203).
+- Only the changed box of cells (plus one cell around it) is redrawn.
+- Controls: tap or click (hold to keep going); right-click or Shift+click does the opposite tool; R / L pick the tool;
+  arrows move a keyboard brush, Enter or E holds it down.

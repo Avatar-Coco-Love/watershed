@@ -11,3 +11,9 @@ once put 436 KB into a conversation). Playwright is the only dev tool, installed
 ### D-202 The map is a seeded heightmap drawn as contour bands
 `src/sim/terrain.js` makes the land from a seed (value noise, several octaves, a valley carved down the middle).
 `src/render/map.js` draws elevation tints, hill shading and contour lines every `CONTOUR_STEP`. Not chosen: tiles, sprites.
+
+### D-203 The clock and the brush run on real seconds, each frame capped
+The season clock advances by real seconds × speed; the brush by real seconds only, so shaping works while paused. Each frame
+counts at most 0.25 s, so a hidden tab or a stalled phone never jumps time. Not chosen: a fixed-step game tick for the clock
+(comes with the water simulation in M1, when the sim needs equal steps); brush strength scaled by game speed (10× would
+make the brush ten times harder to control).
