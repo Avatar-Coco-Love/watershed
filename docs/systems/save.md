@@ -10,8 +10,9 @@ Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localSt
   soil: it is laid on the land as on a new valley (so is soil that can't be read).
 - It saves `SAVE_MIN_GAP` (0.5 s) after a stroke is lifted or a button or key is pressed, every `AUTOSAVE_SECONDS` (5 s)
   while the clock runs, and when the page is hidden or closed. Never in the middle of a stroke, except on hide.
-- On start: the save loads, unless the address has a `?seed=` that differs from it (then that valley starts fresh and
-  replaces the save at the next save; from Build 16 such a link asks first: `systems/menu.md`). A save from a newer game, of another size, or broken, is not read: seed 1 (or
+- On start: the save loads. A `?seed=` link for another valley resumes it and asks first (`systems/menu.md`, Build 16);
+  `?seed=N&new=1` (New valley) starts N and saves it at once; a link with no save starts its valley and saves it at once.
+  Then the address goes back to the plain page. A save from a newer game, of another size, or broken, is not read: seed 1 (or
   the asked seed) starts fresh.
 - No storage (private mode, a sandboxed frame): the game runs, nothing is kept. Every access is in try/catch.
 - Changing the save shape: bump `SAVE_FORMAT`, add `UPGRADES[old]` in `src/sim/save.js`, and a test that loads an old save.

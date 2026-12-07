@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.15';
+export const VERSION = '0.2.16';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -48,6 +48,10 @@ export const SAVE_KEY = 'watershed.valley';
 export const HINT_KEY = 'watershed.hints';  // its own storage key, so the save shape is unchanged
 export const HINT_MIN_HEIGHT = 56;           // CSS px a hint needs (two lines on a narrow phone)
 export const HINT_TIME_SECONDS = 25;         // the second hint goes after this long even if Water is never tapped
+// § menu (systems/menu.md, D-106). Claude-led picks; change any with one line.
+export const NEW_SEED_MAX = 99999;   // New valley picks a random survey sheet from 1 to this, never the current one
+export const MENU_BUTTON_GAP_PX = 56; // the Menu button sits right of the title plate when this much room is left before the clock
+export const CLOCK_GROWTH_PX = 28;   // room kept for the clock plate's widest label ("Autumn · Year 500", +24 px measured)
 export const AUTOSAVE_SECONDS = 5;  // real seconds between saves while the clock runs; also saved when the page is hidden
 export const SAVE_MIN_GAP = 0.5;    // after a stroke, button or key, save once this many real seconds have passed since the last
 

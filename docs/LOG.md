@@ -1,26 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`.
-
-## PR 13 · v0.1.13 · Learn 13: M1 ready for strangers on phones (2026-12-07)
-- **What:** played v0.1.12 with Playwright at 390×844 (touch) as a first-time player, then 320×568, 844×390, 1280×800.
-  The one blocker found: nothing says to touch the map (the buttons say Raise and Lower, but not where). Fixed with
-  first-minute hints (`src/ui/hint.js`, D-105): a dashed plate under the map, "Hold a finger on the map to raise land"
-  (mouse wording on a PC), then "Tap 10× to pass the years, then Water to see where it runs"; gone once Water opens
-  or after 25 s, remembered under `watershed.hints` (not the save; SAVE_FORMAT unchanged). Share message and what to
-  watch for: `playtests/m1.md`. "Share it" heads Waiting on the owner. D-012: M2's minor starts with its first Build.
-  Tests: hint (22; 18 fail on the old code). LOG PR 9 to 10 archived.
-- **Observed:** no errors at any size; all buttons 48 px with word labels; Water and the speed buttons sit in plain
-  sight in the bar. At 1× a year takes 40 s, so a first minute at 1× shows little: the second hint points to 10×. On
-  valley No. 1 at 10×, the plate says Wet year ~30 s after tapping 10× (Year 9) and the main map shows the rivers
-  spread with no need for the water sheet. Already in Debt, not blockers: the map fills the middle ~44% of a tall
-  phone; the bar wraps to two rows in portrait. Not checked: a real thumb (that is what the playtest is for).
-- **Bugs:** none.
-- **Claude-led picks (change any with one line):** hint wording above (finger / mouse versions; keyboard keys named on a
-  PC); a dashed-border plate, 15 px italic, centred in the gap between the map and the bar, or under the title plate
-  on a short landscape screen, none if neither fits (56 px); two steps, the 2nd ends at the water sheet or 25 s
-  (`HINT_TIME_SECONDS`); shown once per browser; share message wording, 5-minute ask, 8 things to watch for.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`.
 
 ## PR 14 · v0.2.14 · Build: soil depth and moisture; bare slopes wash away (2026-12-07)
 - **What:** spec `systems/soil.md` first, then `src/sim/soil.js`: soil is a depth inside the land, laid by slope on a
@@ -60,3 +41,22 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   tree marks and Forest sheet look (forest.md § drawing); forest rule shapes and placeholders `FOREST_SAPLING` 0.15,
   `FOREST_HOLD` 0.9, `FOREST_SHADE` 0.4, drowning ¼ a season, `FOREST_OLD` 120, `FOREST_ROT` 1/20. Shared
   placeholders: planting (Q-018 a), pace (Q-019 a), no title screen (Q-020 a).
+
+## PR 16 · v0.2.16 · Build: the main menu and New valley (2026-12-07)
+- **What:** `src/ui/menu.js` (Menu button, Esc/M, Continue, New valley with a confirm step, random seed 1 to 99 999
+  never the current one; modal: a capture key listener keeps keys from the bar and map, Tab stays in the plate, a tap
+  outside closes; opening pauses and saves, ends a held brush, closing restores the pause). `main.js`: `?seed=N&new=1`
+  starts N and saves at once; a link for another valley resumes the save and asks first; the address is tidied after
+  a start (kept as `?seed=N` when storage is blocked); layout tries the button by the title and in the bar and keeps
+  the bigger map. Tests: menu (39, all fail on the old code: no menu); save's "a different seed starts fresh" now
+  checks that the link asks first. Docs: menu.md (as built), save.md start rules, ROADMAP Debt line closed.
+- **Observed (Playwright 390×844 touch, 1280×800 keys):** open, New valley, confirm: a different valley at Year 1, the
+  save replaced, plain address; reload keeps it; Keep this one leaves the save byte for byte; a format-2 save resumes
+  and New valley replaces it; no storage works for the visit. The spec's spot beside the title does not fit portrait
+  phones once the clock reads "Autumn · Year 500" (+24 px): 44 px left at 390, so the button sits after 10× (no new
+  bar row at 320, 360, 390). At 568×320 the button by the title shrank the map to 166 px (controls test): bar there too.
+- **Bugs:** none shipped (in progress: the menu object's `open` method hid its `open` getter; renamed `openMenu`).
+- **Claude-led picks (change any with one line):** the button's place (above); a link's confirm button says
+  "Start No. N"; outside tap and Esc on a link's question keep the save; M works like Esc everywhere; plate on paper
+  with a soft shadow; `NEW_SEED_MAX` 99 999, `MENU_BUTTON_GAP_PX` 56, `CLOCK_GROWTH_PX` 28; `location.replace` for the
+  reload (Back does not return to the old valley).

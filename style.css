@@ -40,3 +40,22 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
   #title { padding: 5px 8px; }
   #clock { font-size: 13px; padding: 7px 8px; }
 }
+
+/* § main menu (systems/menu.md): a Menu button by the title plate, a plate over a 25% paper wash */
+#menu-btn { position: fixed; min-width: 48px; min-height: 48px; padding: 0 12px; font: inherit; font-size: 15px;
+  color: var(--ink); background: var(--plate); border: 1px solid var(--ink); cursor: pointer; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent; }
+#menu-btn.in-bar { position: static; height: auto !important; border: 1px solid var(--ink); background: var(--plate); }
+#menu-btn:focus-visible, #menu button:focus-visible { outline: 2px solid #7a3b1d; outline-offset: -4px; }
+#menu { position: fixed; inset: 0; background: rgba(233, 226, 207, 0.25); display: flex; align-items: center;
+  justify-content: center; padding: 12px; z-index: 10; }
+#menu[hidden] { display: none; }
+.menu-plate { width: 100%; max-width: 320px; background: var(--paper); border: 1px solid var(--ink); padding: 14px 16px;
+  box-shadow: 0 2px 10px rgba(59, 52, 40, 0.25); }
+#menu-main, #menu-confirm { display: flex; flex-direction: column; gap: 8px; }
+#menu-main[hidden], #menu-confirm[hidden] { display: none; }
+.menu-text { margin: 0 0 4px; font-size: 16px; font-style: italic; text-align: center; text-wrap: balance; }
+#menu button { min-height: 48px; width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: transparent;
+  border: 1px solid var(--ink); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#menu button.ink { background: var(--ink); color: var(--paper); }
+#menu-version { margin: 4px 0 0; font-size: 12px; font-style: italic; text-align: center; opacity: 0.7; }

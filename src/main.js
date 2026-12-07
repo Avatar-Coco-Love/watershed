@@ -16,13 +16,16 @@ import { findArrows, drawArrows } from './render/arrows.js';
 import { changedBoxes } from './sim/erosion.js';
 import { makeSoil } from './sim/soil.js';
 import { renderSoilSheet } from './render/soil.js';
+import { makeMenu } from './ui/menu.js';
 
 // § setup
 const params = new URLSearchParams(location.search);
-// The saved valley comes back on start (D-205), unless the address asks for a different seed.
+// The saved valley comes back on start (D-205). `?seed=N&new=1` is New valley (systems/menu.md): it starts N and
+// replaces the save. A plain `?seed=N` link for another valley resumes the save and asks first (§ link, below).
 const saved = readSave(loadText() || '');
-const asked = Number(params.get('seed')) || 0;
-const resume = !saved.error && saved.size === C.MAP_SIZE && (!asked || asked === saved.seed) ? saved : null;
+const asked = Math.floor(Number(params.get('seed'))) || 0, startNew = asked > 0 && params.get('new') === '1';
+const resume = !saved.error && saved.size === C.MAP_SIZE && !startNew ? saved : null;
+const linkSeed = resume && asked > 0 && asked !== resume.seed ? asked : 0;
 const seed = resume ? resume.seed : asked || 1;
 const canvas = document.getElementById('map');
 const ctx = canvas.getContext('2d');
@@ -119,9 +122,18 @@ function layout() {
   canvas.width = layer.width = Math.round(w * dpr); canvas.height = layer.height = Math.round(h * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); layerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   layerView = null; full = true;
-  const barTop = document.getElementById('bar').getBoundingClientRect().top || h;
-  const side = Math.max(32, Math.min(w - 24, barTop - 24));
-  setFit(cam, clearOfPlates({ x: (w - side) / 2, y: Math.max(12, (barTop - side) / 2), side }, w, barTop));
+  // The Menu button goes by the title plate or at the end of the bar, whichever leaves the bigger map (ties: the top).
+  let best = null;
+  for (const where of ['top', 'bar']) {
+    if (!menu.place(where)) continue;
+    const barTop = document.getElementById('bar').getBoundingClientRect().top || h;
+    const side = Math.max(32, Math.min(w - 24, barTop - 24));
+    const fit = clearOfPlates({ x: (w - side) / 2, y: Math.max(12, (barTop - side) / 2), side }, w, barTop);
+    if (!best || fit.side > best.fit.side + 0.5) best = { where, fit, barTop };
+  }
+  if (best.where !== 'bar') menu.place(best.where);
+  const barTop = best.barTop;
+  setFit(cam, best.fit);
   view = viewOf(cam); dirty = true;
   hint.place(viewOf(cam), barTop);
 }
@@ -129,7 +141,9 @@ function layout() {
 // The title and clock plates sit in the top corners. On a short landscape screen the centred map runs under them
 // (B-003): then it goes between the plates or below them, whichever leaves the bigger map.
 function clearOfPlates(fit, w, barTop) {
-  const t = document.getElementById('title').getBoundingClientRect(), c = document.getElementById('clock').getBoundingClientRect();
+  const c = document.getElementById('clock').getBoundingClientRect(), m = menu.placed();
+  let t = document.getElementById('title').getBoundingClientRect(); // with the Menu button beside it, the two as one plate
+  if (m) t = { left: t.left, top: t.top, right: m.right, bottom: Math.max(t.bottom, m.bottom) };
   const hits = r => fit.x < r.right && fit.x + fit.side > r.left && fit.y < r.bottom && fit.y + fit.side > r.top;
   if (!hits(t) && !hits(c)) return fit;
   const gap = c.left - t.right - 24, beside = Math.min(gap, barTop - 24);
@@ -324,6 +338,26 @@ function save() {
   return saveText(makeSave(terrain, game.clock, water, soil.depth));
 }
 
+// § menu (systems/menu.md): opening it pauses (ui/menu.js) and saves; a held brush or stroke ends first.
+const menu = makeMenu(game, {
+  hud,
+  opened() {
+    if (brush.key) endKeyHold();
+    if (brush.pointer !== null) { if (stroke && stroke.box) { link.land(terrain.height); hint.shaped(); } brush.pointer = null; stroke = null; }
+    brush.visible = false; dirty = true; save();
+  },
+  // New valley: load the page again on the new seed. Until it starts, the old save stays (a failed load keeps it).
+  start(n) { try { location.replace(location.pathname + '?seed=' + n + '&new=1'); } catch (_) { /* nothing to do */ } },
+  kept: () => tidyAddress(''),
+});
+// After a start the address goes back to the plain page, so a reload resumes the save, not the link. With no storage
+// the seed stays in the address, so a reload still finds the same valley.
+function tidyAddress(query) {
+  try { if (location.search !== query) history.replaceState(null, '', location.pathname + query + location.hash); } catch (_) { /* no history */ }
+}
+if (linkSeed) menu.askLink(linkSeed);
+else if (asked) tidyAddress(resume || save() ? '' : '?seed=' + seed); // a valley started from a link is kept at once
+
 // § loop: real seconds drive both the clock (scaled by speed, stopped by pause) and the brush (always real time,
 // so shaping works while paused). A long gap (tab hidden) counts as one short frame.
 let last = performance.now();
@@ -352,4 +386,4 @@ layout(); draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, soil, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fullStrokes; }, get worn() { return worn; }, hint, get wornQueue() { return wornQueue.length; }, draw: () => { dirty = full = true; } };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, soil, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fullStrokes; }, get worn() { return worn; }, hint, menu, get wornQueue() { return wornQueue.length; }, draw: () => { dirty = full = true; } };
