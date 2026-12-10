@@ -1,19 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`.
-
-## PR 19 · v0.2.19 · Build: rock wears more slowly than soil (2026-12-07)
-- **What:** `stepErosion` counts each cell's cut against its soil: the soil goes at the full rate, the rest from the
-  rock at `ROCK_WEAR` (Q-021 placeholder a: 0.25). Deposits stay soil; no save change. Spec `erosion.md` § rock, D-216.
-  Tests: erosion +4 (two fail on the old code: bare rock cut as fast as soil). PR 16's log entry moved to `archive/`.
-- **Observed (seeds 1 to 4, 128², rain and wash):** deepest 30-year cut 0.05–0.08 → 0.016–0.036; rock worn a quarter
-  or less; 100 years 0.08–0.13 → 0.05–0.08; river-moved soil ~25% less; bare-rock share within 2 points. (b) 0.5 and
-  (c) 0.1 measured for Q-021. Note: in this run bare rock reaches 32–45% in 30 years at 128² with no forest, above
-  `soil.md`'s 14% (seed 1, other setup); for the Audit to re-measure.
-- **Bugs:** none.
-- **Claude-led picks (change any with one line):** the cut is counted per cell before the slump spread (a slump can
-  move a touch of rock at full rate); no soil layer means all land wears alike; `ROCK_WEAR` 0.25 placeholder (Shared).
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`.
 
 ## PR 20 · v0.2.20 · Audit: four sweeps, two fixes, bare rock re-measured (2026-12-07)
 - **What:** the four sweeps run inline (D-011: no subagent tool; code 2,151 lines). Fixes: B-004, B-005 below. Docs:
@@ -69,3 +57,16 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   whole map's (~40 pixels over 8 of 255), so the new test allows a few.
 - **Claude-led picks (change any with one line):** drafts one device pixel wide in the lines' usual colours; drafts
   only under a held brush (not taps, pinches or worn land); sharpening a block a frame after the lift, behind tree marks.
+
+## PR 23 · v0.2.23 · Build: drawing moves into `render/frame.js` (2026-12-10)
+- **What:** § draw (draw, drawSheet, drawLayer, blitLayer, the screen box and the draft bookkeeping) moved from
+  `src/main.js` into `src/render/frame.js` (`makeFrame`), word for word apart from reading the view and water through
+  callbacks. `main.js` 456 → 341 lines; `frame.js` 152. No change for the player; no save change. D-219.
+- **Observed:** `npm test` 370 before and after. A first cut copied the `fullStrokes`/`drafts` getters by value
+  (`Object.assign`): 3 budget tests failed, so the tests guard this wiring. `npm run perf` (4×, 2× pixels) before →
+  after, our work p95: idle 0.9 → 0.7, brush held 6.3 → 4.7, pinch 3.2 → 2.1, 10× 4.0 → 4.7, water sheet 4.5 → 4.8 ms
+  (noise; frame gaps the same). Screenshot at 390×844 matches 0.2.22, no console errors. PR 19's entry archived.
+- **Bugs:** none.
+- **Claude-led picks (change any with one line):** `main.js` tells the frame what changed through `relines`,
+  `damageScreen`, `dirty`/`full`, `viewMoved`, `settle` and `takeDrafts`; the flow arrows stay in `main.js` § sheets
+  (passed in as `overlay`), since they follow the sheet state.

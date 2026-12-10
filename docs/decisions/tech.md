@@ -60,6 +60,11 @@ On a phone a 10-cell brush was 14 px, under the finger: holding seemed to do not
 alone (still hidden under the finger); joining contour pieces into long lines, or stroking straight onto the screen
 (measured: no faster, or slower).
 
+### D-219 Drawing a frame lives in `render/frame.js` (Claude-led, PR 23)
+`main.js` neared the 500-line cap (456). Drawing the screen moved out as `makeFrame`, which owns the contour layer and
+the damage box; `main.js` reports changes to it. Not chosen: splitting input or the sim link out first (smaller, and
+draw is the most self-contained); a class with public fields (the frame's state stays private behind a few calls).
+
 ### D-218 A held brush draws its lines as one-pixel drafts, inked sharp after the lift (Claude-led, PR 22; extends D-209)
 Audit 20 measured the held brush at p95 23.4 ms of our work a frame (budget 8). The cost was stroking full-width lines
 over a steep brushed hill every `BRUSH_LINES_MS`. While held, the lines are now stroked one device pixel wide (the

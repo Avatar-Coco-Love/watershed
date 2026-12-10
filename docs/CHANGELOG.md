@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.23 (2026-12-10)
+- Nothing new to see: the code that draws the map moved into its own file, to make room for what comes next. The game
+  should look and play exactly as in 0.2.22; if anything looks different, that is a bug.
+
 ## v0.2.22 (2026-12-07)
 - Shaping land is smoother on slow phones. While you hold a finger down, the contour lines under it are drawn as thin
   quick sketches; the moment you lift, they are inked in at full weight. The brush's own frame time is now a third of what it was.
