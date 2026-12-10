@@ -5,12 +5,7 @@ play it, and the next milestone is checked against what they did. Items marked �
 keeps ready items above them.
 
 ## M0 Foundations (0.0.x)
-- [x] Setup: CLAUDE.md, docs, tests, CI, start-up hook, a seeded topographic map on screen (PR 1)
-- [x] Terrain toy: raise and lower land with a brush, contours redraw live; pause and speed, a season clock (PR 2)
-- [x] Phone controls pass: pinch zoom, two-finger pan; PC: wheel zoom, middle-button or Alt drag pan; sharp vector contours (PR 3). Real-thumb check waits on the owner
-- [x] Save and load one valley (SAVE_FORMAT 1, upgrade path in place) (PR 4). Starting over: New valley in the menu (D-106, Build 16)
-- [x] Performance budget: `npm run perf`, budgets in `config.js`; the water step runs in a Web Worker (D-207); pinch
-  scales the lines until the view rests; brush frames repaint only what changed (PR 6)
+Done (PRs 1 to 6); its list moved word for word to `archive/roadmap-done.md` in Audit 30.
 
 ## M1 Water (0.1.x): the first real system
 Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 until answered.
@@ -43,7 +38,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Fire 1 (PR 28, Q-024 a, Q-025 a): lightning in dry summers, a front you can watch, embers, smoke and stumps,
   ash, `SAVE_FORMAT` 5; `FIRE_SPREAD` measured to 1.4 (a closed wood's fires: median ~40 cells, largest ~500)
 - [x] Seasons on the map queued (PR 29, D-109, owner): a record-only PR; the clock stays at 10 s a season
-- [ ] **Audit 30 (next)**, then **Build 31:** Fire 2 (`fire.md` § what a burn leaves): scars on the Forest sheet,
+- [x] Audit 30 (PR 30): the autosave in slices (~80 → ~10 ms a frame, D-222), season trees 23 → 1 ms, docs drift
+- [ ] **Build 31 (next):** Fire 2 (`fire.md` § what a burn leaves): scars on the Forest sheet,
   regrowth on scars, the balance tool and its numbers
 - [ ] **Build 32: each year shows on the map** (D-109): spring high water, autumn colour on woods, winter frost.
   Look details Claude-led; needs a short spec first (in Build 32 or Design 35)
@@ -55,14 +51,20 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [ ] Learn step
 
 ## Later (order to be decided in Design PRs)
-- Wetlands and beavers ⏳ Q-002 · Salmon and life in the river · Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 to 29)
+- Wetlands and beavers ⏳ Q-002 · Salmon and life in the river · Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 and 28)
 - The first scenario ("heal a ruined valley") with a goal and a share card ⏳ Q-004
 - Year-500 time-lapse and share image · Daily seeded scenario
 - Sound: wind, rain, river (Web Audio)
 
 ## Debt
-- A fire step with a 300-cell front: ~0.5 ms unthrottled (spec target 0.3; PR 28). Fine for now; a flat list and no
-  closure if fires grow. Claude: performance
+Fixed items move word for word to `archive/roadmap-done.md`.
+- ~~A fire step with a 300-cell front: ~0.5 ms unthrottled (spec target 0.3; PR 28).~~ Audit 30: 0.04 ms warm (Node,
+  256²); the perf tool was rebuilding the burning list each run. Claude: performance
+- At 10× `drawImage` is the top self time (1158 ms in 10 s, Audit 30), and "10× with a fire front" work p95 is 30.6 ms
+  (4×, this container): block blits. If a phone shows it: blit only the damaged box of the map sheet too. Claude: code
+- A fire reply that lands mid-stroke leaves the trees on its new scar in the main thread's copy until the season's
+  trees arrive (a save on hide in that window keeps them). Rare; Claude: code
+- `fireCounts` (sim/fire.js) is used nowhere yet: Fire 2's balance tool should use it, or remove it. Claude: code
 - Water is drawn one pixel per cell, scaled up: shores look soft and blocky when zoomed in. Vector shore lines and river
   lines that widen with flow (spec § drawing) when Water 2 or a look pass comes. Claude: visual details
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
@@ -71,14 +73,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
   block redraws. If it matters: redraw a block only when on screen, or rebuild its lines in a quieter frame. Claude: code
 - At 10× the game's own work per frame is at its 8 ms budget (p95 8.1 ms, Audit 10); the water repaint every 0.2 s
   is the peak. If it creeps over: paint only the rows that changed, or skip the shore check. Claude: code
-- ~~`?seed=` with a different seed replaces the saved valley at the next save (save.md).~~ Fixed in Build 16 (PR 16): the link asks first.
-- ~~`yearForest` takes 2.9 ms once a year on a fully wooded 256² valley (PR 18).~~ Fixed in Build 24 (D-220): ~1.0 ms
-  (Node, unthrottled), the valley the same. Still over 0.5 ms a season if a year's cost lands in one season. Claude: code
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
-- ~~`src/main.js` is at 456 of 500 lines.~~ Fixed in Build 23 (D-219): 341 lines, § draw in `src/render/frame.js`.
-- ~~Brush held: our work p95 23.4 ms on a 4× throttled CPU (Audit 20; 19.7 in Audit 10, budget 8).~~ Fixed in Build 22
-  (D-218): 5.4–7.4 ms. On a phone with 3× pixels the drafts are a third of a CSS pixel: check they still read. Claude: code
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code

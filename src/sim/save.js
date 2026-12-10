@@ -23,9 +23,12 @@ export const UPGRADES = {
 };
 
 // § heights ↔ base64 (Uint16: steps of 1/65535, far finer than any brush stroke)
-function encodeHeights(height, f = v => v) {
+function bytes16(height, f = v => v) {
   const bytes = new Uint8Array(height.length * 2), dv = new DataView(bytes.buffer);
   for (let i = 0; i < height.length; i++) dv.setUint16(i * 2, Math.round(Math.min(1, Math.max(0, f(height[i]))) * 65535), true);
+  return bytes;
+}
+function base64(bytes) {
   let s = '';
   for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   return btoa(s);
@@ -38,12 +41,10 @@ function decodeHeights(b64, n, f = v => v) {
   return out;
 }
 // § bytes ↔ base64 (Uint8: cover in steps of 1/255, age in whole years)
-function encodeBytes(a, f) {
+function bytes8(a, f) {
   const bytes = new Uint8Array(a.length);
   for (let i = 0; i < a.length; i++) bytes[i] = Math.round(Math.min(255, Math.max(0, f(a[i]))));
-  let s = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-  return btoa(s);
+  return bytes;
 }
 function decodeBytes(b64, n, f) {
   const s = atob(b64);
@@ -52,19 +53,33 @@ function decodeBytes(b64, n, f) {
   for (let i = 0; i < n; i++) out[i] = f(s.charCodeAt(i));
   return out;
 }
-const encodeDepth = depth => encodeHeights(depth, Math.sqrt), decodeDepth = (b64, n) => decodeHeights(b64, n, v => v * v);
+const decodeDepth = (b64, n) => decodeHeights(b64, n, v => v * v);
 
 // § write. `water` is { steps, depth } (the water as last seen, and how many steps it has taken), or null; `soil` a soil
 // depth per cell (as last seen), or null; `forest` sim/forest.js's { cover, age, dead, burn }, or null.
+// `saveSteps` does it in slices (Audit 30): it copies the valley first, then pauses (yield) after each slice of work,
+// none over ~10 ms on a 4× throttled phone (the write is its own slice), and returns the save. The game runs one slice a frame for its autosave, so
+// a save no longer stalls a frame for ~85 ms; `makeSave` runs every slice at once (on hide, close, the menu).
+export function* saveSteps(terrain, clock, water = null, soil = null, forest = null) {
+  const w = water && water.depth ? { steps: water.steps, depth: water.depth.slice() } : null;
+  const f = forest ? { cover: forest.cover.slice(), age: forest.age.slice(), dead: forest.dead.slice(), burn: forest.burn ? forest.burn.slice() : new Uint8Array(forest.cover.length) } : null;
+  const head = { format: C.SAVE_FORMAT, version: C.VERSION, seed: terrain.seed, size: terrain.size }, height = terrain.height.slice();
+  const cl = { seasons: clock.seasons, speed: clock.speed, paused: clock.paused }, so = soil ? soil.slice() : null;
+  yield;
+  const b16 = function* (a, g) { const b = bytes16(a, g); yield; const s = base64(b); yield; return s; };
+  const b8 = function* (a, g) { const s = base64(bytes8(a, g)); yield; return s; };
+  const heights = yield* b16(height);
+  const depth = w ? yield* b16(w.depth, Math.sqrt) : null;
+  const soilText = so ? yield* b16(so, Math.sqrt) : null;
+  let trees = null;
+  if (f) trees = { cover: yield* b8(f.cover, c => c * 255), age: yield* b8(f.age, Math.round), dead: yield* b16(f.dead, Math.sqrt), burn: yield* b8(f.burn, v => v) };
+  const text = JSON.stringify({ ...head, heights, clock: cl, water: w ? { steps: w.steps, depth } : null, soil: soilText, forest: trees });
+  yield; // the caller writes it in a slice of its own
+  return text;
+}
 export function makeSave(terrain, clock, water = null, soil = null, forest = null) {
-  return JSON.stringify({
-    format: C.SAVE_FORMAT, version: C.VERSION, seed: terrain.seed, size: terrain.size,
-    heights: encodeHeights(terrain.height),
-    clock: { seasons: clock.seasons, speed: clock.speed, paused: clock.paused },
-    water: water && water.depth ? { steps: water.steps, depth: encodeDepth(water.depth) } : null,
-    soil: soil ? encodeDepth(soil) : null,
-    forest: forest ? { cover: encodeBytes(forest.cover, c => c * 255), age: encodeBytes(forest.age, Math.round), dead: encodeDepth(forest.dead), burn: encodeBytes(forest.burn || new Uint8Array(forest.cover.length), v => v) } : null,
-  });
+  const g = saveSteps(terrain, clock, water, soil, forest);
+  for (;;) { const r = g.next(); if (r.done) return r.value; }
 }
 
 // § read: returns { seed, size, height, clock, water, soil, forest } or { error } (never throws). Older formats are upgraded step by step;

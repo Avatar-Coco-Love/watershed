@@ -1,6 +1,7 @@
 # Decisions: tech (D-200 to D-299)
 
-The simulation's systems (water, erosion, weather) moved word for word to `sim.md` in PR 12 (this file neared its cap).
+The simulation's systems (water, erosion, weather) moved word for word to `sim.md` in PR 12 (this file neared its cap). Drawing decisions (D-204, D-209, D-210, D-218, D-219)
+moved word for word to `drawing.md` in Audit 30.
 
 ### D-200 Plain JS + Canvas 2D, no build step, no runtime dependencies (owner, 2026-12-06)
 The simulation runs in pure modules (`src/sim/`) that can move into a Web Worker. Not chosen: WebGL (kept as a later option if
@@ -29,12 +30,6 @@ and a fresh valley starts. Not chosen: Float32 heights (twice the size, no visib
 brush strokes (replay grows without end and breaks when brush numbers change); IndexedDB (async, more code, not needed
 at this size). Cost: ~10 ms per save on a 4× throttled CPU; move it into the sim worker if the budget PR needs it.
 
-### D-204 Contours are vector lines at screen resolution (Claude-led, PR 3)
-`src/render/contours.js` traces each contour level with marching squares, caches segments in 16×16-cell chunks (a brush
-stroke forgets only the chunks it touches), and strokes them with a fixed CSS-pixel width into a screen-sized layer. The
-256 px image now holds only tints and shading. Not chosen: a larger contour image (memory grows with the square of zoom,
-still blurs past it); redrawing contours per frame without a layer (about 35 ms a frame in headless software rendering).
-
 ### D-207 A performance budget, the water step in a Web Worker, lines scaled while the view moves (Claude-led, PR 6)
 `npm run perf` (`tools/perf.cjs`) measures the game at 390×844, 2× pixels, on a 4× throttled CPU: idle, brush held,
 pinch and pan, 10×, and 10× with the water step. Budgets live in `config.js`: frame gap p95 ≤ 20 ms, the game's own
@@ -46,20 +41,6 @@ view rests; brush frames repaint only the damaged screen box. Frame timing is a 
 on the main thread with fewer steps (changes the valley with speed, breaks D-206); a smaller valley (Q-003 is the
 owner's); re-stroking contours every pinch frame (184 ms p95 throttled); a timing test in CI (runners vary too much).
 
-### D-210 The water sheet: depth in four steps, arrows found per screen square (Claude-led, PR 9)
-The overlay repaints the land faded and the depth as flat washes into the same one-pixel sheet (no second scaled image,
-per D-207's measure). Arrows are vector strokes at screen resolution: the visible cells are cut into ~30 px squares
-aligned to the map, and the strongest river cell in each gets an arrow along the season-long flow, which the Worker now
-returns. Not chosen: arrows on a fixed cell grid (crowd when zoomed out, miss thin rivers); arrows from the current
-step's flow (flicker as lakes slosh); drawing the arrows into the cached contour layer (they change every repaint).
-
-### D-209 The brush keeps one size on screen; its lines catch up every 100 ms while held (Claude-led, PR 8)
-On a phone a 10-cell brush was 14 px, under the finger: holding seemed to do nothing. Now 36 px on screen (4 to 28 cells),
-0.45 a second. Stroking lines over a growing hill is most of a slow phone's frame, so while held they redraw every
-`BRUSH_LINES_MS` and the shading every frame. Not chosen: a fixed larger cell radius (huge zoomed in); a faster rate
-alone (still hidden under the finger); joining contour pieces into long lines, or stroking straight onto the screen
-(measured: no faster, or slower).
-
 ### D-220 A forest year visits only living cells and hashes each draw's shared start once (Claude-led, PR 24)
 `yearForest` took 2.9 ms on a wooded 256² (PR 18, Debt). Age, death and rot now run only on cells with trees or
 deadwood, listed in the spread pass (a cell seeded from bare ground needs none of them that year); the 4 neighbours
@@ -68,15 +49,11 @@ same, checked against the plain version kept in `tests/forest-plain.cjs`. Measur
 Not chosen: a list of living cells kept up to date by planting, growth and loading (more state to save and keep right
 for a pass that already reads every cell); a cheaper draw per cell (changes every valley); running the year less often.
 
-### D-219 Drawing a frame lives in `render/frame.js` (Claude-led, PR 23)
-`main.js` neared the 500-line cap (456). Drawing the screen moved out as `makeFrame`, which owns the contour layer and
-the damage box; `main.js` reports changes to it. Not chosen: splitting input or the sim link out first (smaller, and
-draw is the most self-contained); a class with public fields (the frame's state stays private behind a few calls).
-
-### D-218 A held brush draws its lines as one-pixel drafts, inked sharp after the lift (Claude-led, PR 22; extends D-209)
-Audit 20 measured the held brush at p95 23.4 ms of our work a frame (budget 8). The cost was stroking full-width lines
-over a steep brushed hill every `BRUSH_LINES_MS`. While held, the lines are now stroked one device pixel wide (the
-canvas's fast hairline path, about 5× cheaper), under the finger where they are hidden anyway; on release the drafted
-cells are restroked at full width, one block a frame. Measured p95 5.4–7.4 ms (256², 4× throttle). Not chosen: dropping
-crowded minor lines on steep ground (changes the map at rest); a longer `BRUSH_LINES_MS` (lines lag visibly); stroking
-in smaller paths or batches (measured slower); culling alone (10% faster: kept as well).
+### D-222 The autosave runs in slices, one a frame (Claude-led, Audit 30)
+Audit 30 found each save took ~75–85 ms on a 4× throttled phone (256², all five layers encoded, then written): a
+visible hitch every `AUTOSAVE_SECONDS` while the clock runs. `saveSteps` (sim/save.js) copies the valley, then
+encodes one layer, its base64 and the JSON a slice at a time (13 slices, the largest ~10 ms); the game runs one slice a
+frame and writes on the last. Hiding, closing and the menu still save at once (`makeSave` runs every slice). The save
+is byte for byte the same (test). Not chosen: encoding in the Worker (it has the freshest valley, but the save on
+hide must stay synchronous, so two paths); a longer autosave gap (the same hitch, less often); a Uint16Array view in
+place of the DataView (endianness; the sqrt is most of the cost).

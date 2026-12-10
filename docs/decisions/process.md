@@ -60,3 +60,9 @@ PR 19 set 32–45% bare rock at 128² against `soil.md`'s 14% at 256²: the slop
 different valley. Every measured number in a log or spec names its grid size and seeds, and a comparison with a spec
 number runs at `MAP_SIZE` (`soil.test` pins the 256² start). Not chosen: rescaling the start slope per grid (it
 changes the tests' valleys, not the game's); leaving it to each PR's care.
+
+### D-014 An Audit profiles 10 s at 10× and names the top three functions (Claude: process, Audit 30)
+`npm run perf` times 3-second windows, so work that comes every 5 s (the autosave, ~80 ms a time at 4×) never showed
+in a p95 from PR 6 to 29. Each Audit's performance sweep also records a CPU profile of 10 s at 10× (4× throttle) and
+logs the top three functions by self time. Not chosen: longer perf windows (slower runs, and a p95 still hides a
+once-in-5-s hitch); a frame-gap maximum in the perf tool (headless drawing makes its worst frame noisy).

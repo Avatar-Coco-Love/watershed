@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.30 (2026-12-10)
+- Smoother at speed: the game used to stop for a moment every few seconds to keep your valley; now it keeps it a
+  little each frame, so 10× runs without the hitch. The woods' yearly redraw at 10× is quicker too. Nothing else
+  changes in play.
+
 ## v0.2.29 (2026-12-10)
 - Nothing changes in play yet. On the roadmap: each year will show on the map (spring high water, autumn colour on
   the woods, winter frost), so a year reads as a year. The clock stays as it is: a year is 40 seconds at 1×.
