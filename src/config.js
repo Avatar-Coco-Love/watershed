@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.31';
+export const VERSION = '0.2.32';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -176,6 +176,18 @@ export const WATER_REDRAW_SECONDS = 0.2; // the water on the map is repainted at
 export const WATER_REDRAW_STEPS = 6;     // ... and only once this many steps have passed (a fifth of a season)
 export const WATER_BATCH_MAX = 120;  // most steps sent to the Worker in one message (a year; catching up after a load)
 export const WATER_MAIN_STEPS_PER_FRAME = 2; // where no Worker can run, at most this many steps a frame on the main thread
+
+// § seasons on the map (systems/seasons.md, D-109): when in the year each look shows, as [starts, full, fading, gone]
+// in seasons from the start of spring (0 spring, 1 summer, 2 autumn, 3 winter; past 4 is next spring). Claude-led look
+// picks; change any with one line. The map sheet is repainted every WATER_REDRAW_STEPS, so a look comes in over ~2 repaints.
+export const AUTUMN_SHOW = [1.8, 2.35, 2.9, 3.2]; // woods turn in late summer, full mid-autumn, bare early in winter
+export const FROST_SHOW = [2.9, 3.25, 3.75, 4.15]; // frost from late autumn, full through winter, gone early in spring
+export const AUTUMN_ALPHA = 0.6;   // the autumn wash under a closed wood at full autumn (less under thinner cover)
+export const FROST_LOW = 0.12;     // the frost wash on the lowest land at full winter ...
+export const FROST_HIGH = 0.55;    // ... and on the heights (from FROST_LINE up, rising between)
+export const FROST_LINE = [0.25, 0.75]; // land heights (0 to 1) between which frost thickens
+export const FROST_UNDER_WOOD = 0.6; // a closed wood's canopy keeps off this share of the frost
+export const ICE_MIX = 0.6;        // still lakes go this far toward pale ice at full winter (rivers keep running)
 
 // § the water overlay sheet (systems/water.md § the water overlay). Claude-led look picks; change any with one line.
 // Depth in four steps: dry, damp (above OVERLAY_DAMP), pooled (above WATER_SHOW), deep (above OVERLAY_DEEP).
