@@ -62,6 +62,8 @@ game over: some woods always survive (water and rock break every valley up).
   with no trees never burns; woods 15 → 22%): 1 / 7 / 12% (most 28%); largest median 115 / 458 / 1024, at most 1626.
   A burned cell loses ~2–3e-4 of soil in the next two years, while wooded cells gain (rot). So fires are rarer and
   bigger than Q-025 (a)'s target once woods have grown old and joined up: queued in Q-025, not retuned (Shared).
+- **Measured (Design 35, 256², 2 seeds × 200 years, century 2):** 10 strikes at spread 1.4 burn 25–28% of the woods,
+  biggest ~900–970 cells; 10 at 1.2 burn 6–7%, biggest ~280–320. Less spread means less burned: Q-027.
 
 ## § cost
 - Fire steps run only while a cell burns: a list of burning cells, 4 neighbours each. Target < 0.3 ms a step
@@ -77,6 +79,8 @@ game over: some woods always survive (water and rock break every valley up).
 1. **Fire 1** (one Build): lightning, spread, burn, ash, embers and stumps on the map, the plate, `SAVE_FORMAT` 5.
    Playable end to end: plant a wood, pass a dry spell at 10×, watch it burn and stop at the river.
 2. **Fire 2** (one Build): scars on the Forest sheet, regrowth on scars, the balance tool and its numbers in this page.
+3. **Fire 3** (one Build, ⏳ Q-027): `FIRE_STRIKES` and `FIRE_SPREAD` set to the owner's pick, measured again with
+   `tools/fire-run.cjs` at 256² (10 seeds × 300 years) and the numbers above replaced; tests unchanged unless a rule moves.
 
 ## § later
 - Q-024 (b) a Burn tool for cleared firebreaks and controlled burns; (c) a wet brush that soaks a fire's path.

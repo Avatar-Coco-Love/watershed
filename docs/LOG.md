@@ -1,22 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`.
-
-## PR 31 · v0.2.31 · Build: Fire 2, what a burn leaves (2026-12-10)
-- **What:** `fire.md` § what a burn leaves. Forest sheet: scars hatched in charcoal (every third anti-diagonal), dark
-  under 10 years, faint to 50 (`render/forest.js` `scarHatch`). Regrowth: in `yearForest`'s spread, a scar under
-  `FIRE_RESEED_YEARS` (20) takes seed at `FIRE_RESEED` (2) × the chance; the plain reference got the same rule and its
-  test valley scars, so forest3 still checks bit for bit (and fails on 0.2.30's fast year). New `tools/fire-run.cjs`
-  (bots in threads; uses `fireCounts`, Debt closed). Tests: `fire2.test.cjs` +6 (all three reseed/hatch checks fail on 0.2.30).
-- **Observed:** balance runs (numbers in `fire.md` § measured): a century burns 1–12% of the woods, fewer than Q-025 (a)'s
-  quarter to half, but grown, joined-up woods give fires of ~1,000–1,700 cells, more than its few hundred. Not retuned
-  (Shared): queued under Q-025 with a suggested pair (more strikes, less spread). Screenshot 390×844: both hatches read
-  over the greens at the opening zoom.
-- **Bugs:** none. **Claude-led picks (change any with one line):** hatch colour charcoal `[36,32,30]` at 0.8 / 0.35,
-  anti-diagonal so it crosses deadwood's hatch; scars drawn over deadwood, under fire and water; `FIRE_SCAR_FAINT` 50;
-  a cell still burning gets no extra seed; bots: novice = 5 random 1-s holds (radius 16) each spring of years 1–30,
-  idle = one wood across the middle in Year 1 (a treeless valley never burns); soil loss measured 2 years after.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`.
 
 ## PR 32 · v0.2.32 · Build: seasons on the map 1, autumn woods and winter frost (2026-12-10)
 - **What:** spec `systems/seasons.md`; `render/seasons.js` (when each look shows, from the water's step count);
@@ -62,3 +47,21 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Claude-led picks (change any with one line):** 4 bands (8 measured no better); the bands share one water and one
   look; on the Water sheet each band redraws whole (its flow arrows follow the new water); off-screen lines wait for
   the view to move; save slices yield to bands, worn blocks and tree blocks.
+
+## PR 35 · v0.2.35 · Design: a year at 390×844, Shores spec, M2's Learn, fire put to the owner (2026-12-10)
+- **What:** no gameplay code. Played 0.2.34 with Playwright at 390×844 (touch, 2× pixels), valley No. 14: five
+  held Plant dabs, 10× to Year 7, a screenshot each season, then the Forest sheet. Spec `systems/shores.md` (Shores
+  1 and 2, Builds 36 and 37); M2's Learn prepared (`playtests/m2.md`); order D-110. New questions: Q-026 (one
+  message for both Learn steps), Q-027 (fire balance, measured options), Q-028 (what M3 holds). No inbox notes or
+  owner answers since PR 29, so no question became a decision. Waiting on the owner trimmed to the 0.2.27–0.2.35
+  asks; the old list moved word for word to `archive/progress-waiting.md`. LOG PR 31 and the out-of-order M2 roadmap
+  lines (Builds 16 to 18) moved to the archive.
+- **Observed:** no console errors. Spring green, autumn wash (faint under a young wood) and winter frost and ice all
+  read; lakes and rivers have stepped edges at 1.6× (the Shores spec). About 80 px of paper between the map and the
+  two-row tool bar. The hints never mention Plant. Shore tracing (Node, 256², a whole valley): 2.3–4.1 ms unthrottled,
+  so Shores 1 retraces only the changed box. Fire runs (copies of the code with other numbers, `tools/fire-run.cjs`):
+  the PR 31 pair (5 strikes, spread 1.1) burns *less* (128²: 2–8%); burned share follows fire size (Q-027).
+- **Bugs:** none.
+- **Claude-led picks (change any with one line):** Shores before M3 (D-110); shore lines in the contour layer,
+  retraced by chunk from the water's changed box; the M2 share message wording and its eight things to watch; Q-027's
+  recommendation (a) 10 strikes at spread 1.4; Q-028's (a) wetlands, beavers, salmon; next up Build 36, Shores 1.

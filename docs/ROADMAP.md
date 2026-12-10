@@ -43,15 +43,15 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Seasons on the map 1 (PR 32, D-109, D-223, `systems/seasons.md`): autumn woods, winter frost and ice
 - [x] Seasons on the map 2 (PR 33, D-224): spring greens the damp ground, following the water
 - [x] Build 34 (PR 34, D-225): 10× back within its work budget: the water repaint in bands, only the changed box; worn land relined only on screen
-- [ ] **Design 35 (next)**: play the year round at 390×844; specs for the next items; the Learn step for M2
-- [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
-  valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020
-- [x] Forest 1 (PR 17, D-214): plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded
-  woods drown; tree marks on the map; `SAVE_FORMAT` 4 (`systems/forest.md` § slices). Planting ⏳ Q-018, pace ⏳ Q-019
-- [x] Forest 2 (PR 18, D-215): forests spread, age and die in patches; deadwood feeds the soil; the Forest sheet and F key
-- [ ] Learn step
+- [x] Design 35 (PR 35, D-110): played the year round at 390×844; specs for Shores 1 and 2 (`systems/shores.md`); M2's
+  Learn prepared (`playtests/m2.md`); fire balance put as Q-027, M3 as Q-028
+- [ ] **Build 36 (next): Shores 1**: lake shores inked as smooth lines (`systems/shores.md`). Claude-led, ready
+- [ ] Build 37: Shores 2: rivers as lines that widen with flow. Claude-led, ready
+- [ ] Fire 3: retune strikes and spread to the pick in Q-027 (`fire.md` § measured). ⏳ Q-027
+- [ ] A first-minute hint for Plant, and the tool bar in one row at 390×844 (Debt). Claude-led, ready
+- [ ] Learn step: prepared in Design 35 (`playtests/m2.md`; one message for M1 and M2, Q-026 a). ⏳ waiting on the owner to share it
 
-## Later (order to be decided in Design PRs)
+## Later (order to be decided in Design PRs; what M3 holds ⏳ Q-028)
 - Wetlands and beavers ⏳ Q-002 · Salmon and life in the river · Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 and 28)
 - The first scenario ("heal a ruined valley") with a goal and a share card ⏳ Q-004
 - Year-500 time-lapse and share image · Daily seeded scenario
@@ -67,7 +67,7 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - A fire reply that lands mid-stroke leaves the trees on its new scar in the main thread's copy until the season's
   trees arrive (a save on hide in that window keeps them). Rare; Claude: code
 - Water is drawn one pixel per cell, scaled up: shores look soft and blocky when zoomed in. Vector shore lines and river
-  lines that widen with flow (spec § drawing) when Water 2 or a look pass comes. Claude: visual details
+  lines that widen with flow: specified as Shores 1 and 2 (`systems/shores.md`, Builds 36 and 37). Claude: visual details
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - At 390×844 the tool bar wraps to two rows since the Water button (PR 9); the map keeps its size. Claude: UI layout
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
