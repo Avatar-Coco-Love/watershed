@@ -16,7 +16,7 @@ Status: **Proposed** unless marked. Code: `src/sim/terrain.js` (pure), drawn by 
   back the first finger's shaping (it was the start of a pinch). PC: the wheel zooms about the cursor (a trackpad pinch
   too), the middle button or Alt + drag pans, + / − zoom, 0 fits. Zoomed in, the map never leaves a paper gap inside the
   fit box, and the view follows the keyboard brush. Code: `src/ui/camera.js` (pure), `src/ui/input.js`.
-- **Start view on a tall phone (Build 26, D-107, Claude-led layout; Proposed):** at 390×844 the fitted square valley
+- **Start view on a tall phone (Build 26, D-107, Claude-led layout; Proposed; built in PR 26):** at 390×844 the fitted square valley
   fills only ~41% of the screen (367 px square in a 390 × ~665 px free space between the plates and the bar). The free
   space becomes the fit box as a rectangle: zoom 1 still shows the whole valley (as now, centred in it), but the game
   opens (first load, reload, New valley) at the zoom where the valley fills the box's height, at most `START_ZOOM_MAX`

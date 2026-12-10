@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.26 (2026-12-10)
+- On a tall phone the map now fills the screen between the name plate and the buttons when the game opens (about 1.6×
+  closer in). Pinch out, or press 0, to see the whole valley. Turned sideways, and on a computer, it opens as before.
+
 ## v0.2.25 (2026-12-10)
 - Nothing new to play yet: this one plans what comes next. Next up, the map fills more of a phone screen when the
   game opens. After that, dry years (lakes shrink, open slopes dry out, woods keep their ground damp), then wildfire:

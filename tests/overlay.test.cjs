@@ -43,8 +43,8 @@ async function run() {
     await page.evaluate(() => { window.__ws.game.clock.seasons = 12; });
     await page.waitForFunction(() => window.__ws.water && window.__ws.water.steps >= 360 && window.__ws.water.fx, null, { timeout: 30000 });
     const centre = () => page.evaluate(() => {
-      const c = document.getElementById('map'), { view } = window.__ws, d = c.width / innerWidth, g = c.getContext('2d');
-      const p = g.getImageData(Math.round((view.x + view.side * 0.15) * d), Math.round((view.y + view.side * 0.15) * d), 1, 1).data;
+      const c = document.getElementById('map'), { box } = window.__ws.cam, d = c.width / innerWidth, g = c.getContext('2d');
+      const p = g.getImageData(Math.round((box.x + box.w * 0.15) * d), Math.round((box.y + box.h * 0.15) * d), 1, 1).data; // on screen at any zoom
       return p[0] + p[1] + p[2];
     });
     const before = await centre();

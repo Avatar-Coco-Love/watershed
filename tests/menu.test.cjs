@@ -57,7 +57,8 @@ async function run() {
     check('the clock plate shows paused and the Pause button says Play while open',
       await page.evaluate(() => document.getElementById('clock').classList.contains('paused') && document.getElementById('pause').textContent === 'Play'));
     const h0 = await page.evaluate(() => window.__ws.terrain.height.slice(0).join());
-    await page.touchscreen.tap(v.x + 10, v.y + 10); await page.waitForTimeout(50); // the map's corner, outside the plate
+    const b = await page.evaluate(() => window.__ws.cam.box);
+    await page.touchscreen.tap(b.x + 10, b.y + 10); await page.waitForTimeout(50); // the map's corner on screen, outside the plate
     const afterTap = await state(page);
     check('a tap on the dimmed map closes the menu and shapes nothing', !afterTap.open && await page.evaluate(h => window.__ws.terrain.height.slice(0).join() === h, h0));
     check('closing restores the clock (it was running) and the speed', !afterTap.paused && afterTap.speed === 3, JSON.stringify(afterTap));
