@@ -70,7 +70,7 @@ export function makeInput(canvas, cam, hooks) {
   // § keys: + and − zoom about the middle of the map area, 0 fits the whole valley
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const f = cam.fit, cx = f.x + f.side / 2, cy = f.y + f.side / 2;
+    const b = cam.box, cx = b.x + b.w / 2, cy = b.y + b.h / 2;
     if (e.key === '+' || e.key === '=') zoomAt(cam, cx, cy, cam.zoom * C.KEY_ZOOM);
     else if (e.key === '-' || e.key === '_') zoomAt(cam, cx, cy, cam.zoom / C.KEY_ZOOM);
     else if (e.key === '0') zoomAt(cam, cx, cy, 1);

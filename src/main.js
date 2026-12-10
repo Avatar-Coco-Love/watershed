@@ -4,7 +4,7 @@ import { makeTerrain, applyBrush } from './sim/terrain.js';
 import { makeClock, tickClock } from './sim/clock.js';
 import { renderMapImage, renderMapRegion } from './render/map.js';
 import { makeContours, invalidate } from './render/contours.js';
-import { makeCamera, viewOf, setFit, keepInView } from './ui/camera.js';
+import { makeCamera, viewOf, setFit, keepInView, fitIn, startView } from './ui/camera.js';
 import { makeInput } from './ui/input.js';
 import { makeHud } from './ui/hud.js';
 import { makeHint } from './ui/hint.js';
@@ -130,6 +130,7 @@ const hint = makeHint(); // first-minute hints (ui/hint.js)
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
 const cam = makeCamera();
 let changed = false, sinceSave = 0; // save state (§ save)
+let viewMoved = false; // the player has pinched, panned or zoomed: a resize then keeps their view
 let view = viewOf(cam);
 // § draw (render/frame.js): the frame on screen, redrawn only where something changed (D-207).
 const fr = makeFrame({ canvas, ctx, sheet, terrain, contours, forest, brush, game, view: () => view, water: () => water,
@@ -150,10 +151,20 @@ function layout() {
     if (!best || fit.side > best.fit.side + 0.5) best = { where, fit, barTop };
   }
   if (best.where !== 'bar') menu.place(best.where);
-  const barTop = best.barTop;
-  setFit(cam, best.fit);
+  const barTop = best.barTop, box = tallBox(best.fit, w, barTop);
+  setFit(cam, box ? fitIn(box) : best.fit, box || undefined);
+  if (!viewMoved) startView(cam); // first load, New valley (a fresh page), or a resize before any pinch or pan
   view = viewOf(cam); fr.dirty = true;
-  hint.place(viewOf(cam), barTop);
+  hint.place(view, barTop);
+}
+// § start view (D-107): on a tall screen the map's box is the whole free space between the plates and the bar (less
+// room for the first-minute hint under it while one shows), so the game can open zoomed to fill it (ui/camera.js).
+function tallBox(fit, w, barTop) {
+  const plates = ['title', 'clock'].map(id => document.getElementById(id).getBoundingClientRect().bottom);
+  const m = menu.placed(); if (m) plates.push(m.bottom);
+  const top = Math.max(...plates) + 12, bottom = barTop - 12 - (hint.step !== 'done' ? C.HINT_MIN_HEIGHT + 8 : 0);
+  const box = { x: 12, y: top, w: w - 24, h: bottom - top };
+  return box.h > box.w && box.w >= fit.side - 0.5 ? box : null;
 }
 
 // The title and clock plates sit in the top corners. On a short landscape screen the centred map runs under them
@@ -257,7 +268,7 @@ const input = makeInput(canvas, cam, {
     stroke = null; brush.pointer = null; brush.invert = false; brush.visible = false; fr.dirty = true;
   },
   hover(e) { if (e) toCells(e); brush.visible = !!e && onMap(e); fr.dirty = true; },
-  view() { view = viewOf(cam); fr.viewMoved(); },
+  view() { viewMoved = true; view = viewOf(cam); fr.viewMoved(); },
 });
 
 // § keyboard brush: arrows move it, Enter or E holds it down

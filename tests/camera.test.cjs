@@ -40,6 +40,25 @@ async function run() {
   const sx = v.x + 0.99 * v.side, sy = v.y + 0.01 * v.side;
   check('keepInView brings a far spot inside the fit box', sx <= fit2.x + fit2.side - 20 + 1e-6 && sy >= fit2.y + 20 - 1e-6, `${sx} ${sy}`);
 
+  // § start view (D-107): a tall box opens zoomed to fill its height, at most START_ZOOM_MAX; no gap inside the box
+  const t1 = cam.makeCamera(), box = { x: 12, y: 76, w: 366, h: 635 };
+  cam.setFit(t1, cam.fitIn(box), box); cam.startView(t1);
+  v = cam.viewOf(t1);
+  check('a tall box opens zoomed, at most START_ZOOM_MAX, centred on the valley', t1.zoom === C.START_ZOOM_MAX
+    && near(cam.mapPoint(t1, 12 + 183, 76 + 317.5).u, 0.5) && near(cam.mapPoint(t1, 12 + 183, 76 + 317.5).w, 0.5), JSON.stringify(v));
+  check('a box a little taller than wide fills its height', near(cam.startZoom({ x: 0, y: 0, w: 300, h: 390 }), 1.3)
+    && cam.startZoom({ x: 0, y: 0, w: 300, h: 340 }) === 1 && cam.startZoom({ x: 0, y: 0, w: 700, h: 300 }) === 1);
+  cam.panBy(t1, 9999, 9999);
+  v = cam.viewOf(t1);
+  check('zoomed in a tall box: panning sideways stops at the edge, up and down it stays centred',
+    v.x === box.x && near(v.y + v.side / 2, box.y + box.h / 2), JSON.stringify(v));
+  cam.zoomAt(t1, 100, 300, 0.01);
+  v = cam.viewOf(t1);
+  check('pinching out of a tall box shows the whole valley, centred', t1.zoom === 1 && v.x === 12 && near(v.y, 76 + (635 - 366) / 2), JSON.stringify(v));
+  cam.zoomAt(t1, 100, 300, 5); cam.keepInView(t1, 0.5, 0.95, 10);
+  v = cam.viewOf(t1);
+  check('keepInView uses the whole box height', v.y + 0.95 * v.side <= box.y + box.h - 10 + 1e-6 && v.y + 0.95 * v.side > 76 + 635 - 100, String(v.y + 0.95 * v.side));
+
   // § contours: a ramp rising to the right gives straight up-and-down lines at each level
   const size = 64, height = new Float32Array(size * size);
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) height[y * size + x] = x / (size - 1);

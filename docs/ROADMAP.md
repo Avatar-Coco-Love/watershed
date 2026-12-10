@@ -38,9 +38,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] A forest year in less time (PR 24, D-220): 1.4–1.7 → 1.0 ms on a wooded 256², the valley bit for bit the same
 - [x] Design 25 (PR 25): played 0.2.24 at 390×844; specs for the start view (`terrain.md`), dry years (`drought.md`)
   and fire (`fire.md`); new questions Q-023 to Q-025 (`QUESTIONS-FIRE.md`); order D-108
-- [ ] **Build 26 (ready, needs nothing from the owner; Claude: UI layout):** the map fills a tall phone: the game opens
-  zoomed to fill the space between the plates and the bar (`terrain.md` § start view, D-107). Clears the Debt line below
-- [ ] Build 27: Dry years and dry spells (`drought.md`), the plate says "Dry year". Built on Q-023 (a) placeholders
+- [x] The map fills a tall phone (PR 26, D-107): 390×844 opens at 1.6×, the map on ~88% of the space (was ~55%)
+- [ ] **Build 27 (next; Claude builds on the recommended options):** Dry years and dry spells (`drought.md`), the plate says "Dry year". Built on Q-023 (a) placeholders
 - [ ] Build 28: Fire 1 (`fire.md` § slices): lightning in dry summers, a front you can watch, embers and stumps, ash,
   `SAVE_FORMAT` 5. Built on Q-024 (a), Q-025 (a). Needs Build 27
 - [ ] Build 29: Fire 2: scars on the Forest sheet, regrowth on scars, the balance tool. Then Audit 30
@@ -62,8 +61,6 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
   lines that widen with flow (spec § drawing) when Water 2 or a look pass comes. Claude: visual details
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - At 390×844 the tool bar wraps to two rows since the Water button (PR 9); the map keeps its size. Claude: UI layout
-- At 390×844 the map fills only the middle ~41% of the screen at zoom 1 (seen again in Design 5 and Design 25). Claude: UI
-  layout. Build 26 (D-107)
 - Erosion (PR 11): on the water sheet at 10× our work p95 is 8.5 ms (budget 8; was 7.1 in PR 9): the worn land's
   block redraws. If it matters: redraw a block only when on screen, or rebuild its lines in a quieter frame. Claude: code
 - At 10× the game's own work per frame is at its 8 ms budget (p95 8.1 ms, Audit 10); the water repaint every 0.2 s
