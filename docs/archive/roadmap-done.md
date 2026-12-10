@@ -25,3 +25,10 @@
 - ~~At 10× the game's own work per frame is at its 8 ms budget (p95 8.1 ms, Audit 10); the water repaint every 0.2 s
   is the peak. If it creeps over: paint only the rows that changed, or skip the shore check. Claude: code~~
   Build 34 (D-225): the repaint in four bands, only the changed box; 10× work p95 15.9 → 7.3 ms, gap p95 57 → 24 ms.
+
+## M2 Soil and forest (0.2.x): moved word for word from ROADMAP.md in Design 35
+- [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
+  valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020
+- [x] Forest 1 (PR 17, D-214): plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded
+  woods drown; tree marks on the map; `SAVE_FORMAT` 4 (`systems/forest.md` § slices). Planting ⏳ Q-018, pace ⏳ Q-019
+- [x] Forest 2 (PR 18, D-215): forests spread, age and die in patches; deadwood feeds the soil; the Forest sheet and F key

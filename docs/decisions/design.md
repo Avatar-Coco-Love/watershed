@@ -57,3 +57,12 @@ the map (spring high water, autumn colour on woods, winter frost), with no chang
 stays at its placeholder (a), 10 s a season. Built after Fire 2. Not chosen: (b) faster change (woods close in ~10
 years, not 30; more fires and floods); (c) both, seasons first; (d) a slower clock (Q-005 c), which would make even
 less change each minute, since every rate is set per year.
+
+### D-110 Next after Design 35: Shores 1 and 2, M2's Learn prepared, then Audit 40 (Claude: roadmap order, Design 35)
+Build 36 inks lake shores as smooth lines, Build 37 draws rivers as lines that widen with flow (`systems/shores.md`):
+both Claude-led and ready, and the blocky water edge was the plainest flaw seen at 390×844. M2's Learn step is
+prepared in `playtests/m2.md` (Q-026 a: one message for both Learn steps). Fire 3, a retune to Q-027's pick, comes as
+soon as it is answered; M3's content waits on Q-028. Builds 38 and 39: Fire 3 if Q-027 is answered, else a first-minute
+hint for Plant (testers who never plant never see woods, seasons in the woods or fire) and the tool bar in one row at
+390×844 (Debt). Not chosen: meanders or wetlands now (mechanics, Shared: Q-028 first); retuning fire on Q-027 (a)
+before the owner picks (a balance change outside an approved range); a third Learn round of asks before anyone shares.

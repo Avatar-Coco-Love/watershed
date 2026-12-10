@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.35 (2026-12-10)
+- Nothing changes in the game this time: a planning step. We played a whole year on a phone, wrote up what comes
+  next (lakes and rivers drawn with smooth, inked edges instead of blocky ones), and readied a short message
+  that invites a few people to try the valley on their phones.
+
 ## v0.2.34 (2026-12-10)
 - 10× runs smoothly again. The map's water used to be redrawn all at once five times a second, and that showed as a
   hitch on slower phones; now it is redrawn a strip at a time over a few frames, and only where it changed. The map
