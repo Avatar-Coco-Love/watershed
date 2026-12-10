@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.24 (2026-12-10)
+- Nothing new to see: each year's forest step (spreading, old trees falling, deadwood rotting) now takes about half the
+  time on a big wooded valley, so fast-forward has more room. The valley grows exactly as before: a test checks every
+  tree, year by year.
+
 ## v0.2.23 (2026-12-10)
 - Nothing new to see: the code that draws the map moved into its own file, to make room for what comes next. The game
   should look and play exactly as in 0.2.22; if anything looks different, that is a bug.

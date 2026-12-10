@@ -60,12 +60,14 @@ feed the soil. Pillar 3 (slow cause, visible effect) in one tool.
 ## § the Worker, cost, tests
 - The Worker owns the forest with the soil; once a season its reply carries cover, age and dead. A Plant stroke is sent
   like a land stroke (`{ type: 'plant' }`), so no stroke ever waits on the Worker. All of it runs once a season or once
-  a year: target < 0.5 ms a season unthrottled; `npm run perf` times it.
+  a year: target < 0.5 ms a season unthrottled; `npm run perf` times it. A year on a wooded 256² takes ~1.0 ms
+  (Build 24, D-220: only cells with trees or deadwood age and rot); `node tools/forest-time.cjs` times it.
 - Tests (`tests/forest.test.cjs`): planting takes on soil, not on rock or water; growth is logistic and slower on thin,
   dry soil; a wooded slope keeps more soil than a bare one over 30 years (seeds 1 to 3); shade keeps moisture; a lake
   drowns trees into deadwood; spread is the same for any batching and for the same seed; old stands thin and leave
   deadwood that becomes soil, kept exactly; the save round-trips and a format-3 save loads bare; a novice bot that
   plants at random keeps the valley sound; in the browser: Plant button and P, cover survives a reload.
+  `tests/forest3.test.cjs`: the fast year leaves a wooded valley bit for bit as the plain one (`tests/forest-plain.cjs`).
 
 ## § slices
 1. **Forest 1** (one Build): Plant tool, growth, roots hold soil, shade keeps moisture, drowning, the map's tree

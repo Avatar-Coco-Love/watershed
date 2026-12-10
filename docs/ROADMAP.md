@@ -34,7 +34,9 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 - [x] The held brush within budget: lines drawn as one-pixel drafts while held, inked sharp after the lift (PR 22,
   D-218): our work p95 23.4 → 5.4–7.4 ms at 256², 4× throttle (budget 8)
 - [x] Drawing moves into `src/render/frame.js` (PR 23, D-219): `main.js` 456 → 341 lines; tests and perf the same
-- [ ] **Build 24 (ready, needs nothing from the owner):** `yearForest` skips cells with no cover and no deadwood (2.9 ms a year on a wooded 256², Debt)
+- [x] A forest year in less time (PR 24, D-220): 1.4–1.7 → 1.0 ms on a wooded 256², the valley bit for bit the same
+- [ ] **Design 25 (ready, needs nothing from the owner):** play the build with Playwright, spec the next 3–5 items
+  (`ORCHESTRATION.md` § Design), turn answered questions into decisions, queue new owner questions
 - [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
   valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020
 - [x] Forest 1 (PR 17, D-214): plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded
@@ -59,8 +61,8 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 - At 10× the game's own work per frame is at its 8 ms budget (p95 8.1 ms, Audit 10); the water repaint every 0.2 s
   is the peak. If it creeps over: paint only the rows that changed, or skip the shore check. Claude: code
 - ~~`?seed=` with a different seed replaces the saved valley at the next save (save.md).~~ Fixed in Build 16 (PR 16): the link asks first.
-- `yearForest` takes 2.9 ms once a year on a fully wooded 256² valley (Worker, unthrottled; PR 18), over the 0.5 ms a
-  season target when averaged. If the Worker falls behind at 10×: skip cells with no cover and no deadwood. Claude: code
+- ~~`yearForest` takes 2.9 ms once a year on a fully wooded 256² valley (PR 18).~~ Fixed in Build 24 (D-220): ~1.0 ms
+  (Node, unthrottled), the valley the same. Still over 0.5 ms a season if a year's cost lands in one season. Claude: code
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
 - ~~`src/main.js` is at 456 of 500 lines.~~ Fixed in Build 23 (D-219): 341 lines, § draw in `src/render/frame.js`.
