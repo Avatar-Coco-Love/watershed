@@ -29,3 +29,17 @@ lot of things actually but I am sure we are getting there, such as the main menu
 asks once, then replaces the save with a fresh valley on a new seed. The menu is the home for later rows (scenarios,
 settings). Spec: `systems/menu.md` (Proposed; layout and wording Claude-led). Not chosen: (b) a few save slots, each a
 sheet you can return to; (c) leave starting over to the address (`?seed=`) until scenarios arrive.
+
+### D-107 A tall phone opens zoomed to fill the screen (Claude: UI layout, Design 25)
+At 390×844 the fitted square valley fills ~41% of the screen (Debt since Design 5). The free space between the plates
+and the bar becomes a rectangular fit box; zoom 1 still shows the whole valley, but a tall screen opens zoomed to fill
+the box's height, at most 1.6× (`START_ZOOM_MAX`), centred; landscape and PC open at zoom 1. Spec: `systems/terrain.md`
+§ start view (Build 26). Not chosen: keep zoom 1 and use the margins for something else (a legend, the hint); move
+the tool bar up under the map (thumbs reach less); open fully filled (1.8×: under 55% of the width shows).
+
+### D-108 Next after Design 25: the start view, then dry years, then fire (Claude: roadmap order, Design 25)
+Build 26 the start view (ready, Claude-led), Build 27 dry years (`drought.md`), Builds 28 and 29 fire (`fire.md`), then
+Audit 30 and M2's Learn step. Droughts and wildfire are in the Confirmed pitch (D-100), and forests have no loss but
+age and floods (pillar 4); each is built on its question's recommended option (Q-023 to Q-025), one line each in
+`config.js`. Not chosen: wetlands and beavers first (Q-002 open: placed or arriving); the first scenario (Q-004, the
+owner's story); meanders and an erosion sheet (behind M1's Learn); sound (no system needs it yet).

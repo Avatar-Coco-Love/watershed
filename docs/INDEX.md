@@ -7,11 +7,12 @@
 | `ROADMAP.md` | Milestones, ready items, debt | Picking or splitting work |
 | `QUESTIONS.md` | Open questions with options: game, UI, process | Before asking the owner anything |
 | `QUESTIONS-SIM.md` | Open questions: water, erosion, floods, soil, forest | Before asking about a sim system |
+| `QUESTIONS-FIRE.md` | Open questions: drought and fire | Before asking about dry years or fire |
 | `decisions/process.md` | How we work (D-001+) | Changing the workflow |
 | `decisions/design.md` | Game decisions (D-100+) | Touching a mechanic or the look |
 | `decisions/tech.md` | Code and tool decisions (D-200+) | Touching architecture or tests |
 | `decisions/sim.md` | Simulation decisions: water, erosion, weather (D-206, D-208, D-211+), soil, forest, rock, silt (D-213 to D-217) | Touching a sim system |
-| `systems/<name>.md` | One page of current rules per system (`terrain`, `time`, `save`, `water`, `erosion`, `floods`, `soil`, `forest`, `menu`) | Working on that system |
+| `systems/<name>.md` | One page of current rules per system (`terrain`, `time`, `save`, `water`, `erosion`, `floods`, `soil`, `forest`, `menu`; specced, not built: `drought`, `fire`) | Working on that system |
 | `playtests/<milestone>.md` | A Learn step: the share message, what to watch for, results | Sharing a build, or results arrive |
 | `ORCHESTRATION.md` | PR types, subagent brief | A "continue" run, a Design, Audit or Learn PR |
 | `CHANGELOG.md` | Player-facing history | Writing the record (top entry only) |

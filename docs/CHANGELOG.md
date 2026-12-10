@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.25 (2026-12-10)
+- Nothing new to play yet: this one plans what comes next. Next up, the map fills more of a phone screen when the
+  game opens. After that, dry years (lakes shrink, open slopes dry out, woods keep their ground damp), then wildfire:
+  lightning in a dry summer, a fire front you can watch cross the woods and stop at the river.
+
 ## v0.2.24 (2026-12-10)
 - Nothing new to see: each year's forest step (spreading, old trees falling, deadwood rotting) now takes about half the
   time on a big wooded valley, so fast-forward has more room. The valley grows exactly as before: a test checks every

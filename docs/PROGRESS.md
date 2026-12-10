@@ -1,8 +1,8 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 24
-Version: 0.2.24
-Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18); rock wears slowly (PR 19); Audit 20; floods lay silt (PR 21); the held brush within budget (PR 22); drawing in its own file (PR 23); a forest year in less time (PR 24). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
+PR counter: 25
+Version: 0.2.25
+Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18); rock wears slowly (PR 19); Audit 20; floods lay silt (PR 21); the held brush within budget (PR 22); drawing in its own file (PR 23); a forest year in less time (PR 24); Design 25 (start view, dry years, fire). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -17,18 +17,19 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Design 25 (ready): play the build with Playwright, spec the next 3–5 roadmap items, turn answered questions into
-decisions, queue new owner questions (`ORCHESTRATION.md` § Design; ROADMAP M2).
+Build 26 (ready): the map fills a tall phone: the game opens zoomed to fill the space between the plates and the bar
+(`systems/terrain.md` § start view, D-107; ROADMAP M2). Claude-led layout; needs nothing from the owner.
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m1.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/` (what to watch for is in the same file). Closes M1's Learn step.
-- Play 0.2.24: it should look and play just like 0.2.22 (drawing code moved in 0.2.23, the forest year sped up in
-  0.2.24). Anything different is a bug.
+- Read the plans in 0.2.25: dry years (`systems/drought.md`) and wildfire (`systems/fire.md`). New questions Q-023
+  to Q-025 in `QUESTIONS-FIRE.md`: how dry, who starts fires, how far they run. They will be built on the recommended options.
+- Play 0.2.24: it should look and play just like 0.2.22. Anything different is a bug.
 - Play 0.2.22: hold a finger on the map for a few seconds, then lift. Is it smooth? Do the thin lines under the finger
   turn into full lines at once when you lift?
 - Play 0.2.21: valley No. 2 (`?seed=2`) at 10× to Year 8, then tap **Soil**. Does the silt beside the rivers show (Q-022)?
-- Play 0.2.20 (Audit: two small fixes, see CHANGELOG). Play 0.2.19: 10× for a century on the **Soil** sheet. Rivers cut the brown soil fast, then slow at the grey rock.
+- Play 0.2.19: 10× for a century on the **Soil** sheet. Rivers cut the brown soil fast, then slow at the grey rock.
   Do the river beds hold their shape at a pace you like (Q-021)?
 - Play 0.2.18: plant a wood, then 10× for a century or two and tap **Forest** (or F). Does it spread and renew at a
   pace you like (Q-019)? Do the three greens read as young, grown, old?
@@ -41,7 +42,5 @@ decisions, queue new owner questions (`ORCHESTRATION.md` § Design; ROADMAP M2).
 - Play 0.1.9: tap **Water** (or W) after two or three years at 10×. Can you read where water pools and which way rivers run?
 - Play 0.1.8's brush: hold a finger on the map. Is it quick enough now, and the right size?
 - Try the controls: pinch to zoom, two fingers to move, one finger to shape. Does it feel right?
-- Open questions in `QUESTIONS.md` (game, UI) and `QUESTIONS-SIM.md` (systems). New: Q-022 (how much silt a flood leaves). Also Q-021 (how hard is rock),
-  Q-018 (planting), Q-019 (forest pace), Q-020 (a title screen?). Q-006 answered: New valley (D-106).
-  Systems are built on the recommended options: one line each in `config.js`.
-  None blocks the next PRs.
+- Open questions in `QUESTIONS.md` (game, UI), `QUESTIONS-SIM.md` and `QUESTIONS-FIRE.md` (systems): Q-018 to Q-025
+  among them. Systems are built on the recommended options, one line each in `config.js`. None blocks the next PRs.
