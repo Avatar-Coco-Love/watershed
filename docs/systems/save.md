@@ -2,16 +2,19 @@
 
 Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localStorage). Decision: D-205.
 
-- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 4: seed, size, every height, the clock
+- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 5: seed, size, every height, the clock
   (seasons, speed, paused), the water (its step count and every depth, stored as √depth in 16 bits), the soil depth
-  (the same way; `systems/soil.md`) and the trees (cover and age, to the nearest year, in 8 bits, deadwood as soil; `systems/forest.md`).
-  A 256² save is ~875 KB. The camera, the tool and the brush are not kept.
+  (the same way; `systems/soil.md`), the trees (cover and age, to the nearest year, in 8 bits, deadwood as soil;
+  `systems/forest.md`) and fires and scars (`burn`, 8 bits; `systems/fire.md`). A 256² save is ~960 KB. The camera, the tool and the brush are not kept.
 - Format 1 (before water, PR 4 to 6) upgrades to 2 with no water: the valley starts dry from the current season.
   Water that can't be read is dropped; the land still loads. Format 2 (before soil, PR 7 to 13) upgrades to 3 with no
   soil: it is laid on the land as on a new valley (so is soil that can't be read). Format 3 (before trees, PR 14 to 16)
-  upgrades to 4 with no trees; trees that can't be read are dropped.
+  upgrades to 4 with no trees; trees that can't be read are dropped. Format 4 (before fire, PR 17 to 27) upgrades to 5
+  with no fires and no scars; scars that can't be read are dropped, the trees kept.
 - It saves `SAVE_MIN_GAP` (0.5 s) after a stroke is lifted or a button or key is pressed, every `AUTOSAVE_SECONDS` (5 s)
   while the clock runs, and when the page is hidden or closed. Never in the middle of a stroke, except on hide.
+  The timed saves run in slices, one a frame (`saveSteps`, D-222: the largest ~10 ms at 4×, against ~80 ms at once),
+  from a copy taken at the first slice; on hide, close and the menu the whole save is written at once.
 - On start: the save loads. A `?seed=` link for another valley resumes it and asks first (`systems/menu.md`, Build 16);
   `?seed=N&new=1` (New valley) starts N and saves it at once; a link with no save starts its valley and saves it at once.
   Then the address goes back to the plain page. A save from a newer game, of another size, or broken, is not read: seed 1 (or

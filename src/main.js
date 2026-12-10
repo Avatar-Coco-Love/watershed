@@ -8,7 +8,7 @@ import { makeCamera, viewOf, setFit, keepInView, fitIn, startView } from './ui/c
 import { makeInput } from './ui/input.js';
 import { makeHud } from './ui/hud.js';
 import { makeHint } from './ui/hint.js';
-import { makeSave, readSave } from './sim/save.js';
+import { makeSave, saveSteps, readSave } from './sim/save.js';
 import { loadText, saveText } from './ui/store.js';
 import { makeWaterLink } from './ui/waterlink.js';
 import { renderWater, renderDepthSheet } from './render/water.js';
@@ -66,13 +66,15 @@ const soil = makeSoil(terrain.height, terrain.size, resume && resume.soil, water
 // the same terms as the worn land; tree marks are redrawn by block where some cell's cover crossed a FOREST_MARK_STEP.
 const forest = makeForest(terrain.size, resume && resume.forest);
 const markStep = c => Math.floor(c / C.FOREST_MARK_STEP);
-let drawnMarks = Uint8Array.from(forest.cover, markStep), treeQueue = [], dabs = [];
+// A plain loop: `Uint8Array.from(cover, markStep)` took ~23 ms on a 4× throttled phone, once a season (Audit 30).
+const marksOf = cover => { const m = new Uint8Array(cover.length); for (let i = 0; i < m.length; i++) m[i] = markStep(cover[i]); return m; };
+let drawnMarks = marksOf(forest.cover), treeQueue = [], dabs = [];
 const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
   r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 function grownTrees(r) {
   if (r.seq !== link.seq || stroke || brush.key) return;
   forest.cover = r.cover; forest.age = r.age; forest.dead = r.dead;
-  const now = Uint8Array.from(forest.cover, markStep);
+  const now = marksOf(forest.cover);
   queueTrees(changedBoxes(drawnMarks, now, terrain.size, C.CONTOUR_CHUNK, 0.5)); drawnMarks = now;
 }
 // Blocks of marks to redraw, one a frame, each block queued once.
@@ -286,7 +288,7 @@ const input = makeInput(canvas, cam, {
     if (stroke && stroke.box) {
       changed = true;
       terrain.height.set(stroke.before); forest.cover.set(stroke.cover); forest.age.set(stroke.age);
-      drawnMarks = Uint8Array.from(forest.cover, markStep);
+      drawnMarks = marksOf(forest.cover);
       if (shownSheet === 'forest' && water) paintWater();
       redraw(stroke.box);
       if (landMoved) link.land(terrain.height);
@@ -321,9 +323,16 @@ window.addEventListener('keydown', () => { fr.dirty = true; changed = true; });
 // § save: soon after a stroke is lifted or a button or key is pressed (at most once per SAVE_MIN_GAP), every
 // AUTOSAVE_SECONDS while the clock runs, and when the page is hidden or closed. Storage may be missing (private mode,
 // a sandboxed frame): then the valley just isn't kept.
+// The autosave runs in slices, one a frame (sim/save.js `saveSteps`, Audit 30); save() writes at once and drops one under way.
+let saving = null;
 function save() {
-  changed = false; sinceSave = 0;
+  changed = false; sinceSave = 0; saving = null;
   return saveText(makeSave(terrain, game.clock, water, soil.depth, forest));
+}
+function saveSlice() {
+  if (!saving) { changed = false; sinceSave = 0; saving = saveSteps(terrain, game.clock, water, soil.depth, forest); }
+  const r = saving.next();
+  if (r.done) { saving = null; saveText(r.value); }
 }
 
 // § menu (systems/menu.md): opening it pauses (ui/menu.js) and saves; a held brush or stroke ends first.
@@ -367,7 +376,7 @@ function frame(now) {
   if (landNow) { /* marks and sharp lines wait a frame */ } else if (treeQueue.length) relines(treeQueue.shift()); // tree marks and fire: one block a frame
   else if (sharpQueue.length) relines(sharpQueue.shift());
   sinceSave = Math.min(sinceSave + dt, 1e6);
-  if (brush.pointer === null && !brush.key && (changed && sinceSave >= C.SAVE_MIN_GAP || !game.clock.paused && sinceSave >= C.AUTOSAVE_SECONDS)) save();
+  if (saving || brush.pointer === null && !brush.key && (changed && sinceSave >= C.SAVE_MIN_GAP || !game.clock.paused && sinceSave >= C.AUTOSAVE_SECONDS)) saveSlice();
   fr.settle(now); // the view rested: sharpen the lines
   if (fr.dirty) fr.draw();
   requestAnimationFrame(frame);
@@ -379,4 +388,4 @@ layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return worn; }, hint, menu, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return drawnFire; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return worn; }, hint, menu, get saving() { return !!saving; }, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return drawnFire; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

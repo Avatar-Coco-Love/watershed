@@ -96,9 +96,23 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
       for (let k = 0; k < 20; k++) {
         const fo = makeForest(n), soil = { depth: new Float32Array(N).fill(0.01), moist: new Float32Array(N).fill(0.4) }, h = new Float32Array(N);
         fo.cover.fill(1); for (let a = 0; a < 6.283; a += 0.021) fo.burn[Math.round(128 + 48 * Math.sin(a)) * n + Math.round(128 + 48 * Math.cos(a))] = 1;
+        F.burning(fo); // the game keeps the list of burning cells; only a load rebuilds it (Audit 30)
         const t = performance.now(); F.stepFire(fo, soil, h, null, 1, k); times.push(performance.now() - t);
       }
       times.sort((a, b) => a - b); return { med: times[10], p95: times[19] };
+    });
+
+    // § the autosave (Audit 30): a slice a frame (sim/save.js saveSteps) against the whole save at once (hide, menu).
+    results['autosave'] = await page.evaluate(async () => {
+      const { saveSteps, makeSave } = await import('./src/sim/save.js'), ws = window.__ws, worst = [], whole = [];
+      const args = () => [ws.terrain, ws.game.clock, ws.water, ws.soil.depth, ws.forest];
+      for (let k = 0; k < 5; k++) {
+        const g = saveSteps(...args()); let m = 0, r;
+        do { const a = performance.now(); r = g.next(); if (r.done) localStorage.setItem('watershed.perf', r.value); m = Math.max(m, performance.now() - a); } while (!r.done);
+        worst.push(m); const a = performance.now(); localStorage.setItem('watershed.perf', makeSave(...args())); whole.push(performance.now() - a);
+      }
+      localStorage.removeItem('watershed.perf');
+      worst.sort((a, b) => a - b); whole.sort((a, b) => a - b); return { slice: worst[2], whole: whole[2] };
     });
 
     // § the stand-in water step (with erosion), timed on the throttled main thread (what a phone core would spend per step)
@@ -152,6 +166,7 @@ function report({ results, budget }) {
     if (k.startsWith('water steps done')) { lines.push(`${k.padEnd(32)} ${f(r.perSecond)} a second (${(budget.steps * 10 / budget.season).toFixed(0)} asked), ${r.ms.toFixed(1)} ms each (unthrottled there)`); continue; }
     if (k === 'the game\'s water steps') { lines.push(`${k.padEnd(32)} ${f(r.perSecond)} a second (${(budget.steps * 10 / budget.season).toFixed(0)} asked), in the ${r.mode === 'worker' ? 'Worker' : 'main thread'}`); continue; }
     if (k === 'fire step') { lines.push(`${k.padEnd(32)} median ${f(r.med)} ms, p95 ${f(r.p95)} ms (a 300-cell front; spec target 0.3 ms unthrottled)`); continue; }
+    if (k === 'autosave') { lines.push(`${k.padEnd(32)} largest slice ${f(r.slice)} ms (one slice a frame, every AUTOSAVE_SECONDS; all at once ${f(r.whole)} ms, on hide)`); continue; }
     if (k === 'water step') { lines.push(`${k.padEnd(32)} median ${f(r.med)} ms, p95 ${f(r.p95)} ms ${r.p95 <= budget.water ? 'ok' : 'OVER'}`); continue; }
     const ok = r.gapP95 <= budget.frame && r.workP95 <= budget.work;
     lines.push(`${k.padEnd(32)} ${f(r.fps)} fps, gap p95 ${f(r.gapP95)} ms, work median ${f(r.workMed)} p95 ${f(r.workP95)} ms ${ok ? 'ok' : 'OVER'}`);

@@ -6,8 +6,9 @@
   screenshots; write specs for the next 3–5 roadmap items into `systems/` or `ROADMAP.md`; turn answered questions into
   decisions; put new owner questions in `QUESTIONS.md`; cut what doesn't serve the pillars in `VISION.md`.
 - **Audit** (PR number % 10 == 0): fan out 4 subagents in parallel (correctness bugs; performance on a throttled phone;
-  touch/mobile UX; docs drift against code plus dead code). Verify each finding yourself, fix the top ones in one PR, log the
-  rest under Debt in `ROADMAP.md`. Archive `LOG.md` entries older than the last audit, word for word. Write a 3-line workflow
+  touch/mobile UX; docs drift against code plus dead code). The performance sweep also profiles 10 s at 10× (4×
+  throttle) and logs the top three functions by self time (D-014). Verify each finding yourself, fix the top ones in
+  one PR, log the rest under Debt in `ROADMAP.md`. Archive `LOG.md` entries older than the last audit, word for word. Write a 3-line workflow
   review in `LOG.md` (too much of what, too little of what), and record any change as a D-xxx.
 - **Learn** (end of a milestone): make it easy for real people to play. Publish the build, write the one-paragraph post or
   message the owner can share, list what to watch for, and put "share it" at the top of Waiting on the owner. When results come

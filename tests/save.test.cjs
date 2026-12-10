@@ -4,7 +4,7 @@ const { serve } = require('./serve.cjs');
 
 async function run() {
   const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
-  const { makeSave, readSave } = await import('../src/sim/save.js');
+  const { makeSave, readSave, saveSteps } = await import('../src/sim/save.js');
   const { makeTerrain, applyBrush } = await import('../src/sim/terrain.js');
   const { makeClock } = await import('../src/sim/clock.js');
   const C = await import('../src/config.js');
@@ -34,6 +34,19 @@ async function run() {
   const upgraded = readSave(JSON.stringify(old), up);
   check('an older format is upgraded step by step, then read', !upgraded.error && upgraded.seed === 7, upgraded.error);
   check('an older format with no upgrade step is refused, not misread', /no upgrade/.test(readSave(JSON.stringify(old), {}).error || ''));
+
+  // § slices (Audit 30): the autosave's slices give the same save as makeSave, from a copy taken at the first slice.
+  {
+    const { makeForest } = await import('../src/sim/forest.js');
+    const n = t.size * t.size, fo = makeForest(t.size), w = { steps: 77, depth: new Float32Array(n) }, soil = new Float32Array(n);
+    for (let i = 0; i < n; i++) { w.depth[i] = (i % 13) / 900; soil[i] = (i % 17) / 400; fo.cover[i] = (i % 5) / 5; fo.age[i] = i % 300; fo.dead[i] = (i % 3) / 50; fo.burn[i] = i % 9; }
+    const whole = makeSave(t, clock, w, soil, fo), g = typeof saveSteps === 'function' ? saveSteps(t, clock, w, soil, fo) : null;
+    let r = g && g.next(), slices = 1;
+    const was = t.height[5]; t.height[5] = 0.123; w.depth.fill(0); fo.cover.fill(1); clock.seasons += 1; // the valley moves on mid-save
+    while (r && !r.done) { r = g.next(); slices++; }
+    t.height[5] = was; clock.seasons -= 1;
+    check('a save made in slices equals one made at once, from the valley as it was at its first slice', !!r && r.value === whole && slices >= 10, `${slices} slices`);
+  }
 
   // § browser
   let chromium;
@@ -65,6 +78,16 @@ async function run() {
     await page.goto(srv.url + '?seed=9'); await ready(page);
     check('browser: a link for a different seed resumes the save and asks first (systems/menu.md)',
       await page.evaluate(() => window.__ws.seed === 5 && window.__ws.game.resumed && window.__ws.menu.open && window.__ws.menu.step === 'link'));
+    // The autosave runs a slice a frame (Audit 30): spread over several frames, and it lands in storage.
+    const sliced = await page.evaluate(async () => {
+      const ws = window.__ws, before = localStorage.getItem('watershed.valley');
+      ws.hud.actions.speed(10);
+      const t0 = performance.now(); while (!ws.saving && performance.now() - t0 < 8000) await new Promise(r => requestAnimationFrame(r));
+      let frames = 0; while (ws.saving && frames < 200) { await new Promise(r => requestAnimationFrame(r)); frames++; }
+      ws.hud.actions.togglePause();
+      return { frames, wrote: localStorage.getItem('watershed.valley') !== before };
+    });
+    check('browser: the autosave is spread over several frames, then written', sliced.frames >= 5 && sliced.frames < 200 && sliced.wrote, JSON.stringify(sliced));
     check('browser: no errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
 
