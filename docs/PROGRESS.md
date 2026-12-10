@@ -1,9 +1,9 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 32
-Version: 0.2.32
-Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years, Fire 1 and 2, autumn and winter on the map
-built (PRs 14 to 32; list in `ROADMAP.md`). M1 Water built (PRs 7 to 12); its Learn 13
+PR counter: 33
+Version: 0.2.33
+Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years, Fire 1 and 2, the four seasons on the map
+built (PRs 14 to 33; list in `ROADMAP.md`). M1 Water built (PRs 7 to 12); its Learn 13
 waits on the owner's playtest
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -19,13 +19,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 33: seasons on the map 2, spring high water (`systems/seasons.md` § slices): pick the look, build it. Needs
-nothing from the owner (look details are Claude-led).
+Build 34: 10× back within its budget (`ROADMAP.md` § Debt, `drawImage` blits and the water repaint). Run
+`npm run perf`, profile 10 s at 10×, fix the top cost. Needs nothing from the owner (code is Claude-led).
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m1.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/` (what to watch for is in the same file). Closes M1's Learn step.
-- Play 0.2.32 at 1× through a year with a wood: do the woods turn in autumn, and does frost read in winter?
+- Play 0.2.33 at 1× through a year with a wood: does the damp ground green in spring, the woods turn in autumn,
+  and frost read in winter?
 - Play 0.2.31: after a fire, tap **Forest** (or F). Do the dark hatches read as burned woods? Fires measured rarer but
   bigger than planned: pick in Q-025 (`QUESTIONS-FIRE.md`).
 - Play 0.2.30 at 10× for a minute: any stutter every few seconds? There shouldn't be one now.

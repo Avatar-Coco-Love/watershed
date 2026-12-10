@@ -42,3 +42,10 @@ rebuilt only when the look moves a ninth or the trees come back; a repaint copie
 4×, 256²; built every repaint it was ~8 ms). Not chosen: recolouring the tree marks (a full restroke of the line layer
 each season change, the stutter Audit 30 removed); a separate season canvas (one more full-map blit a frame); tinting
 the land image (`renderMapRegion` repaints, and would fight the overlay fade).
+
+### D-224 Spring shows as a fresh green on damp ground, worked out each repaint (Claude-led, PR 33; D-109, D-223)
+Open water in spring is only ~10–20% more than in summer, too little to read; damp ground swings more and is real
+water the map already holds. So damp dry land takes a fresh green in spring, stronger where wetter, painted by
+`renderWater` from the depth each repaint (not cached: it follows the water). +0.2 ms a repaint unthrottled. Not chosen:
+rivers drawn wider in spring (shows water that is not there); a dotted high-water line kept through summer (a new
+per-cell record and a line pass, for a ~10% swing); greening by the calendar alone (would not follow wet or dry years).
