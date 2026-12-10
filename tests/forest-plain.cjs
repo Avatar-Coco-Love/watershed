@@ -1,5 +1,5 @@
 // The plain `yearForest`, word for word as Forest 2 built it (Build 18, before Build 24's fast path, D-220): every cell,
-// every draw hashed whole. Kept as the reference the fast one must match bit for bit (tests/forest3.test.cjs) and
+// every draw hashed whole. Build 31 (Fire 2) added one rule to both: a fresh fire scar takes seed FIRE_RESEED times as readily. Kept as the reference the fast one must match bit for bit (tests/forest3.test.cjs) and
 // timed against (tools/forest-time.cjs). Not used by the game.
 async function load() {
   const C = await import('../src/config.js');
@@ -16,7 +16,8 @@ async function load() {
       for (let d = 0; d < 4; d++) {
         const j = d === 0 ? (x < size - 1 ? i + 1 : -1) : d === 1 ? (x > 0 ? i - 1 : -1) : d === 2 ? i + size : i - size;
         if (j < 0 || j >= n || cover[j] >= C.FOREST_SAPLING || !canTake(depth, water, j)) continue;
-        if (hash32(seed, SALT_SPREAD, year, i, d) / 4294967296 >= C.FOREST_SPREAD * c) continue;
+        const b = forest.burn ? forest.burn[j] : 0, scar = b >= 2 && b < 2 + C.FIRE_RESEED_YEARS;
+        if (hash32(seed, SALT_SPREAD, year, i, d) / 4294967296 >= C.FOREST_SPREAD * c * (scar ? C.FIRE_RESEED : 1)) continue;
         const was = cover[j]; cover[j] = C.FOREST_SAPLING; age[j] = age[j] * was / C.FOREST_SAPLING; seeded++;
       }
     }
@@ -55,6 +56,7 @@ async function woodedValley(size, seed = 7) {
     f.cover[i] = !open && r() < 0.9 ? 0.2 + 0.8 * r() : 0;
     f.age[i] = f.cover[i] > 0 ? 250 * r() : 0;
     f.dead[i] = r() < 0.6 ? 0.003 * r() : 0;
+    if (open && x < size / 4) f.burn[i] = 2 + (y % 30); // fire scars of every age in half the bare quarter (Fire 2's reseed)
   }
   return { f, soil: { depth, moist }, height, water };
 }

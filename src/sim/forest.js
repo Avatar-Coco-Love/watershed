@@ -73,15 +73,17 @@ export function stepForest(forest, soil, water) {
 // valley comes out bit for bit as before: tests/forest3.test.cjs runs the plain version beside it.
 let live = new Int32Array(0); // scratch: the cells with cover or deadwood this year (the Worker's own copy)
 // Seeder i (cover c; hs the year's spread hash) seeds neighbour j (below a sapling's cover) in direction d: 1 if a
-// sapling took, else 0.
-function sow(cover, age, depth, water, deep, j, hs, i, d, c) {
+// sapling took, else 0. A fire scar under FIRE_RESEED_YEARS years (burn 2 to 1 + that) takes seed FIRE_RESEED times as
+// readily (Fire 2, systems/fire.md § what a burn leaves: ash and light).
+const scarAt = (burn, j) => burn !== null && burn[j] >= 2 && burn[j] < 2 + C.FIRE_RESEED_YEARS;
+function sow(cover, age, depth, water, deep, j, hs, i, d, c, burn) {
   if (!(depth[j] >= C.SOIL_BARE) || (water && water[j] >= deep)) return 0;
-  if ((hashMore(hashMore(hs, i), d) >>> 0) / 4294967296 >= C.FOREST_SPREAD * c) return 0;
+  if ((hashMore(hashMore(hs, i), d) >>> 0) / 4294967296 >= C.FOREST_SPREAD * c * (scarAt(burn, j) ? C.FIRE_RESEED : 1)) return 0;
   const was = cover[j]; cover[j] = C.FOREST_SAPLING; age[j] = age[j] * was / C.FOREST_SAPLING;
   return 1;
 }
 export function yearForest(forest, soil, height, water, seed, year) {
-  const { size, cover, age, dead } = forest, depth = soil.depth, n = size * size;
+  const { size, cover, age, dead } = forest, depth = soil.depth, n = size * size, burn = forest.burn || null;
   const SAP = C.FOREST_SAPLING, SEED = C.FOREST_SEED_COVER, OLD = C.FOREST_OLD, DIE = C.FOREST_DIE;
   const FALL = C.FOREST_FALL, WOOD = C.FOREST_WOOD, ROT = C.FOREST_ROT, deep = drownDepth();
   if (live.length < n) live = new Int32Array(n);
@@ -98,10 +100,10 @@ export function yearForest(forest, soil, height, water, seed, year) {
       if (!(c > 0) && !(dead[i] > 0)) continue;
       live[k++] = i;
       if (!(c >= SEED)) continue;
-      if (x < size - 1 && !(cover[i + 1] >= SAP)) seeded += sow(cover, age, depth, water, deep, i + 1, hs, i, 0, c);
-      if (x > 0 && !(cover[i - 1] >= SAP)) seeded += sow(cover, age, depth, water, deep, i - 1, hs, i, 1, c);
-      if (y < size - 1 && !(cover[i + size] >= SAP)) seeded += sow(cover, age, depth, water, deep, i + size, hs, i, 2, c);
-      if (y > 0 && !(cover[i - size] >= SAP)) seeded += sow(cover, age, depth, water, deep, i - size, hs, i, 3, c);
+      if (x < size - 1 && !(cover[i + 1] >= SAP)) seeded += sow(cover, age, depth, water, deep, i + 1, hs, i, 0, c, burn);
+      if (x > 0 && !(cover[i - 1] >= SAP)) seeded += sow(cover, age, depth, water, deep, i - 1, hs, i, 1, c, burn);
+      if (y < size - 1 && !(cover[i + size] >= SAP)) seeded += sow(cover, age, depth, water, deep, i + size, hs, i, 2, c, burn);
+      if (y > 0 && !(cover[i - size] >= SAP)) seeded += sow(cover, age, depth, water, deep, i - size, hs, i, 3, c, burn);
     }
   }
   // § age and death: past FOREST_OLD an old stand falls in gaps: each year, by a seeded draw per cell and year, it loses

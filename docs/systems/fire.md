@@ -1,6 +1,6 @@
 # Fire: lightning in a dry summer, and what a burn leaves
 
-Status: **Proposed** (Design 25). Fire 1 built in PR 28 (0.2.28); Fire 2 next. Wildfire is in the Confirmed pitch (D-100). Open: Q-024 (who starts fires,
+Status: **Proposed** (Design 25). Fire 1 built in PR 28 (0.2.28); Fire 2 in PR 31 (0.2.31). Wildfire is in the Confirmed pitch (D-100). Open: Q-024 (who starts fires,
 and can the player act on them), Q-025 (how often and how far they run) in `QUESTIONS-FIRE.md`. Build on the
 recommended options as placeholders in `config.js`. Needs dry years first (drought.md, Build 27).
 Code: `src/sim/fire.js` (pure, in the Worker with the soil and forest, called from `advanceWater`); marks in `src/render/forest.js`.
@@ -48,13 +48,20 @@ game over: some woods always survive (water and rock break every valley up).
 
 ## § what a burn leaves (Fire 2)
 - **Scars on the Forest sheet** (no new sheet: the bar already wraps on a phone): burned in the last 10 years as charcoal
-  hatching across the greens, 10 to 50 years as a fainter hatch. A wood's history reads at a glance.
-- **Regrowth:** a scar under 20 years takes seed from a neighbour at `FIRE_RESEED` (2) × the usual spread chance
-  (ash and light: woods return faster than onto bare ground). Q-025 asks if that is too kind.
+  hatching across the greens, 10 to 50 years as a fainter hatch (`FIRE_SCAR_FAINT`). A wood's history reads at a glance.
+  Built: every third anti-diagonal of cells (deadwood hatches the other way), drawn over deadwood, under fire and water.
+- **Regrowth:** a scar under 20 years (`FIRE_RESEED_YEARS`) takes seed from a neighbour at `FIRE_RESEED` (2) × the
+  usual spread chance (ash and light: woods return faster than onto bare ground). Q-025 asks if that is too kind.
 - **Balance runs** (in the Build, its own tool `tools/fire-run.cjs`): 10 seeds × 300 years with a novice bot that plants
   at random and an idle one: share of woods burned per century, the largest single fire, soil lost on burned slopes.
   Placeholder target (Q-025 a): a fire seldom takes more than a few hundred cells (a hillside), and a century burns
   a quarter to a half of the woods once.
+- **Measured (PR 31, 256², 10 seeds × 300 years, `FIRE_RESEED` 2):** novice (5 random one-second plantings each spring
+  of years 1 to 30; woods 58 → 73% of the valley): a century burns 3 / 5 / 11% of its woods (centuries 1 / 2 / 3; most
+  20%); largest fire median 412 / 1119 / 1379 cells, at most 1727. Idle (one wood across the middle in Year 1; a valley
+  with no trees never burns; woods 15 → 22%): 1 / 7 / 12% (most 28%); largest median 115 / 458 / 1024, at most 1626.
+  A burned cell loses ~2–3e-4 of soil in the next two years, while wooded cells gain (rot). So fires are rarer and
+  bigger than Q-025 (a)'s target once woods have grown old and joined up: queued in Q-025, not retuned (Shared).
 
 ## § cost
 - Fire steps run only while a cell burns: a list of burning cells, 4 neighbours each. Target < 0.3 ms a step
