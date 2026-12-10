@@ -53,3 +53,18 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   size until the next resize (no jump when the hint goes); the box sits 12 px in from the screen sides and from the
   plates and the bar; a resize (turning the phone) re-applies the start view until the player first pinches, pans or
   zooms, then keeps their zoom.
+
+## PR 27 · v0.2.27 · Build: dry years (2026-12-10)
+- **What:** `systems/drought.md` on Q-023 (a) placeholders (`DRY_START` 0.08, `DRY_ON` 1/3, `DRY_YEAR_RAIN`
+  [0.5, 0.2, 0.6, 0.8], `DRY_YEAR_EVAP` 1.3 in `config.js`). `sim/weather.js`: `isDryYear` (look back to the nearest
+  year settled without its past, then walk forward), `rainShare` dry branch, `evapShare`; `weatherOfStep` uses both. The
+  plate's "Dry year" line (`hud.js`, `#dry`). No save change. New `drought.test.cjs` (15; all fail on the old code).
+- **Observed:** 200 seeds × 500 years: 9.3% dry, matching the spec; 0 differ from the forward walk. Seeds 1 to 5 first
+  dry Years 73, 31, 12, 23, 27. The first spell at 128², soil and a planted wood, by its last summer vs the same years
+  ordinary: seed 1 (Years 73–74) open water 6.2 → 4.3%, river cells 12.6 → 8.0%, open-ground moisture 0.22 → 0.12,
+  woods 0.42 → 0.40; seed 2 (Year 31, one year) 6.6 → 5.4%, 9.4 → 7.4%; seed 3 (Years 12–13) 4.7 → 2.3%, 1.9 → 0.7%,
+  open ground 0.15 → 0.06, woods 0.54 → 0.40. A one-year spell is milder than the spec's "a third" (noted on Q-023).
+  Screenshot 390 px: the line sits under the date, the plate no wider. No console errors.
+- **Bugs:** none.
+- **Claude-led picks (change any with one line):** "Dry year" colour `#74501c` (thin-soil tan darkened, 5.6:1 on the
+  paper, like the wet blue's 5.6:1); a dry year also gives no silt (its rain is under the usual) and washes less soil.

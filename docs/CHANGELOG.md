@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.27 (2026-12-10)
+- Dry years: about one year in eleven, often two or three in a row, the clock plate says **Dry year** in ochre. Spring
+  rain halves and summer rain nearly stops, so streams thin, lakes shrink from their shores and open slopes dry out
+  (pale on the **Soil** sheet), while the ground under woods stays damp. Valley No. 1's first comes in Year 73;
+  try `?seed=3` for one in Year 12.
+
 ## v0.2.26 (2026-12-10)
 - On a tall phone the map now fills the screen between the name plate and the buttons when the game opens (about 1.6×
   closer in). Pinch out, or press 0, to see the whole valley. Turned sideways, and on a computer, it opens as before.
