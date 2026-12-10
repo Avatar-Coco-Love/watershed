@@ -49,3 +49,14 @@ water the map already holds. So damp dry land takes a fresh green in spring, str
 `renderWater` from the depth each repaint (not cached: it follows the water). +0.2 ms a repaint unthrottled. Not chosen:
 rivers drawn wider in spring (shows water that is not there); a dotted high-water line kept through summer (a new
 per-cell record and a line pass, for a ~10% swing); greening by the calendar alone (would not follow wet or dry years).
+
+### D-225 The water repaint goes in bands, and only what changed reaches the screen (Claude-led, PR 34; D-207)
+At 10× the water was repainted whole every 0.2 s: `renderWater` (~7 ms at 4×) and a full-screen redraw, mostly scaling
+the map sheet up (~10 ms of the browser's work), in one frame. Now a repaint takes `WATER_SWEEP_BANDS` (4) frames, a
+quarter of the rows each, all from the water taken when it starts (the season wash is built by rows too); each band
+copies and redraws only the box of pixels that changed. Once the last band is down the sheet is exactly a whole
+repaint (tested). Also: worn land off screen is no longer relined (it joined the next block on screen into a box as wide
+as the valley), and a save slice never shares a frame with a band, a worn block or a tree block. Not chosen: one damaged
+box for the whole repaint (measured: the changed pixels spread over the whole sheet in every repaint); the sheet as a
+CSS-scaled canvas under a see-through line layer (the browser scales it for free on a GPU, but three stacked canvases
+and a rewrite of every screen test); 8 bands (measured no better in this container).

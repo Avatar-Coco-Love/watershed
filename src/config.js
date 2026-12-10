@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.33';
+export const VERSION = '0.2.34';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -174,6 +174,7 @@ export const RIVER_FLOW = 0.0015;  // a season-long average flow through a cell 
 export const RIVER_FULL = 0.006;  // flow at which a river line is drawn at its darkest
 export const WATER_REDRAW_SECONDS = 0.2; // the water on the map is repainted at most this often (real seconds)
 export const WATER_REDRAW_STEPS = 6;     // ... and only once this many steps have passed (a fifth of a season)
+export const WATER_SWEEP_BANDS = 4;      // a repaint is spread over this many frames, a band of rows each (Build 34, Claude-led)
 export const WATER_BATCH_MAX = 120;  // most steps sent to the Worker in one message (a year; catching up after a load)
 export const WATER_MAIN_STEPS_PER_FRAME = 2; // where no Worker can run, at most this many steps a frame on the main thread
 

@@ -42,8 +42,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Fire 2 (PR 31): scars hatched on the Forest sheet, scars reseed ×2 for 20 years, `tools/fire-run.cjs` (numbers in `fire.md`)
 - [x] Seasons on the map 1 (PR 32, D-109, D-223, `systems/seasons.md`): autumn woods, winter frost and ice
 - [x] Seasons on the map 2 (PR 33, D-224): spring greens the damp ground, following the water
-- [ ] **Build 34 (next): 10× back within budget** (Debt: `drawImage` block blits, the water repaint peak). Claude: code
-- [ ] Design 35: play the year round at 390×844; specs for the next items; the Learn step for M2
+- [x] Build 34 (PR 34, D-225): 10× back within its work budget: the water repaint in bands, only the changed box; worn land relined only on screen
+- [ ] **Design 35 (next)**: play the year round at 390×844; specs for the next items; the Learn step for M2
 - [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
   valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020
 - [x] Forest 1 (PR 17, D-214): plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded
@@ -59,20 +59,17 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
+- At 10× (4×, this container, 3 runs, medians) our work p95 is 7.3 ms (ok) but the frame gap p95 is 24 ms (budget 20;
+  idle is 18 here); "10× with a fire front" work p95 11.3 ms. Next costs: autosave slices (5–10 ms), tree-mark blocks.
+  Check on a real phone before more work. Claude: code
 - ~~A fire step with a 300-cell front: ~0.5 ms unthrottled (spec target 0.3; PR 28).~~ Audit 30: 0.04 ms warm (Node,
   256²); the perf tool was rebuilding the burning list each run. Claude: performance
-- At 10× `drawImage` is the top self time (1158 ms in 10 s, Audit 30), and "10× with a fire front" work p95 is 30.6 ms
-  (4×, this container): block blits. If a phone shows it: blit only the damaged box of the map sheet too. Claude: code
 - A fire reply that lands mid-stroke leaves the trees on its new scar in the main thread's copy until the season's
   trees arrive (a save on hide in that window keeps them). Rare; Claude: code
 - Water is drawn one pixel per cell, scaled up: shores look soft and blocky when zoomed in. Vector shore lines and river
   lines that widen with flow (spec § drawing) when Water 2 or a look pass comes. Claude: visual details
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - At 390×844 the tool bar wraps to two rows since the Water button (PR 9); the map keeps its size. Claude: UI layout
-- Erosion (PR 11): on the water sheet at 10× our work p95 is 8.5 ms (budget 8; was 7.1 in PR 9): the worn land's
-  block redraws. If it matters: redraw a block only when on screen, or rebuild its lines in a quieter frame. Claude: code
-- At 10× the game's own work per frame is at its 8 ms budget (p95 8.1 ms, Audit 10); the water repaint every 0.2 s
-  is the peak. If it creeps over: paint only the rows that changed, or skip the shore check. Claude: code
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit

@@ -8,9 +8,9 @@ const STEPS = [[136, 132, 124, 0.7], [196, 160, 108, 0.6], [128, 88, 52, 0.75]];
 const WATER = [86, 132, 178, 0.85];
 const MOIST_DARKEN = 0.35; // soaked ground is this much darker than dry (moisture 1)
 
-export function renderSoilSheet(img, size, soil, moist, water) {
+export function renderSoilSheet(img, size, soil, moist, water, y0 = 0, y1 = size - 1) { // rows y0..y1 (all by default)
   const px = img.data;
-  for (let i = 0; i < size * size; i++) {
+  for (let i = y0 * size; i < (y1 + 1) * size; i++) {
     const o = i * 4;
     let c, k = 1;
     if (water && water[i] > C.WATER_SHOW) c = WATER;
