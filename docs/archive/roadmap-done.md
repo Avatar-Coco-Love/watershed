@@ -16,3 +16,12 @@
 - ~~Brush held: our work p95 23.4 ms on a 4× throttled CPU (Audit 20; 19.7 in Audit 10, budget 8).~~ Fixed in Build 22
   (D-218): 5.4–7.4 ms. On a phone with 3× pixels the drafts are a third of a CSS pixel: check they still read. Claude: code
 - ~~`fireCounts` (sim/fire.js) is used nowhere yet: Fire 2's balance tool should use it, or remove it. Claude: code~~ PR 31: `tools/fire-run.cjs` uses it.
+- ~~At 10× `drawImage` is the top self time (1158 ms in 10 s, Audit 30), and "10× with a fire front" work p95 is 30.6 ms
+  (4×, this container): block blits. If a phone shows it: blit only the damaged box of the map sheet too. Claude: code~~
+  Build 34 (D-225): `drawImage` 813 → 414 ms in 10 s; fire front work p95 37.0 → 11.3 ms (medians of 3 runs).
+- ~~Erosion (PR 11): on the water sheet at 10× our work p95 is 8.5 ms (budget 8; was 7.1 in PR 9): the worn land's
+  block redraws. If it matters: redraw a block only when on screen, or rebuild its lines in a quieter frame. Claude: code~~
+  Build 34 (D-225): off-screen worn blocks no longer relined; water sheet at 10× work p95 17.3 → 4.6 ms.
+- ~~At 10× the game's own work per frame is at its 8 ms budget (p95 8.1 ms, Audit 10); the water repaint every 0.2 s
+  is the peak. If it creeps over: paint only the rows that changed, or skip the shore check. Claude: code~~
+  Build 34 (D-225): the repaint in four bands, only the changed box; 10× work p95 15.9 → 7.3 ms, gap p95 57 → 24 ms.

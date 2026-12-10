@@ -1,0 +1,33 @@
+# Log archive: PR 29 to 30 (moved word for word from LOG.md in Build 34, near the cap)
+
+## PR 29 · v0.2.29 · Build: seasons on the map queued (record only) (2026-12-10)
+- **What:** no code but `VERSION`. The owner asked whether to slow time, since little seems to happen as years pass.
+  Every rate is set per year, so a slower clock would mean less change a minute; offered four options, the owner
+  chose to show each year on the map (D-109). Roadmap: Audit 30, Fire 2 moves to Build 31, seasons on the map Build 32.
+- **Observed:** nothing played. **Bugs:** none. **Claude-led picks:** Fire 2 after Audit 30 (rotation), seasons
+  after Fire 2 (Fire 2 was already specced and next).
+
+## PR 30 · v0.2.30 · Audit: four sweeps; the autosave no longer stalls a frame (2026-12-10)
+- **What:** the four sweeps run inline (D-011; code 2,459 lines). Fixes: B-007 and B-008 below (D-222: `saveSteps`
+  in `sim/save.js`, a slice a frame in `main.js`; `marksOf`, a plain loop, in `main.js`). `npm run perf` gains an "autosave" line, and its fire step now keeps
+  the list of burning cells as the game does. Docs: drift fixed in `INDEX.md` (fire is built), `save.md` (format 5,
+  scars, the sliced autosave), `ROADMAP.md` (Later line); drawing decisions moved word for word to
+  `decisions/drawing.md` (tech.md neared its cap). LOG PR 26 to 28 archived. Tests: save +2 (both fail on 0.2.29).
+- **Sweeps:** correctness: fire, weather, save, forest, Worker and menu paths read sound; one rare gap logged (Debt:
+  a fire reply during a stroke leaves trees on its scar until the season's trees arrive). Perf (4×, 2× pixels, this
+  container, slower than Audit 20's: idle 59.7 fps, pinch 32.9 vs 44.4): every save took 75–85 ms of one frame;
+  now the largest slice 10–12 ms. A 300-cell fire step is 0.04 ms warm in Node (256²): the 0.5 ms was the perf tool
+  rebuilding the burning list each run (Debt closed). "10× with a fire front" p95 30.6 ms: the profile is mostly
+  `drawImage` (block blits), logged as Debt. Profile, 10 s at 10× (D-014), top three by self time: `drawImage`
+  1158 ms, `renderWater` 154, contour `trace` 114 (before the fix `grownTrees` was second, 183). Touch: every button ≥ 44 px, no overlaps, nothing off screen with the
+  plate at its widest ("Dry year · Fire") at 390×844, 375×667, 320×568, 568×320, 844×390, 1280×800; no console
+  errors. Dead code: `fireCounts` (sim/fire.js) is used nowhere; kept for Fire 2's balance tool (next PR).
+- **Bugs:** B-007 the autosave (every 5 s while the clock runs) and the save after a stroke or a button encoded the
+  whole valley in one frame: ~80 ms on a 4× throttled phone, a visible hitch. Now 13 slices over 13 frames.
+  B-008 each season's trees (once a second at 10×) built their mark steps with `Uint8Array.from(cover, fn)`: ~23 ms
+  at 4×; a plain loop takes 0.9 ms, the same values.
+- **Claude-led picks (change any with one line):** slices over a Worker save (D-222); the save made from a copy taken
+  at its first slice; a sync save (hide, menu) drops a sliced one under way; the write gets a slice of its own.
+- **Workflow review:** too much: perf windows of 3 s, which miss work that comes every 5 s (the autosave hid there
+  since PR 4). Too little: profiling a whole 10× run once per audit. Change: D-014 (an Audit profiles 10 s at 10×
+  and names the top three functions by self time).

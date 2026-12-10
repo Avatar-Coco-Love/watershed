@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.34 (2026-12-10)
+- 10× runs smoothly again. The map's water used to be redrawn all at once five times a second, and that showed as a
+  hitch on slower phones; now it is redrawn a strip at a time over a few frames, and only where it changed. The map
+  looks exactly as before. Nothing about the valley changed, and older saves load as before.
+
 ## v0.2.33 (2026-12-10)
 - Spring now shows on the map too: where the water has left the ground damp, it greens, ringing the lakes and lining
   the streams, more where it is wetter. A wet spring greens far more of the valley, a dry one less. It fades by early
@@ -77,38 +82,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 ## v0.2.19 (2026-12-07)
 - Rock is harder than soil. Rivers still cut quickly through soil, but once they reach the rock beneath they wear it
   only a quarter as fast, so river beds settle and the valley keeps its shape for centuries instead of sinking.
-
-## v0.2.18 (2026-12-07)
-- Woods now live on their own. A grown wood seeds the bare soil around it, its edge creeping about a cell every ten
-  years; after 120 years old trees fall in patches and young ones fill the gaps, so an old wood renews itself.
-- Fallen trees lie as deadwood and slowly rot into new soil: an old forest thickens the ground it stands on.
-- A new **Forest** sheet (button beside Soil, or F): young, grown and old woods in three greens, deadwood hatched brown,
-  bare rock grey. Plant on it and the saplings show at once.
-
-## v0.2.17 (2026-12-07)
-- Forests. A new **Plant** tool (button beside Lower, or P): hold it on the map to plant saplings. They take on soil
-  only; the brush ring turns dashed over bare rock and water, where nothing will grow.
-- Small tree marks show the woods on the map, thickening over the decades as the saplings close their canopy (about 30
-  years on deep soil, slower on thin or dry ground). Roots hold the soil, so a wooded slope keeps it while the bare
-  slope beside it washes to rock (watch on the **Soil** sheet), and shade keeps the forest floor damp.
-- A lake that rises over a wood drowns it within a few years. Your saved valley carries over, with no trees yet.
-
-## v0.2.16 (2026-12-07)
-- A **Menu** (button, or M or Esc). It pauses the valley while open and shows **Continue** and **New valley**.
-- **New valley** starts over: it asks once ("will be gone"), then draws a fresh valley with a new survey number. Your
-  hints and controls stay as they were. On a phone the Menu button sits beside 10×; on a wide screen, by the title.
-- A shared link to another valley now asks before it replaces yours, instead of quietly taking its place.
-
-## v0.2.15 (2026-12-07)
-- Nothing new to play yet: this release plans what comes next. A small **Menu** with **New valley**, so you can start
-  over on a fresh valley (it asks once first), and forests: plant them on bare slopes, watch their roots hold the soil,
-  and see them spread, grow old and feed the ground as they fall.
-
-## v0.2.14 (2026-12-07)
-- Soil. The land now has a living skin: deep on gentle ground, thin on steep slopes. Rain washes it down any bare
-  slope, so over the decades ridges thin to rock and slope feet fill; rivers cut it first and lay it down where they slow.
-- A new **Soil** sheet (button, or S): bare rock grey, thin soil pale, deep soil brown, darker where the ground is
-  moist. Watch the grey creep along the ridges at 10×: nothing holds the soil yet. Forests are next.
-- Your saved valley carries over: its soil is laid on its land the first time it loads.
-
-Older: v0.0.1 to v0.1.13 in `archive/changelog-0.0-0.1.md`.

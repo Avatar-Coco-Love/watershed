@@ -1,9 +1,9 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 33
-Version: 0.2.33
+PR counter: 34
+Version: 0.2.34
 Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years, Fire 1 and 2, the four seasons on the map
-built (PRs 14 to 33; list in `ROADMAP.md`). M1 Water built (PRs 7 to 12); its Learn 13
+built (PRs 14 to 34; list in `ROADMAP.md`). M1 Water built (PRs 7 to 12); its Learn 13
 waits on the owner's playtest
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -19,8 +19,8 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 34: 10× back within its budget (`ROADMAP.md` § Debt, `drawImage` blits and the water repaint). Run
-`npm run perf`, profile 10 s at 10×, fix the top cost. Needs nothing from the owner (code is Claude-led).
+Design 35: play the year round at 390×844 (all four seasons on the map), specs for the next items, and the Learn
+step for M2 (`ROADMAP.md`). Options for any Owner or Shared pick go to `QUESTIONS.md`; the rest needs nothing.
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m1.md` with the live-site link to 3+ people to play on their phones,
@@ -29,7 +29,7 @@ Build 34: 10× back within its budget (`ROADMAP.md` § Debt, `drawImage` blits a
   and frost read in winter?
 - Play 0.2.31: after a fire, tap **Forest** (or F). Do the dark hatches read as burned woods? Fires measured rarer but
   bigger than planned: pick in Q-025 (`QUESTIONS-FIRE.md`).
-- Play 0.2.30 at 10× for a minute: any stutter every few seconds? There shouldn't be one now.
+- Play 0.2.34 at 10× for a minute: smoother than before? The map should look exactly as in 0.2.33.
 - Play 0.2.28: `?seed=14`, plant a big wood across the middle in Year 1, then 10× to Year 30 (dry): lightning
   lights it just right of centre. At 1×, can you follow the red front? Too big, too small (Q-025)?
 - Play 0.2.27: `?seed=3` at 10× to Year 12, a **Dry year**. Do lakes shrink, woods stay damp? Hard enough (Q-023)?

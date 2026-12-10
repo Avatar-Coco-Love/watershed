@@ -1,39 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`.
-
-## PR 29 · v0.2.29 · Build: seasons on the map queued (record only) (2026-12-10)
-- **What:** no code but `VERSION`. The owner asked whether to slow time, since little seems to happen as years pass.
-  Every rate is set per year, so a slower clock would mean less change a minute; offered four options, the owner
-  chose to show each year on the map (D-109). Roadmap: Audit 30, Fire 2 moves to Build 31, seasons on the map Build 32.
-- **Observed:** nothing played. **Bugs:** none. **Claude-led picks:** Fire 2 after Audit 30 (rotation), seasons
-  after Fire 2 (Fire 2 was already specced and next).
-
-## PR 30 · v0.2.30 · Audit: four sweeps; the autosave no longer stalls a frame (2026-12-10)
-- **What:** the four sweeps run inline (D-011; code 2,459 lines). Fixes: B-007 and B-008 below (D-222: `saveSteps`
-  in `sim/save.js`, a slice a frame in `main.js`; `marksOf`, a plain loop, in `main.js`). `npm run perf` gains an "autosave" line, and its fire step now keeps
-  the list of burning cells as the game does. Docs: drift fixed in `INDEX.md` (fire is built), `save.md` (format 5,
-  scars, the sliced autosave), `ROADMAP.md` (Later line); drawing decisions moved word for word to
-  `decisions/drawing.md` (tech.md neared its cap). LOG PR 26 to 28 archived. Tests: save +2 (both fail on 0.2.29).
-- **Sweeps:** correctness: fire, weather, save, forest, Worker and menu paths read sound; one rare gap logged (Debt:
-  a fire reply during a stroke leaves trees on its scar until the season's trees arrive). Perf (4×, 2× pixels, this
-  container, slower than Audit 20's: idle 59.7 fps, pinch 32.9 vs 44.4): every save took 75–85 ms of one frame;
-  now the largest slice 10–12 ms. A 300-cell fire step is 0.04 ms warm in Node (256²): the 0.5 ms was the perf tool
-  rebuilding the burning list each run (Debt closed). "10× with a fire front" p95 30.6 ms: the profile is mostly
-  `drawImage` (block blits), logged as Debt. Profile, 10 s at 10× (D-014), top three by self time: `drawImage`
-  1158 ms, `renderWater` 154, contour `trace` 114 (before the fix `grownTrees` was second, 183). Touch: every button ≥ 44 px, no overlaps, nothing off screen with the
-  plate at its widest ("Dry year · Fire") at 390×844, 375×667, 320×568, 568×320, 844×390, 1280×800; no console
-  errors. Dead code: `fireCounts` (sim/fire.js) is used nowhere; kept for Fire 2's balance tool (next PR).
-- **Bugs:** B-007 the autosave (every 5 s while the clock runs) and the save after a stroke or a button encoded the
-  whole valley in one frame: ~80 ms on a 4× throttled phone, a visible hitch. Now 13 slices over 13 frames.
-  B-008 each season's trees (once a second at 10×) built their mark steps with `Uint8Array.from(cover, fn)`: ~23 ms
-  at 4×; a plain loop takes 0.9 ms, the same values.
-- **Claude-led picks (change any with one line):** slices over a Worker save (D-222); the save made from a copy taken
-  at its first slice; a sync save (hide, menu) drops a sliced one under way; the write gets a slice of its own.
-- **Workflow review:** too much: perf windows of 3 s, which miss work that comes every 5 s (the autosave hid there
-  since PR 4). Too little: profiling a whole 10× run once per audit. Change: D-014 (an Audit profiles 10 s at 10×
-  and names the top three functions by self time).
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`.
 
 ## PR 31 · v0.2.31 · Build: Fire 2, what a burn leaves (2026-12-10)
 - **What:** `fire.md` § what a burn leaves. Forest sheet: scars hatched in charcoal (every third anti-diagonal), dark
@@ -74,3 +42,23 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Bugs:** none. **Claude-led picks:** the look (green on damp ground, not wider rivers or a high-water line);
   `SPRING_SHOW` [0.1, 0.4, 0.85, 1.25]; `SPRING_LOW` 0.3, `SPRING_HIGH` 0.72; the green (136, 190, 48); the green wins
   over the last of the frost; next up Build 34, 10× back within budget (Debt).
+
+## PR 34 · v0.2.34 · Build: 10× back within its work budget (2026-12-10)
+- **What:** the water repaint goes in `WATER_SWEEP_BANDS` (4) bands, a frame each, from the water taken at its start;
+  each band copies and redraws only the box of pixels that changed (`changedBox`, `render/water.js`); the season wash
+  is built by rows. Worn land off screen is no longer relined; a save slice never shares a frame with a band, a worn
+  block or a tree block (D-225). Tests: `sweep.test.cjs` +14 (throws on 0.2.33: no `changedBox`), incl. the map sheet
+  after a sweep against a whole repaint, pixel for pixel.
+- **Observed:** a 10 s profile at 10× (4×): `drawImage` 813 ms, of which 683 in `blitLayer` from worn blocks, then
+  `renderWater` 221. Tagging frames showed two culprits: the water repaint frames (JS ~7–11 ms, then ~35–80 ms to the
+  next frame: scaling the whole sheet onto the screen) and worn-land frames whose line box spanned the valley (off-screen
+  blocks joined the next on-screen one). One damaged box per repaint would not help: the changed pixels spread over the
+  whole sheet every time. `npm run perf`, 3 runs each, medians, work p95 / gap p95 (ms): 10× 15.9 / 57.4 → 7.3 / 24.3;
+  water sheet 17.3 / 63.4 → 4.6 / 22.1; fire front 37.0 / 80.3 → 11.3 / 31.7; Worker 25.4 / 58.3 → 4.6 / 22.3. Gap
+  still over 20 here (idle is 18): new Debt line. After: `drawImage` 414 ms. Screenshot 390×844, seed 3, 10×: no seams.
+- **Process:** PR 33 was merged while its CI run was still going (first time). From this PR: merge only after the
+  `test` run for the head commit has finished green. If it happens again, it gets a check.
+- **Bugs:** B-009 worn land off screen was relined, so the next block on screen redrew a box as wide as the valley.
+- **Claude-led picks (change any with one line):** 4 bands (8 measured no better); the bands share one water and one
+  look; on the Water sheet each band redraws whole (its flow arrows follow the new water); off-screen lines wait for
+  the view to move; save slices yield to bands, worn blocks and tree blocks.

@@ -25,34 +25,42 @@ function dappleOf(size) {
   for (let y = 0, i = 0; y < size; y++) for (let x = 0; x < size; x++, i++) dapple[i] = (((x * 7 + y * 13) ^ (x * y)) & 7) % 3 ? 0 : 1;
   return dapple;
 }
-function seasonWash(look, size) {
+// Rows y0..y1 of the wash are built when first asked for since the look last moved, so a repaint in bands (main.js
+// § water sweep) builds a band's worth a frame (Build 34).
+function seasonWash(look, size, y0 = 0, y1 = size - 1) {
   const n = size * size, ak = Math.round(look.autumn * WASH_STEPS), fk = Math.round(look.frost * WASH_STEPS), { height, cover } = look;
-  const w = washCache;
-  if (w && w.n === n && w.height === height && w.cover === cover && w.ak === ak && w.fk === fk) return w.u32;
-  const u32 = w && w.n === n ? w.u32 : new Uint32Array(n), pt = dappleOf(size), f0 = C.FROST_LINE[0], hk = 1 / (C.FROST_LINE[1] - f0);
+  let w = washCache;
+  if (!(w && w.n === n && w.height === height && w.cover === cover && w.ak === ak && w.fk === fk)) {
+    w = washCache = { n, height, cover, ak, fk, u32: w && w.n === n ? w.u32 : new Uint32Array(n), built: new Uint8Array(size) };
+  }
+  const u32 = w.u32, built = w.built, pt = dappleOf(size), f0 = C.FROST_LINE[0], hk = 1 / (C.FROST_LINE[1] - f0);
   const lo = 255 * C.FROST_LOW * fk / WASH_STEPS, span = 255 * (C.FROST_HIGH - C.FROST_LOW) * fk / WASH_STEPS;
   const autumn = 255 * C.AUTUMN_ALPHA * ak / WASH_STEPS, under = C.FROST_UNDER_WOOD, min = C.FOREST_MARK_MIN;
-  for (let i = 0; i < n; i++) {
-    const cv = cover ? cover[i] : 0, h = (height[i] - f0) * hk, aa = cv >= min ? autumn * cv : 0;
-    const fa = (lo + span * (h < 0 ? 0 : h > 1 ? 1 : h)) * (1 - under * cv);
-    u32[i] = aa > fa ? (pt[i] ? RW : AW)[(aa + 0.5) | 0] : FW[(fa + 0.5) | 0];
+  for (let y = y0; y <= y1; y++) {
+    if (built[y]) continue;
+    built[y] = 1;
+    for (let i = y * size, e = i + size; i < e; i++) {
+      const cv = cover ? cover[i] : 0, h = (height[i] - f0) * hk, aa = cv >= min ? autumn * cv : 0;
+      const fa = (lo + span * (h < 0 ? 0 : h > 1 ? 1 : h)) * (1 - under * cv);
+      u32[i] = aa > fa ? (pt[i] ? RW : AW)[(aa + 0.5) | 0] : FW[(fa + 0.5) | 0];
+    }
   }
-  washCache = { n, height, cover, ak, fk, u32 };
   return u32;
 }
 
 // Fill `img` (ImageData, size²) from depth and flow. Transparent where the land is dry, unless `look` ({ spring, autumn,
 // frost } from render/seasons.js, with the land's `height` and the woods' `cover`) puts a season's wash there. Spring's
 // green follows the water shown, so it is worked out here each repaint (one test a dry cell), not cached with the wash.
-export function renderWater(img, size, depth, flow, look = null) {
+// Only rows y0..y1 are filled (all by default): main.js repaints the sheet in bands, one a frame.
+export function renderWater(img, size, depth, flow, look = null, y0 = 0, y1 = size - 1) {
   const px = img.data, show = C.WATER_SHOW, deep = C.WATER_DEEP, rf = C.RIVER_FLOW, full = C.RIVER_FULL;
   const frost = look ? look.frost : 0, ice = frost * C.ICE_MIX;
-  const wash = look && look.height && (look.autumn > 0 || frost > 0) ? seasonWash(look, size) : null;
+  const wash = look && look.height && (look.autumn > 0 || frost > 0) ? seasonWash(look, size, y0, y1) : null;
   const spring = look && look.spring > 0 ? look.spring : 0, damp = C.OVERLAY_DAMP, gk = 1 / (show - damp);
   const g0 = 255 * C.SPRING_LOW * spring, gs = 255 * (C.SPRING_HIGH - C.SPRING_LOW) * spring;
   const out = (wash || spring) && new Uint32Array(px.buffer, px.byteOffset, size * size);
   const wet = i => depth[i] > show;
-  for (let y = 0; y < size; y++) {
+  for (let y = y0; y <= y1; y++) {
     for (let x = 0; x < size; x++) {
       const i = y * size + x, o = i * 4, d = depth[i], f = flow[i];
       let a = 0, c = LAKE, lake = false;
@@ -83,13 +91,29 @@ export function renderWater(img, size, depth, flow, look = null) {
 // Claude-led look picks; change any with one line. [r, g, b, alpha] for damp, pooled, deep (dry stays clear).
 const STEPS = [[150, 178, 196, 0.5], [86, 132, 178, 0.82], [36, 74, 128, 0.92]];
 export function depthStep(d) { return d > C.OVERLAY_DEEP ? 3 : d > C.WATER_SHOW ? 2 : d > C.OVERLAY_DAMP ? 1 : 0; }
-export function renderDepthSheet(img, size, depth) {
+export function renderDepthSheet(img, size, depth, y0 = 0, y1 = size - 1) {
   const px = img.data;
-  for (let i = 0; i < size * size; i++) {
+  for (let i = y0 * size; i < (y1 + 1) * size; i++) {
     const s = depthStep(depth[i]), o = i * 4;
     if (!s) { px[o + 3] = 0; continue; }
     const c = STEPS[s - 1];
     px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = Math.round(c[3] * 255);
   }
   return img;
+}
+
+// § damaged box (Build 34): the box of pixels in rows r0..r1 where a freshly painted sheet (RGBA bytes) differs from
+// `drawn` (32-bit words, as last copied to the canvas), or null. `drawn` is brought up to date, so the next call compares
+// with this one.
+export function changedBox(data, drawn, size, r0 = 0, r1 = size - 1) {
+  const px = new Uint32Array(data.buffer, data.byteOffset, size * size);
+  let x0 = size, y0 = -1, x1 = -1, y1 = -1;
+  for (let y = r0, i = r0 * size; y <= r1; y++) {
+    let a = -1, b = -1;
+    for (let x = 0; x < size; x++, i++) if (px[i] !== drawn[i]) { if (a < 0) a = x; b = x; drawn[i] = px[i]; }
+    if (a < 0) continue;
+    if (y0 < 0) y0 = y;
+    y1 = y; if (a < x0) x0 = a; if (b > x1) x1 = b;
+  }
+  return x1 < 0 ? null : { x0, y0, x1, y1 };
 }
