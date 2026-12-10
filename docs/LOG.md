@@ -61,3 +61,10 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   years; a spot shows an ember if any cell of its grid square burns (a one-cell front shows at every zoom); burning
   cells in ember red on the Forest sheet; the perf tool's "10× with a fire front" and "fire step" lines.
 
+
+## PR 29 · v0.2.29 · Build: seasons on the map queued (record only) (2026-12-10)
+- **What:** no code but `VERSION`. The owner asked whether to slow time, since little seems to happen as years pass.
+  Every rate is set per year, so a slower clock would mean less change a minute; offered four options, the owner
+  chose to show each year on the map (D-109). Roadmap: Audit 30, Fire 2 moves to Build 31, seasons on the map Build 32.
+- **Observed:** nothing played. **Bugs:** none. **Claude-led picks:** Fire 2 after Audit 30 (rotation), seasons
+  after Fire 2 (Fire 2 was already specced and next).

@@ -50,3 +50,10 @@ measured to Q-025 (a): a closed wood's fires run ~40 cells at the median, ~500 a
 `burn` with each reply whose steps changed it (64 KB), so the front moves every step, not once a season with the
 trees. Not chosen: a cell burning for several steps (a slower front, but 20 s of summer would barely move it); a
 drier forest floor in dry years (a new rule under Q-023); sending only the burning cells (less data, more code).
+
+### D-109 Show each year on the map; keep the clock (owner, 2026-12-10)
+Asked "should we slow time? Not much happens for the years that pass", the owner chose (a): make each year visible on
+the map (spring high water, autumn colour on woods, winter frost), with no change to the clock or the rates. Q-005
+stays at its placeholder (a), 10 s a season. Built after Fire 2. Not chosen: (b) faster change (woods close in ~10
+years, not 30; more fires and floods); (c) both, seasons first; (d) a slower clock (Q-005 c), which would make even
+less change each minute, since every rate is set per year.
