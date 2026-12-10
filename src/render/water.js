@@ -5,9 +5,10 @@ import * as C from '../config.js';
 // § palette. Claude-led look picks; change any with one line.
 const LAKE = [86, 132, 178], SHORE = [52, 92, 140], RIVER = [36, 74, 128];
 
-// Seasons (systems/seasons.md): autumn colour under the woods, frost on the land, ice on still lakes. Claude-led look
+// Seasons (systems/seasons.md): spring green on damp ground, autumn colour under the woods, frost on the land, ice on still lakes. Claude-led look
 // picks; change any with one line. Two autumn tints, dappled cell by cell so a wood reads as many trees.
 const AMBER = [212, 146, 56], RUST = [176, 86, 42], FROST = [246, 248, 250], ICE = [206, 222, 234];
+const SPRING = [136, 190, 48];
 
 // The season's wash over dry land, one RGBA pixel a cell, as 32-bit words to copy. Rebuilt only when the look moves a
 // step (ninths) or the trees come back (a new cover array, once a season), so land reshaped in winter frosts by its new
@@ -15,7 +16,7 @@ const AMBER = [212, 146, 56], RUST = [176, 86, 42], FROST = [246, 248, 250], ICE
 export const WASH_STEPS = 9;
 const LITTLE = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
 const word = (c, a) => LITTLE ? ((a << 24) | (c[2] << 16) | (c[1] << 8) | c[0]) >>> 0 : ((c[0] << 24) | (c[1] << 16) | (c[2] << 8) | a) >>> 0;
-const [AW, RW, FW] = [AMBER, RUST, FROST].map(c => Uint32Array.from({ length: 256 }, (_, a) => word(c, a)));
+const [AW, RW, FW, GW] = [AMBER, RUST, FROST, SPRING].map(c => Uint32Array.from({ length: 256 }, (_, a) => word(c, a)));
 let dapple = null, washCache = null;
 // Which autumn tint each cell takes (1 rust, 0 amber): a fixed dapple, so a wood reads as many trees.
 function dappleOf(size) {
@@ -40,13 +41,16 @@ function seasonWash(look, size) {
   return u32;
 }
 
-// Fill `img` (ImageData, size²) from depth and flow. Transparent where the land is dry, unless `look` ({ autumn, frost }
-// from render/seasons.js, with the land's `height` and the woods' `cover`) puts a season's wash there.
+// Fill `img` (ImageData, size²) from depth and flow. Transparent where the land is dry, unless `look` ({ spring, autumn,
+// frost } from render/seasons.js, with the land's `height` and the woods' `cover`) puts a season's wash there. Spring's
+// green follows the water shown, so it is worked out here each repaint (one test a dry cell), not cached with the wash.
 export function renderWater(img, size, depth, flow, look = null) {
   const px = img.data, show = C.WATER_SHOW, deep = C.WATER_DEEP, rf = C.RIVER_FLOW, full = C.RIVER_FULL;
   const frost = look ? look.frost : 0, ice = frost * C.ICE_MIX;
   const wash = look && look.height && (look.autumn > 0 || frost > 0) ? seasonWash(look, size) : null;
-  const out = wash && new Uint32Array(px.buffer, px.byteOffset, size * size);
+  const spring = look && look.spring > 0 ? look.spring : 0, damp = C.OVERLAY_DAMP, gk = 1 / (show - damp);
+  const g0 = 255 * C.SPRING_LOW * spring, gs = 255 * (C.SPRING_HIGH - C.SPRING_LOW) * spring;
+  const out = (wash || spring) && new Uint32Array(px.buffer, px.byteOffset, size * size);
   const wet = i => depth[i] > show;
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
@@ -62,7 +66,10 @@ export function renderWater(img, size, depth, flow, look = null) {
         const k = Math.min(1, (f - rf) / (full - rf)), ra = 0.55 + 0.4 * k;
         if (ra > a || d <= show) { c = RIVER; a = Math.max(a, ra); lake = false; }
       }
-      if (a === 0 && wash) { out[i] = wash[i]; continue; } // dry land: the season's wash, if any
+      if (a === 0) { // dry land: spring green where it is damp, else the season's wash, if any
+        if (spring && d > damp) { out[i] = GW[(g0 + gs * (d - damp) * gk + 0.5) | 0]; continue; }
+        if (wash) { out[i] = wash[i]; continue; }
+      }
       if (lake && ice) { // a still lake freezes over, paler toward ice
         px[o] = c[0] + (ICE[0] - c[0]) * ice; px[o + 1] = c[1] + (ICE[1] - c[1]) * ice; px[o + 2] = c[2] + (ICE[2] - c[2]) * ice;
       } else { px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; }

@@ -17,8 +17,13 @@ looked the same. Each season now has its own face, so time passing reads at a gl
   canopy keeps off 60%). From late autumn, full all winter, thawing in the first days of spring (`FROST_SHOW`).
 - **Winter: ice.** Still lakes (not their inked shore) go `ICE_MIX` of the way toward pale ice; rivers keep their ink,
   since they still run.
-- **Spring: high water.** Not built yet (slice 2). Measured: open water in spring is only ~10–20% more than in summer
-  (`config.js` § water: 5 to 6.5% against 4.5 to 6%), too little to read. To be designed in slice 2.
+- **Spring: the wet ground greens.** Dry land the water has left damp (deeper than `OVERLAY_DAMP`, the Water sheet's
+  "damp") takes a fresh green, from `SPRING_LOW` where just damp to `SPRING_HIGH` where nearly awash. After the thaw,
+  full mid-spring, gone early in summer (`SPRING_SHOW`). It follows the water shown, so it rings the lakes and lines
+  the streams, spreads in a wet spring, and shrinks in a dry one. Woods take it too (their ground stays damp).
+  Why not the water itself: open water in spring is only ~10–20% more than in summer (5 to 6.5% against 4.5 to 6%),
+  too little to read; damp ground swings more (15 to 16% in late spring, 10 to 12% in autumn; 29 to 37% in a wet
+  spring; seeds 1, 3, 7, Year 7).
 
 ## Timing
 - Read from the water's own step count (the water shown), not the clock, so the map never shows a season the water has
@@ -27,6 +32,8 @@ looked the same. Each season now has its own face, so time passing reads at a gl
   is repainted every `WATER_REDRAW_STEPS` (a fifth of a season), so a look comes in over two or three repaints.
 
 ## Cost (drawing budget, D-207)
+- Spring's green is worked out each repaint (one test a dry cell, since it follows the water): `renderWater` +0.2 ms
+  median unthrottled at 256² (0.8 → 1.0 ms).
 - The season's wash is built into a cached layer of 32-bit pixels, rebuilt only when the look moves a ninth
   (`WASH_STEPS`) or the trees come back (once a season); a repaint copies it under the water. Measured at 4× throttle,
   256², over a year of repaints: `renderWater` p95 ~4 ms without seasons, ~5 ms with (built in full every repaint it

@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.32';
+export const VERSION = '0.2.33';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -188,6 +188,12 @@ export const FROST_HIGH = 0.55;    // ... and on the heights (from FROST_LINE up
 export const FROST_LINE = [0.25, 0.75]; // land heights (0 to 1) between which frost thickens
 export const FROST_UNDER_WOOD = 0.6; // a closed wood's canopy keeps off this share of the frost
 export const ICE_MIX = 0.6;        // still lakes go this far toward pale ice at full winter (rivers keep running)
+// Spring (Build 33): damp ground greens where the spring water spread, fresh green over the land's own tint, wetter
+// ground stronger. Measured on seeds 1, 3, 7 in Year 7: damp 15 to 16% of the valley in late spring, 10 to 12% in
+// autumn; in a wet spring 29 to 37%. Gone by early summer, so the next spring's flush reads as new.
+export const SPRING_SHOW = [0.1, 0.4, 0.85, 1.25]; // after the thaw, full mid-spring, fading into early summer
+export const SPRING_LOW = 0.3;     // the green on ground just damp (above OVERLAY_DAMP) at full spring ...
+export const SPRING_HIGH = 0.72;   // ... and on ground nearly awash (just under WATER_SHOW)
 
 // § the water overlay sheet (systems/water.md § the water overlay). Claude-led look picks; change any with one line.
 // Depth in four steps: dry, damp (above OVERLAY_DAMP), pooled (above WATER_SHOW), deep (above OVERLAY_DEEP).

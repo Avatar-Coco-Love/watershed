@@ -62,3 +62,15 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Bugs:** none. **Claude-led picks:** the timing ramps (`AUTUMN_SHOW`, `FROST_SHOW`), the tints (amber, rust,
   frost white, ice), `AUTUMN_ALPHA` 0.6, frost 0.12 low to 0.55 high, 60% kept off by a closed canopy, `ICE_MIX` 0.6,
   tree marks staying ink, the map sheet only, slice 2 = spring high water.
+
+## PR 33 · v0.2.33 · Build: seasons on the map 2, spring greens the damp ground (2026-12-10)
+- **What:** in spring, dry land the water has left damp takes a fresh green on the map sheet, stronger where wetter
+  (`render/water.js`, `SPRING_*` in `config.js`, `seasonLook` gains `spring`; D-224, `systems/seasons.md`). Tests:
+  seasons +4 (the file throws on 0.2.32).
+- **Observed:** damp ground (seeds 1, 3, 7, Year 7, 256²): 15–16% of the valley in late spring, 10–12% in autumn,
+  29–37% in a wet spring; open water only 4.6–6% across the year. Screenshot at 390×844, seed 3, spring Year 6: green
+  rims the lakes and lines the streams; summer the same view without it. `renderWater` 0.80 → 0.98 ms median
+  unthrottled. `npm run perf` (noisy here): 10× 10.8 ms work p95, water sheet 14.5, fire 39.9: over budget as in PR 32.
+- **Bugs:** none. **Claude-led picks:** the look (green on damp ground, not wider rivers or a high-water line);
+  `SPRING_SHOW` [0.1, 0.4, 0.85, 1.25]; `SPRING_LOW` 0.3, `SPRING_HIGH` 0.72; the green (136, 190, 48); the green wins
+  over the last of the frost; next up Build 34, 10× back within budget (Debt).

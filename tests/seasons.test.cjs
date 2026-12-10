@@ -1,6 +1,7 @@
 // Seasons on the map, slice 1 (Build 32, spec docs/systems/seasons.md): the woods turn amber and rust through autumn,
 // frost whitens the land in winter (most on the heights, least under a wood), and still lakes pale toward ice while
-// rivers keep their ink. Nothing shows in spring or summer, and a map drawn without a season looks as before.
+// rivers keep their ink. Spring (Build 33): damp ground greens, wetter ground more, and the green follows the water.
+// Nothing shows in summer, and a map drawn without a season looks as before.
 async function run() {
   const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
   const C = await import('../src/config.js');
@@ -11,7 +12,10 @@ async function run() {
   const at = s => { const l = seasonLook(s); return `${l.autumn.toFixed(2)}/${l.frost.toFixed(2)}`; };
   check('a ramp rises, holds and falls', ramp(0, [1, 2, 3, 4]) === 0 && ramp(1.5, [1, 2, 3, 4]) === 0.5 && ramp(2.5, [1, 2, 3, 4]) === 1 && ramp(3.75, [1, 2, 3, 4]) === 0.25);
   const spring = seasonLook(0.5), summer = seasonLook(1.4), autumn = seasonLook(2.5), winter = seasonLook(3.5);
-  check('spring and mid-summer show neither', spring.autumn + spring.frost + summer.autumn + summer.frost === 0, `${at(0.5)} ${at(1.4)}`);
+  check('mid-spring and mid-summer show neither autumn nor frost', spring.autumn + spring.frost + summer.autumn + summer.frost === 0, `${at(0.5)} ${at(1.4)}`);
+  check('spring green: full mid-spring, gone by mid-summer, none in autumn or winter, none until the thaw is well on',
+    spring.spring === 1 && summer.spring === 0 && autumn.spring === 0 && winter.spring === 0 && seasonLook(4.05).spring === 0 && seasonLook(4.05).frost > 0,
+    `${spring.spring} ${summer.spring} ${seasonLook(4.05).spring}/${seasonLook(4.05).frost.toFixed(2)}`);
   check('mid-autumn: the woods fully turned, no frost yet', autumn.autumn === 1 && autumn.frost === 0, at(2.5));
   check('mid-winter: full frost, the leaves gone', winter.frost === 1 && winter.autumn === 0, at(3.5));
   check('frost lingers into the first days of spring, then thaws', seasonLook(4.05).frost > 0 && seasonLook(4.3).frost === 0 && seasonLook(100.05).frost > 0, `${at(4.05)} ${at(4.3)}`);
@@ -34,6 +38,15 @@ async function run() {
   check('winter: a wood keeps off most of the frost', fw[3] < fl[3], `wood ${fw[3]}, open ${fl[3]}`);
   const lk = px(win, LAKE), lk0 = px(plain, LAKE), rv = px(win, RIVER), rv0 = px(plain, RIVER);
   check('winter: a still lake pales toward ice; a river keeps its ink', lk[0] > lk0[0] + 40 && lk[3] === lk0[3] && rv.join() === rv0.join(), `lake ${lk0.join()} → ${lk.join()}`);
+  // § spring: damp ground greens (more where wetter), dry ground and open water stay as they are, and it follows the water
+  const DAMP = 5 * n + 6, WETTER = 5 * n + 7;
+  depth[DAMP] = C.OVERLAY_DAMP * 1.5; depth[WETTER] = C.WATER_SHOW * 0.95;
+  const spr = paint(spring), sum2 = paint(summer), g1 = px(spr, DAMP), g2 = px(spr, WETTER);
+  check('spring: damp ground greens (green over red and blue), wetter ground more', g1[3] > 30 && g2[3] > g1[3] * 2 && g1[1] > g1[0] + 40 && g1[1] > g1[2] + 80, `damp ${g1.join()}, wetter ${g2.join()}`);
+  check('spring: dry ground, lakes and rivers unchanged; summer shows no green', px(spr, LOW)[3] === 0 && px(spr, HIGH)[3] === 0 && px(spr, LAKE).join() === px(plain, LAKE).join() && px(spr, RIVER).join() === px(plain, RIVER).join() && px(sum2, DAMP)[3] === 0);
+  depth[DAMP] = 0; const dried = paint(spring);
+  check('spring: ground that has dried since the last repaint loses its green', px(dried, DAMP)[3] === 0);
+  depth[WETTER] = 0;
   // § kept between repaints: the wash is rebuilt when the trees come back (a new cover array), not only when the look moves.
   const felled = new Float32Array(N), img = { data: new Uint8ClampedArray(N * 4) };
   renderWater(img, n, depth, flow, { ...winter, height, cover: felled });

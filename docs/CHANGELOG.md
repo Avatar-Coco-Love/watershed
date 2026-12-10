@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.33 (2026-12-10)
+- Spring now shows on the map too: where the water has left the ground damp, it greens, ringing the lakes and lining
+  the streams, more where it is wetter. A wet spring greens far more of the valley, a dry one less. It fades by early
+  summer. Nothing about the valley itself changed, and older saves load as before.
+
 ## v0.2.32 (2026-12-10)
 - Each year now shows on the map: in autumn the woods turn amber and rust; in winter frost whitens the land (most on
   the hills, least under the trees) and still lakes ice over, while rivers keep running dark. Spring and summer look
