@@ -12,6 +12,7 @@ import { makeSave, saveSteps, readSave } from './sim/save.js';
 import { loadText, saveText } from './ui/store.js';
 import { makeWaterLink } from './ui/waterlink.js';
 import { renderWater, renderDepthSheet } from './render/water.js';
+import { seasonLook } from './render/seasons.js';
 import { findArrows, drawArrows } from './render/arrows.js';
 import { changedBoxes } from './sim/erosion.js';
 import { makeSoil } from './sim/soil.js';
@@ -123,7 +124,7 @@ function paintWater() {
   if (shownSheet === 'water') renderDepthSheet(waterImg, terrain.size, water.depth);
   else if (shownSheet === 'soil') renderSoilSheet(waterImg, terrain.size, soil.depth, soil.moist, water.depth);
   else if (shownSheet === 'forest') renderForestSheet(waterImg, terrain.size, forest, soil.depth, water.depth);
-  else renderWater(waterImg, terrain.size, water.depth, water.flow || new Float32Array(n));
+  else renderWater(waterImg, terrain.size, water.depth, water.flow || new Float32Array(n), { ...seasonLook(water.steps / C.WATER_STEPS_PER_SEASON), height: terrain.height, cover: forest.cover }); // seasons: render/seasons.js
   waterCtx.putImageData(waterImg, 0, 0);
   compose(0, 0, terrain.size, terrain.size);
   waterFresh = false; waterDrawnAt = performance.now(); waterDrawnSteps = water.steps;

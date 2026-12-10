@@ -34,3 +34,11 @@ canvas's fast hairline path, about 5× cheaper), under the finger where they are
 cells are restroked at full width, one block a frame. Measured p95 5.4–7.4 ms (256², 4× throttle). Not chosen: dropping
 crowded minor lines on steep ground (changes the map at rest); a longer `BRUSH_LINES_MS` (lines lag visibly); stroking
 in smaller paths or batches (measured slower); culling alone (10% faster: kept as well).
+
+### D-223 Seasons are a cached wash under the water, on the map sheet only (Claude-led, PR 32; D-109)
+Autumn woods, winter frost and ice are painted by `renderWater` into the one-pixel-per-cell water layer, so they cost
+no new layer, no restroke of lines or marks, and scale with the map. The dry-land wash is kept as 32-bit pixels and
+rebuilt only when the look moves a ninth or the trees come back; a repaint copies it (renderWater p95 ~4 → ~5 ms at
+4×, 256²; built every repaint it was ~8 ms). Not chosen: recolouring the tree marks (a full restroke of the line layer
+each season change, the stutter Audit 30 removed); a separate season canvas (one more full-map blit a frame); tinting
+the land image (`renderMapRegion` repaints, and would fight the overlay fade).

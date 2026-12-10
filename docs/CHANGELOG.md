@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.32 (2026-12-10)
+- Each year now shows on the map: in autumn the woods turn amber and rust; in winter frost whitens the land (most on
+  the hills, least under the trees) and still lakes ice over, while rivers keep running dark. Spring and summer look
+  as before. Nothing about the valley itself changed, and older saves load as before.
+
 ## v0.2.31 (2026-12-10)
 - What a fire leaves: on the **Forest** sheet (tap Forest, or F) burned woods now show dark charcoal hatching across
   the greens for ten years, then a fainter hatch until fifty, so a wood's history reads at a glance. Burned ground

@@ -40,8 +40,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Seasons on the map queued (PR 29, D-109, owner): a record-only PR; the clock stays at 10 s a season
 - [x] Audit 30 (PR 30): the autosave in slices (~80 → ~10 ms a frame, D-222), season trees 23 → 1 ms, docs drift
 - [x] Fire 2 (PR 31): scars hatched on the Forest sheet, scars reseed ×2 for 20 years, `tools/fire-run.cjs` (numbers in `fire.md`)
-- [ ] **Build 32 (next): each year shows on the map** (D-109): spring high water, autumn colour on woods, winter frost.
-  Look details Claude-led; needs a short spec first (in Build 32 or Design 35)
+- [x] Seasons on the map 1 (PR 32, D-109, D-223, `systems/seasons.md`): autumn woods, winter frost and ice
+- [ ] **Build 33 (next): seasons on the map 2, spring high water** (`systems/seasons.md` § slices). Claude-led look
 - [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
   valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020
 - [x] Forest 1 (PR 17, D-214): plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded
