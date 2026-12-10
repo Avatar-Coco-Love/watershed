@@ -16,5 +16,14 @@ Status: **Proposed** unless marked. Code: `src/sim/terrain.js` (pure), drawn by 
   back the first finger's shaping (it was the start of a pinch). PC: the wheel zooms about the cursor (a trackpad pinch
   too), the middle button or Alt + drag pans, + / − zoom, 0 fits. Zoomed in, the map never leaves a paper gap inside the
   fit box, and the view follows the keyboard brush. Code: `src/ui/camera.js` (pure), `src/ui/input.js`.
+- **Start view on a tall phone (Build 26, D-107, Claude-led layout; Proposed):** at 390×844 the fitted square valley
+  fills only ~41% of the screen (367 px square in a 390 × ~665 px free space between the plates and the bar). The free
+  space becomes the fit box as a rectangle: zoom 1 still shows the whole valley (as now, centred in it), but the game
+  opens (first load, reload, New valley) at the zoom where the valley fills the box's height, at most `START_ZOOM_MAX`
+  (1.6), centred on the valley's middle: at 390×844 about 1.6×, a 587 px tall map showing ~62% of the width. Pinch
+  out (or 0) shows the whole valley; zoomed in, no paper gap opens inside the box in either direction. Landscape and PC
+  (box wider than tall, or within 15% of square) open at zoom 1 as now. The first-minute hint stays under the map or
+  above the bar, never over it. Tests: at 390×844 the map covers ≥ 70% of the free box at start; 844×390 and 1280×800
+  start at zoom 1; pinch out reaches the whole valley; New valley and a resize keep the rules; 320×568 too.
 - **Contours (D-204):** traced as vector lines (marching squares) in 16×16-cell chunks, stroked at screen resolution
   into a layer that is redrawn whole only when the view moves, else just where the land changed.

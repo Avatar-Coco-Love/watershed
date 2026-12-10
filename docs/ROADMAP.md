@@ -27,6 +27,7 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
   in the overlay group. Moved behind Learn in PR 12 so the milestone can close on what is built
 
 ## M2 Soil and forest (0.2.x)
+Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the Learn step.
 - [x] Soil depth and moisture; bare slopes wash away; the Soil sheet and S key; saved (SAVE_FORMAT 3) (PR 14,
   `systems/soil.md`). Rate ⏳ Q-015, the starting valley ⏳ Q-016, the brush and soil ⏳ Q-017
 - [x] Rock wears more slowly than soil under rivers (PR 19, D-216, `erosion.md` § rock). How much ⏳ Q-021
@@ -35,8 +36,14 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
   D-218): our work p95 23.4 → 5.4–7.4 ms at 256², 4× throttle (budget 8)
 - [x] Drawing moves into `src/render/frame.js` (PR 23, D-219): `main.js` 456 → 341 lines; tests and perf the same
 - [x] A forest year in less time (PR 24, D-220): 1.4–1.7 → 1.0 ms on a wooded 256², the valley bit for bit the same
-- [ ] **Design 25 (ready, needs nothing from the owner):** play the build with Playwright, spec the next 3–5 items
-  (`ORCHESTRATION.md` § Design), turn answered questions into decisions, queue new owner questions
+- [x] Design 25 (PR 25): played 0.2.24 at 390×844; specs for the start view (`terrain.md`), dry years (`drought.md`)
+  and fire (`fire.md`); new questions Q-023 to Q-025 (`QUESTIONS-FIRE.md`); order D-108
+- [ ] **Build 26 (ready, needs nothing from the owner; Claude: UI layout):** the map fills a tall phone: the game opens
+  zoomed to fill the space between the plates and the bar (`terrain.md` § start view, D-107). Clears the Debt line below
+- [ ] Build 27: Dry years and dry spells (`drought.md`), the plate says "Dry year". Built on Q-023 (a) placeholders
+- [ ] Build 28: Fire 1 (`fire.md` § slices): lightning in dry summers, a front you can watch, embers and stumps, ash,
+  `SAVE_FORMAT` 5. Built on Q-024 (a), Q-025 (a). Needs Build 27
+- [ ] Build 29: Fire 2: scars on the Forest sheet, regrowth on scars, the balance tool. Then Audit 30
 - [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
   valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020
 - [x] Forest 1 (PR 17, D-214): plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded
@@ -45,7 +52,7 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 - [ ] Learn step
 
 ## Later (order to be decided in Design PRs)
-- Wetlands and beavers ⏳ Q-002 · Salmon and life in the river · Wildfire · Drought years · Seasons and snowmelt
+- Wetlands and beavers ⏳ Q-002 · Salmon and life in the river · Seasons and snowmelt (wildfire and drought: Builds 27 to 29)
 - The first scenario ("heal a ruined valley") with a goal and a share card ⏳ Q-004
 - Year-500 time-lapse and share image · Daily seeded scenario
 - Sound: wind, rain, river (Web Audio)
@@ -55,7 +62,8 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
   lines that widen with flow (spec § drawing) when Water 2 or a look pass comes. Claude: visual details
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - At 390×844 the tool bar wraps to two rows since the Water button (PR 9); the map keeps its size. Claude: UI layout
-- At 390×844 the map fills only the middle ~44% of the screen at zoom 1 (seen again in Design 5). Claude: UI layout
+- At 390×844 the map fills only the middle ~41% of the screen at zoom 1 (seen again in Design 5 and Design 25). Claude: UI
+  layout. Build 26 (D-107)
 - Erosion (PR 11): on the water sheet at 10× our work p95 is 8.5 ms (budget 8; was 7.1 in PR 9): the worn land's
   block redraws. If it matters: redraw a block only when on screen, or rebuild its lines in a quieter frame. Claude: code
 - At 10× the game's own work per frame is at its 8 ms budget (p95 8.1 ms, Audit 10); the water repaint every 0.2 s
