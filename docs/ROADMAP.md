@@ -40,9 +40,10 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
   and fire (`fire.md`); new questions Q-023 to Q-025 (`QUESTIONS-FIRE.md`); order D-108
 - [x] The map fills a tall phone (PR 26, D-107): 390×844 opens at 1.6×, the map on ~88% of the space (was ~55%)
 - [x] Dry years (PR 27, Q-023 a): ~1 year in 11, in spells; a spell's last summer has ~20–50% less open water
-- [ ] **Build 28 (next; Claude builds on the recommended options):** Fire 1 (`fire.md` § slices): lightning in dry summers, a front you can watch, embers and stumps, ash,
-  `SAVE_FORMAT` 5. Built on Q-024 (a), Q-025 (a)
-- [ ] Build 29: Fire 2: scars on the Forest sheet, regrowth on scars, the balance tool. Then Audit 30
+- [x] Fire 1 (PR 28, Q-024 a, Q-025 a): lightning in dry summers, a front you can watch, embers, smoke and stumps,
+  ash, `SAVE_FORMAT` 5; `FIRE_SPREAD` measured to 1.4 (a closed wood's fires: median ~40 cells, largest ~500)
+- [ ] **Build 29 (next; Claude builds on the recommended options):** Fire 2 (`fire.md` § what a burn leaves): scars on
+  the Forest sheet, regrowth on scars, the balance tool and its numbers. Then Audit 30
 - [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
   valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020
 - [x] Forest 1 (PR 17, D-214): plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded
@@ -57,6 +58,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - Sound: wind, rain, river (Web Audio)
 
 ## Debt
+- A fire step with a 300-cell front: ~0.5 ms unthrottled (spec target 0.3; PR 28). Fine for now; a flat list and no
+  closure if fires grow. Claude: performance
 - Water is drawn one pixel per cell, scaled up: shores look soft and blocky when zoomed in. Vector shore lines and river
   lines that widen with flow (spec § drawing) when Water 2 or a look pass comes. Claude: visual details
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.

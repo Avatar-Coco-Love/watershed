@@ -18,7 +18,7 @@ import { makeSoil } from './sim/soil.js';
 import { renderSoilSheet } from './render/soil.js';
 import { makeMenu } from './ui/menu.js';
 import { makeForest, plantDab, canTake } from './sim/forest.js';
-import { renderForestSheet } from './render/forest.js';
+import { renderForestSheet, findAllMarks } from './render/forest.js';
 import { makeFrame, union } from './render/frame.js';
 
 // § setup
@@ -68,13 +68,40 @@ const forest = makeForest(terrain.size, resume && resume.forest);
 const markStep = c => Math.floor(c / C.FOREST_MARK_STEP);
 let drawnMarks = Uint8Array.from(forest.cover, markStep), treeQueue = [], dabs = [];
 const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
-  r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); });
+  r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 function grownTrees(r) {
   if (r.seq !== link.seq || stroke || brush.key) return;
   forest.cover = r.cover; forest.age = r.age; forest.dead = r.dead;
   const now = Uint8Array.from(forest.cover, markStep);
-  treeQueue = changedBoxes(drawnMarks, now, terrain.size, C.CONTOUR_CHUNK, 0.5); drawnMarks = now;
+  queueTrees(changedBoxes(drawnMarks, now, terrain.size, C.CONTOUR_CHUNK, 0.5)); drawnMarks = now;
 }
+// Blocks of marks to redraw, one a frame, each block queued once.
+function queueTrees(boxes) {
+  const have = new Set(treeQueue.map(b => b.x0 + ',' + b.y0));
+  for (const b of boxes) if (!have.has(b.x0 + ',' + b.y0)) treeQueue.push(b);
+}
+// § fire (systems/fire.md): a reply whose steps changed a fire or a scar brings `burn`. Embers and stumps are redrawn by
+// block; a cell just lit or burned loses its tree marks at once (its cover comes back with the season's trees).
+const fireMark = b => b === 1 ? 1 : b >= 2 && b < 2 + C.FIRE_SCAR_YEARS ? 2 : 0;
+let drawnFire = Uint8Array.from(forest.burn, fireMark);
+function burnt(now) {
+  const was = forest.burn, n = terrain.size, ch = C.CONTOUR_CHUNK, per = Math.ceil(n / ch), hit = new Uint8Array(per * per);
+  let fire = false;
+  for (let i = 0; i < now.length; i++) { // one pass: only changed cells are looked at again (a 256² scan, no copies)
+    const b = now[i];
+    if (b === 1) fire = true;
+    if (b === was[i]) continue;
+    if (!stroke && b > 0 && b <= 2) { forest.cover[i] = 0; drawnMarks[i] = 0; }
+    const m = fireMark(b);
+    if (m !== drawnFire[i]) { drawnFire[i] = m; hit[Math.floor(i / n / ch) * per + Math.floor((i % n) / ch)] = 1; }
+  }
+  forest.burn = now;
+  const boxes = [];
+  for (let k = 0; k < hit.length; k++) if (hit[k]) { const x0 = (k % per) * ch, y0 = Math.floor(k / per) * ch; boxes.push({ x0, y0, x1: Math.min(n - 1, x0 + ch - 1), y1: Math.min(n - 1, y0 + ch - 1) }); }
+  queueTrees(boxes); hud.setFire(fire);
+}
+// Does a box of cells show on screen? (A view change redraws every line and mark it brings on screen.)
+const onScreen = b => { const k = view.side / terrain.size; return view.x + (b.x1 + 2) * k >= 0 && view.y + (b.y1 + 2) * k >= 0 && view.x + (b.x0 - 1) * k <= window.innerWidth && view.y + (b.y0 - 1) * k <= window.innerHeight; };
 // Redraw only the lines and marks over a box of cells (the land under it is unchanged).
 const relines = box => fr.relines(box);
 // § worn land (systems/water.md § erosion, D-211): once a season the Worker sends back the land its rivers have worn.
@@ -283,6 +310,7 @@ const hud = makeHud(game, (dx, dy, held) => {
   if (held === false && brush.key) endKeyHold(); // a key-up with no hold (Enter on a button) is not a stroke (B-004)
   fr.dirty = true;
 });
+hud.setFire(drawnFire.includes(1)); // a valley saved mid-fire says so at once
 // A held Enter or E ends when its key lifts, or when the page loses focus or is hidden, since that key-up never comes (B-002).
 function endKeyHold() { hint.shaped(); brush.key = false; changed = true; sendStroke(); fr.dirty = true; }
 window.addEventListener('blur', () => { if (brush.key) endKeyHold(); });
@@ -333,8 +361,10 @@ function frame(now) {
   if (paint) paintWater();
   if (brush.pointer !== null || brush.key) shape(dt);
   else if (fr.drafting) sharpQueue = fr.takeDrafts(); // the brush lifted: its drafts go sharp, a block a frame
-  if (!paint) for (let k = 0; k < C.LAND_REDRAW_BLOCKS && wornQueue.length; k++) redraw(wornQueue.shift()); // not on top of a water repaint
-  if (treeQueue.length) relines(treeQueue.shift()); // tree marks: lines and marks only, one block a frame
+  const landNow = !paint && wornQueue.length > 0; // one kind of block a frame: two far apart join into one wide box
+  if (landNow) for (let k = 0; k < C.LAND_REDRAW_BLOCKS && wornQueue.length; k++) redraw(wornQueue.shift()); // not on top of a water repaint
+  while (treeQueue.length && !onScreen(treeQueue[0])) treeQueue.shift(); // off screen: drawn whole when the view moves there
+  if (landNow) { /* marks and sharp lines wait a frame */ } else if (treeQueue.length) relines(treeQueue.shift()); // tree marks and fire: one block a frame
   else if (sharpQueue.length) relines(sharpQueue.shift());
   sinceSave = Math.min(sinceSave + dt, 1e6);
   if (brush.pointer === null && !brush.key && (changed && sinceSave >= C.SAVE_MIN_GAP || !game.clock.paused && sinceSave >= C.AUTOSAVE_SECONDS)) save();
@@ -349,4 +379,4 @@ layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return worn; }, hint, menu, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return worn; }, hint, menu, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return drawnFire; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

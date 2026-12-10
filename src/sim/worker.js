@@ -9,6 +9,7 @@
 //               wears the land here (D-211), so once a season (LAND_SYNC_STEPS) the reply carries the land too, with the
 //               seq of the last stroke it includes: the main thread takes it only if no stroke has been sent since. The
 //               same replies carry the soil (soil, moist: depth and moisture, systems/soil.md), which no stroke changes.
+//               `burn` (sim/fire.js) comes with any reply whose steps changed a fire or a scar, so a front can be watched.
 // The same messages drive the main-thread stand-in (ui/waterlink.js) where a Worker can't start.
 import * as C from '../config.js';
 import { makeWater, advanceWater, flowAt } from './water.js';
@@ -16,14 +17,14 @@ import { makeSoil, fitSoil } from './soil.js';
 import { makeForest, plantDab } from './forest.js';
 
 export function makeWaterHost() {
-  let height = null, water = null, soil = null, forest = null, seq = 0;
+  let height = null, water = null, soil = null, forest = null, seq = 0, burnSent = 0;
   return function handle(m) {
     if (m.type === 'init') {
       height = Float32Array.from(m.height); water = makeWater(m.size, m.seed || 0); seq = m.seq | 0;
       if (m.depth && m.depth.length === water.depth.length) water.depth.set(m.depth);
       water.steps = m.steps | 0;
       soil = makeSoil(height, m.size, m.soil || null, water.depth);
-      forest = makeForest(m.size, m.forest || null);
+      forest = makeForest(m.size, m.forest || null); burnSent = forest.burnTick = 0;
     } else if (m.type === 'land' && height) { height.set(m.height); fitSoil(soil, height); seq = m.seq | 0; }
     else if (m.type === 'plant' && forest) { for (const d of m.dabs) plantDab(forest, soil.depth, water.depth, d[0], d[1], d[2], d[3]); seq = m.seq | 0; }
     else if (m.type === 'steps' && water) {
@@ -32,10 +33,11 @@ export function makeWaterHost() {
       const depth = water.depth.slice(), flow = new Float32Array(depth.length);
       for (let i = 0; i < flow.length; i++) flow[i] = flowAt(water, i);
       const sync = Math.floor(water.steps / C.LAND_SYNC_STEPS) !== Math.floor(from / C.LAND_SYNC_STEPS);
+      const burn = forest.burnTick !== burnSent ? forest.burn.slice() : null; burnSent = forest.burnTick;
       return { type: 'water', steps: water.steps, ms: performance.now() - t, depth, flow, fx: water.fx.slice(), fy: water.fy.slice(),
         rainIn: water.rainIn, evaporated: water.evaporated, outflow: water.outflow, soilOut: water.soilOut || 0,
         height: sync ? height.slice() : null, soil: sync ? soil.depth.slice() : null, moist: sync ? soil.moist.slice() : null,
-        cover: sync ? forest.cover.slice() : null, age: sync ? forest.age.slice() : null, dead: sync ? forest.dead.slice() : null, seq };
+        cover: sync ? forest.cover.slice() : null, age: sync ? forest.age.slice() : null, dead: sync ? forest.dead.slice() : null, burn, seq };
     }
     return null;
   };
@@ -46,6 +48,6 @@ if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScop
   const handle = makeWaterHost();
   self.onmessage = ({ data }) => {
     const r = handle(data);
-    if (r) self.postMessage(r, [r.depth.buffer, r.flow.buffer, r.fx.buffer, r.fy.buffer, ...(r.height ? [r.height.buffer, r.soil.buffer, r.moist.buffer, r.cover.buffer, r.age.buffer, r.dead.buffer] : [])]);
+    if (r) self.postMessage(r, [r.depth.buffer, r.flow.buffer, r.fx.buffer, r.fy.buffer, ...(r.height ? [r.height.buffer, r.soil.buffer, r.moist.buffer, r.cover.buffer, r.age.buffer, r.dead.buffer] : []), ...(r.burn ? [r.burn.buffer] : [])]);
   };
 }

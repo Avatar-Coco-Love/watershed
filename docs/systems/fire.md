@@ -1,9 +1,9 @@
 # Fire: lightning in a dry summer, and what a burn leaves
 
-Status: **Proposed** (Design 25, not built). Wildfire is in the Confirmed pitch (D-100). Open: Q-024 (who starts fires,
+Status: **Proposed** (Design 25). Fire 1 built in PR 28 (0.2.28); Fire 2 next. Wildfire is in the Confirmed pitch (D-100). Open: Q-024 (who starts fires,
 and can the player act on them), Q-025 (how often and how far they run) in `QUESTIONS-FIRE.md`. Build on the
 recommended options as placeholders in `config.js`. Needs dry years first (drought.md, Build 27).
-Code to come: `src/sim/fire.js` (pure, in the Worker with the soil and forest); marks in `src/render/forest.js`.
+Code: `src/sim/fire.js` (pure, in the Worker with the soil and forest, called from `advanceWater`); marks in `src/render/forest.js`.
 
 ## What the player sees (the goal)
 Forests are the player's main work, so fire is pillar 4 at its sharpest: in a dry summer a strike of lightning lights
@@ -26,7 +26,7 @@ game over: some woods always survive (water and rock break every valley up).
 
 ## § spread and burning (Fire 1)
 - A fire step every water step through summer and autumn (60 a year: ~20 s of play at 1×, 2 s at 10×). Each burning
-  cell tries its 4 neighbours: a neighbour with fuel lights with chance `FIRE_SPREAD` (0.35) × fuel × (1 − moisture)²,
+  cell tries its 4 neighbours: a neighbour with fuel lights with chance `FIRE_SPREAD` (1.4) × fuel × (1 − moisture)²,
   drawn from (seed, step, cell), salt 902. Open water, bare rock and soaked ground never light.
 - A cell burns for one step, then: cover → 0, deadwood → 0, `FIRE_ASH` (a quarter) of the deadwood's soil worth
   joins the soil (land rises with it, as rot does), `burn` → 2. The soil itself does not burn; what is lost is
@@ -34,6 +34,10 @@ game over: some woods always survive (water and rock break every valley up).
 - Winter rain puts every fire out: at winter's first step every burning cell burns out. No fire survives a save as
   more than its cells' `burn` = 1 (a reload carries on).
 - Fires never wrap the map's edge. The same seed, speed and batching give the same burn (test, as forest spread).
+
+- **Measured (PR 28):** 0.35 gave 1 to 6 cells in a closed wood (its moisture never falls below the 0.4 shade floor).
+  20 lights in a closed 55-year wood at 1.0 / 1.2 / 1.4 / 1.6: median 5 / 14 / 38 / 270 cells, largest 80 / 179 / 502 /
+  1297. 1.4 meets Q-025 (a); a young wood's fires stay under 30. Ash counts the trees' wood with the deadwood.
 
 ## § on the map (Claude-led look, within D-101)
 - Burning cells: small ember marks (a short red-orange flame stroke) in place of tree marks, redrawn by block as
