@@ -39,9 +39,9 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Design 25 (PR 25): played 0.2.24 at 390×844; specs for the start view (`terrain.md`), dry years (`drought.md`)
   and fire (`fire.md`); new questions Q-023 to Q-025 (`QUESTIONS-FIRE.md`); order D-108
 - [x] The map fills a tall phone (PR 26, D-107): 390×844 opens at 1.6×, the map on ~88% of the space (was ~55%)
-- [ ] **Build 27 (next; Claude builds on the recommended options):** Dry years and dry spells (`drought.md`), the plate says "Dry year". Built on Q-023 (a) placeholders
-- [ ] Build 28: Fire 1 (`fire.md` § slices): lightning in dry summers, a front you can watch, embers and stumps, ash,
-  `SAVE_FORMAT` 5. Built on Q-024 (a), Q-025 (a). Needs Build 27
+- [x] Dry years (PR 27, Q-023 a): ~1 year in 11, in spells; a spell's last summer has ~20–50% less open water
+- [ ] **Build 28 (next; Claude builds on the recommended options):** Fire 1 (`fire.md` § slices): lightning in dry summers, a front you can watch, embers and stumps, ash,
+  `SAVE_FORMAT` 5. Built on Q-024 (a), Q-025 (a)
 - [ ] Build 29: Fire 2: scars on the Forest sheet, regrowth on scars, the balance tool. Then Audit 30
 - [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
   valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020

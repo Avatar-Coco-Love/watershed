@@ -1,10 +1,10 @@
-// Wet years (Floods, spec docs/systems/floods.md). Pure: no DOM, deterministic from the seed, its own salt (CLAUDE.md).
-// A year is wet or not from (seed, year) alone, so every speed, batch size, reload and thread sees the same weather,
-// and nothing new is saved: the seed already is.
+// Wet and dry years (Floods: docs/systems/floods.md; Drought: docs/systems/drought.md). Pure: no DOM, deterministic from
+// the seed, a salt per draw (CLAUDE.md). A year is wet, dry or ordinary from (seed, year) alone, so every speed, batch
+// size, reload and thread sees the same weather, and nothing new is saved: the seed already is.
 import * as C from '../config.js';
 import { rand01 } from './rng.js';
 
-const SALT_WET_YEAR = 303;
+const SALT_WET_YEAR = 303, SALT_DRY_START = 304, SALT_DRY_ON = 305;
 
 // § which years: year index 0 is "Year 1" on the clock plate. The first FLOOD_FIRST_YEAR years are never wet, so a new
 // valley's rivers form first. `seed` 0 or missing (tests, bare water) means no wet years at all.
@@ -12,7 +12,27 @@ export function isWetYear(seed, year) {
   if (!seed || year < C.FLOOD_FIRST_YEAR) return false;
   return rand01(seed, SALT_WET_YEAR, year) < C.WET_YEAR_CHANCE;
 }
-// § how much: the share of a season's usual rain that falls in `season` of `year` (1 in an ordinary year).
+// § dry years: dry(y) = not wet(y) and (a spell starts in y, or y − 1 was dry and the spell goes on). A year is settled
+// without its past when it is early, wet, starts a spell, or neither starts nor goes on one; look back to the nearest such
+// year (a loop, a year or two on average: no recursion), then walk forward. Same rules for no seed as wet years.
+export function isDryYear(seed, year) {
+  if (!seed || year < C.FLOOD_FIRST_YEAR) return false;
+  const start = y => rand01(seed, SALT_DRY_START, y) < C.DRY_START, on = y => rand01(seed, SALT_DRY_ON, y) < C.DRY_ON;
+  let y = year, dry = false;
+  for (;; y--) {
+    if (y < C.FLOOD_FIRST_YEAR || isWetYear(seed, y)) { dry = false; break; }
+    if (start(y)) { dry = true; break; }
+    if (!on(y)) { dry = false; break; }
+  }
+  for (y++; y <= year; y++) dry = !isWetYear(seed, y) && (start(y) || (dry && on(y)));
+  return dry;
+}
+// § how much: the share of a season's usual rain that falls in `season` of `year` (1 in an ordinary year), and the share
+// of the usual evaporation.
 export function rainShare(seed, year, season) {
-  return isWetYear(seed, year) ? C.WET_YEAR_RAIN[season] : 1;
+  if (isWetYear(seed, year)) return C.WET_YEAR_RAIN[season];
+  return isDryYear(seed, year) ? C.DRY_YEAR_RAIN[season] : 1;
+}
+export function evapShare(seed, year) {
+  return isDryYear(seed, year) ? C.DRY_YEAR_EVAP : 1;
 }

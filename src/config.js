@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.26';
+export const VERSION = '0.2.27';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -93,6 +93,14 @@ export const LAND_REDRAW_BLOCKS = 1;    // ... at most this many 16-cell blocks 
 export const WET_YEAR_CHANCE = 0.125;
 export const WET_YEAR_RAIN = [3, 1, 2, 1]; // a wet year's rain by season, as a share of the usual (spring, summer, autumn, winter)
 export const FLOOD_FIRST_YEAR = 3;          // year index (0 = Year 1): no wet year before Year 4, so the rivers form first (Claude-led)
+// § dry years (systems/drought.md, D-108). Q-023 placeholder (a): a spell starts in a year that is not wet with chance
+// DRY_START; each dry year the next is dry too with chance DRY_ON (spells of 2 or 3), about 1 year in 11. A dry year's rain
+// by season is DRY_YEAR_RAIN of the usual and its evaporation DRY_YEAR_EVAP times. No dry year before FLOOD_FIRST_YEAR.
+// (b) single dry years at 1 in 8, no spells; (c) a 3- to 5-year spell once or twice a century that also kills young trees.
+export const DRY_START = 0.08;
+export const DRY_ON = 1 / 3;
+export const DRY_YEAR_RAIN = [0.5, 0.2, 0.6, 0.8]; // spring, summer, autumn, winter, as a share of the usual
+export const DRY_YEAR_EVAP = 1.3;                  // a dry year's evaporation as a share of the usual, every season
 // Flood silt (floods.md § silt, D-217). Q-022 placeholder (a): a cell under slow open water beside a river through a whole
 // wet year gets SILT_RATE of new soil; measured at 256², the wettest plain and river-fed lakes rise up to ~0.05 in a
 // century, most flooded ground a skin of 0.001 or less. (b) 0.001, (c) 0.01.

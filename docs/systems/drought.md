@@ -1,10 +1,10 @@
 # Drought: dry years and dry spells
 
-Status: **Proposed** (Design 25, not built). Droughts are in the Confirmed pitch (D-100: "live through droughts,
+Status: **Proposed**, built in PR 27 (v0.2.27) on Q-023 (a). Droughts are in the Confirmed pitch (D-100: "live through droughts,
 wildfires and hundred-year floods"); how often and how hard is open: Q-023 (`QUESTIONS-FIRE.md`). Build on the
 recommended option as one-line placeholders in `config.js`, as wet years were (floods.md).
-Code to come: `src/sim/weather.js` (pure, beside `isWetYear`), read by `weatherOfStep` in `src/sim/water.js`; the plate
-line in `src/ui/hud.js`.
+Code: `isDryYear`, `rainShare`, `evapShare` in `src/sim/weather.js`, read by `weatherOfStep` in `src/sim/water.js`; the
+plate line in `src/ui/hud.js` (`#dry`). Tests: `tests/drought.test.cjs`. Measured in Build 27: `LOG.md` PR 27.
 
 ## What the player sees (the goal)
 Wet years show where the water goes; dry years show what holds it. In a dry year the clock plate says "Dry year" (a
@@ -26,8 +26,8 @@ open slopes pale: pillar 3 made visible. Dry spells can last a few years. Later 
 ## § what a dry year does (Q-023 a placeholder)
 - Rain by season × `DRY_YEAR_RAIN` = spring 0.5, summer 0.2, autumn 0.6, winter 0.8; evaporation × `DRY_YEAR_EVAP`
   (1.3, all seasons). The water sim, soil moisture, wash and erosion need no rule of their own: less water does less.
-- Expect (to measure in the Build, seeds 1 to 3 from Year 5): open water down by a third or more by late summer,
-  river cells down by half, most land's moisture near 0 except under woods (`FOREST_SHADE` keeps ≥ 0.4 × cover).
+- Measured (Build 27, seeds 1 to 3, first spell, 128², vs the same years ordinary, last summer): open water −18% (a
+  one-year spell) to −51%, river cells −21% to −63%, open-ground moisture about halved, woods' near unchanged (0.4+).
 - Forests: growth already slows on dry ground (`fit` = 0.5 + 0.5 × moisture). No die-off of its own in Build 27:
   Q-023 asks whether a long spell should kill young trees.
 - The Build's test must show the plate line, and that a spell's last year leaves less water than an ordinary year.
@@ -38,7 +38,7 @@ open slopes pale: pillar 3 made visible. Dry spells can last a few years. Later 
 
 ## § cost, save, tests
 - One hash per water step and a few on a year's turn: nothing measurable. No save change (`SAVE_FORMAT` stays).
-- Tests (`tests/drought.test.cjs`): about `DRY_START` / (1 − `DRY_ON`) of years dry over many seeds; none before Year 4;
+- Tests (`tests/drought.test.cjs`, built): about `DRY_START` / (1 − `DRY_ON`) of years dry over many seeds; none before Year 4;
   never in a wet year; the same for any batching and in the Worker; less rain and more evaporation in a dry spring;
   open water falls through a spell; a wooded cell stays moister than a bare one beside it; the plate line.
 

@@ -1,8 +1,8 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 26
-Version: 0.2.26
-Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18); rock wears slowly (PR 19); Audit 20; floods lay silt (PR 21); the held brush within budget (PR 22); drawing in its own file (PR 23); a forest year in less time (PR 24); Design 25 (start view, dry years, fire); the map fills a tall phone (PR 26). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
+PR counter: 27
+Version: 0.2.27
+Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18); rock wears slowly (PR 19); Audit 20; floods lay silt (PR 21); the held brush within budget (PR 22); drawing in its own file (PR 23); a forest year in less time (PR 24); Design 25 (start view, dry years, fire); the map fills a tall phone (PR 26); dry years (PR 27). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -17,14 +17,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 27 (ready): dry years and dry spells, the plate says "Dry year" (`systems/drought.md`, D-108; ROADMAP M2).
-Built on Q-023 (a) as one-line placeholders in `config.js`; needs nothing from the owner.
+Build 28 (ready): Fire 1, lightning in dry summers and a front you can watch (`systems/fire.md` § slices, D-108).
+Built on Q-024 (a) and Q-025 (a) as placeholders in `config.js`; needs nothing from the owner.
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m1.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/` (what to watch for is in the same file). Closes M1's Learn step.
-- Read the plans in 0.2.25: dry years (`systems/drought.md`) and wildfire (`systems/fire.md`). New questions Q-023
-  to Q-025 in `QUESTIONS-FIRE.md`: how dry, who starts fires, how far they run. They will be built on the recommended options.
+- Play 0.2.27: `?seed=3` at 10× to Year 12, a **Dry year**. Do lakes shrink and the **Soil** sheet pale, woods stay
+  dark? Hard enough (Q-023)? Fire plans: `systems/fire.md`, Q-024 and Q-025 in `QUESTIONS-FIRE.md`.
 - Play 0.2.26 on your phone, upright: the map should fill the screen between the name plate and the buttons when it
   opens. Pinch out (or 0) for the whole valley. Too close, or just right?
 - Play 0.2.24: it should look and play just like 0.2.22. Anything different is a bug.

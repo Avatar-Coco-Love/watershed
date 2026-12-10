@@ -1,6 +1,6 @@
 // The simulation's own thread (D-207): water steps run here, off the thread that draws and listens to fingers.
 // Messages in:  { type: 'init', size, seed, height, depth?, steps?, seq?, soil?, forest? }  a valley (heights copied in; a
-//                                                   saved depth, step count, soil depth and trees; the seed picks the wet years)
+//                                                   saved depth, step count, soil depth and trees; the seed picks the wet and dry years)
 //               { type: 'land', height, seq }       the land changed (after a brush stroke); seq counts the strokes sent
 //               { type: 'plant', dabs, seq }        a Plant stroke: dabs [x, y, radius, amount], planted as on the main thread
 //               { type: 'steps', n }                advance n fixed water steps (each with its own season's weather)
