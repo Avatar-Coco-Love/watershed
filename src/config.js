@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.35';
+export const VERSION = '0.2.36';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -149,9 +149,9 @@ export const FOREST_INK = 'rgba(62, 78, 58, 0.85)'; // ink green-grey
 // FOREST_OLD; deadwood hatched from FOREST_DEAD_SHOW (a fallen half-canopy leaves 0.002: hatched for ~28 years).
 export const FOREST_YOUNG = 30;
 export const FOREST_DEAD_SHOW = 0.0005;
-// § fire (systems/fire.md, Fire 1). Q-024 placeholder (a): lightning in dry summers only, no fire tool. Q-025 placeholder
-// (a): two strikes each dry summer, a fire seldom more than a hillside. Measured numbers in the spec.
-export const FIRE_STRIKES = 2;      // strikes at the start of each dry summer, at cells drawn from the seed
+// § fire (systems/fire.md, Fire 1). Q-024 placeholder (a): lightning in dry summers only, no fire tool. Owner's pick
+// Q-027 (a), D-111: ten strikes each dry summer at spread 1.4, about a quarter of the woods burn a century. Measured in the spec.
+export const FIRE_STRIKES = 10;     // strikes at the start of each dry summer, at cells drawn from the seed (Q-027 a, D-111)
 export const FIRE_LIGHT = 0.3;      // a strike lights a cell with this much fuel or more
 export const FIRE_DEAD_FUEL = 0.5;  // fuel = cover + this × deadwood / FOREST_WOOD ...
 export const FIRE_FUEL_MAX = 1.5;   // ... at most this

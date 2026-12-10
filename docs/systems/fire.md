@@ -56,12 +56,13 @@ game over: some woods always survive (water and rock break every valley up).
   at random and an idle one: share of woods burned per century, the largest single fire, soil lost on burned slopes.
   Placeholder target (Q-025 a): a fire seldom takes more than a few hundred cells (a hillside), and a century burns
   a quarter to a half of the woods once.
-- **Measured (PR 31, 256², 10 seeds × 300 years, `FIRE_RESEED` 2):** novice (5 random one-second plantings each spring
-  of years 1 to 30; woods 58 → 73% of the valley): a century burns 3 / 5 / 11% of its woods (centuries 1 / 2 / 3; most
-  20%); largest fire median 412 / 1119 / 1379 cells, at most 1727. Idle (one wood across the middle in Year 1; a valley
-  with no trees never burns; woods 15 → 22%): 1 / 7 / 12% (most 28%); largest median 115 / 458 / 1024, at most 1626.
-  A burned cell loses ~2–3e-4 of soil in the next two years, while wooded cells gain (rot). So fires are rarer and
-  bigger than Q-025 (a)'s target once woods have grown old and joined up: queued in Q-025, not retuned (Shared).
+- **Measured (PR 36, D-111: `FIRE_STRIKES` 10, `FIRE_SPREAD` 1.4; 256², 10 seeds × 300 years, `fire-run.cjs`):**
+  novice (woods 57 → 73% of the valley): a century burns 13 / 23 / 35% of its woods (centuries 1 / 2 / 3; range
+  5–49%), fire in 8 / 8 / 13 years a century; largest fire median 868 / 1023 / 1247 cells, at most 2303. Idle (woods
+  15 → 22%): 14 / 20 / 29% (range 1–59%), fire in 7 / 5 / 11 years; largest median 623 / 870 / 1043, at most 1674.
+  A burned cell loses ~2–3e-4 of soil in the next two years, while wooded cells gain. Q-025 (a)'s share is met from
+  century 2 on; fires take a valley side, not a hillside (the owner's pick). PR 31's numbers (2 strikes):
+  `archive/fire-measured.md`.
 - **Measured (Design 35, 256², 2 seeds × 200 years, century 2):** 10 strikes at spread 1.4 burn 25–28% of the woods,
   biggest ~900–970 cells; 10 at 1.2 burn 6–7%, biggest ~280–320. Less spread means less burned: Q-027.
 
@@ -79,8 +80,8 @@ game over: some woods always survive (water and rock break every valley up).
 1. **Fire 1** (one Build): lightning, spread, burn, ash, embers and stumps on the map, the plate, `SAVE_FORMAT` 5.
    Playable end to end: plant a wood, pass a dry spell at 10×, watch it burn and stop at the river.
 2. **Fire 2** (one Build): scars on the Forest sheet, regrowth on scars, the balance tool and its numbers in this page.
-3. **Fire 3** (one Build, ⏳ Q-027): `FIRE_STRIKES` and `FIRE_SPREAD` set to the owner's pick, measured again with
-   `tools/fire-run.cjs` at 256² (10 seeds × 300 years) and the numbers above replaced; tests unchanged unless a rule moves.
+3. **Fire 3** (done in PR 36, D-111): `FIRE_STRIKES` set to the owner's pick (10, spread 1.4), measured again with
+   `tools/fire-run.cjs` at 256² (10 seeds × 300 years) and the numbers above replaced; tests unchanged.
 
 ## § later
 - Q-024 (b) a Burn tool for cleared firebreaks and controlled burns; (c) a wet brush that soaks a fire's path.

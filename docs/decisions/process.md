@@ -66,3 +66,8 @@ changes the tests' valleys, not the game's); leaving it to each PR's care.
 in a p95 from PR 6 to 29. Each Audit's performance sweep also records a CPU profile of 10 s at 10× (4× throttle) and
 logs the top three functions by self time. Not chosen: longer perf windows (slower runs, and a p95 still hides a
 once-in-5-s hitch); a frame-gap maximum in the perf tool (headless drawing makes its worst frame noisy).
+
+### D-015 One share message closes both Learn steps: M2's (owner, 2026-12-10; Q-026 a)
+The owner sends only `playtests/m2.md`'s message: the current build plays the water too, so its results close M1's and
+M2's Learn steps together; M1's message (`playtests/m1.md`) is not sent. Not chosen: (b) M1's message first, then M2's
+a week later (two rounds of results, slower); (c) wait to share until the first scenario gives the game a goal (Q-004).

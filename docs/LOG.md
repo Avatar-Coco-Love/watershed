@@ -1,20 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`.
-
-## PR 32 · v0.2.32 · Build: seasons on the map 1, autumn woods and winter frost (2026-12-10)
-- **What:** spec `systems/seasons.md`; `render/seasons.js` (when each look shows, from the water's step count);
-  `renderWater` paints a cached season wash under the water: amber and rust under woods in autumn, frost on dry land
-  (thicker up high, thinner under woods), still lakes toward ice in winter (D-223). Tests: `seasons` +12 (the sheet
-  checks fail on 0.2.31's `renderWater`).
-- **Observed:** screenshots at 390×844, seed 14, a planted wood, Year 21: autumn reads as warm woods, winter as pale
-  hills and grey-blue lakes with dark rivers. Spring high water measured too small to read (~10–20% more open water
-  than summer): slice 2. `renderWater` at 4×, 256², over a year: p95 ~4 → ~5 ms (built every repaint it was ~8 ms;
-  cached, D-223). `npm run perf` in this container was noisy run to run (unchanged scenarios moved 3–6 ms).
-- **Bugs:** none. **Claude-led picks:** the timing ramps (`AUTUMN_SHOW`, `FROST_SHOW`), the tints (amber, rust,
-  frost white, ice), `AUTUMN_ALPHA` 0.6, frost 0.12 low to 0.55 high, 60% kept off by a closed canopy, `ICE_MIX` 0.6,
-  tree marks staying ink, the map sheet only, slice 2 = spring high water.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`.
 
 ## PR 33 · v0.2.33 · Build: seasons on the map 2, spring greens the damp ground (2026-12-10)
 - **What:** in spring, dry land the water has left damp takes a fresh green on the map sheet, stronger where wetter
@@ -65,3 +52,15 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Claude-led picks (change any with one line):** Shores before M3 (D-110); shore lines in the contour layer,
   retraced by chunk from the water's changed box; the M2 share message wording and its eight things to watch; Q-027's
   recommendation (a) 10 strikes at spread 1.4; Q-028's (a) wetlands, beavers, salmon; next up Build 36, Shores 1.
+
+## PR 36 · v0.2.36 · Build (record): the owner's answers to Q-026, Q-027, Q-028 (2026-12-10)
+- **Run:** the owner set this run at 6 PRs (D-010), then approved this 7th PR, a record-only one, to write in three
+  answers. Shores 1 stays Next up, renumbered Build 37 (Shores 2: Build 38; 40 stays the Audit).
+- **What:** Q-027 (a), D-111: `FIRE_STRIKES` 2 → 10, `FIRE_SPREAD` stays 1.4 (the Fire 3 slice). Q-026 (a), D-015:
+  only M2's message is shared, closing both Learn steps. Q-028 (a), D-112: M3 holds wetlands, beavers, salmon
+  (ROADMAP M3 section, no names or story). The three questions moved word for word to `archive/QUESTIONS-ANSWERED.md`;
+  PR 31's fire numbers to `archive/fire-measured.md`. No test pins the strike count (`fire.test` reads `C.FIRE_STRIKES`).
+- **Observed:** `tools/fire-run.cjs`, 256², 10 seeds × 300 years: novice 13 / 23 / 35% of the woods burn a century,
+  largest fire median 868 / 1023 / 1247 cells (max 2303); idle 14 / 20 / 29%, median 623 / 870 / 1043 (max 1674).
+- **Bugs:** none. **Claude-led picks (change any with one line):** D-015 in `process.md`, D-111 and D-112 in
+  `design.md`; a new owner ask to play 0.2.36 through a dry spell; changelog wording.

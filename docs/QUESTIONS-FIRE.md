@@ -31,15 +31,4 @@ Fire 2 balance runs (0.2.31, `fire.md` § measured): over 300 years a century bu
 25–50%), but once woods are old and joined up the largest fire is ~1,000–1,700 cells (target a few hundred). To pull
 both toward (a): more strikes (`FIRE_STRIKES` 2 → 4–6) with a lower `FIRE_SPREAD` (1.4 → ~1.1). Owner's call.
 Design 35 measured that pair: it shrinks the burned share further (2–8%). The choice is now Q-027.
-
-## Q-027 Fire balance: more of the woods burning, or smaller fires? (Shared: balance, Design 35)
-Q-025 (a) planned two things: a century burns a quarter to a half of the woods, and a fire seldom runs past a hillside
-(a few hundred cells). Measured, they pull against each other: the share burned comes mostly from the big fires, so
-smaller fires mean less burned, however many strikes. Two numbers set it: strikes per dry summer (now 2) and spread
-(now 1.4). At 256², 2 seeds × 200 years, the second century (woods grown and joined up; novice / idle bot):
-(a, recommended) **more strikes, same spread (10, 1.4):** 28% / 25% of the woods burn a century (the plan), fire in
-12–14 years a century, the biggest fire ~900–970 cells (~1.5% of the valley: a valley side, not a hillside). Loss you
-feel (pillar 4), fires worth watching. (b) **more strikes, less spread (10, 1.2):** fires stay a hillside (~280–320
-cells) and come as often, but only 6–7% of the woods burn: little loss. (c) **keep as now (2, 1.4):** 5–7% burns, the
-biggest ~460–1,100 cells (PR 31, 10 seeds). Quick runs at 128² agree: 5 strikes with 1.1 to
-1.25 spread gave 3–25%, and the less spread, the less burned. Your pick is built and measured at 10 seeds in Fire 3.
+The owner picked Q-027 (a) (D-111): 10 strikes at spread 1.4, built in 0.2.36; numbers in `fire.md` § measured.
