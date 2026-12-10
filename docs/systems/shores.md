@@ -1,7 +1,7 @@
 # Shores and rivers as lines: spec (Design 35)
 
 Status: **Proposed**, Claude-led (visual details and code, within D-101's living survey map). Closes the Debt line
-"water is drawn one pixel per cell, scaled up". Two slices: Shores 1 (Build 36), Shores 2 (Build 37).
+"water is drawn one pixel per cell, scaled up". Two slices: Shores 1 (Build 37), Shores 2 (Build 38; renumbered in PR 36).
 
 ## Why
 At the opening zoom on a phone (1.6×) every lake and river has stepped, blocky edges, while the contours beside them
@@ -46,8 +46,8 @@ pinching in should make them sharper, not blockier (pillar 2, read the land).
 - Shores 2: a straight channel gives one line along it; doubling the flow widens it; a dry bed gives none.
 
 ## Slices
-1. **Build 36, Shores 1:** shore lines on lakes and ponds, chunked, retraced from the changed box.
-2. **Build 37, Shores 2:** rivers as lines that widen with flow.
+1. **Build 37, Shores 1:** shore lines on lakes and ponds, chunked, retraced from the changed box.
+2. **Build 38, Shores 2:** rivers as lines that widen with flow.
 
 ## Later
 - A dotted high-water line where spring water stood (an option left from seasons slice 2).

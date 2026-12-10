@@ -16,8 +16,8 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
   `systems/erosion.md`). Rate ⏳ Q-012, shaped land ⏳ Q-013
 - [x] Floods: wet years from the seed; spring rain ×3, the plate says "Wet year" (PR 12, `systems/floods.md`). How
   often, how big ⏳ Q-014. Later: drought years, a flood sheet in the overlay group, floods laying silt (M2)
-- [ ] Learn: 3+ people play the water toy on phones; note what they try first. Prepared in Learn 13 (share message,
-  what to watch for: `playtests/m1.md`; first-minute hints, D-105). ⏳ waiting on the owner to share it; results via `inbox/`
+- [ ] Learn: 3+ people play the water toy on phones; note what they try first. Prepared in Learn 13 (`playtests/m1.md`,
+  D-105). Closed by M2's share message instead (D-015); results via `inbox/`
 - [ ] After Learn (or in M2): rivers swing sideways (meanders: cut the outer bank, build the inner); an erosion sheet
   in the overlay group. Moved behind Learn in PR 12 so the milestone can close on what is built
 
@@ -45,14 +45,21 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Build 34 (PR 34, D-225): 10× back within its work budget: the water repaint in bands, only the changed box; worn land relined only on screen
 - [x] Design 35 (PR 35, D-110): played the year round at 390×844; specs for Shores 1 and 2 (`systems/shores.md`); M2's
   Learn prepared (`playtests/m2.md`); fire balance put as Q-027, M3 as Q-028
-- [ ] **Build 36 (next): Shores 1**: lake shores inked as smooth lines (`systems/shores.md`). Claude-led, ready
-- [ ] Build 37: Shores 2: rivers as lines that widen with flow. Claude-led, ready
-- [ ] Fire 3: retune strikes and spread to the pick in Q-027 (`fire.md` § measured). ⏳ Q-027
+- [x] Fire balance (PR 36, D-111, owner's pick Q-027 a): `FIRE_STRIKES` 2 → 10 at spread 1.4, measured in `fire.md`;
+  Q-026 and Q-028 recorded (D-015, D-112)
+- [ ] **Build 37 (next): Shores 1**: lake shores inked as smooth lines (`systems/shores.md`). Claude-led, ready
+- [ ] Build 38: Shores 2: rivers as lines that widen with flow. Claude-led, ready
 - [ ] A first-minute hint for Plant, and the tool bar in one row at 390×844 (Debt). Claude-led, ready
-- [ ] Learn step: prepared in Design 35 (`playtests/m2.md`; one message for M1 and M2, Q-026 a). ⏳ waiting on the owner to share it
+- [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
-## Later (order to be decided in Design PRs; what M3 holds ⏳ Q-028)
-- Wetlands and beavers ⏳ Q-002 · Salmon and life in the river · Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 and 28)
+## M3 Life in the river (0.3.x; D-112, owner)
+Wetlands, beavers and salmon, in that order, after M2's Learn step and Shores 1 and 2. Specs come in a Design PR.
+- [ ] Wetlands where water stands slow
+- [ ] Beavers (how they come ⏳ Q-002)
+- [ ] Salmon
+
+## Later (order to be decided in Design PRs)
+- Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 and 28)
 - The first scenario ("heal a ruined valley") with a goal and a share card ⏳ Q-004
 - Year-500 time-lapse and share image · Daily seeded scenario
 - Sound: wind, rain, river (Web Audio)
@@ -67,7 +74,7 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - A fire reply that lands mid-stroke leaves the trees on its new scar in the main thread's copy until the season's
   trees arrive (a save on hide in that window keeps them). Rare; Claude: code
 - Water is drawn one pixel per cell, scaled up: shores look soft and blocky when zoomed in. Vector shore lines and river
-  lines that widen with flow: specified as Shores 1 and 2 (`systems/shores.md`, Builds 36 and 37). Claude: visual details
+  lines that widen with flow: specified as Shores 1 and 2 (`systems/shores.md`, Builds 37 and 38). Claude: visual details
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - At 390×844 the tool bar wraps to two rows since the Water button (PR 9); the map keeps its size. Claude: UI layout
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a

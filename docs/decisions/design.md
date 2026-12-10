@@ -66,3 +66,14 @@ soon as it is answered; M3's content waits on Q-028. Builds 38 and 39: Fire 3 if
 hint for Plant (testers who never plant never see woods, seasons in the woods or fire) and the tool bar in one row at
 390×844 (Debt). Not chosen: meanders or wetlands now (mechanics, Shared: Q-028 first); retuning fire on Q-027 (a)
 before the owner picks (a balance change outside an approved range); a third Learn round of asks before anyone shares.
+
+### D-111 Fire balance: ten strikes each dry summer, spread kept at 1.4 (owner, 2026-12-10; Q-027 a)
+`FIRE_STRIKES` 2 → 10, `FIRE_SPREAD` stays 1.4: about a quarter of the woods burn a century (Q-025 a's share), and
+the biggest fires take a valley side, not a hillside: a loss you feel (pillar 4). Measured in 0.2.36 (256², 10
+seeds × 300 years): 20–23% burns in century 2, 29–35% in century 3; the largest fire median ~870–1,250 cells, at most 2,303. Not chosen: (b) 10 strikes at spread 1.2 (fires stay a hillside, but only 6–7% of the woods
+burn: little loss); (c) keep 2 strikes at 1.4 (5–7% burns, fires rare and still big).
+
+### D-112 M3 holds life in the river: wetlands, beavers, salmon (owner, 2026-12-10; Q-028 a)
+After M2's Learn step and Shores 1 and 2, M3 builds wetlands where water stands slow, then beavers, then salmon (the
+pitch's next promises, D-100). How beavers come stays Q-002; their specs come in a Design PR. Not chosen: (b) the
+first scenario first (Q-004, the owner's story); (c) the river itself first (meanders, snowmelt floods, an erosion sheet).

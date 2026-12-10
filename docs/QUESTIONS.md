@@ -35,16 +35,3 @@ to "up to 3 PRs, or the count you name (D-004, D-010)"; (b) leave CLAUDE.md as i
 ## Q-020 A title screen on first launch? (Shared: UI and mechanics, Design 15, `systems/menu.md`)
 (a, recommended) no: the valley opens straight away, with the hints, and the Menu holds the rest (play in one tap);
 (b) a title plate over the map on the very first visit only, with one "Begin" button; (c) the menu opens on every launch.
-
-## Q-026 Share one message for both Learn steps? (Owner: how we work, Design 35)
-M1's message (`playtests/m1.md`) was never sent, and the build has grown since. (a, recommended) send only M2's
-message (`playtests/m2.md`): the current build plays the water too, so its results close both Learn steps; (b) send
-M1's message first, then M2's a week later (two rounds of results, slower); (c) wait to share until the first scenario
-gives the game a goal (Q-004), and close both Learn steps on it.
-
-## Q-028 What does M3 hold? (Shared: mechanics and roadmap order, Design 35)
-M2 (soil, forest, dry years, fire, seasons) is built; only its Learn step is left. (a, recommended) **Life in the
-river:** wetlands where water stands slow, then beavers that arrive when a stream is ready (Q-002 a), then salmon:
-the pitch's next promises (D-100), each feeding the others through water and soil; (b) **the first scenario**
-(Q-004, your story): a goal and an ending before more systems; (c) **the river itself:** meanders, snowmelt floods,
-an erosion sheet: deeper water before new life. Shores 1 and 2 (drawing, Claude-led) go first whichever you pick.
