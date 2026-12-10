@@ -17,33 +17,62 @@ export function markSpacing(k) {
 export const markDensity = c => c < C.FOREST_MARK_MIN ? 0 : 0.25 + 0.75 * (c - C.FOREST_MARK_MIN) / (1 - C.FOREST_MARK_MIN);
 
 // § marks: the spots to draw inside the screen box (x0, y0)-(x1, y1), as [x, y, x, y, ...] in CSS px.
-export function findMarks(forest, water, view, x0, y0, x1, y1) {
-  const { size, cover } = forest, k = view.side / size, S = markSpacing(k), level = Math.round(Math.log2(S) * 4), pad = 6;
+export function findMarks(forest, water, view, x0, y0, x1, y1) { return findAllMarks(forest, water, view, x0, y0, x1, y1).trees; }
+// Trees, and fire's marks (systems/fire.md § on the map): embers where a fire burns now (a spot shows one if any cell of
+// its grid square is burning, so a one-cell front shows at every zoom), stumps on fresh scars that have no trees yet.
+const scarred = b => b >= 2 && b < 2 + C.FIRE_SCAR_YEARS;
+export function findAllMarks(forest, water, view, x0, y0, x1, y1) {
+  const { size, cover } = forest, burn = forest.burn, k = view.side / size, S = markSpacing(k), level = Math.round(Math.log2(S) * 4), pad = 6;
   const g0 = v => Math.floor(v / k / S) - 1, g1 = v => Math.ceil(v / k / S) + 1;
   const gx0 = Math.max(0, g0(Math.max(view.x, x0 - pad) - view.x)), gx1 = Math.min(Math.ceil(size / S) - 1, g1(Math.min(view.x + view.side, x1 + pad) - view.x));
   const gy0 = Math.max(0, g0(Math.max(view.y, y0 - pad) - view.y)), gy1 = Math.min(Math.ceil(size / S) - 1, g1(Math.min(view.y + view.side, y1 + pad) - view.y));
-  const out = [];
+  const out = { trees: [], embers: [], stumps: [] };
   // Most of a valley (all of a new one) has no trees: a plain scan of the box's cells is far cheaper than its spots.
   const cx0 = Math.floor(gx0 * S), cx1 = Math.min(size - 1, Math.ceil((gx1 + 1) * S)), cy0 = Math.floor(gy0 * S), cy1 = Math.min(size - 1, Math.ceil((gy1 + 1) * S));
-  let any = false;
-  for (let y = cy0; y <= cy1 && !any; y++) for (let i = y * size + cx0, e = y * size + cx1; i <= e; i++) if (cover[i] >= C.FOREST_MARK_MIN) { any = true; break; }
-  if (!any) return out;
+  let any = false, fire = false;
+  for (let y = cy0; y <= cy1 && !any; y++) {
+    for (let i = y * size + cx0, e = y * size + cx1; i <= e; i++) {
+      if (cover[i] >= C.FOREST_MARK_MIN) { any = true; break; }
+      if (burn && (burn[i] === 1 || scarred(burn[i]))) fire = true;
+    }
+  }
+  if (!any && !fire) return out;
   for (let gy = gy0; gy <= gy1; gy++) {
     for (let gx = gx0; gx <= gx1; gx++) {
       const cx = (gx + 0.15 + 0.7 * hash32(SALT_X, level, gx, gy) / 4294967296) * S;
       const cy = (gy + 0.15 + 0.7 * hash32(SALT_Y, level, gx, gy) / 4294967296) * S;
-      const i = Math.min(size - 1, Math.floor(cy)) * size + Math.min(size - 1, Math.floor(cx));
+      const i = Math.min(size - 1, Math.floor(cy)) * size + Math.min(size - 1, Math.floor(cx)), keep = hash32(SALT_KEEP, level, gx, gy) / 4294967296;
+      const px = view.x + cx * k, py = view.y + cy * k;
+      if (burn && burningIn(burn, size, gx, gy, S)) { out.embers.push(px, py); continue; }
       const p = markDensity(cover[i]);
-      if (!p || hash32(SALT_KEEP, level, gx, gy) / 4294967296 >= p) continue;
-      if (water && water[i] > C.WATER_SHOW) continue;
-      out.push(view.x + cx * k, view.y + cy * k);
+      if (p) { if (keep < p && !(water && water[i] > C.WATER_SHOW)) out.trees.push(px, py); continue; }
+      if (burn && scarred(burn[i]) && keep < C.FIRE_STUMP_DENSITY) out.stumps.push(px, py);
     }
   }
   return out;
 }
-// § drawing: the marks in the screen box, all in two paths (heads, then stems).
+// Is any cell of the spot's grid square (S cells a side; under a cell, the cell under it) burning now?
+function burningIn(burn, size, gx, gy, S) {
+  const s = Math.max(1, S), x0 = Math.floor(gx * S), y0 = Math.floor(gy * S);
+  for (let y = y0; y < Math.min(size, y0 + s); y++) for (let i = y * size + x0, e = y * size + Math.min(size, x0 + s); i < e; i++) if (burn[i] === 1) return true;
+  return false;
+}
+// § drawing: the marks in the screen box, all in a few paths (stems, heads; stumps; embers). Returns the trees drawn.
 export function drawTrees(ctx, forest, water, view, x0, y0, x1, y1) {
-  const m = findMarks(forest, water, view, x0, y0, x1, y1);
+  const { trees: m, embers, stumps } = findAllMarks(forest, water, view, x0, y0, x1, y1);
+  if (stumps.length) {
+    ctx.strokeStyle = C.FIRE_STUMP; ctx.lineWidth = 1.2; ctx.beginPath();
+    for (let i = 0; i < stumps.length; i += 2) { ctx.moveTo(stumps[i], stumps[i + 1] + STEM_PX); ctx.lineTo(stumps[i], stumps[i + 1] - 0.6); }
+    ctx.stroke();
+  }
+  if (embers.length) { // a short flame: a curved stroke rising from a dot
+    ctx.strokeStyle = C.FIRE_EMBER; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.beginPath();
+    for (let i = 0; i < embers.length; i += 2) {
+      const x = embers[i], y = embers[i + 1];
+      ctx.moveTo(x - 1, y + 2); ctx.quadraticCurveTo(x + 2, y - 0.5, x - 0.3, y - 3.5);
+    }
+    ctx.stroke(); ctx.lineCap = 'butt';
+  }
   if (!m.length) return 0;
   ctx.fillStyle = C.FOREST_INK; ctx.strokeStyle = C.FOREST_INK; ctx.lineWidth = 1;
   ctx.beginPath();
@@ -53,6 +82,18 @@ export function drawTrees(ctx, forest, water, view, x0, y0, x1, y1) {
   for (let i = 0; i < m.length; i += 2) { ctx.moveTo(m[i] + HEAD_PX, m[i + 1] - HEAD_PX); ctx.arc(m[i], m[i + 1] - HEAD_PX, HEAD_PX, 0, Math.PI * 2); }
   ctx.fill();
   return m.length / 2;
+}
+// § smoke: a thin grey wash over each burning cell in the screen box, drawn before (under) the contours.
+export function drawSmoke(ctx, forest, view, x0, y0, x1, y1) {
+  const { size } = forest, burn = forest.burn, k = view.side / size;
+  if (!burn) return 0;
+  const cx0 = Math.max(0, Math.floor((x0 - view.x) / k)), cx1 = Math.min(size - 1, Math.ceil((x1 - view.x) / k));
+  const cy0 = Math.max(0, Math.floor((y0 - view.y) / k)), cy1 = Math.min(size - 1, Math.ceil((y1 - view.y) / k));
+  let n = 0;
+  ctx.fillStyle = C.FIRE_SMOKE; ctx.beginPath();
+  for (let y = cy0; y <= cy1; y++) for (let x = cx0; x <= cx1; x++) if (burn[y * size + x] === 1) { ctx.rect(view.x + (x - 0.5) * k, view.y + (y - 0.5) * k, 2 * k, 2 * k); n++; }
+  if (n) ctx.fill();
+  return n;
 }
 // § the Plant brush's ring: solid where saplings will take, dashed where they won't (rock, open water); a small tree
 // head at the centre instead of the land brush's cross. `takes(x, y)` answers for a screen point.
@@ -74,7 +115,7 @@ export function drawPlantRing(ctx, cx, cy, r, takes) {
 // rock grey, open water blue, the rest left pale. One pixel per cell; with a box (cells), only that part is painted.
 // Palette: Claude-led look picks; change any with one line. [r, g, b, alpha at full cover].
 const GREENS = [[150, 178, 104, 0.85], [84, 128, 70, 0.9], [44, 82, 52, 0.95]];
-const DEADWOOD = [122, 84, 50, 0.85], ROCK = [136, 132, 124, 0.55], SHEET_WATER = [86, 132, 178, 0.85];
+const SHEET_FIRE = [194, 73, 27, 0.95], DEADWOOD = [122, 84, 50, 0.85], ROCK = [136, 132, 124, 0.55], SHEET_WATER = [86, 132, 178, 0.85];
 export const ageStep = a => a < C.FOREST_YOUNG ? 0 : a < C.FOREST_OLD ? 1 : 2;
 export function renderForestSheet(img, size, forest, soil, water, box = null) {
   const px = img.data, { cover, age, dead } = forest;
@@ -83,7 +124,8 @@ export function renderForestSheet(img, size, forest, soil, water, box = null) {
     for (let x = x0; x <= x1; x++) {
       const i = y * size + x, o = i * 4, c = cover[i];
       let col = null, a = 0;
-      if (water && water[i] > C.WATER_SHOW) { col = SHEET_WATER; a = col[3]; }
+      if (forest.burn && forest.burn[i] === 1) { col = SHEET_FIRE; a = col[3]; }
+      else if (water && water[i] > C.WATER_SHOW) { col = SHEET_WATER; a = col[3]; }
       else if (dead[i] >= C.FOREST_DEAD_SHOW && (x + y) % 3 === 0) { col = DEADWOOD; a = col[3]; }
       else if (c >= C.FOREST_MARK_MIN) { col = GREENS[ageStep(age[i])]; a = col[3] * (0.35 + 0.65 * c); }
       else if (soil[i] < C.SOIL_BARE) { col = ROCK; a = col[3]; }

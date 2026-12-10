@@ -43,3 +43,10 @@ Audit 30 and M2's Learn step. Droughts and wildfire are in the Confirmed pitch (
 age and floods (pillar 4); each is built on its question's recommended option (Q-023 to Q-025), one line each in
 `config.js`. Not chosen: wetlands and beavers first (Q-002 open: placed or arriving); the first scenario (Q-004, the
 owner's story); meanders and an erosion sheet (behind M1's Learn); sound (no system needs it yet).
+
+### D-221 Fire 1 as built: spread 1.4, the burn sent each step it changes (Claude-led within Q-025 a, PR 28, Proposed)
+The spec's `FIRE_SPREAD` 0.35 left every fire at 1 to 6 cells (a wood's floor never dries below 0.4), so it is 1.4,
+measured to Q-025 (a): a closed wood's fires run ~40 cells at the median, ~500 at most (`fire.md`). The Worker sends
+`burn` with each reply whose steps changed it (64 KB), so the front moves every step, not once a season with the
+trees. Not chosen: a cell burning for several steps (a slower front, but 20 s of summer would barely move it); a
+drier forest floor in dry years (a new rule under Q-023); sending only the burning cells (less data, more code).

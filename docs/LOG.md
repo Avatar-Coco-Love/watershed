@@ -1,41 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`.
-
-## PR 24 · v0.2.24 · Build: a forest year in less time (2026-12-10)
-- **What:** `yearForest` (`src/sim/forest.js`) lists the cells with trees or deadwood during its spread pass and runs
-  age, death and rot only on those; the 4 neighbours are unrolled (rows and columns, not `i % size`) and a neighbour
-  already at a sapling's cover is skipped before any call; each draw's shared start (seed, salt, year) is hashed once a
-  year (`hashStart`/`hashMore` in `rng.js`, the same hash in two parts). No change for the player; no save change. D-220.
-- **Proof the valley is the same:** the plain version stays word for word in `tests/forest-plain.cjs`.
-  `tests/forest3.test.cjs` (+5) runs both side by side on a wooded valley (rock, a lake, old stands, deadwood, an open
-  quarter): 96² for 150 years on seeds 1 to 4, a wooded 256² for 30 years, and with no water or height. Every cell's
-  cover, age, deadwood, soil depth and height match bit for bit, and the tallies too. Shown to bite: one neighbour's
-  draw direction swapped, or dead-only cells left off the list, and 3 checks fail at year 0.
-- **Observed (`node tools/forest-time.cjs`, Node, unthrottled, 200 years, median a year):** wooded 256² 1.44–1.73 →
-  1.00–1.01 ms; a wood on a sixth of the valley 0.56 → 0.28 ms; same valley checksum. (PR 18's 2.9 ms was in the
-  Worker on another machine.) Steps tried and dropped: a closure for the neighbours (slower: 1.3 ms).
-- **Bugs:** none.
-- **Claude-led picks (change any with one line):** keep the plain version as a test reference and timing baseline
-  (not deleted); the scratch list lives at module level in the Worker (not on the forest, so saves and messages are
-  untouched); `stepForest` left as it is (its cost is per season and already skips empty cells).
-
-## PR 25 · v0.2.25 · Design: the start view, dry years, fire (2026-12-10)
-- **What:** no gameplay code. Played 0.2.24 with Playwright at 390×844 (touch, 2× pixels), valley No. 5: planted
-  four woods, 10× to Year 21, looked at the map and the Forest, Soil and Water sheets. Specs: `terrain.md` § start view
-  (Build 26, D-107), `systems/drought.md` (Build 27), `systems/fire.md` (Fire 1 and 2, Builds 28 and 29); order D-108.
-  `QUESTIONS-SIM.md` neared 8 KB: new questions in `QUESTIONS-FIRE.md` (Q-023 dry years, Q-024 who starts fires,
-  Q-025 how far they run). No owner answers or inbox notes since Design 15, so no question became a decision.
-- **Observed:** no console errors. The map is a 367 px square in a ~390 × 665 px free space (~41% of the screen):
-  the Debt line, now Build 26. Woods spread from 4 dabs to ~5% of the valley by Year 21 (cover > 0.3); the Forest
-  sheet's three greens and deadwood hatching read. Dry-year rule alone (200 seeds × 500 years): 9.4% of years dry;
-  seed 1's first dry year is Year 73 (noted in Q-023).
-- **Bugs:** none.
-- **Claude-led picks (change any with one line):** a tall phone opens at the fill zoom, at most 1.6×, centred
-  (D-107); roadmap order (D-108); "Dry year" in ochre and "Fire" in ember on the plate; no drought sheet (the Soil
-  sheet shows it); fire scars on the Forest sheet, not a new sheet; salts 304, 305 (dry), 901, 902 (fire); fires burn
-  out at winter. Shared placeholders to build on: Q-023 (a), Q-024 (a), Q-025 (a).
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`.
 
 ## PR 26 · v0.2.26 · Build: the map fills a tall phone (2026-12-10)
 - **What:** the spec in `terrain.md` § start view (D-107). The camera (`ui/camera.js`) now has a box: the free space
@@ -68,3 +34,30 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Bugs:** none.
 - **Claude-led picks (change any with one line):** "Dry year" colour `#74501c` (thin-soil tan darkened, 5.6:1 on the
   paper, like the wet blue's 5.6:1); a dry year also gives no silt (its rain is under the usual) and washes less soil.
+
+## PR 28 · v0.2.28 · Build: Fire 1 (2026-12-10)
+- **What:** `src/sim/fire.js`: lightning at the start of a dry summer (2 strikes, salt 901), a front that spreads a
+  cell a water step through summer and autumn (salt 902, chance × fuel × (1 − moisture)²) and stops at water, soaked
+  ground and rock; a burned cell loses trees and deadwood, a quarter of their wood left as ash in the soil; winter puts
+  fires out. `burn` per cell, `SAVE_FORMAT` 5 (a format-4 save loads with no fires). The Worker sends `burn` with any
+  reply whose steps changed it, so the front moves on screen every step. Map: ember strokes, a smoke wash under the
+  contours, stumps on scars under ten years; the plate reads "Dry year · Fire" while a cell burns.
+- **Observed:** `FIRE_SPREAD` 0.35 (the spec's first guess) gave fires of 1 to 6 cells even in a closed 55-year wood
+  (moisture there never falls below 0.4, the shade floor): far under Q-025 (a)'s "a hillside". Measured 20 lights in
+  a closed wood at 1.0 / 1.2 / 1.4 / 1.6: largest 80 / 179 / 502 / 1297 cells, median 5 / 14 / 38 / 270; a young
+  (9-year) wood stays under 30 at 1.4. Set 1.4 (Q-025 a). A 64² valley wooded everywhere: fires of 1 to 514 cells,
+  most dry years with one. `npm run perf` (4×, this container): "10× with a fire front" at the opening view 4.3 ms
+  work median; after a pinch first 20 ms, because a tree block and a worn-land block in one frame joined into a
+  screen-wide box (drawImage). Fixed: one kind of block a frame, off-screen blocks skipped → 2.9 ms. A 300-cell fire
+  step: 2.0 ms median throttled (≈0.5 ms unthrottled, over the spec's 0.3 target; logged as Debt).
+- **Tests:** `fire.test.cjs` (+24; the file fails on 0.2.27, which has no fire): stops at a river and a rock band,
+  never wraps; soaked ground never lights; damp and deadwood over 40 seeds; ash; strikes; only dry summers and
+  autumns; any batching, the Worker, a reload mid-fire; a burned slope loses more soil; save round-trip, format 4,
+  broken scars; the plate and embers at 390 and 320 px.
+- **Bugs:** none found. LOG neared 8 KB: PR 24 to 25 moved to `archive/log-pr24-25.md`.
+- **Claude-led picks (change any with one line):** `FIRE_SPREAD` 1.4 (measured to Q-025 a); ash counts the trees'
+  wood as well as the deadwood; a strike skips a cell already burning; ember colour #c2491b on the map, #a83c12 for
+  "Fire" on the plate (4.9:1); smoke a 2-cell grey wash per burning cell; stumps on 35% of a scar's spots for 10
+  years; a spot shows an ember if any cell of its grid square burns (a one-cell front shows at every zoom); burning
+  cells in ember red on the Forest sheet; the perf tool's "10× with a fire front" and "fire step" lines.
+

@@ -1,11 +1,12 @@
 // Save and load one valley (D-205): pure, no DOM. A save is a JSON string; storage lives in src/ui/store.js.
 import * as C from '../config.js';
 
-// § shape (SAVE_FORMAT 4)
-// { format: 4, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
+// § shape (SAVE_FORMAT 5)
+// { format: 5, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
 //   water: { steps, depth: base64 of Uint16 little-endian (√depth × 65535) } or null,
 //   soil: base64 of Uint16 little-endian (√soil depth × 65535) or null,
-//   forest: { cover: base64 of Uint8 (cover × 255), age: base64 of Uint8 (nearest whole year, at most 255), dead: as soil } or null }
+//   forest: { cover: base64 of Uint8 (cover × 255), age: base64 of Uint8 (nearest whole year, at most 255), dead: as soil,
+//             burn: base64 of Uint8 (sim/fire.js: 1 burning, 2+ years since a fire + 1) } or null }
 // Depth is stored as its square root, so a thin film keeps fine steps and a deep lake still fits.
 
 // § upgrades: UPGRADES[n] turns a format-n save into format n+1.
@@ -17,6 +18,8 @@ export const UPGRADES = {
   2: s => ({ ...s, format: 3, soil: null }),
   // 3 → 4: trees arrive (systems/forest.md). An old valley has none yet, as a new one.
   3: s => ({ ...s, format: 4, forest: null }),
+  // 4 → 5: fire arrives (systems/fire.md). An old valley's woods have never burned: no fires, no scars.
+  4: s => ({ ...s, format: 5, forest: s.forest ? { ...s.forest, burn: null } : null }),
 };
 
 // § heights ↔ base64 (Uint16: steps of 1/65535, far finer than any brush stroke)
@@ -52,7 +55,7 @@ function decodeBytes(b64, n, f) {
 const encodeDepth = depth => encodeHeights(depth, Math.sqrt), decodeDepth = (b64, n) => decodeHeights(b64, n, v => v * v);
 
 // § write. `water` is { steps, depth } (the water as last seen, and how many steps it has taken), or null; `soil` a soil
-// depth per cell (as last seen), or null; `forest` sim/forest.js's { cover, age, dead }, or null.
+// depth per cell (as last seen), or null; `forest` sim/forest.js's { cover, age, dead, burn }, or null.
 export function makeSave(terrain, clock, water = null, soil = null, forest = null) {
   return JSON.stringify({
     format: C.SAVE_FORMAT, version: C.VERSION, seed: terrain.seed, size: terrain.size,
@@ -60,7 +63,7 @@ export function makeSave(terrain, clock, water = null, soil = null, forest = nul
     clock: { seasons: clock.seasons, speed: clock.speed, paused: clock.paused },
     water: water && water.depth ? { steps: water.steps, depth: encodeDepth(water.depth) } : null,
     soil: soil ? encodeDepth(soil) : null,
-    forest: forest ? { cover: encodeBytes(forest.cover, c => c * 255), age: encodeBytes(forest.age, Math.round), dead: encodeDepth(forest.dead) } : null,
+    forest: forest ? { cover: encodeBytes(forest.cover, c => c * 255), age: encodeBytes(forest.age, Math.round), dead: encodeDepth(forest.dead), burn: encodeBytes(forest.burn || new Uint8Array(forest.cover.length), v => v) } : null,
   });
 }
 
@@ -104,7 +107,10 @@ export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
   if (f && typeof f.cover === 'string' && typeof f.age === 'string' && typeof f.dead === 'string') {
     try {
       const cover = decodeBytes(f.cover, size * size, v => v / 255), age = decodeBytes(f.age, size * size, v => v), dead = decodeDepth(f.dead, size * size);
-      if (cover && age && dead) forest = { cover, age, dead };
+      // Scars that can't be read are dropped (no fires, no scars), never a reason to lose the trees.
+      let burn = null;
+      if (typeof f.burn === 'string') { try { const b = decodeBytes(f.burn, size * size, v => v); burn = b && Uint8Array.from(b); } catch (_) { burn = null; } }
+      if (cover && age && dead) forest = { cover, age, dead, burn: burn || new Uint8Array(size * size) };
     } catch (_) { forest = null; }
   }
   return { seed, size, height, clock, water, soil, forest };

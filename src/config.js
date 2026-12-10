@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.27';
+export const VERSION = '0.2.28';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -43,7 +43,7 @@ export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
-export const SAVE_FORMAT = 4;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees
+export const SAVE_FORMAT = 5;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars
 export const SAVE_KEY = 'watershed.valley';
 
 // § first-minute hints (Learn 13). Claude-led picks; change any with one line.
@@ -149,6 +149,20 @@ export const FOREST_INK = 'rgba(62, 78, 58, 0.85)'; // ink green-grey
 // FOREST_OLD; deadwood hatched from FOREST_DEAD_SHOW (a fallen half-canopy leaves 0.002: hatched for ~28 years).
 export const FOREST_YOUNG = 30;
 export const FOREST_DEAD_SHOW = 0.0005;
+// § fire (systems/fire.md, Fire 1). Q-024 placeholder (a): lightning in dry summers only, no fire tool. Q-025 placeholder
+// (a): two strikes each dry summer, a fire seldom more than a hillside. Measured numbers in the spec.
+export const FIRE_STRIKES = 2;      // strikes at the start of each dry summer, at cells drawn from the seed
+export const FIRE_LIGHT = 0.3;      // a strike lights a cell with this much fuel or more
+export const FIRE_DEAD_FUEL = 0.5;  // fuel = cover + this × deadwood / FOREST_WOOD ...
+export const FIRE_FUEL_MAX = 1.5;   // ... at most this
+export const FIRE_SPREAD = 1.4;     // a burning cell lights a neighbour with chance SPREAD × fuel × (1 − moisture)², each step (fire.md § measured)
+export const FIRE_ASH = 0.25;       // share of the burned wood (trees and deadwood) left as soil
+export const FIRE_SCAR_YEARS = 10;  // stumps mark a scar this many years (Claude-led)
+// Embers, smoke and stumps on the map. Claude-led look picks; change any with one line.
+export const FIRE_EMBER = '#c2491b';             // flame strokes, and "Fire" on the clock plate
+export const FIRE_SMOKE = 'rgba(96, 92, 88, 0.28)'; // the wash over a burning cell, under the contours
+export const FIRE_STUMP = 'rgba(40, 36, 32, 0.85)'; // a stump: the tree mark's stem, no head
+export const FIRE_STUMP_DENSITY = 0.35;          // share of candidate spots on a fresh scar that carry a stump
 // § water drawing. Claude-led look picks; change any with one line.
 export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map
 export const WATER_DEEP = 0.04;  // this deep or more is drawn at the full lake wash

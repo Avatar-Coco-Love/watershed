@@ -1,8 +1,8 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 27
-Version: 0.2.27
-Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18); rock wears slowly (PR 19); Audit 20; floods lay silt (PR 21); the held brush within budget (PR 22); drawing in its own file (PR 23); a forest year in less time (PR 24); Design 25 (start view, dry years, fire); the map fills a tall phone (PR 26); dry years (PR 27). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
+PR counter: 28
+Version: 0.2.28
+Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18); rock wears slowly (PR 19); Audit 20; floods lay silt (PR 21); the held brush within budget (PR 22); drawing in its own file (PR 23); a forest year in less time (PR 24); Design 25 (start view, dry years, fire); the map fills a tall phone (PR 26); dry years (PR 27); Fire 1 (PR 28). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -17,14 +17,15 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 28 (ready): Fire 1, lightning in dry summers and a front you can watch (`systems/fire.md` § slices, D-108).
-Built on Q-024 (a) and Q-025 (a) as placeholders in `config.js`; needs nothing from the owner.
+Build 29 (ready): Fire 2, scars on the Forest sheet, regrowth on scars, the balance tool `tools/fire-run.cjs`
+(`systems/fire.md` § what a burn leaves, D-108). Built on Q-025 (a); needs nothing from the owner. Then Audit 30.
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m1.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/` (what to watch for is in the same file). Closes M1's Learn step.
-- Play 0.2.27: `?seed=3` at 10× to Year 12, a **Dry year**. Do lakes shrink and the **Soil** sheet pale, woods stay
-  dark? Hard enough (Q-023)? Fire plans: `systems/fire.md`, Q-024 and Q-025 in `QUESTIONS-FIRE.md`.
+- Play 0.2.28: `?seed=14`, plant a big wood across the middle in Year 1, then 10× to Year 30 (dry): lightning
+  lights it just right of centre. At 1×, can you follow the red front? Too big, too small (Q-025)?
+- Play 0.2.27: `?seed=3` at 10× to Year 12, a **Dry year**. Do lakes shrink, woods stay damp? Hard enough (Q-023)?
 - Play 0.2.26 on your phone, upright: the map should fill the screen between the name plate and the buttons when it
   opens. Pinch out (or 0) for the whole valley. Too close, or just right?
 - Play 0.2.24: it should look and play just like 0.2.22. Anything different is a bug.

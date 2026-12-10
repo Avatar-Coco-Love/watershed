@@ -99,10 +99,10 @@ async function run() {
   let wc = 0, wa = 0, wd = 0;
   if (back.forest) for (let i = 0; i < fo7.cover.length; i++) { wc = Math.max(wc, Math.abs(back.forest.cover[i] - fo7.cover[i])); wa = Math.max(wa, Math.abs(back.forest.age[i] - Math.round(fo7.age[i]))); wd = Math.max(wd, Math.abs(back.forest.dead[i] - fo7.dead[i])); }
   check('a save round-trips the trees (cover within 1/255, age to the nearest year (B-005), deadwood within 1e-5)', !back.error && !!back.forest && wc <= 0.5 / 255 + 1e-6 && wa === 0 && wd < 1e-5, back.error || `${wc} ${wa} ${wd}`);
-  check('the trees add about 350 KB at most to a 256² save', text.length - makeSave(ts, clock, null, so7.depth).length < 360000, `${text.length - makeSave(ts, clock, null, so7.depth).length}`);
+  check('the trees and their scars add about 440 KB at most to a 256² save', text.length - makeSave(ts, clock, null, so7.depth).length < 450000, `${text.length - makeSave(ts, clock, null, so7.depth).length}`);
   const v3 = JSON.parse(makeSave(ts, clock, null, so7.depth)); v3.format = 3; delete v3.forest;
   const up = readSave(JSON.stringify(v3));
-  check('a format-3 save (before trees) loads, with no trees', C.SAVE_FORMAT === 4 && !!UPGRADES[3] && !up.error && up.forest === null && !!up.soil, up.error);
+  check('a format-3 save (before trees) loads, with no trees', C.SAVE_FORMAT >= 4 && !!UPGRADES[3] && !up.error && up.forest === null && !!up.soil, up.error);
   check('broken trees are dropped, the land still loads', (o => !o.error && o.forest === null)(readSave(JSON.stringify({ ...JSON.parse(text), forest: { cover: '!!!', age: 'x', dead: 'y' } }))));
 
   // § a novice bot: random Plant strokes and land strokes on a small valley for 10 years; everything stays sound

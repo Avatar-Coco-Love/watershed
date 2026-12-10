@@ -3,7 +3,7 @@
 // changed: `relines` for land or marks that changed, `damageScreen` for a screen box, `dirty`/`full` for the rest.
 import * as C from '../config.js';
 import { drawContours } from './contours.js';
-import { drawTrees, drawPlantRing } from './forest.js';
+import { drawTrees, drawPlantRing, drawSmoke } from './forest.js';
 
 export const union = (a, b) => a ? { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } : { ...b };
 export const join = (a, b) => !a ? b : !b ? a : union(a, b);
@@ -108,6 +108,7 @@ export function makeFrame(o) {
     layerCtx.save();
     layerCtx.beginPath(); layerCtx.rect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0); layerCtx.clip();
     layerCtx.clearRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0);
+    drawSmoke(layerCtx, forest, view, r.x0, r.y0, r.x1, r.y1); // a fire's smoke, under the lines (systems/fire.md)
     drawContours(layerCtx, contours, view, r.x0, r.y0, r.x1, r.y1, draft ? 1 / d : 0);
     const water = o.water();
     drawTrees(layerCtx, forest, water && water.depth, view, r.x0, r.y0, r.x1, r.y1);

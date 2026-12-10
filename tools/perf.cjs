@@ -74,6 +74,33 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
     await record('10× on the water sheet', wait);
     await page.evaluate(() => window.__ws.hud.actions.sheet('water'));
 
+    // A fire at 10× (systems/fire.md § cost): a ring-shaped front a third of the valley wide moves out a cell per water
+    // step (30 a second), its embers and smoke redrawn by block; the clock runs on as usual.
+    await page.evaluate(() => {
+      const ws = window.__ws, n = ws.terrain.size; let r = 4;
+      window.__perf.extra = () => {
+        if (!window.__perf.tick || performance.now() - window.__perf.tick > 33) {
+          window.__perf.tick = performance.now(); r = r > 40 ? 4 : r + 1;
+          const b = new Uint8Array(n * n);
+          for (let a = 0; a < 6.283; a += 0.5 / r) { const x = Math.round(128 + r * Math.cos(a)), y = Math.round(128 + r * Math.sin(a)); b[y * n + x] = 1; }
+          ws.burnt(b);
+        }
+      };
+    });
+    await record('10× with a fire front', wait);
+    await page.evaluate(() => { window.__perf.extra = null; });
+    // One fire step with a front of about 300 cells, timed on the throttled main thread (the Worker runs it unthrottled).
+    results['fire step'] = await page.evaluate(async () => {
+      const { makeForest } = await import('./src/sim/forest.js'), F = await import('./src/sim/fire.js'), n = 256, N = n * n;
+      const times = [];
+      for (let k = 0; k < 20; k++) {
+        const fo = makeForest(n), soil = { depth: new Float32Array(N).fill(0.01), moist: new Float32Array(N).fill(0.4) }, h = new Float32Array(N);
+        fo.cover.fill(1); for (let a = 0; a < 6.283; a += 0.021) fo.burn[Math.round(128 + 48 * Math.sin(a)) * n + Math.round(128 + 48 * Math.cos(a))] = 1;
+        const t = performance.now(); F.stepFire(fo, soil, h, null, 1, k); times.push(performance.now() - t);
+      }
+      times.sort((a, b) => a - b); return { med: times[10], p95: times[19] };
+    });
+
     // § the stand-in water step (with erosion), timed on the throttled main thread (what a phone core would spend per step)
     const step = await page.evaluate(async () => {
       const { makeWater, advanceWater } = await import('./src/sim/water.js'), { makeSoil } = await import('./src/sim/soil.js');
@@ -124,6 +151,7 @@ function report({ results, budget }) {
     if (k === 'throttle') continue;
     if (k.startsWith('water steps done')) { lines.push(`${k.padEnd(32)} ${f(r.perSecond)} a second (${(budget.steps * 10 / budget.season).toFixed(0)} asked), ${r.ms.toFixed(1)} ms each (unthrottled there)`); continue; }
     if (k === 'the game\'s water steps') { lines.push(`${k.padEnd(32)} ${f(r.perSecond)} a second (${(budget.steps * 10 / budget.season).toFixed(0)} asked), in the ${r.mode === 'worker' ? 'Worker' : 'main thread'}`); continue; }
+    if (k === 'fire step') { lines.push(`${k.padEnd(32)} median ${f(r.med)} ms, p95 ${f(r.p95)} ms (a 300-cell front; spec target 0.3 ms unthrottled)`); continue; }
     if (k === 'water step') { lines.push(`${k.padEnd(32)} median ${f(r.med)} ms, p95 ${f(r.p95)} ms ${r.p95 <= budget.water ? 'ok' : 'OVER'}`); continue; }
     const ok = r.gapP95 <= budget.frame && r.workP95 <= budget.work;
     lines.push(`${k.padEnd(32)} ${f(r.fps)} fps, gap p95 ${f(r.gapP95)} ms, work median ${f(r.workMed)} p95 ${f(r.workP95)} ms ${ok ? 'ok' : 'OVER'}`);

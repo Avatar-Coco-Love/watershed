@@ -25,3 +25,5 @@ fights fires: more action, less "nature pushes back").
 (a few hundred cells), and over a century about a quarter to a half of the woods burn once; burned ground seeds back
 twice as fast as bare ground; (b) rare and big: one strike in three dry summers, but fires that can sweep a whole side
 of the valley; (c) small and often: a strike most summers, wet years too, fires that stop within a few dozen cells.
+Built on (a) in 0.2.28 (`FIRE_SPREAD` 1.4, measured in `fire.md`): a closed wood's fires run ~40 cells at the median,
+~500 at most. Strikes land anywhere, so a small wood is seldom hit: plant widely to see one.
