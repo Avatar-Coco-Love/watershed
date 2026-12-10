@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.30';
+export const VERSION = '0.2.31';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -157,7 +157,11 @@ export const FIRE_DEAD_FUEL = 0.5;  // fuel = cover + this × deadwood / FOREST_
 export const FIRE_FUEL_MAX = 1.5;   // ... at most this
 export const FIRE_SPREAD = 1.4;     // a burning cell lights a neighbour with chance SPREAD × fuel × (1 − moisture)², each step (fire.md § measured)
 export const FIRE_ASH = 0.25;       // share of the burned wood (trees and deadwood) left as soil
-export const FIRE_SCAR_YEARS = 10;  // stumps mark a scar this many years (Claude-led)
+export const FIRE_SCAR_YEARS = 10;  // stumps mark a scar this many years, and the Forest sheet hatches it dark (Claude-led)
+export const FIRE_SCAR_FAINT = 50;  // ... then a fainter hatch on the Forest sheet until this many years (Claude-led)
+// Fire 2 regrowth (Q-025 a placeholder): a scar under RESEED_YEARS takes seed from a neighbour RESEED times as readily.
+export const FIRE_RESEED = 2;
+export const FIRE_RESEED_YEARS = 20;
 // Embers, smoke and stumps on the map. Claude-led look picks; change any with one line.
 export const FIRE_EMBER = '#c2491b';             // flame strokes, and "Fire" on the clock plate
 export const FIRE_SMOKE = 'rgba(96, 92, 88, 0.28)'; // the wash over a burning cell, under the contours

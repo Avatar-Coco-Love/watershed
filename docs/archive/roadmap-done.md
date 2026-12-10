@@ -15,3 +15,4 @@
 - ~~`src/main.js` is at 456 of 500 lines.~~ Fixed in Build 23 (D-219): 341 lines, § draw in `src/render/frame.js`.
 - ~~Brush held: our work p95 23.4 ms on a 4× throttled CPU (Audit 20; 19.7 in Audit 10, budget 8).~~ Fixed in Build 22
   (D-218): 5.4–7.4 ms. On a phone with 3× pixels the drafts are a third of a CSS pixel: check they still read. Claude: code
+- ~~`fireCounts` (sim/fire.js) is used nowhere yet: Fire 2's balance tool should use it, or remove it. Claude: code~~ PR 31: `tools/fire-run.cjs` uses it.

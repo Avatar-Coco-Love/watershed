@@ -112,20 +112,30 @@ export function drawPlantRing(ctx, cx, cy, r, takes) {
 
 // § the Forest sheet (systems/forest.md § drawing, Forest 2): over pale land, cover in three greens by the stand's age
 // (young, grown, old), stronger the higher the cover; deadwood as brown hatching (every third diagonal of cells); bare
-// rock grey, open water blue, the rest left pale. One pixel per cell; with a box (cells), only that part is painted.
+// rock grey, open water blue, the rest left pale. Fire scars (Fire 2): charcoal hatching the other way (every third
+// anti-diagonal) across the greens, dark for FIRE_SCAR_YEARS, faint until FIRE_SCAR_FAINT, so a wood's history reads
+// at a glance. One pixel per cell; with a box (cells), only that part is painted.
 // Palette: Claude-led look picks; change any with one line. [r, g, b, alpha at full cover].
 const GREENS = [[150, 178, 104, 0.85], [84, 128, 70, 0.9], [44, 82, 52, 0.95]];
+const SCAR = [36, 32, 30, 0.8], SCAR_FAINT = [36, 32, 30, 0.35];
 const SHEET_FIRE = [194, 73, 27, 0.95], DEADWOOD = [122, 84, 50, 0.85], ROCK = [136, 132, 124, 0.55], SHEET_WATER = [86, 132, 178, 0.85];
 export const ageStep = a => a < C.FOREST_YOUNG ? 0 : a < C.FOREST_OLD ? 1 : 2;
+// The scar hatch for a cell's `burn` at (x, y): null, or its colour.
+export function scarHatch(b, x, y, size) {
+  if (b < 2 || (x + size - y) % 3 !== 0) return null;
+  return b < 2 + C.FIRE_SCAR_YEARS ? SCAR : b < 2 + C.FIRE_SCAR_FAINT ? SCAR_FAINT : null;
+}
 export function renderForestSheet(img, size, forest, soil, water, box = null) {
-  const px = img.data, { cover, age, dead } = forest;
+  const px = img.data, { cover, age, dead } = forest, burn = forest.burn;
   const x0 = box ? box.x0 : 0, x1 = box ? box.x1 : size - 1, y0 = box ? box.y0 : 0, y1 = box ? box.y1 : size - 1;
   for (let y = y0; y <= y1; y++) {
     for (let x = x0; x <= x1; x++) {
       const i = y * size + x, o = i * 4, c = cover[i];
       let col = null, a = 0;
-      if (forest.burn && forest.burn[i] === 1) { col = SHEET_FIRE; a = col[3]; }
+      const scar = burn ? scarHatch(burn[i], x, y, size) : null;
+      if (burn && burn[i] === 1) { col = SHEET_FIRE; a = col[3]; }
       else if (water && water[i] > C.WATER_SHOW) { col = SHEET_WATER; a = col[3]; }
+      else if (scar) { col = scar; a = col[3]; }
       else if (dead[i] >= C.FOREST_DEAD_SHOW && (x + y) % 3 === 0) { col = DEADWOOD; a = col[3]; }
       else if (c >= C.FOREST_MARK_MIN) { col = GREENS[ageStep(age[i])]; a = col[3] * (0.35 + 0.65 * c); }
       else if (soil[i] < C.SOIL_BARE) { col = ROCK; a = col[3]; }

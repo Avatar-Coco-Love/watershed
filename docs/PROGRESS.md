@@ -1,9 +1,9 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 30
-Version: 0.2.30
-Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years and Fire 1 built (PRs 14 to 28;
-list in `ROADMAP.md`); seasons on the map queued (PR 29, D-109); Audit 30. M1 Water built (PRs 7 to 12); its Learn 13
+PR counter: 31
+Version: 0.2.31
+Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years, Fire 1 and 2 built (PRs 14 to 31;
+list in `ROADMAP.md`); seasons on the map queued (PR 29, D-109). M1 Water built (PRs 7 to 12); its Learn 13
 waits on the owner's playtest
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -19,12 +19,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 31: Fire 2 (`systems/fire.md` § what a burn leaves), then Build 32: each year shows on the map (D-109).
-Neither needs the owner.
+Build 32: each year shows on the map (D-109): write its short spec in `systems/time.md` or a new page, then build the
+first slice. Needs nothing from the owner (look details are Claude-led).
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m1.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/` (what to watch for is in the same file). Closes M1's Learn step.
+- Play 0.2.31: after a fire, tap **Forest** (or F). Do the dark hatches read as burned woods? Fires measured rarer but
+  bigger than planned: pick in Q-025 (`QUESTIONS-FIRE.md`).
 - Play 0.2.30 at 10× for a minute: any stutter every few seconds? There shouldn't be one now.
 - Play 0.2.28: `?seed=14`, plant a big wood across the middle in Year 1, then 10× to Year 30 (dry): lightning
   lights it just right of centre. At 1×, can you follow the red front? Too big, too small (Q-025)?

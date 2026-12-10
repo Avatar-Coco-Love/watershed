@@ -39,9 +39,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
   ash, `SAVE_FORMAT` 5; `FIRE_SPREAD` measured to 1.4 (a closed wood's fires: median ~40 cells, largest ~500)
 - [x] Seasons on the map queued (PR 29, D-109, owner): a record-only PR; the clock stays at 10 s a season
 - [x] Audit 30 (PR 30): the autosave in slices (~80 → ~10 ms a frame, D-222), season trees 23 → 1 ms, docs drift
-- [ ] **Build 31 (next):** Fire 2 (`fire.md` § what a burn leaves): scars on the Forest sheet,
-  regrowth on scars, the balance tool and its numbers
-- [ ] **Build 32: each year shows on the map** (D-109): spring high water, autumn colour on woods, winter frost.
+- [x] Fire 2 (PR 31): scars hatched on the Forest sheet, scars reseed ×2 for 20 years, `tools/fire-run.cjs` (numbers in `fire.md`)
+- [ ] **Build 32 (next): each year shows on the map** (D-109): spring high water, autumn colour on woods, winter frost.
   Look details Claude-led; needs a short spec first (in Build 32 or Design 35)
 - [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
   valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020
@@ -64,7 +63,6 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   (4×, this container): block blits. If a phone shows it: blit only the damaged box of the map sheet too. Claude: code
 - A fire reply that lands mid-stroke leaves the trees on its new scar in the main thread's copy until the season's
   trees arrive (a save on hide in that window keeps them). Rare; Claude: code
-- `fireCounts` (sim/fire.js) is used nowhere yet: Fire 2's balance tool should use it, or remove it. Claude: code
 - Water is drawn one pixel per cell, scaled up: shores look soft and blocky when zoomed in. Vector shore lines and river
   lines that widen with flow (spec § drawing) when Water 2 or a look pass comes. Claude: visual details
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
