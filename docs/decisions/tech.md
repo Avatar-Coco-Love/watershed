@@ -60,6 +60,14 @@ On a phone a 10-cell brush was 14 px, under the finger: holding seemed to do not
 alone (still hidden under the finger); joining contour pieces into long lines, or stroking straight onto the screen
 (measured: no faster, or slower).
 
+### D-220 A forest year visits only living cells and hashes each draw's shared start once (Claude-led, PR 24)
+`yearForest` took 2.9 ms on a wooded 256² (PR 18, Debt). Age, death and rot now run only on cells with trees or
+deadwood, listed in the spread pass (a cell seeded from bare ground needs none of them that year); the 4 neighbours
+are unrolled; `hashStart`/`hashMore` split `hash32` so (seed, salt, year) is hashed once. The valley is bit for bit the
+same, checked against the plain version kept in `tests/forest-plain.cjs`. Measured 1.4–1.7 → 1.0 ms (wooded 256²).
+Not chosen: a list of living cells kept up to date by planting, growth and loading (more state to save and keep right
+for a pass that already reads every cell); a cheaper draw per cell (changes every valley); running the year less often.
+
 ### D-219 Drawing a frame lives in `render/frame.js` (Claude-led, PR 23)
 `main.js` neared the 500-line cap (456). Drawing the screen moved out as `makeFrame`, which owns the contour layer and
 the damage box; `main.js` reports changes to it. Not chosen: splitting input or the sim link out first (smaller, and

@@ -4,7 +4,7 @@
 // them into deadwood. Once a year a wood seeds its edge, old stands thin, and deadwood rots into soil.
 // The Worker owns the forest with the soil; a Plant stroke reaches it as dabs (sim/worker.js).
 import * as C from '../config.js';
-import { hash32 } from './rng.js';
+import { hashStart, hashMore } from './rng.js';
 
 const SALT_SPREAD = 801, SALT_DIE = 802;
 
@@ -67,21 +67,40 @@ export function stepForest(forest, soil, water) {
 // § a year (Forest 2), at the end of each year's last season: spread, age and death, deadwood into soil.
 // `soil` { depth }, `height` the land (deadwood that rots raises it, as soil does), `water` the depth now, `year` the
 // year just ended. Every draw is seeded from (seed, salt, year, cell), so batching and order never change the valley.
+// Fast path (Build 24, D-220): the draws' shared start (seed, salt, year) is hashed once a year, the 4 neighbours are
+// unrolled, and age, death and rot visit only the cells with trees or deadwood (listed during the spread pass). The
+// valley comes out bit for bit as before: tests/forest3.test.cjs runs the plain version beside it.
+let live = new Int32Array(0); // scratch: the cells with cover or deadwood this year (the Worker's own copy)
+// Seeder i (cover c; hs the year's spread hash) seeds neighbour j (below a sapling's cover) in direction d: 1 if a
+// sapling took, else 0.
+function sow(cover, age, depth, water, deep, j, hs, i, d, c) {
+  if (!(depth[j] >= C.SOIL_BARE) || (water && water[j] >= deep)) return 0;
+  if ((hashMore(hashMore(hs, i), d) >>> 0) / 4294967296 >= C.FOREST_SPREAD * c) return 0;
+  const was = cover[j]; cover[j] = C.FOREST_SAPLING; age[j] = age[j] * was / C.FOREST_SAPLING;
+  return 1;
+}
 export function yearForest(forest, soil, height, water, seed, year) {
   const { size, cover, age, dead } = forest, depth = soil.depth, n = size * size;
+  const SAP = C.FOREST_SAPLING, SEED = C.FOREST_SEED_COVER, OLD = C.FOREST_OLD, DIE = C.FOREST_DIE;
+  const FALL = C.FOREST_FALL, WOOD = C.FOREST_WOOD, ROT = C.FOREST_ROT, deep = drownDepth();
+  if (live.length < n) live = new Int32Array(n);
   // § spread: a wood (cover ≥ FOREST_SEED_COVER) seeds each of its 4 neighbours with soil and no water, with chance
   // FOREST_SPREAD × its cover; a seeded neighbour gets a sapling (age 0, mixed in) if it had less. A seeded cell is
   // never a seeder the same year (a sapling is far below FOREST_SEED_COVER), so the order of cells never matters.
-  let seeded = 0;
-  for (let i = 0; i < n; i++) {
-    const c = cover[i];
-    if (!(c >= C.FOREST_SEED_COVER)) continue;
-    const x = i % size;
-    for (let d = 0; d < 4; d++) {
-      const j = d === 0 ? (x < size - 1 ? i + 1 : -1) : d === 1 ? (x > 0 ? i - 1 : -1) : d === 2 ? i + size : i - size;
-      if (j < 0 || j >= n || cover[j] >= C.FOREST_SAPLING || !canTake(depth, water, j)) continue;
-      if (hash32(seed, SALT_SPREAD, year, i, d) / 4294967296 >= C.FOREST_SPREAD * c) continue;
-      const was = cover[j]; cover[j] = C.FOREST_SAPLING; age[j] = age[j] * was / C.FOREST_SAPLING; seeded++;
+  // A neighbour newly seeded from bare ground needs no age, death or rot this year (age 0, no deadwood), so the list
+  // of living cells made here is complete.
+  const hs = hashStart(seed, SALT_SPREAD, year), hd = hashStart(seed, SALT_DIE, year);
+  let seeded = 0, k = 0;
+  for (let y = 0, i = 0; y < size; y++) {
+    for (let x = 0; x < size; x++, i++) {
+      const c = cover[i];
+      if (!(c > 0) && !(dead[i] > 0)) continue;
+      live[k++] = i;
+      if (!(c >= SEED)) continue;
+      if (x < size - 1 && !(cover[i + 1] >= SAP)) seeded += sow(cover, age, depth, water, deep, i + 1, hs, i, 0, c);
+      if (x > 0 && !(cover[i - 1] >= SAP)) seeded += sow(cover, age, depth, water, deep, i - 1, hs, i, 1, c);
+      if (y < size - 1 && !(cover[i + size] >= SAP)) seeded += sow(cover, age, depth, water, deep, i + size, hs, i, 2, c);
+      if (y > 0 && !(cover[i - size] >= SAP)) seeded += sow(cover, age, depth, water, deep, i - size, hs, i, 3, c);
     }
   }
   // § age and death: past FOREST_OLD an old stand falls in gaps: each year, by a seeded draw per cell and year, it loses
@@ -90,15 +109,15 @@ export function yearForest(forest, soil, height, water, seed, year) {
   // so the cell's age drops and it regrows: an old wood renews itself in patches, not all at once.
   // § rot: a share FOREST_ROT of the deadwood becomes soil (and land height) on its cell. Both kept exactly.
   let died = 0, rotted = 0;
-  for (let i = 0; i < n; i++) {
-    const c = cover[i];
-    if (c > 0 && age[i] > C.FOREST_OLD && hash32(seed, SALT_DIE, year, i) / 4294967296 < C.FOREST_DIE * age[i] / C.FOREST_OLD / C.FOREST_FALL) {
-      const lost = c * C.FOREST_FALL;
-      cover[i] = c - lost; age[i] *= 1 - C.FOREST_FALL; dead[i] += lost * C.FOREST_WOOD; died += lost;
+  for (let q = 0; q < k; q++) {
+    const i = live[q], ci = cover[i];
+    if (ci > 0 && age[i] > OLD && (hashMore(hd, i) >>> 0) / 4294967296 < DIE * age[i] / OLD / FALL) {
+      const lost = ci * FALL;
+      cover[i] = ci - lost; age[i] *= 1 - FALL; dead[i] += lost * WOOD; died += lost;
     }
     const dw = dead[i];
     if (dw > 0) {
-      const r = dw < 1e-9 ? dw : dw * C.FOREST_ROT;
+      const r = dw < 1e-9 ? dw : dw * ROT;
       dead[i] = dw - r; depth[i] += r; if (height) height[i] += r; rotted += r;
     }
   }

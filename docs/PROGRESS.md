@@ -1,8 +1,8 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 23
-Version: 0.2.23
-Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18); rock wears slowly (PR 19); Audit 20; floods lay silt (PR 21); the held brush within budget (PR 22); drawing in its own file (PR 23). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
+PR counter: 24
+Version: 0.2.24
+Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18); rock wears slowly (PR 19); Audit 20; floods lay silt (PR 21); the held brush within budget (PR 22); drawing in its own file (PR 23); a forest year in less time (PR 24). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -17,13 +17,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 24 (ready): `yearForest` skips cells with no cover and no deadwood (2.9 ms a year on a wooded 256²; ROADMAP M2,
-Debt). Then PR 25 is a Design PR.
+Design 25 (ready): play the build with Playwright, spec the next 3–5 roadmap items, turn answered questions into
+decisions, queue new owner questions (`ORCHESTRATION.md` § Design; ROADMAP M2).
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m1.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/` (what to watch for is in the same file). Closes M1's Learn step.
-- Play 0.2.23: it should look and play just like 0.2.22 (drawing code moved). Anything different is a bug.
+- Play 0.2.24: it should look and play just like 0.2.22 (drawing code moved in 0.2.23, the forest year sped up in
+  0.2.24). Anything different is a bug.
 - Play 0.2.22: hold a finger on the map for a few seconds, then lift. Is it smooth? Do the thin lines under the finger
   turn into full lines at once when you lift?
 - Play 0.2.21: valley No. 2 (`?seed=2`) at 10× to Year 8, then tap **Soil**. Does the silt beside the rivers show (Q-022)?
