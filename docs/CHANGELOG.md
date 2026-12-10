@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.29 (2026-12-10)
+- Nothing changes in play yet. On the roadmap: each year will show on the map (spring high water, autumn colour on
+  the woods, winter frost), so a year reads as a year. The clock stays as it is: a year is 40 seconds at 1×.
+
 ## v0.2.28 (2026-12-10)
 - Fire: in a dry summer lightning can strike a wood. A front of small red flames creeps across the map under a thin
   smoke (watch it at 1×), fastest through old, dry woods heavy with fallen trees, slowly through young or damp ones,

@@ -42,8 +42,11 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Dry years (PR 27, Q-023 a): ~1 year in 11, in spells; a spell's last summer has ~20–50% less open water
 - [x] Fire 1 (PR 28, Q-024 a, Q-025 a): lightning in dry summers, a front you can watch, embers, smoke and stumps,
   ash, `SAVE_FORMAT` 5; `FIRE_SPREAD` measured to 1.4 (a closed wood's fires: median ~40 cells, largest ~500)
-- [ ] **Build 29 (next; Claude builds on the recommended options):** Fire 2 (`fire.md` § what a burn leaves): scars on
-  the Forest sheet, regrowth on scars, the balance tool and its numbers. Then Audit 30
+- [x] Seasons on the map queued (PR 29, D-109, owner): a record-only PR; the clock stays at 10 s a season
+- [ ] **Audit 30 (next)**, then **Build 31:** Fire 2 (`fire.md` § what a burn leaves): scars on the Forest sheet,
+  regrowth on scars, the balance tool and its numbers
+- [ ] **Build 32: each year shows on the map** (D-109): spring high water, autumn colour on woods, winter frost.
+  Look details Claude-led; needs a short spec first (in Build 32 or Design 35)
 - [x] **Build 16: the main menu with New valley** (PR 16) (D-106, `systems/menu.md`): a Menu button and Esc/M; Continue; New
   valley with a confirm step; a fresh seed; the menu pauses; a `?seed=` link for another valley asks first. Title screen ⏳ Q-020
 - [x] Forest 1 (PR 17, D-214): plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded
@@ -52,7 +55,7 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [ ] Learn step
 
 ## Later (order to be decided in Design PRs)
-- Wetlands and beavers ⏳ Q-002 · Salmon and life in the river · Seasons and snowmelt (wildfire and drought: Builds 27 to 29)
+- Wetlands and beavers ⏳ Q-002 · Salmon and life in the river · Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 to 29)
 - The first scenario ("heal a ruined valley") with a goal and a share card ⏳ Q-004
 - Year-500 time-lapse and share image · Daily seeded scenario
 - Sound: wind, rain, river (Web Audio)

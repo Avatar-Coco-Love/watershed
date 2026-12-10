@@ -1,8 +1,8 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 28
-Version: 0.2.28
-Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18); rock wears slowly (PR 19); Audit 20; floods lay silt (PR 21); the held brush within budget (PR 22); drawing in its own file (PR 23); a forest year in less time (PR 24); Design 25 (start view, dry years, fire); the map fills a tall phone (PR 26); dry years (PR 27); Fire 1 (PR 28). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
+PR counter: 29
+Version: 0.2.29
+Milestone: M2 Soil and forest (0.2.x): soil built (PR 14); forests specced (Design 15); menu built (PR 16); Forests 1 and 2 built (PRs 17, 18); rock wears slowly (PR 19); Audit 20; floods lay silt (PR 21); the held brush within budget (PR 22); drawing in its own file (PR 23); a forest year in less time (PR 24); Design 25 (start view, dry years, fire); the map fills a tall phone (PR 26); dry years (PR 27); Fire 1 (PR 28); seasons on the map queued (PR 29, D-109). M1 Water built (PRs 7 to 12); its Learn 13 waits on the owner's playtest
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -17,8 +17,8 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 29 (ready): Fire 2, scars on the Forest sheet, regrowth on scars, the balance tool `tools/fire-run.cjs`
-(`systems/fire.md` § what a burn leaves, D-108). Built on Q-025 (a); needs nothing from the owner. Then Audit 30.
+Audit 30 (ready; `ORCHESTRATION.md` § Audit). Then Build 31: Fire 2 (`systems/fire.md` § what a burn leaves), then
+Build 32: each year shows on the map (D-109). None needs the owner.
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m1.md` with the live-site link to 3+ people to play on their phones,
