@@ -57,3 +57,12 @@ frame and writes on the last. Hiding, closing and the menu still save at once (`
 is byte for byte the same (test). Not chosen: encoding in the Worker (it has the freshest valley, but the save on
 hide must stay synchronous, so two paths); a longer autosave gap (the same hitch, less often); a Uint16Array view in
 place of the DataView (endianness; the sqrt is most of the cost).
+
+### D-228 Save timing lives in `ui/saver.js`; the menu's address helpers in `ui/menu.js` (Claude-led, PR 42; D-222)
+`src/main.js` was at 463 of 500 lines (Audit 40). `makeSaver(parts)` now holds the save state (`changed`, `since`,
+the sliced `saving`) and its rules: `save()` at once, `slice()` one a frame, `due(idle, paused)` for the loop. The
+menu's `start` (reload on a new seed) and `kept` (tidy the address) became defaults inside `makeMenu`, and
+`tidyAddress` is exported for the start-up link check. `opened()` stays in `main.js`: it ends a held brush or stroke,
+which only `main.js` owns. 462 → 440 lines; no change in play (`saver.test`, headless, 9 checks). Not chosen: moving
+`opened()` too (it would need the brush, stroke and frame passed in, more wiring than it saves); one `ui/keep.js` for
+both (two topics in one file).

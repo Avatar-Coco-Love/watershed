@@ -38,7 +38,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Audit 40 (PR 40, D-016): the Menu button in the bar no longer starts a second save (B-012, the flaky menu test);
   `npm run profile` and `npm run touch` for the audits' sweeps
 - [x] Build 41 (PR 41, D-114): the compact tool bar in one row at 320 px wide (its groups join into one plate)
-- [ ] **Build 42 (next):** `src/main.js` (463 of 500 lines) gives § save and § menu wiring to `src/ui/` (Debt). Claude-led, ready
+- [x] Build 42 (PR 42, D-228): § save and the menu's address helpers moved out of `main.js` (462 → 440 lines)
+- [ ] **Build 43 (next):** a fire reply that lands mid-stroke clears its scar's trees in the main thread's copy too (Debt). Claude-led, ready
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)
@@ -67,8 +68,8 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
   Claude: code
-- `src/main.js` is at 463 of 500 lines (Audit 40). The next PR that adds to it moves § save and § menu wiring into
-  `src/ui/` first. Claude: code
+- `src/main.js` is at 440 of 500 lines (Build 42 moved § save and the menu's address helpers out). Next near the cap:
+  § water sweep or § shores into `src/ui/`. Claude: code
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit

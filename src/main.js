@@ -9,8 +9,9 @@ import { makeCamera, viewOf, setFit, keepInView, fitIn, startView } from './ui/c
 import { makeInput } from './ui/input.js';
 import { makeHud } from './ui/hud.js';
 import { makeHint } from './ui/hint.js';
-import { makeSave, saveSteps, readSave } from './sim/save.js';
-import { loadText, saveText } from './ui/store.js';
+import { readSave } from './sim/save.js';
+import { loadText } from './ui/store.js';
+import { makeSaver } from './ui/saver.js';
 import { makeWaterLink } from './ui/waterlink.js';
 import { renderWater, renderDepthSheet, changedBox } from './render/water.js';
 import { seasonLook } from './render/seasons.js';
@@ -18,7 +19,7 @@ import { findArrows, drawArrows } from './render/arrows.js';
 import { changedBoxes } from './sim/erosion.js';
 import { makeSoil } from './sim/soil.js';
 import { renderSoilSheet } from './render/soil.js';
-import { makeMenu } from './ui/menu.js';
+import { makeMenu, tidyAddress } from './ui/menu.js';
 import { makeForest, plantDab, canTake } from './sim/forest.js';
 import { renderForestSheet, findAllMarks } from './render/forest.js';
 import { makeFrame, union } from './render/frame.js';
@@ -194,7 +195,7 @@ const hint = makeHint(game); // first-minute hints (ui/hint.js)
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
 const cam = makeCamera();
-let changed = false, sinceSave = 0; // save state (§ save)
+const saver = makeSaver(() => [terrain, game.clock, water, soil.depth, forest]); // when the valley is kept (§ save)
 let viewMoved = false; // the player has pinched, panned or zoomed: a resize then keeps their view
 let view = viewOf(cam);
 // § draw (render/frame.js): the frame on screen, redrawn only where something changed (D-207).
@@ -318,14 +319,14 @@ const input = makeInput(canvas, cam, {
   },
   move(e) { toCells(e); fr.dirty = true; },
   release(e) {
-    if (stroke && stroke.box) { changed = true; sendStroke(); hint.shaped(); }
+    if (stroke && stroke.box) { saver.changed = true; sendStroke(); hint.shaped(); }
     brush.pointer = null; brush.invert = false; stroke = null;
     if (!e || e.pointerType !== 'mouse') brush.visible = false;
     fr.dirty = true;
   },
   cancel() {
     if (stroke && stroke.box) {
-      changed = true;
+      saver.changed = true;
       terrain.height.set(stroke.before); forest.cover.set(stroke.cover); forest.age.set(stroke.age);
       drawnMarks = marksOf(forest.cover);
       if (shownSheet === 'forest' && water) paintWater();
@@ -353,27 +354,12 @@ const hud = makeHud(game, (dx, dy, held) => {
 });
 hud.setFire(drawnFire.includes(1)); // a valley saved mid-fire says so at once
 // A held Enter or E ends when its key lifts, or when the page loses focus or is hidden, since that key-up never comes (B-002).
-function endKeyHold() { hint.shaped(); brush.key = false; changed = true; sendStroke(); fr.dirty = true; }
+function endKeyHold() { hint.shaped(); brush.key = false; saver.changed = true; sendStroke(); fr.dirty = true; }
 window.addEventListener('blur', () => { if (brush.key) endKeyHold(); });
 // A tool change redraws the brush ring (solid to raise, dashed to lower). The Menu button can sit in the bar: its click
 // (it opens the menu, which saves) is not a change to save again (B-012: a late save once broke "Keep this one").
-document.getElementById('bar').addEventListener('click', e => { if (e.target.closest('#menu-btn')) return; fr.dirty = true; changed = true; });
-window.addEventListener('keydown', () => { fr.dirty = true; changed = true; });
-
-// § save: soon after a stroke is lifted or a button or key is pressed (at most once per SAVE_MIN_GAP), every
-// AUTOSAVE_SECONDS while the clock runs, and when the page is hidden or closed. Storage may be missing (private mode,
-// a sandboxed frame): then the valley just isn't kept.
-// The autosave runs in slices, one a frame (sim/save.js `saveSteps`, Audit 30); save() writes at once and drops one under way.
-let saving = null;
-function save() {
-  changed = false; sinceSave = 0; saving = null;
-  return saveText(makeSave(terrain, game.clock, water, soil.depth, forest));
-}
-function saveSlice() {
-  if (!saving) { changed = false; sinceSave = 0; saving = saveSteps(terrain, game.clock, water, soil.depth, forest); }
-  const r = saving.next();
-  if (r.done) { saving = null; saveText(r.value); }
-}
+document.getElementById('bar').addEventListener('click', e => { if (e.target.closest('#menu-btn')) return; fr.dirty = true; saver.changed = true; });
+window.addEventListener('keydown', () => { fr.dirty = true; saver.changed = true; });
 
 // § menu (systems/menu.md): opening it pauses (ui/menu.js) and saves; a held brush or stroke ends first.
 const menu = makeMenu(game, {
@@ -381,19 +367,11 @@ const menu = makeMenu(game, {
   opened() {
     if (brush.key) endKeyHold();
     if (brush.pointer !== null) { if (stroke && stroke.box) { sendStroke(); hint.shaped(); } brush.pointer = null; stroke = null; }
-    brush.visible = false; fr.dirty = true; save();
+    brush.visible = false; fr.dirty = true; saver.save();
   },
-  // New valley: load the page again on the new seed. Until it starts, the old save stays (a failed load keeps it).
-  start(n) { try { location.replace(location.pathname + '?seed=' + n + '&new=1'); } catch (_) { /* nothing to do */ } },
-  kept: () => tidyAddress(''),
 });
-// After a start the address goes back to the plain page, so a reload resumes the save, not the link. With no storage
-// the seed stays in the address, so a reload still finds the same valley.
-function tidyAddress(query) {
-  try { if (location.search !== query) history.replaceState(null, '', location.pathname + query + location.hash); } catch (_) { /* no history */ }
-}
 if (linkSeed) menu.askLink(linkSeed);
-else if (asked) tidyAddress(resume || save() ? '' : '?seed=' + seed); // a valley started from a link is kept at once
+else if (asked) tidyAddress(resume || saver.save() ? '' : '?seed=' + seed); // a valley started from a link is kept at once
 
 // § shores (systems/shores.md): the water last swept on is taken SHORE_TAKE_ROWS rows a frame, in frames free of a
 // band or a save slice; then its blocks whose shore may have moved are retraced, SHORE_BLOCKS a frame, and those that
@@ -433,10 +411,10 @@ function frame(now) {
   if (paint) sweepBand();
   if (brush.pointer !== null || brush.key) shape(dt);
   else if (fr.drafting) sharpQueue = fr.takeDrafts(); // the brush lifted: its drafts go sharp, a block a frame
-  sinceSave = Math.min(sinceSave + dt, 1e6);
+  saver.tick(dt);
   // A save slice (§ save) never shares a frame with a band of water or a block of worn land (Build 34: those frames
   // made the 10× p95).
-  const saveNow = !paint && (saving || brush.pointer === null && !brush.key && (changed && sinceSave >= C.SAVE_MIN_GAP || !game.clock.paused && sinceSave >= C.AUTOSAVE_SECONDS));
+  const saveNow = !paint && saver.due(brush.pointer === null && !brush.key, game.clock.paused);
   // Shores take every other free frame when they have work, so worn land or trees never hold them back (nor they those).
   // Not while a pinch or pan moves the view: a relined box would restroke every line each frame instead of scaling them.
   const shoreNow = !paint && !saveNow && !fr.moving && shoreWork() && (++shoreTurn & 1);
@@ -447,16 +425,16 @@ function frame(now) {
   else if (landNow) { /* marks and sharp lines wait a frame */ } else if (treeQueue.length && !saveNow) relines(treeQueue.shift()); // tree marks and fire: one block a frame
   else if (!paint && !saveNow && !fr.moving && shoreWork()) moveShores();
   else if (sharpQueue.length) relines(sharpQueue.shift());
-  if (saveNow) saveSlice();
+  if (saveNow) saver.slice();
   fr.settle(now); // the view rested: sharpen the lines
   if (fr.dirty) fr.draw();
   requestAnimationFrame(frame);
 }
-document.addEventListener('visibilitychange', () => { last = performance.now(); if (document.hidden) { if (brush.key) endKeyHold(); save(); } });
-window.addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', () => { last = performance.now(); if (document.hidden) { if (brush.key) endKeyHold(); saver.save(); } });
+window.addEventListener('pagehide', saver.save);
 window.addEventListener('resize', layout);
 layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, shores, get shoresDue() { return shoreWork(); }, save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return worn; }, get sweep() { return sweep && sweep.row; }, get sweepBox() { return sweepBox; }, repaintWater: () => shownWater && paintWater(true, shownWater), sheets: { land, water: waterSheet, map: sheet }, hint, menu, get saving() { return !!saving; }, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return drawnFire; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, shores, get shoresDue() { return shoreWork(); }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return worn; }, get sweep() { return sweep && sweep.row; }, get sweepBox() { return sweepBox; }, repaintWater: () => shownWater && paintWater(true, shownWater), sheets: { land, water: waterSheet, map: sheet }, hint, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return drawnFire; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

@@ -1,6 +1,6 @@
 # Save: current rules
 
-Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localStorage). Decision: D-205.
+Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localStorage), `src/ui/saver.js` (when). Decision: D-205.
 
 - One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 5: seed, size, every height, the clock
   (seasons, speed, paused), the water (its step count and every depth, stored as √depth in 16 bits), the soil depth
