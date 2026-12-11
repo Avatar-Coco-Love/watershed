@@ -10,6 +10,7 @@
 | `QUESTIONS-FIRE.md` | Open questions: drought and fire | Before asking about dry years or fire |
 | `decisions/process.md` | How we work (D-001+) | Changing the workflow |
 | `decisions/design.md` | Game decisions (D-100+) | Touching a mechanic or the look |
+| `decisions/ui.md` | UI layout and wording picks (D-114+; older ones in `design.md`) | Touching the bar, hints or layout |
 | `decisions/tech.md` | Code and tool decisions (D-200+) | Touching architecture or tests |
 | `decisions/drawing.md` | How the map is drawn within budget (D-204, D-209, D-210, D-218, D-219, D-223, D-224) | Touching drawing or perf |
 | `decisions/water-drawing.md` | Drawing the water, shores and rivers within budget (D-225, D-226, D-227) | Touching water drawing or perf |

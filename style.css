@@ -46,6 +46,12 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
 #bar.compact #sheet-step { min-width: 56px; }
 #bar.compact #speed-step { min-width: 48px; }
 #bar.compact #speed-step { border-left: 1px solid rgba(59, 52, 40, 0.35); }
+/* joined (Build 41): where even the compact bar wraps (320 px), the groups touch as one plate; a full-ink rule marks where
+   one group ends, the faint rule stays inside a group. Every target stays 44 px. */
+#bar.joined { gap: 0; padding-left: max(2px, env(safe-area-inset-left)); padding-right: max(2px, env(safe-area-inset-right)); }
+#bar.joined > * + * { border-left-width: 0; }
+#bar.joined button, #bar.joined #menu-btn.in-bar { min-width: 44px; padding: 0 3px; font-size: 13px; }
+#bar.joined #sheet-step, #bar.joined #speed-step { min-width: 44px; }
 
 /* § narrow screens: a tighter bar, so a short landscape phone (568 px) keeps all eleven buttons and Menu on one row */
 @media (max-width: 600px) {

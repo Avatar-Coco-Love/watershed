@@ -1,8 +1,9 @@
 // Browser: the tool bar in one row (Build 39, D-113). Where the full bar would wrap (a portrait phone), the three sheet
 // buttons fold into one that steps map → water → soil → forest, and the three speeds into one that steps 1× → 3× → 10×.
-// Phones 360 px and wider keep one row of 44 px targets; landscape and PC keep the full bar.
+// Phones 360 px and wider keep one row of 44 px targets; landscape and PC keep the full bar. At 320 px the compact
+// bar's groups join into one plate (Build 41) so it stays one row.
 const { serve } = require('./serve.cjs');
-const SIZES = [[390, 844, true], [375, 667, true], [360, 740, true], [844, 390, true], [568, 320, true], [1280, 800, false]];
+const SIZES = [[390, 844, true], [320, 568, true], [375, 667, true], [360, 740, true], [844, 390, true], [568, 320, true], [1280, 800, false]];
 
 async function run() {
   const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
@@ -36,6 +37,13 @@ async function run() {
         check('390: one row still with the widest sheet name showing', (await look(page)).rows === 1);
         await page.keyboard.press('2');
         check('390: keys still work and the speed button follows them', (await page.textContent('#speed-step')) === '3×');
+      }
+      if (w === 320) { // Build 41: the joined bar; the widest labels (Forest, Play, 10×) must keep it one row
+        check('320: the groups join into one plate', await page.evaluate(() => document.getElementById('bar').classList.contains('joined')));
+        for (let i = 0; i < 3; i++) await page.tap('#sheet-step');
+        await page.keyboard.press('3'); await page.tap('#pause');
+        const t = await look(page), labels = await page.evaluate(() => ['sheet-step', 'pause', 'speed-step'].map(id => document.getElementById(id).textContent).join());
+        check('320: one row of 44 px targets with Forest, Play and 10× showing', t.rows === 1 && t.small >= 44 && t.inside && labels === 'Forest,Play,10×', labels + ' ' + JSON.stringify(t));
       }
       check(`${w}×${h}: no errors`, errors.length === 0, errors.join(' | '));
       await ctx.close();
