@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.38 (2026-12-11)
+- Rivers and brooks are now drawn as smooth, inked lines along their course, sharp at every zoom: a hairline for a
+  brook high on the slopes, a firm stroke where the main river runs, joining where streams meet and ending at the lakes
+  they fill. The blue of the riverbed stays underneath, softer than before. Shows on every sheet.
+
 ## v0.2.37 (2026-12-11)
 - Lakes and ponds now have a smooth, inked shoreline in deep survey blue, drawn as sharp as the contour lines at
   every zoom, instead of a blocky edge of darker squares. It follows the water as lakes swell and shrink through the

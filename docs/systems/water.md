@@ -57,7 +57,8 @@ behind it. Nothing is placed by hand: rivers and lakes appear on their own (pill
 - Water deeper than `WATER_SHOW` is drawn on the sheet in survey blue: lakes as flat washes edged by a smooth shore
   line (Shores 1, `systems/shores.md`; until 0.2.36 a darker shore cell), rivers as darker ink that deepens with flow,
   one pixel per cell in the map sheet (Water 1). Repainted at most every `WATER_REDRAW_SECONDS` once
-  `WATER_REDRAW_STEPS` have passed. River lines come in Shores 2.
+  `WATER_REDRAW_STEPS` have passed. Since Shores 2 (0.2.38) rivers are smooth lines that widen with flow, over that
+  ink as a softer bed (alpha 0.35–0.65, was 0.55–0.95).
 - No numbers on screen. The clock plate is unchanged.
 
 ## § the water overlay (a survey sheet)

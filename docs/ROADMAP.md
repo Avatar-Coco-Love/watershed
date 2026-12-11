@@ -48,8 +48,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Fire balance (PR 36, D-111, owner's pick Q-027 a): `FIRE_STRIKES` 2 → 10 at spread 1.4, measured in `fire.md`;
   Q-026 and Q-028 recorded (D-015, D-112)
 - [x] Build 37 (PR 37, D-226): Shores 1, lake shores inked as smooth lines (`systems/shores.md`)
-- [ ] **Build 38 (next): Shores 2**: rivers as lines that widen with flow. Claude-led, ready
-- [ ] A first-minute hint for Plant, and the tool bar in one row at 390×844 (Debt). Claude-led, ready
+- [x] Build 38 (PR 38, D-227): Shores 2, rivers as smooth lines that widen with flow (`systems/shores.md`)
+- [ ] **Build 39 (next):** a first-minute hint for Plant, and the tool bar in one row at 390×844 (Debt). Claude-led, ready
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)
@@ -73,8 +73,6 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   256²); the perf tool was rebuilding the burning list each run. Claude: performance
 - A fire reply that lands mid-stroke leaves the trees on its new scar in the main thread's copy until the season's
   trees arrive (a save on hide in that window keeps them). Rare; Claude: code
-- Rivers are drawn one pixel per cell, scaled up: blocky when zoomed in (lake shores are lines since Build 37). River
-  lines that widen with flow: Shores 2 (`systems/shores.md`, Build 38). Claude: visual details
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - At 390×844 the tool bar wraps to two rows since the Water button (PR 9); the map keeps its size. Claude: UI layout
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a

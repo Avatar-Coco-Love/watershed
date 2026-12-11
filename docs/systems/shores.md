@@ -1,7 +1,7 @@
 # Shores and rivers as lines: spec (Design 35)
 
 Status: **Proposed**, Claude-led (visual details and code, within D-101's living survey map). Closes the Debt line
-"water is drawn one pixel per cell, scaled up". Two slices: Shores 1 (Build 37, **built**, D-226), Shores 2 (Build 38).
+"water is drawn one pixel per cell, scaled up". Two slices: Shores 1 (Build 37, **built**, D-226), Shores 2 (Build 38, **built**, D-227).
 
 ## Why
 At the opening zoom on a phone (1.6×) every lake and river has stepped, blocky edges, while the contours beside them
@@ -41,13 +41,26 @@ pinching in should make them sharper, not blockier (pillar 2, read the land).
   taken in four slices. At 10× (unthrottled) the queue holds up to ~200 blocks early in a valley's life (water
   everywhere is changing): the shore trails the wash by a second or two there; at 1× it keeps up.
 
-## How (Shores 2)
-- A river line follows cells whose season-long flow passes `RIVER_LINE_MIN`, from each cell to its strongest
-  downhill neighbour, smoothed (a cell centre to the next, rounded at the joins); width from a little over a hairline
-  to `RIVER_LINE_MAX` CSS px, rising with the square root of the flow. Kept in the same chunks; retraced with them.
-- Rivers do not move each repaint as lakes do (flow is a season-long mean), so most repaints retrace none.
+## How (Shores 2, as built: `render/rivers.js`, D-227)
+- **Which cells:** season-long flow over `RIVER_LINE.min` (0.0009, under `RIVER_FLOW`: brooks with no ink get a
+  hairline), the strongest across their course (one line down a channel three cells wide, not three), and not inside
+  a lake's shore (the 2×2 opening of Shores 1: the river ends at the shore). Each runs to the strongest such cell of
+  the three ahead along its flow (fx, fy in eight ways). Lines of three cells or fewer are dropped (they read as dashes).
+- **Shape:** a piece per joined pair, the curve from the middle of (upstream, cell) through the cell to the middle of
+  (cell, downstream): centres joined, rounded at the joins; a source starts at its centre. Width `hair` 0.6 to `max`
+  2.4 CSS px at every zoom, by the square root of the flow over `min` (full at `top`), in `widths` steps, one path each;
+  drawn before the shores in the contour layer. The river pixel ink stays under as a softer bed (alpha 0.35–0.65).
+- **When:** taken with the water (`takeWater`), retraced in the same blocks and queue. Only a change in a cell's width
+  step or way queues (`REACH` 6 cells around); the step holds within `hold` of a step, a river until `off` × `min`.
+  Flow ebbs and swells within a season: retracing at every flow step doubled the blocks. A block where only a river
+  changed waits in `stale` and is relined every `RIVER_RELINE_EVERY` shore turns; stepping stops after
+  `SHORE_BUDGET_MS`.
+- **Measured (Build 38):** Node, 256², No. 14 Year 7: whole-valley river trace 3.6 ms unthrottled, ~1,100 pieces in 95
+  blocks. `npm run perf` (4×, 3 runs, medians), work p95 0.2.37 → 0.2.38: 10× 8.4 → 8.7, water sheet 7.3 → 7.7,
+  Worker 7.6 → 7.8, fire 11.9 → 9.7 (noise ±2 here). Relining each river change at once had cost 10× +2 ms (35% more
+  copying).
 
-## Tests (`tests/shores.test.cjs` for Shores 1; each must fail on 0.2.35)
+## Tests (`tests/shores.test.cjs` for Shores 1, `tests/rivers.test.cjs` for Shores 2; each fails without its module)
 - A round pond in a test field gives one closed shore line within half a cell of the true circle; a dry field gives
   none; a river one cell wide gives no shore line (Shores 1).
 - Changing the water in one corner retraces only the chunks under the changed box; the others stay cached.

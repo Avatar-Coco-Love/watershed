@@ -50,27 +50,4 @@ water the map already holds. So damp dry land takes a fresh green in spring, str
 rivers drawn wider in spring (shows water that is not there); a dotted high-water line kept through summer (a new
 per-cell record and a line pass, for a ~10% swing); greening by the calendar alone (would not follow wet or dry years).
 
-### D-225 The water repaint goes in bands, and only what changed reaches the screen (Claude-led, PR 34; D-207)
-At 10× the water was repainted whole every 0.2 s: `renderWater` (~7 ms at 4×) and a full-screen redraw, mostly scaling
-the map sheet up (~10 ms of the browser's work), in one frame. Now a repaint takes `WATER_SWEEP_BANDS` (4) frames, a
-quarter of the rows each, all from the water taken when it starts (the season wash is built by rows too); each band
-copies and redraws only the box of pixels that changed. Once the last band is down the sheet is exactly a whole
-repaint (tested). Also: worn land off screen is no longer relined (it joined the next block on screen into a box as wide
-as the valley), and a save slice never shares a frame with a band, a worn block or a tree block. Not chosen: one damaged
-box for the whole repaint (measured: the changed pixels spread over the whole sheet in every repaint); the sheet as a
-CSS-scaled canvas under a see-through line layer (the browser scales it for free on a GPU, but three stacked canvases
-and a rewrite of every screen test); 8 bands (measured no better in this container).
-
-### D-226 Lake shores are traced from the water's own steps, a few blocks every other free frame (Claude-led, PR 37; D-110)
-Shores 1 (`systems/shores.md`): marching squares on the shown depth at `WATER_SHOW`, sharing the contours' square
-tracer and 16-cell chunks, stroked in the contour layer. Blocks are found by comparing the depth, kept in
-`SHORE_STEP` steps, with the last one traced, not from the repaint's changed box (a lake's wash barely changes colour
-while its edge moves: the box missed moved shores). A 2×2 opening keeps one-cell rivers unlined. Shores take every
-other frame free of a band, a save slice or a moving view while they have work (a reline mid-pinch restroked every
-line each frame: pinch work p95 9 → 73 ms), taking a new water in row slices and at most once a second while blocks
-wait (taking each repaint at 10× left no turns to retrace), retracing up to `SHORE_BLOCKS` and relining those within
-`SHORE_JOIN` of the first changed (one block a frame fell behind at 10×). The
-wash's darker shore pixels are dropped: under the line they read as the old blocky edge. Not chosen: the changed box
-(above); retracing the whole valley each repaint (9–12 ms at 4×); shores after worn land and trees in the one-block
-chain (starved for seconds after a catch-up: 77 worn blocks queued); a finer step (1/16: as many retraces, more
-churn).
+The water's drawing (D-225 to D-227, and new ones) moved word for word to `water-drawing.md` in Build 38 (size cap).
