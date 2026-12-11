@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.39 (2026-12-11)
+- After the first hints, a new one shows you how to grow a wood: tap **Plant**, then hold on the map. It goes once
+  your first saplings take (or after 40 seconds). If you saw the earlier hints before, you get this one once.
+- On a portrait phone the tool bar fits in one row: one sheet button steps Map → Water → Soil → Forest, and one speed
+  button steps 1× → 3× → 10×. Landscape phones and PC keep every button; W, S, F and 1, 2, 3 work as before.
+
 ## v0.2.38 (2026-12-11)
 - Rivers and brooks are now drawn as smooth, inked lines along their course, sharp at every zoom: a hairline for a
   brook high on the slopes, a firm stroke where the main river runs, joining where streams meet and ending at the lakes

@@ -36,3 +36,6 @@
 Debt fixed by Build 38 (PR 38, D-227), moved word for word from `ROADMAP.md`:
 - Rivers are drawn one pixel per cell, scaled up: blocky when zoomed in (lake shores are lines since Build 37). River
   lines that widen with flow: Shores 2 (`systems/shores.md`, Build 38). Claude: visual details
+
+Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
+- At 390×844 the tool bar wraps to two rows since the Water button (PR 9); the map keeps its size. Claude: UI layout

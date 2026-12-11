@@ -1,0 +1,46 @@
+// Browser: the tool bar in one row (Build 39, D-113). Where the full bar would wrap (a portrait phone), the three sheet
+// buttons fold into one that steps map → water → soil → forest, and the three speeds into one that steps 1× → 3× → 10×.
+// Phones 360 px and wider keep one row of 44 px targets; landscape and PC keep the full bar.
+const { serve } = require('./serve.cjs');
+const SIZES = [[390, 844, true], [375, 667, true], [360, 740, true], [844, 390, true], [568, 320, true], [1280, 800, false]];
+
+async function run() {
+  const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
+  let chromium;
+  try { ({ chromium } = require('playwright')); } catch (_) { return [{ name: 'playwright is available', ok: false, detail: 'npm i --no-save playwright' }]; }
+  const srv = await serve(), browser = await chromium.launch();
+  const look = page => page.evaluate(() => {
+    const bar = document.getElementById('bar'), shown = [...bar.querySelectorAll('button')].filter(b => b.offsetParent);
+    const v = window.__ws.view, r = bar.getBoundingClientRect();
+    return { compact: bar.classList.contains('compact'), rows: new Set([...bar.children].map(g => Math.round(g.getBoundingClientRect().top))).size,
+      small: Math.min(...shown.map(b => Math.min(b.offsetWidth, b.offsetHeight))), n: shown.length,
+      inside: r.left >= 0 && r.right <= innerWidth + 0.5 && shown.every(b => b.getBoundingClientRect().right <= innerWidth + 0.5), below: r.top >= Math.min(v.y + v.side, r.top) };
+  });
+  try {
+    for (const [w, h, touch] of SIZES) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch });
+      const page = await ctx.newPage(), errors = []; page.on('pageerror', e => errors.push(e.message));
+      await page.goto(srv.url + '?seed=3');
+      await page.waitForFunction(() => window.__ws && window.__ws.terrain, null, { timeout: 10000 });
+      const a = await look(page), portrait = h > w;
+      check(`${w}×${h}: the tool bar is one row of 44 px targets`, a.rows === 1 && a.small >= 44 && a.inside, JSON.stringify(a));
+      check(`${w}×${h}: ${portrait ? 'compact (one sheet and one speed button)' : 'the full bar'}`, a.compact === portrait && a.n >= (portrait ? 7 : 10) && a.n <= (portrait ? 7 : 11), JSON.stringify(a));
+      if (portrait && w === 390) {
+        const sheets = [], speeds = [];
+        for (let i = 0; i < 4; i++) { await page.tap('#sheet-step'); sheets.push(await page.evaluate(() => window.__ws.game.sheet + ':' + document.getElementById('sheet-step').textContent)); }
+        check('390: the sheet button steps water, soil, forest, then back to the map, named for what shows', sheets.join() === 'water:Water,soil:Soil,forest:Forest,map:Map', sheets.join());
+        await page.tap('#pause');
+        for (let i = 0; i < 3; i++) { await page.tap('#speed-step'); speeds.push(await page.evaluate(() => { const c = window.__ws.game.clock; return c.speed + (c.paused ? 'p' : '') + ':' + document.getElementById('speed-step').textContent; })); }
+        check('390: the speed button steps 3×, 10×, 1× and plays if paused', speeds.join() === '3:3×,10:10×,1:1×', speeds.join());
+        for (let i = 0; i < 3; i++) { await page.tap('#sheet-step'); }
+        check('390: one row still with the widest sheet name showing', (await look(page)).rows === 1);
+        await page.keyboard.press('2');
+        check('390: keys still work and the speed button follows them', (await page.textContent('#speed-step')) === '3×');
+      }
+      check(`${w}×${h}: no errors`, errors.length === 0, errors.join(' | '));
+      await ctx.close();
+    }
+  } finally { await browser.close(); srv.close(); }
+  return out;
+}
+module.exports = { run };

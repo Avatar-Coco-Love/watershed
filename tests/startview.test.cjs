@@ -18,7 +18,7 @@ async function run() {
   const open = async (w, h, query = '?seed=3', done = false) => {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     const errors = []; page.on('pageerror', e => errors.push(e.message));
-    if (done) await page.addInitScript(() => { try { localStorage.setItem('watershed.hints', 'done'); } catch (_) { /* none */ } });
+    if (done) await page.addInitScript(() => { try { localStorage.setItem('watershed.hints', 'all'); } catch (_) { /* none */ } });
     await page.goto(srv.url + query);
     await page.waitForFunction(() => window.__ws && window.__ws.cam, null, { timeout: 10000 });
     return { page, errors };

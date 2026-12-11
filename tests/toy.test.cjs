@@ -31,8 +31,8 @@ async function run() {
     await page.touchscreen.tap(px, py); await page.touchscreen.tap(px, py);
     const h2 = await heightAt(page, px, py);
     check('phone: with Lower, a tap lowers it', h2 < h1, `${h1.toFixed(3)} → ${h2.toFixed(3)}`);
-    const sizes = await page.$$eval('#bar button', bs => bs.map(b => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }));
-    check('phone: every tool bar button is at least 44 px', sizes.every(s => s >= 44), sizes.map(Math.round).join(','));
+    const sizes = await page.$$eval('#bar button', bs => bs.filter(b => b.offsetParent).map(b => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }));
+    check('phone: every tool bar button shown is at least 44 px', sizes.every(s => s >= 44), sizes.map(Math.round).join(','));
     const t0 = await page.evaluate(() => window.__ws.game.clock.seasons);
     await page.tap('#pause'); await page.waitForTimeout(300);
     const t1 = await page.evaluate(() => window.__ws.game.clock.seasons);
@@ -40,7 +40,7 @@ async function run() {
     const t2 = await page.evaluate(() => window.__ws.game.clock.seasons);
     check('phone: the clock was running, and Pause stops it', t1 > t0 && t2 === t1, `${t0} ${t1} ${t2}`);
     check('phone: the pause button says Play while paused', (await page.textContent('#pause')) === 'Play');
-    await page.tap('[data-speed="10"]'); await page.waitForTimeout(1300);
+    await page.tap('#speed-step'); await page.tap('#speed-step'); await page.waitForTimeout(1300); // 1× → 3× → 10× (D-113)
     const st = await page.evaluate(() => ({ s: window.__ws.game.clock.speed, p: window.__ws.game.clock.paused, label: document.getElementById('season').textContent }));
     check('phone: 10× plays again and the season turns within seconds', st.s === 10 && !st.p && st.label !== 'Spring', JSON.stringify(st));
     // B-001: the brush was 14 px across on a phone, hidden under the finger, so holding seemed to do almost nothing.

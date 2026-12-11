@@ -113,10 +113,12 @@ async function run() {
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     await page.goto(srv.url + '?seed=1');
     await page.waitForFunction(() => window.__ws && window.__ws.link && window.__ws.water, null, { timeout: 10000 });
-    const btn = page.locator('[data-sheet="forest"]'), bb = await btn.boundingBox();
-    check('the Forest button is a 44 px target', bb && bb.width >= 44 && bb.height >= 44, bb && `${bb.width}×${bb.height}`);
-    await btn.tap(); await page.waitForTimeout(200);
-    check('tapping Forest shows the Forest sheet', (await page.evaluate(() => [window.__ws.sheet, document.querySelector('[data-sheet="forest"]').getAttribute('aria-pressed')].join())) === 'forest,true');
+    // 390 px: the compact bar's one sheet button steps map → water → soil → forest (D-113)
+    const btn = page.locator('#sheet-step'), bb = await btn.boundingBox();
+    check('the sheet button is a 44 px target', bb && bb.width >= 44 && bb.height >= 44, bb && `${bb.width}×${bb.height}`);
+    for (let i = 0; i < 3; i++) await btn.tap();
+    await page.waitForTimeout(200);
+    check('stepping the sheet button to Forest shows the Forest sheet', (await page.evaluate(() => [window.__ws.sheet, document.querySelector('[data-sheet="forest"]').getAttribute('aria-pressed')].join())) === 'forest,true');
     // Pause, then plant where the soil is deepest: the sheet greens there at once.
     await page.evaluate(() => { window.__ws.game.clock.paused = true; });
     await page.keyboard.press('p');
