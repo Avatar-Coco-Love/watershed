@@ -37,7 +37,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Build 39 (PR 39, D-113): a first-minute hint for Plant; the tool bar in one row on portrait phones (360 px and up)
 - [x] Audit 40 (PR 40, D-016): the Menu button in the bar no longer starts a second save (B-012, the flaky menu test);
   `npm run profile` and `npm run touch` for the audits' sweeps
-- [ ] **Build 41 (next):** the compact tool bar in one row at 320 px wide (Debt below, D-113). Claude-led, ready
+- [x] Build 41 (PR 41, D-114): the compact tool bar in one row at 320 px wide (its groups join into one plate)
+- [ ] **Build 42 (next):** `src/main.js` (463 of 500 lines) gives § save and § menu wiring to `src/ui/` (Debt). Claude-led, ready
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)
@@ -63,7 +64,6 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - A fire reply that lands mid-stroke leaves the trees on its new scar in the main thread's copy until the season's
   trees arrive (a save on hide in that window keeps them). Rare; Claude: code
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
-- Below 360 px wide (320×568) the compact tool bar still wraps to two rows (D-113); the map keeps its size. Claude: UI layout
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
   Claude: code

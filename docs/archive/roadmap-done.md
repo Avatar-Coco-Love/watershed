@@ -57,3 +57,6 @@ Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
   ash, `SAVE_FORMAT` 5; `FIRE_SPREAD` measured to 1.4 (a closed wood's fires: median ~40 cells, largest ~500)
 - [x] Seasons on the map queued (PR 29, D-109, owner): a record-only PR; the clock stays at 10 s a season
 - [x] Audit 30 (PR 30): the autosave in slices (~80 → ~10 ms a frame, D-222), season trees 23 → 1 ms, docs drift
+
+- Below 360 px wide (320×568) the compact tool bar still wraps to two rows (D-113); the map keeps its size. Claude: UI layout
+  (Debt, fixed in Build 41, D-114)

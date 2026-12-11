@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.41 (2026-12-11)
+- On the smallest phones (320 px wide, like an iPhone SE first edition), the tool bar now fits in one row: its groups
+  join into one plate with a dark rule between them, and every button stays thumb-sized. The map gets the room back.
+- **Claude-led picks (change any with one line):** join the groups (no gaps) rather than hide Menu or shrink targets;
+  13 px labels with 3 px padding; full-ink rules between groups, faint ones inside; D-114.
+
 ## v0.2.40 (2026-12-11)
 - Fix: on a phone, tapping **Menu** could save the valley a second time while the menu stood open, after the save it
   makes on opening. Nothing was lost, but the menu now saves just once.

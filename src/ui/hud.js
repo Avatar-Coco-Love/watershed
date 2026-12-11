@@ -59,10 +59,12 @@ export function makeHud(game, onKeyBrush) {
     else if (b === speedBtn) actions.nextSpeed();
   });
   // One row or compact: called by layout() in main.js once the Menu button is placed. True if compact.
+  // Still two rows (the narrowest phones, 320 px): the groups join into one plate, inked rules between them (Build 41).
   function fitBar() {
-    bar.classList.remove('compact');
+    bar.classList.remove('compact', 'joined');
     const rows = () => new Set([...bar.children].map(c => Math.round(c.getBoundingClientRect().top))).size;
     if (rows() > 1) bar.classList.add('compact');
+    if (rows() > 1) bar.classList.add('joined');
     return bar.classList.contains('compact');
   }
   // Keep a button press from also painting the map underneath.
