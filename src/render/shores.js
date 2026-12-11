@@ -1,0 +1,159 @@
+// Shore lines (systems/shores.md, Build 37): every lake and pond inked as a thin, smooth line at screen resolution,
+// like the contours. Traced with the contours' marching squares (render/contours.js `square`) on the shown water depth
+// at WATER_SHOW, cached in CONTOUR_CHUNK blocks and retraced a few blocks a frame where the water changed.
+// Pure (no DOM) so tests can run it.
+import * as C from '../config.js';
+import { square } from './contours.js';
+
+// § the field. Depth is kept as one byte a cell, in steps of SHORE_STEP × WATER_SHOW either side of WATER_SHOW (128 and
+// up is open water; water three times WATER_SHOW deep or more is all one step), so the shore is traced at LEVEL and a
+// block is retraced only when a step near a shore changed. The water repaint's changed box is not used: a lake's wash
+// barely changes colour while its edge moves, so the box misses shores that moved (Claude-led, Build 37).
+const LEVEL = 127.5; // a cell's step can move a shore up to 3 cells away (§ tracing)
+export function stepOf(d) {
+  const show = C.WATER_SHOW, inv = 1 / (show * C.SHORE_STEP);
+  return d > show ? Math.min(128 + Math.round(2 / C.SHORE_STEP), 128 + Math.floor((d - show) * inv)) : Math.max(0, 127 - Math.floor((show - d) * inv));
+}
+
+export function makeShores(size, chunk = C.CONTOUR_CHUNK) {
+  const n = Math.ceil((size - 1) / chunk);
+  return { size, chunk, n, field: new Uint8Array(size * size), cache: new Array(n * n).fill(null), due: new Uint8Array(n * n),
+    queue: [], filled: false, traced: 0, mark: new Uint8Array(n * n), wet: new Uint8Array(n * n) };
+}
+
+// Take a new water depth, rows y0..y1 of it (main.js takes a few rows a frame: the whole valley cost ~2 ms at 4×).
+// Cells whose step changed mark the blocks whose shore they can move; `finishWater` then queues them.
+export function takeWater(sh, depth, y0 = 0, y1 = sh.size - 1) {
+  const { size, chunk, n, field, mark, wet } = sh;
+  const show = C.WATER_SHOW, inv = 1 / (show * C.SHORE_STEP), top = 128 + Math.round(2 / C.SHORE_STEP);
+  for (let y = y0; y <= y1; y++) {
+    const cy = Math.floor(y / chunk), cyA = Math.max(0, Math.floor((y - 2) / chunk)), cyB = Math.min(n - 1, Math.floor((y + 1) / chunk));
+    for (let x = 0, i = y * size; x < size; x++, i++) {
+      const d = depth[i]; // stepOf, inlined
+      let q = d > show ? 128 + Math.floor((d - show) * inv) : 127 - Math.floor((show - d) * inv);
+      q = q > top ? top : q < 0 ? 0 : q;
+      if (q > LEVEL) wet[cy * n + Math.min(n - 1, Math.floor(x / chunk))] = 1;
+      if (q === field[i]) continue;
+      field[i] = q;
+      // A cell's step reaches the opened value of the cells beside it (§ tracing), and those the squares one more out.
+      const cx0 = Math.max(0, Math.floor((x - 2) / chunk)), cx1 = Math.min(n - 1, Math.floor((x + 1) / chunk));
+      for (let c = cyA; c <= cyB; c++) for (let cx = cx0; cx <= cx1; cx++) mark[c * n + cx] = 1;
+    }
+  }
+}
+
+// The take is done: blocks marked are queued to retrace (§ stepping), or with `forget` dropped from the cache, to be
+// traced when next drawn (a whole redraw follows: the first water, a sheet change). Returns how many blocks it touched.
+export function finishWater(sh, forget = false) {
+  const { n, cache, due, queue, mark, wet } = sh;
+  let touched = 0;
+  for (let k = 0; k < mark.length; k++) {
+    if (!mark[k]) continue;
+    // Damp land drying far from any water changes steps but no shore: only blocks with a shore, or water in or beside
+    // them (a shore moves at most 3 cells from a changed step, less than a block), retrace.
+    const cx = k % n, cy = Math.floor(k / n);
+    let near = !!(cache[k] && cache[k].length);
+    for (let y = Math.max(0, cy - 1); y <= Math.min(n - 1, cy + 1) && !near; y++)
+      for (let x = Math.max(0, cx - 1); x <= Math.min(n - 1, cx + 1); x++) if (wet[y * n + x]) { near = true; break; }
+    if (!near) continue;
+    touched++;
+    if (forget) { cache[k] = null; if (due[k]) due[k] = 0; } else if (!due[k]) { due[k] = 1; queue.push(k); }
+  }
+  if (forget) sh.queue = queue.filter(k => due[k]);
+  mark.fill(0); wet.fill(0); sh.filled = true;
+  return touched;
+}
+
+// The whole take at once.
+export function setWater(sh, depth, forget = false) { takeWater(sh, depth); return finishWater(sh, forget); }
+
+// § tracing. A cell counts as open water only where some 2×2 block holding it is all open water (an opening, taken on
+// the steps: each cell's value is the best of the four blocks' least), so a river one cell wide gets no shore line
+// (it is ink already) and a pond gets one within a fraction of a cell of its true edge.
+export function shoreSegments(sh, cx, cy) {
+  const k = cy * sh.n + cx;
+  if (!sh.cache[k]) sh.cache[k] = traceShore(sh, cx, cy);
+  return sh.cache[k];
+}
+
+function traceShore(sh, cx, cy) {
+  const { size, field } = sh, sx = cx * sh.chunk, sy = cy * sh.chunk;
+  const ex = Math.min(size - 1, sx + sh.chunk), ey = Math.min(size - 1, sy + sh.chunk); // squares sx..ex-1, cells sx..ex
+  sh.traced++;
+  // Quick out: no open water within a cell of the block.
+  const qx0 = Math.max(0, sx - 1), qy0 = Math.max(0, sy - 1), qx1 = Math.min(size - 1, ex + 1), qy1 = Math.min(size - 1, ey + 1);
+  let any = false;
+  for (let y = qy0; y <= qy1 && !any; y++) for (let i = y * size + qx0, e = y * size + qx1; i <= e; i++) if (field[i] > LEVEL) { any = true; break; }
+  if (!any) return EMPTY;
+  // Block minima for blocks bx in sx-1..ex, by in sy-1..ey (block (bx, by) holds cells bx..bx+1, by..by+1).
+  const bw = ex - sx + 2, bh = ey - sy + 2, bmin = new Int16Array(bw * bh).fill(-1);
+  for (let by = sy - 1; by <= ey; by++) {
+    if (by < 0 || by > size - 2) continue;
+    for (let bx = sx - 1; bx <= ex; bx++) {
+      if (bx < 0 || bx > size - 2) continue;
+      const i = by * size + bx;
+      bmin[(by - sy + 1) * bw + bx - sx + 1] = Math.min(field[i], field[i + 1], field[i + size], field[i + size + 1]);
+    }
+  }
+  // Opened values for cells sx..ex, sy..ey.
+  const ow = ex - sx + 1, oh = ey - sy + 1, open = new Float32Array(ow * oh);
+  for (let y = 0; y < oh; y++) for (let x = 0; x < ow; x++) {
+    const r0 = y * bw + x, r1 = r0 + bw; // blocks (x-1, y-1), (x, y-1), (x-1, y), (x, y) in bmin's frame
+    let v = Math.max(bmin[r0], bmin[r0 + 1], bmin[r1], bmin[r1 + 1]);
+    if (v < 0) v = field[(sy + y) * size + sx + x]; // no whole block (a 1-cell map): the cell itself
+    open[y * ow + x] = v;
+  }
+  const out = [];
+  for (let y = 0; y < oh - 1; y++) for (let x = 0; x < ow - 1; x++) {
+    const a = open[y * ow + x], b = open[y * ow + x + 1], c = open[(y + 1) * ow + x + 1], d = open[(y + 1) * ow + x];
+    const lo = Math.min(a, b, c, d), hi = Math.max(a, b, c, d);
+    if (lo < LEVEL && hi > LEVEL) square(a, b, c, d, LEVEL, sx + x, sy + y, out);
+  }
+  return out.length ? Float32Array.from(out) : EMPTY;
+}
+const EMPTY = new Float32Array(0);
+
+// § stepping: retrace queued blocks, at most `max` a frame. The first whose shore changed and that `shows(box)` (on
+// screen) is redrawn, and with it any others within SHORE_JOIN blocks of it that changed: a lake's blocks change
+// together, and one block a frame fell behind at 10×; blocks far apart wait (two far apart join into one wide box of
+// lines, as the worn land found). Returns the box of cells to redraw, or null. A changed block off screen is drawn
+// whole when the view moves there.
+export function stepShores(sh, max = C.SHORE_BLOCKS, shows = () => true) {
+  const { n, chunk, size, queue } = sh, near = C.SHORE_JOIN;
+  let box = null, ax = 0, ay = 0;
+  for (let j = 0, t = 0; j < queue.length && t < max;) {
+    const k = queue[j], cx = k % n, cy = Math.floor(k / n);
+    if (box && (Math.abs(cx - ax) > near || Math.abs(cy - ay) > near)) { j++; continue; } // far from the first: later
+    queue.splice(j, 1); sh.due[k] = 0; t++;
+    const old = sh.cache[k], s = traceShore(sh, cx, cy);
+    sh.cache[k] = s;
+    if (old && sameSegs(old, s)) continue;
+    const b = { x0: cx * chunk, y0: cy * chunk, x1: Math.min(size - 1, cx * chunk + chunk), y1: Math.min(size - 1, cy * chunk + chunk) };
+    if (!shows(b)) continue;
+    if (!box) { box = b; ax = cx; ay = cy; } else box = { x0: Math.min(box.x0, b.x0), y0: Math.min(box.y0, b.y0), x1: Math.max(box.x1, b.x1), y1: Math.max(box.y1, b.y1) };
+  }
+  return box;
+}
+const sameSegs = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+// § drawing: the blocks that touch the screen box, stroked in one path, SHORE_LINE wide (CSS px) whatever the zoom;
+// `hair` draws them that wide instead (the held brush's draft, as for the contours).
+export function drawShores(ctx, sh, view, x0, y0, x1, y1, hair = 0) {
+  if (!sh.filled) return;
+  const k = view.side / sh.size, n = sh.n, ch = sh.chunk;
+  const chunkOf = s => Math.floor((s / k - 0.5) / ch);
+  const cx0 = Math.max(0, chunkOf(x0 - view.x - k)), cx1 = Math.min(n - 1, chunkOf(x1 - view.x + k));
+  const cy0 = Math.max(0, chunkOf(y0 - view.y - k)), cy1 = Math.min(n - 1, chunkOf(y1 - view.y + k));
+  const lx = x0 - 2, ly = y0 - 2, hx = x1 + 2, hy = y1 + 2;
+  ctx.beginPath();
+  for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
+    const s = shoreSegments(sh, cx, cy);
+    for (let i = 0; i < s.length; i += 4) {
+      const ax = view.x + s[i] * k, ay = view.y + s[i + 1] * k, bx = view.x + s[i + 2] * k, by = view.y + s[i + 3] * k;
+      if (ax < lx && bx < lx || ax > hx && bx > hx || ay < ly && by < ly || ay > hy && by > hy) continue;
+      ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
+    }
+  }
+  ctx.strokeStyle = C.SHORE_LINE.color; ctx.lineWidth = hair || C.SHORE_LINE.width; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.lineCap = 'butt';
+}

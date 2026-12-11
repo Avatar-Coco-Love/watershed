@@ -1,9 +1,9 @@
-// Draws the valley's water on the survey sheet (systems/water.md § drawing): lakes as a flat blue wash with a darker
-// shore, rivers as darker ink that deepens with flow. One pixel per cell, drawn over the map and scaled with it.
+// Draws the valley's water on the survey sheet (systems/water.md § drawing): lakes as a flat blue wash (their shore is
+// inked as a line, render/shores.js), rivers as darker ink that deepens with flow. One pixel per cell, drawn over the map and scaled with it.
 import * as C from '../config.js';
 
 // § palette. Claude-led look picks; change any with one line.
-const LAKE = [86, 132, 178], SHORE = [52, 92, 140], RIVER = [36, 74, 128];
+const LAKE = [86, 132, 178], RIVER = [36, 74, 128];
 
 // Seasons (systems/seasons.md): spring green on damp ground, autumn colour under the woods, frost on the land, ice on still lakes. Claude-led look
 // picks; change any with one line. Two autumn tints, dappled cell by cell so a wood reads as many trees.
@@ -59,16 +59,14 @@ export function renderWater(img, size, depth, flow, look = null, y0 = 0, y1 = si
   const spring = look && look.spring > 0 ? look.spring : 0, damp = C.OVERLAY_DAMP, gk = 1 / (show - damp);
   const g0 = 255 * C.SPRING_LOW * spring, gs = 255 * (C.SPRING_HIGH - C.SPRING_LOW) * spring;
   const out = (wash || spring) && new Uint32Array(px.buffer, px.byteOffset, size * size);
-  const wet = i => depth[i] > show;
   for (let y = y0; y <= y1; y++) {
     for (let x = 0; x < size; x++) {
       const i = y * size + x, o = i * 4, d = depth[i], f = flow[i];
       let a = 0, c = LAKE, lake = false;
       if (d > show) {
-        // A lake cell beside dry land is shore: a fine darker edge, as a surveyor inks a waterline.
-        const edge = (x > 0 && !wet(i - 1)) || (x < size - 1 && !wet(i + 1)) || (y > 0 && !wet(i - size)) || (y < size - 1 && !wet(i + size));
+        // The shore is inked as a smooth line over the wash (render/shores.js, Build 37), no longer a darker pixel edge.
         a = 0.55 + 0.3 * Math.min(1, (d - show) / (deep - show));
-        if (edge) { c = SHORE; a = Math.max(a, 0.8); } else lake = true;
+        lake = true;
       }
       if (f > rf) {
         const k = Math.min(1, (f - rf) / (full - rf)), ra = 0.55 + 0.4 * k;

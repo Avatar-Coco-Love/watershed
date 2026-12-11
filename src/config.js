@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.36';
+export const VERSION = '0.2.37';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -175,6 +175,13 @@ export const RIVER_FULL = 0.006;  // flow at which a river line is drawn at its 
 export const WATER_REDRAW_SECONDS = 0.2; // the water on the map is repainted at most this often (real seconds)
 export const WATER_REDRAW_STEPS = 6;     // ... and only once this many steps have passed (a fifth of a season)
 export const WATER_SWEEP_BANDS = 4;      // a repaint is spread over this many frames, a band of rows each (Build 34, Claude-led)
+// Shore lines (systems/shores.md, Build 37). Claude-led picks; change any with one line.
+export const SHORE_LINE = { color: 'rgba(32, 66, 116, 0.85)', width: 1.1 }; // deep survey blue, CSS px at every zoom
+export const SHORE_STEP = 1 / 4;  // depth kept in steps of this × WATER_SHOW near the shore; a smaller move does not retrace
+export const SHORE_BLOCKS = 6;    // at most this many 16-cell blocks retraced a frame, never with a water band or a save slice
+export const SHORE_TAKE_ROWS = 64; // a new water is compared with the last this many rows a frame (~0.5 ms at 4×)
+export const SHORE_TAKE_GAP_MS = 1000; // ... and while blocks wait to retrace, a new water at most this often (real ms)
+export const SHORE_JOIN = 1;      // ... redrawn together if within this many blocks of the first that changed
 export const WATER_BATCH_MAX = 120;  // most steps sent to the Worker in one message (a year; catching up after a load)
 export const WATER_MAIN_STEPS_PER_FRAME = 2; // where no Worker can run, at most this many steps a frame on the main thread
 

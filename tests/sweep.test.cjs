@@ -57,7 +57,7 @@ async function run() {
     }));
     check('a water repaint is spread over several frames', spread >= C.WATER_SWEEP_BANDS - 1, `${spread} frames`);
     await page.evaluate(() => window.__ws.hud.actions.togglePause());
-    await page.waitForFunction(() => window.__ws.sweep === null, null, { timeout: 5000 });
+    await page.waitForFunction(() => window.__ws.sweep === null && !window.__ws.shoresDue, null, { timeout: 5000 }); // shores retraced too
     await page.waitForTimeout(300);
     const diff = await page.evaluate(async () => {
       const ws = window.__ws, g = ws.sheets.map.getContext('2d'), grab = () => g.getImageData(0, 0, ws.terrain.size, ws.terrain.size).data;

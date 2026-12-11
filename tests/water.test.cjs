@@ -118,7 +118,8 @@ async function run() {
     await page.screenshot({ path: require('path').join(require('os').tmpdir(), 'watershed-water-390.png') });
     await page.reload(); await ready(page); await page.waitForTimeout(300);
     const back = await page.evaluate(() => ({ steps: window.__ws.water && window.__ws.water.steps, resumed: window.__ws.game.resumed }));
-    check('browser: a reload brings the water back', back.resumed && back.steps === st.steps && (await blue(page)) > 0.02, JSON.stringify(back));
+    const blueBack = await blue(page);
+    check('browser: a reload brings the water back', back.resumed && back.steps === st.steps && blueBack > 0.01, JSON.stringify({ ...back, blue: blueBack })); // lakes are edged by a line since Build 37, not by dark pixels: less counts as blue
     check('browser: no errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
 

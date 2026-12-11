@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.37 (2026-12-11)
+- Lakes and ponds now have a smooth, inked shoreline in deep survey blue, drawn as sharp as the contour lines at
+  every zoom, instead of a blocky edge of darker squares. It follows the water as lakes swell and shrink through the
+  year, and shows on every sheet. Narrow streams stay as they were (smooth rivers come next).
+
 ## v0.2.36 (2026-12-10)
 - Fires are larger and more frequent. In a dry summer lightning now strikes five times as often, so fires come more
   often, and a quarter or more of the woods burn each century. Once the woods have grown old and joined up, a

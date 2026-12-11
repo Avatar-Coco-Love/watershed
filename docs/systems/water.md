@@ -54,9 +54,10 @@ behind it. Nothing is placed by hand: rivers and lakes appear on their own (pill
 - Pools give later systems their ground: wet soil (M2), wetlands and beavers (Q-002).
 
 ## § drawing on the main map
-- Water deeper than `WATER_SHOW` is drawn on the sheet in survey blue: lakes as flat washes with a darker shore cell,
-  rivers as darker ink that deepens with flow, one pixel per cell in the map sheet (Water 1). Repainted at most every
-  `WATER_REDRAW_SECONDS` once `WATER_REDRAW_STEPS` have passed. Vector shore and river lines come later (Debt).
+- Water deeper than `WATER_SHOW` is drawn on the sheet in survey blue: lakes as flat washes edged by a smooth shore
+  line (Shores 1, `systems/shores.md`; until 0.2.36 a darker shore cell), rivers as darker ink that deepens with flow,
+  one pixel per cell in the map sheet (Water 1). Repainted at most every `WATER_REDRAW_SECONDS` once
+  `WATER_REDRAW_STEPS` have passed. River lines come in Shores 2.
 - No numbers on screen. The clock plate is unchanged.
 
 ## § the water overlay (a survey sheet)

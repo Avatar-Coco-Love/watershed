@@ -60,3 +60,17 @@ as the valley), and a save slice never shares a frame with a band, a worn block 
 box for the whole repaint (measured: the changed pixels spread over the whole sheet in every repaint); the sheet as a
 CSS-scaled canvas under a see-through line layer (the browser scales it for free on a GPU, but three stacked canvases
 and a rewrite of every screen test); 8 bands (measured no better in this container).
+
+### D-226 Lake shores are traced from the water's own steps, a few blocks every other free frame (Claude-led, PR 37; D-110)
+Shores 1 (`systems/shores.md`): marching squares on the shown depth at `WATER_SHOW`, sharing the contours' square
+tracer and 16-cell chunks, stroked in the contour layer. Blocks are found by comparing the depth, kept in
+`SHORE_STEP` steps, with the last one traced, not from the repaint's changed box (a lake's wash barely changes colour
+while its edge moves: the box missed moved shores). A 2×2 opening keeps one-cell rivers unlined. Shores take every
+other frame free of a band, a save slice or a moving view while they have work (a reline mid-pinch restroked every
+line each frame: pinch work p95 9 → 73 ms), taking a new water in row slices and at most once a second while blocks
+wait (taking each repaint at 10× left no turns to retrace), retracing up to `SHORE_BLOCKS` and relining those within
+`SHORE_JOIN` of the first changed (one block a frame fell behind at 10×). The
+wash's darker shore pixels are dropped: under the line they read as the old blocky edge. Not chosen: the changed box
+(above); retracing the whole valley each repaint (9–12 ms at 4×); shores after worn land and trees in the one-block
+chain (starved for seconds after a catch-up: 77 worn blocks queued); a finer step (1/16: as many retraces, more
+churn).

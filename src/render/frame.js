@@ -3,6 +3,7 @@
 // changed: `relines` for land or marks that changed, `damageScreen` for a screen box, `dirty`/`full` for the rest.
 import * as C from '../config.js';
 import { drawContours } from './contours.js';
+import { drawShores } from './shores.js';
 import { drawTrees, drawPlantRing, drawSmoke } from './forest.js';
 
 export const union = (a, b) => a ? { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } : { ...b };
@@ -14,10 +15,10 @@ export function blocksOf(b, c = C.CONTOUR_CHUNK) {
   return out;
 }
 
-// `o`: canvas, ctx, sheet (the one-pixel-per-cell map image), terrain, contours, forest, brush, game, and callbacks:
+// `o`: canvas, ctx, sheet (the one-pixel-per-cell map image), terrain, contours, shores, forest, brush, game, and callbacks:
 // view() and water() (both change), brushRadius(), takesAt(px, py) for the Plant ring, overlay() for the flow arrows.
 export function makeFrame(o) {
-  const { canvas, ctx, sheet, terrain, contours, forest, brush, game } = o;
+  const { canvas, ctx, sheet, terrain, contours, shores, forest, brush, game } = o;
   // Contours are stroked once into a screen-sized layer, then only where the land changes or when the view moves.
   const layer = document.createElement('canvas'), layerCtx = layer.getContext('2d');
   let layerView = null, layerBox = null, viewMovedAt = -1e9, fullStrokes = 0, linesAt = -1e9, drafted = null, drafts = 0;
@@ -25,7 +26,7 @@ export function makeFrame(o) {
   // before and after), since filling every pixel twice over at 2× is most of a slow phone's frame (D-207).
   let damage = null, lastRing = null, drawnView = null;
   // Getters stay getters here (Object.assign below would copy their values once).
-  const f = { full: true, dirty: true, get drafting() { return !!drafted; }, get fullStrokes() { return fullStrokes; }, get drafts() { return drafts; } };
+  const f = { full: true, dirty: true, get moving() { return performance.now() - viewMovedAt < C.CONTOUR_SETTLE_MS; }, get drafting() { return !!drafted; }, get fullStrokes() { return fullStrokes; }, get drafts() { return drafts; } };
   function ringBox() {
     if (!brush.visible) return null;
     const view = o.view(), k = view.side / terrain.size, cx = view.x + brush.x * k, cy = view.y + brush.y * k, r = o.brushRadius() * k + 3;
@@ -110,6 +111,7 @@ export function makeFrame(o) {
     layerCtx.clearRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0);
     drawSmoke(layerCtx, forest, view, r.x0, r.y0, r.x1, r.y1); // a fire's smoke, under the lines (systems/fire.md)
     drawContours(layerCtx, contours, view, r.x0, r.y0, r.x1, r.y1, draft ? 1 / d : 0);
+    if (shores) drawShores(layerCtx, shores, view, r.x0, r.y0, r.x1, r.y1, draft ? 1 / d : 0); // lakes inked (render/shores.js)
     const water = o.water();
     drawTrees(layerCtx, forest, water && water.depth, view, r.x0, r.y0, r.x1, r.y1);
     layerCtx.restore();

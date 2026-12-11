@@ -1,39 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`.
-
-## PR 33 · v0.2.33 · Build: seasons on the map 2, spring greens the damp ground (2026-12-10)
-- **What:** in spring, dry land the water has left damp takes a fresh green on the map sheet, stronger where wetter
-  (`render/water.js`, `SPRING_*` in `config.js`, `seasonLook` gains `spring`; D-224, `systems/seasons.md`). Tests:
-  seasons +4 (the file throws on 0.2.32).
-- **Observed:** damp ground (seeds 1, 3, 7, Year 7, 256²): 15–16% of the valley in late spring, 10–12% in autumn,
-  29–37% in a wet spring; open water only 4.6–6% across the year. Screenshot at 390×844, seed 3, spring Year 6: green
-  rims the lakes and lines the streams; summer the same view without it. `renderWater` 0.80 → 0.98 ms median
-  unthrottled. `npm run perf` (noisy here): 10× 10.8 ms work p95, water sheet 14.5, fire 39.9: over budget as in PR 32.
-- **Bugs:** none. **Claude-led picks:** the look (green on damp ground, not wider rivers or a high-water line);
-  `SPRING_SHOW` [0.1, 0.4, 0.85, 1.25]; `SPRING_LOW` 0.3, `SPRING_HIGH` 0.72; the green (136, 190, 48); the green wins
-  over the last of the frost; next up Build 34, 10× back within budget (Debt).
-
-## PR 34 · v0.2.34 · Build: 10× back within its work budget (2026-12-10)
-- **What:** the water repaint goes in `WATER_SWEEP_BANDS` (4) bands, a frame each, from the water taken at its start;
-  each band copies and redraws only the box of pixels that changed (`changedBox`, `render/water.js`); the season wash
-  is built by rows. Worn land off screen is no longer relined; a save slice never shares a frame with a band, a worn
-  block or a tree block (D-225). Tests: `sweep.test.cjs` +14 (throws on 0.2.33: no `changedBox`), incl. the map sheet
-  after a sweep against a whole repaint, pixel for pixel.
-- **Observed:** a 10 s profile at 10× (4×): `drawImage` 813 ms, of which 683 in `blitLayer` from worn blocks, then
-  `renderWater` 221. Tagging frames showed two culprits: the water repaint frames (JS ~7–11 ms, then ~35–80 ms to the
-  next frame: scaling the whole sheet onto the screen) and worn-land frames whose line box spanned the valley (off-screen
-  blocks joined the next on-screen one). One damaged box per repaint would not help: the changed pixels spread over the
-  whole sheet every time. `npm run perf`, 3 runs each, medians, work p95 / gap p95 (ms): 10× 15.9 / 57.4 → 7.3 / 24.3;
-  water sheet 17.3 / 63.4 → 4.6 / 22.1; fire front 37.0 / 80.3 → 11.3 / 31.7; Worker 25.4 / 58.3 → 4.6 / 22.3. Gap
-  still over 20 here (idle is 18): new Debt line. After: `drawImage` 414 ms. Screenshot 390×844, seed 3, 10×: no seams.
-- **Process:** PR 33 was merged while its CI run was still going (first time). From this PR: merge only after the
-  `test` run for the head commit has finished green. If it happens again, it gets a check.
-- **Bugs:** B-009 worn land off screen was relined, so the next block on screen redrew a box as wide as the valley.
-- **Claude-led picks (change any with one line):** 4 bands (8 measured no better); the bands share one water and one
-  look; on the Water sheet each band redraws whole (its flow arrows follow the new water); off-screen lines wait for
-  the view to move; save slices yield to bands, worn blocks and tree blocks.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`.
 
 ## PR 35 · v0.2.35 · Design: a year at 390×844, Shores spec, M2's Learn, fire put to the owner (2026-12-10)
 - **What:** no gameplay code. Played 0.2.34 with Playwright at 390×844 (touch, 2× pixels), valley No. 14: five
@@ -64,3 +32,23 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   largest fire median 868 / 1023 / 1247 cells (max 2303); idle 14 / 20 / 29%, median 623 / 870 / 1043 (max 1674).
 - **Bugs:** none. **Claude-led picks (change any with one line):** D-015 in `process.md`, D-111 and D-112 in
   `design.md`; a new owner ask to play 0.2.36 through a dry spell; changelog wording.
+
+## PR 37 · v0.2.37 · Build: Shores 1, lake shores inked as smooth lines (2026-12-11)
+- **What:** `render/shores.js` traces lakes and ponds at `WATER_SHOW` with the contours' square tracer (`square`,
+  split out of `render/contours.js`) in the same 16-cell chunks, and `render/frame.js` strokes them after the
+  contours. The wash's darker shore pixels are gone. `main.js § shores` takes each swept water in row slices and
+  retraces a few blocks every other free frame (D-226). New `tests/shores.test.cjs` (12 checks: a round pond closed
+  and within 0.5 cell, dry field and one-cell river none, whole = by block, only the corner's block retraced, in-game
+  lines and no errors); it fails on 0.2.36 (no module). `sweep.test` now waits for the shores to settle;
+  `water.test`'s reload check counts blue above 1%, not 2% (a line is thinner than the dark pixel ring was).
+- **Observed:** 390×844, No. 3 and No. 14 in Year 7: smooth shores on every lake; rivers stay pixel ink (Shores 2).
+  `npm run perf`, 3 runs, medians, work p95 / gap p95 (ms), 0.2.36 → 0.2.37: 10× 7.5 / 25.9 → 6.9 / 19.2; water
+  sheet 4.6 / 23.2 → 7.2 / 19.7; pinch 9.3 / 66.7 → 8.4 / 56.7; fire 10.5 / 33.4 → 8.8 / 26.9 (both runs noisy here).
+  At 4×: whole-valley trace 9–12 ms, one block < 1 ms, a whole take ~2 ms (so it is sliced). At 10× early in a
+  valley the queue reaches ~200 blocks and the shore trails the wash by a second or two.
+- **Bugs (found and fixed before merge):** B-010 shores relined during a pinch forced a full restroke each frame
+  (pinch work p95 73 ms); B-011 taking each repaint's water at 10× used every shore turn, so no block was retraced.
+- **Claude-led picks (change any with one line):** `SHORE_LINE` rgba(32, 66, 116, 0.85) at 1.1 px, round caps;
+  `SHORE_STEP` 1/4; `SHORE_BLOCKS` 6; `SHORE_TAKE_ROWS` 64; `SHORE_TAKE_GAP_MS` 1000; `SHORE_JOIN` 1; the dark shore
+  pixels dropped; a 2×2 opening so one-cell rivers get no line; steps of the depth instead of the changed box (D-226);
+  next up Build 38, Shores 2.
