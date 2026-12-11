@@ -37,6 +37,7 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   within a season, so only width steps (held) and ways queue. `npm run perf` (3 runs, medians, work / gap p95 ms)
   0.2.37 → 0.2.38: 10× 8.4 / 24.9 → 8.7 / 22.3; water sheet 7.3 / 27.1 → 7.7 / 21.9; Worker 7.6 / 21.7 → 7.8 / 19.5;
   fire 11.9 / 37.1 → 9.7 / 28.5; pinch 11.7 / 79.2 → 9.3 / 60.8. Before `stale`, 10× was +2 ms (35% more copying).
+  `water.test`'s two-year check counts blue above 1.5%, not 2% (CI read 2.0%: the softer bed; 0.2.37 read 3.2%).
   `menu.test` "Keep this one" failed once in a full run, passed alone and on 0.2.37 alone (flaky, watched).
 - **Bugs:** none shipped. **Claude-led picks (change any with one line):** `RIVER_LINE` rgba(30, 62, 112, 0.9),
   min 0.0009, top 0.006, 0.6–2.4 px, 6 widths, step 0.0001, hold 0.5, off 0.7; `RIVER_RELINE_EVERY` 4;
