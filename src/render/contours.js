@@ -35,26 +35,31 @@ function trace(terrain, sx, sy, chunk) {
       const hc = height[(y + 1) * size + x + 1], hd = height[(y + 1) * size + x];
       const lo = Math.min(ha, hb, hc, hd), hi = Math.max(ha, hb, hc, hd);
       for (let k = Math.floor(lo / step) + 1; k <= Math.floor(hi / step); k++) {
-        const L = k * step;
-        const c = (ha >= L ? 1 : 0) | (hb >= L ? 2 : 0) | (hc >= L ? 4 : 0) | (hd >= L ? 8 : 0);
-        let edges = CASES[c];
-        if (edges === null) { // a saddle: the centre decides which corners join
-          const up = (ha + hb + hc + hd) / 4 >= L;
-          edges = (c === 5) === up ? [0, 1, 2, 3] : [3, 0, 1, 2];
-        }
-        const out = k % C.INDEX_EVERY === 0 ? index : minor;
-        for (const e of edges) {
-          let px, py;
-          if (e === 0) { px = x + (L - ha) / (hb - ha); py = y; }
-          else if (e === 1) { px = x + 1; py = y + (L - hb) / (hc - hb); }
-          else if (e === 2) { px = x + (L - hd) / (hc - hd); py = y + 1; }
-          else { px = x; py = y + (L - ha) / (hd - ha); }
-          out.push(px + 0.5, py + 0.5);
-        }
+        square(ha, hb, hc, hd, k * step, x, y, k % C.INDEX_EVERY === 0 ? index : minor);
       }
     }
   }
   return { minor: Float32Array.from(minor), index: Float32Array.from(index) };
+}
+
+// One square's crossings of level L (corner values a, b, c, d; at least one on each side of L), pushed onto `out` as
+// segments in cell coordinates (a cell's centre at +0.5), the crossing placed by the values either side. Shared by the
+// contours and the shore lines (render/shores.js, Build 37).
+export function square(ha, hb, hc, hd, L, x, y, out) {
+  const c = (ha >= L ? 1 : 0) | (hb >= L ? 2 : 0) | (hc >= L ? 4 : 0) | (hd >= L ? 8 : 0);
+  let edges = CASES[c];
+  if (edges === null) { // a saddle: the centre decides which corners join
+    const up = (ha + hb + hc + hd) / 4 >= L;
+    edges = (c === 5) === up ? [0, 1, 2, 3] : [3, 0, 1, 2];
+  }
+  for (const e of edges) {
+    let px, py;
+    if (e === 0) { px = x + (L - ha) / (hb - ha); py = y; }
+    else if (e === 1) { px = x + 1; py = y + (L - hb) / (hc - hb); }
+    else if (e === 2) { px = x + (L - hd) / (hc - hd); py = y + 1; }
+    else { px = x; py = y + (L - ha) / (hd - ha); }
+    out.push(px + 0.5, py + 0.5);
+  }
 }
 
 // § drawing: only the chunks that touch the screen box (x0, y0)-(x1, y1), and in them only the segments that reach it

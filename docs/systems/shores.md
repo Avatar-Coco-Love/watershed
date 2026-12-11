@@ -1,7 +1,7 @@
 # Shores and rivers as lines: spec (Design 35)
 
 Status: **Proposed**, Claude-led (visual details and code, within D-101's living survey map). Closes the Debt line
-"water is drawn one pixel per cell, scaled up". Two slices: Shores 1 (Build 37), Shores 2 (Build 38; renumbered in PR 36).
+"water is drawn one pixel per cell, scaled up". Two slices: Shores 1 (Build 37, **built**, D-226), Shores 2 (Build 38).
 
 ## Why
 At the opening zoom on a phone (1.6×) every lake and river has stepped, blocky edges, while the contours beside them
@@ -17,18 +17,29 @@ pinching in should make them sharper, not blockier (pillar 2, read the land).
 - In winter the shore line stays (the ice is inside it). On the overlay sheets (Water, Soil, Forest) the lines show
   too, since every sheet keeps the water.
 
-## How (Shores 1)
-- **Tracing:** marching squares on the shown water depth at one level, `WATER_SHOW`, with the crossing placed by the
-  depth on each side (smooth lines, not cell steps). The contour tracer (`render/contours.js`) gains a level and a
-  field, so both share one tracer; shore segments are cached in the same 16-cell chunks.
-- **When:** the water repaint already knows its changed box (`changedBox`, D-225); only chunks under that box are
-  forgotten and retraced, a few per frame (like the worn blocks), never in a frame with a band or a save slice.
-- **Drawing:** stroked into the contour layer after the contours, `SHORE_LINE` { colour, width } in `config.js`;
-  while the view moves the layer is scaled like the contours and re-stroked sharp when it rests.
+## How (Shores 1, as built: `render/shores.js`, D-226)
+- **Tracing:** marching squares at one level on the shown water depth, kept as one byte a cell in steps of
+  `SHORE_STEP` × `WATER_SHOW` either side of `WATER_SHOW` (open water three times that deep is one step), the crossing
+  placed by the steps either side (smooth lines, not cell steps). The contours and shores share one square-tracer
+  (`square` in `render/contours.js`). A cell counts as open water only inside a 2×2 block of open water (an opening),
+  so a river one cell wide gets no line. Cached in the contours' 16-cell chunks.
+- **When:** the water last swept on is taken `SHORE_TAKE_ROWS` rows a frame, in frames free of a band, a save slice
+  or a moving view; blocks where a step changed, and that had a shore or have water in or beside them, are queued.
+  While blocks wait, a new water is taken at most every `SHORE_TAKE_GAP_MS`. Shores take every other free frame while
+  they have work: up to `SHORE_BLOCKS` retraced, and those that changed within `SHORE_JOIN` blocks of the first are
+  relined together.
+  The water repaint's changed box (as first planned) is not used: a lake's wash barely changes colour while its edge
+  moves, so the box missed shores that moved.
+- **Drawing:** stroked into the contour layer after the contours, `SHORE_LINE` { color, width } in `config.js`; while
+  the view moves the layer is scaled like the contours and re-stroked sharp when it rests. The darker shore pixels
+  of the wash are gone: the line inks the edge.
 - **Measured (Design 35, Node, 256², Year 7 in spring):** a whole-valley retrace of a threshold field is 2.3 ms
   (valley No. 3, 5.6% open water, ~1,650 segments) to 4.1 ms (No. 14, 2.5%, ~960 segments) unthrottled: about 10 to
-  16 ms at 4× throttle, so retracing everything each repaint is out (budget 8 ms of our work a frame). A repaint's
-  changed box is usually a few chunks: target under 1 ms of tracing per frame at 4×.
+  16 ms at 4× throttle, so retracing everything each repaint is out (budget 8 ms of our work a frame).
+- **Measured (Build 37, browser, 4× throttle, Year 7 spring):** whole valley 9 to 12 ms (No. 14: 66 blocks with
+  shore, 810 segments; No. 3: 97 blocks, 1,369); one block under 1 ms; taking a new water about 2 ms whole, so it is
+  taken in four slices. At 10× (unthrottled) the queue holds up to ~200 blocks early in a valley's life (water
+  everywhere is changing): the shore trails the wash by a second or two there; at 1× it keeps up.
 
 ## How (Shores 2)
 - A river line follows cells whose season-long flow passes `RIVER_LINE_MIN`, from each cell to its strongest
@@ -36,7 +47,7 @@ pinching in should make them sharper, not blockier (pillar 2, read the land).
   to `RIVER_LINE_MAX` CSS px, rising with the square root of the flow. Kept in the same chunks; retraced with them.
 - Rivers do not move each repaint as lakes do (flow is a season-long mean), so most repaints retrace none.
 
-## Tests (to write with the build; each must fail on 0.2.35)
+## Tests (`tests/shores.test.cjs` for Shores 1; each must fail on 0.2.35)
 - A round pond in a test field gives one closed shore line within half a cell of the true circle; a dry field gives
   none; a river one cell wide gives no shore line (Shores 1).
 - Changing the water in one corner retraces only the chunks under the changed box; the others stay cached.

@@ -1,9 +1,9 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 36
-Version: 0.2.36
+PR counter: 37
+Version: 0.2.37
 Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years, Fire 1 and 2, fire
-balance (D-111), the four seasons on the map built (PRs 14 to 36; list in `ROADMAP.md`). M1 Water built (PRs 7 to
+balance (D-111), the four seasons on the map, lake shores as lines built (PRs 14 to 37; list in `ROADMAP.md`). M1 Water built (PRs 7 to
 12). Both Learn steps wait on the owner sharing `playtests/m2.md` (D-015). M3: wetlands, beavers, salmon (D-112)
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -19,11 +19,13 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 37: Shores 1, lake shores inked as smooth lines (spec `systems/shores.md`; D-110). Claude-led; needs nothing.
+Build 38: Shores 2, rivers drawn as smooth lines that widen with flow (spec `systems/shores.md`; D-110). Claude-led;
+needs nothing.
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m2.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/`. It closes both Learn steps, M1 and M2 (D-015).
+- Play 0.2.37 and pinch in on a lake: is its edge now a smooth inked line, and still right as it swells and shrinks?
 - Play 0.2.36 at 10× with a wood through a dry spell: fires now come more often and run further (D-111). Too much?
 - Play 0.2.33 at 1× through a year with a wood: does the damp ground green in spring, the woods turn in autumn,
   and frost read in winter?
