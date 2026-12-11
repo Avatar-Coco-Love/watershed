@@ -1,9 +1,10 @@
 // Shore lines (systems/shores.md, Build 37): every lake and pond inked as a thin, smooth line at screen resolution,
-// like the contours. Traced with the contours' marching squares (render/contours.js `square`) on the shown water depth
+// like the contours; and since Build 38 the rivers as lines that widen with flow (render/rivers.js), in the same blocks. Traced with the contours' marching squares (render/contours.js `square`) on the shown water depth
 // at WATER_SHOW, cached in CONTOUR_CHUNK blocks and retraced a few blocks a frame where the water changed.
 // Pure (no DOM) so tests can run it.
 import * as C from '../config.js';
 import { square } from './contours.js';
+import { REACH, takeRivers, nearRiver, traceRivers, drawRivers } from './rivers.js';
 
 // § the field. Depth is kept as one byte a cell, in steps of SHORE_STEP × WATER_SHOW either side of WATER_SHOW (128 and
 // up is open water; water three times WATER_SHOW deep or more is all one step), so the shore is traced at LEVEL and a
@@ -18,13 +19,21 @@ export function stepOf(d) {
 export function makeShores(size, chunk = C.CONTOUR_CHUNK) {
   const n = Math.ceil((size - 1) / chunk);
   return { size, chunk, n, field: new Uint8Array(size * size), cache: new Array(n * n).fill(null), due: new Uint8Array(n * n),
-    queue: [], filled: false, traced: 0, mark: new Uint8Array(n * n), wet: new Uint8Array(n * n) };
+    queue: [], stale: [], staleAt: new Uint8Array(n * n), filled: false, traced: 0, mark: new Uint8Array(n * n), wet: new Uint8Array(n * n),
+    lev: new Uint8Array(size * size), way: new Uint8Array(size * size), wid: new Uint8Array(size * size), rcache: new Array(n * n).fill(null) }; // rivers (render/rivers.js)
 }
 
-// Take a new water depth, rows y0..y1 of it (main.js takes a few rows a frame: the whole valley cost ~2 ms at 4×).
+// Take a new water, rows y0..y1 of it (main.js takes a few rows a frame: the whole valley cost ~2 ms at 4×): its
+// depth, or { depth, flow, fx, fy } for the rivers too (flow null, as after a load: the rivers wait for the next).
 // Cells whose step changed mark the blocks whose shore they can move; `finishWater` then queues them.
-export function takeWater(sh, depth, y0 = 0, y1 = sh.size - 1) {
-  const { size, chunk, n, field, mark, wet } = sh;
+export function takeWater(sh, water, y0 = 0, y1 = sh.size - 1) {
+  const { size, chunk, n, field, mark, wet } = sh, depth = water.depth || water;
+  const markAround = (x, y, r) => {
+    const x0 = Math.max(0, Math.floor((x - r) / chunk)), x1 = Math.min(n - 1, Math.floor((x + r) / chunk));
+    const a = Math.max(0, Math.floor((y - r) / chunk)), b = Math.min(n - 1, Math.floor((y + r) / chunk));
+    for (let c = a; c <= b; c++) for (let cx = x0; cx <= x1; cx++) mark[c * n + cx] = 1;
+  };
+  if (water.fx && water.flow) takeRivers(sh, depth, water.flow, water.fx, water.fy, y0, y1, markAround);
   const show = C.WATER_SHOW, inv = 1 / (show * C.SHORE_STEP), top = 128 + Math.round(2 / C.SHORE_STEP);
   for (let y = y0; y <= y1; y++) {
     const cy = Math.floor(y / chunk), cyA = Math.max(0, Math.floor((y - 2) / chunk)), cyB = Math.min(n - 1, Math.floor((y + 1) / chunk));
@@ -38,6 +47,7 @@ export function takeWater(sh, depth, y0 = 0, y1 = sh.size - 1) {
       // A cell's step reaches the opened value of the cells beside it (§ tracing), and those the squares one more out.
       const cx0 = Math.max(0, Math.floor((x - 2) / chunk)), cx1 = Math.min(n - 1, Math.floor((x + 1) / chunk));
       for (let c = cyA; c <= cyB; c++) for (let cx = cx0; cx <= cx1; cx++) mark[c * n + cx] = 1;
+      if (nearRiver(sh, x, y)) markAround(x, y, REACH); // open water there can end a river's line (render/rivers.js § tracing)
     }
   }
 }
@@ -45,19 +55,19 @@ export function takeWater(sh, depth, y0 = 0, y1 = sh.size - 1) {
 // The take is done: blocks marked are queued to retrace (§ stepping), or with `forget` dropped from the cache, to be
 // traced when next drawn (a whole redraw follows: the first water, a sheet change). Returns how many blocks it touched.
 export function finishWater(sh, forget = false) {
-  const { n, cache, due, queue, mark, wet } = sh;
+  const { n, cache, rcache, due, queue, mark, wet } = sh;
   let touched = 0;
   for (let k = 0; k < mark.length; k++) {
     if (!mark[k]) continue;
     // Damp land drying far from any water changes steps but no shore: only blocks with a shore, or water in or beside
     // them (a shore moves at most 3 cells from a changed step, less than a block), retrace.
     const cx = k % n, cy = Math.floor(k / n);
-    let near = !!(cache[k] && cache[k].length);
+    let near = !!(cache[k] && cache[k].length || rcache[k] && rcache[k].length);
     for (let y = Math.max(0, cy - 1); y <= Math.min(n - 1, cy + 1) && !near; y++)
       for (let x = Math.max(0, cx - 1); x <= Math.min(n - 1, cx + 1); x++) if (wet[y * n + x]) { near = true; break; }
     if (!near) continue;
     touched++;
-    if (forget) { cache[k] = null; if (due[k]) due[k] = 0; } else if (!due[k]) { due[k] = 1; queue.push(k); }
+    if (forget) { cache[k] = rcache[k] = null; if (due[k]) due[k] = 0; } else if (!due[k]) { due[k] = 1; queue.push(k); }
   }
   if (forget) sh.queue = queue.filter(k => due[k]);
   mark.fill(0); wet.fill(0); sh.filled = true;
@@ -65,7 +75,7 @@ export function finishWater(sh, forget = false) {
 }
 
 // The whole take at once.
-export function setWater(sh, depth, forget = false) { takeWater(sh, depth); return finishWater(sh, forget); }
+export function setWater(sh, water, forget = false) { takeWater(sh, water); return finishWater(sh, forget); }
 
 // § tracing. A cell counts as open water only where some 2×2 block holding it is all open water (an opening, taken on
 // the steps: each cell's value is the best of the four blocks' least), so a river one cell wide gets no shore line
@@ -113,30 +123,55 @@ function traceShore(sh, cx, cy) {
 }
 const EMPTY = new Float32Array(0);
 
+// The river pieces of a block (render/rivers.js), traced when first asked for.
+const openAt = sh => sh.openAt || (sh.openAt = i => sh.field[i] > LEVEL);
+export function riverPieces(sh, cx, cy) {
+  const k = cy * sh.n + cx;
+  if (!sh.rcache[k]) sh.rcache[k] = traceRivers(sh, cx, cy, openAt(sh));
+  return sh.rcache[k];
+}
+
 // § stepping: retrace queued blocks, at most `max` a frame. The first whose shore changed and that `shows(box)` (on
 // screen) is redrawn, and with it any others within SHORE_JOIN blocks of it that changed: a lake's blocks change
 // together, and one block a frame fell behind at 10×; blocks far apart wait (two far apart join into one wide box of
 // lines, as the worn land found). Returns the box of cells to redraw, or null. A changed block off screen is drawn
-// whole when the view moves there.
+// whole when the view moves there. A block where only a river changed joins a box being redrawn if near, else waits in
+// `stale` for `staleRiver` (Build 38): relining each as it changed cost 35% more copying at 10× early in a valley.
 export function stepShores(sh, max = C.SHORE_BLOCKS, shows = () => true) {
   const { n, chunk, size, queue } = sh, near = C.SHORE_JOIN;
   let box = null, ax = 0, ay = 0;
-  for (let j = 0, t = 0; j < queue.length && t < max;) {
+  const until = performance.now() + C.SHORE_BUDGET_MS; // and stop once this frame's share is spent (Build 38)
+  for (let j = 0, t = 0; j < queue.length && t < max && (t === 0 || performance.now() < until);) {
     const k = queue[j], cx = k % n, cy = Math.floor(k / n);
     if (box && (Math.abs(cx - ax) > near || Math.abs(cy - ay) > near)) { j++; continue; } // far from the first: later
     queue.splice(j, 1); sh.due[k] = 0; t++;
-    const old = sh.cache[k], s = traceShore(sh, cx, cy);
-    sh.cache[k] = s;
-    if (old && sameSegs(old, s)) continue;
+    const old = sh.cache[k], s = traceShore(sh, cx, cy), oldR = sh.rcache[k], r = traceRivers(sh, cx, cy, openAt(sh));
+    sh.cache[k] = s; sh.rcache[k] = r;
+    const shore = !old || !sameSegs(old, s);
+    if (!shore && oldR && sameSegs(oldR, r)) continue;
+    // A river piece reaches up to a cell past its block (a source's first half): the redraw takes a cell more each side.
     const b = { x0: cx * chunk, y0: cy * chunk, x1: Math.min(size - 1, cx * chunk + chunk), y1: Math.min(size - 1, cy * chunk + chunk) };
     if (!shows(b)) continue;
+    if (!shore && !box) { if (!sh.staleAt[k]) { sh.staleAt[k] = 1; sh.stale.push(k); } continue; }
     if (!box) { box = b; ax = cx; ay = cy; } else box = { x0: Math.min(box.x0, b.x0), y0: Math.min(box.y0, b.y0), x1: Math.max(box.x1, b.x1), y1: Math.max(box.y1, b.y1) };
   }
   return box;
 }
-const sameSegs = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+// One block whose river changed, on screen, to redraw (others off screen are dropped: drawn whole when the view moves
+// there), or null.
+export function staleRiver(sh, shows = () => true) {
+  const { n, chunk, size } = sh;
+  while (sh.stale.length) {
+    const k = sh.stale.shift(), cx = k % n, cy = Math.floor(k / n);
+    sh.staleAt[k] = 0;
+    const b = { x0: cx * chunk, y0: cy * chunk, x1: Math.min(size - 1, cx * chunk + chunk), y1: Math.min(size - 1, cy * chunk + chunk) };
+    if (shows(b)) return b;
+  }
+  return null;
+}
+const sameSegs = (a, b) => a.length === b.length && a.every((v, i) => v === b[i] || v !== v && b[i] !== b[i]); // NaN: a straight river piece
 
-// § drawing: the blocks that touch the screen box, stroked in one path, SHORE_LINE wide (CSS px) whatever the zoom;
+// § drawing: the rivers (render/rivers.js), then the shores: the blocks that touch the screen box, stroked in one path, SHORE_LINE wide (CSS px) whatever the zoom;
 // `hair` draws them that wide instead (the held brush's draft, as for the contours).
 export function drawShores(ctx, sh, view, x0, y0, x1, y1, hair = 0) {
   if (!sh.filled) return;
@@ -145,6 +180,7 @@ export function drawShores(ctx, sh, view, x0, y0, x1, y1, hair = 0) {
   const cx0 = Math.max(0, chunkOf(x0 - view.x - k)), cx1 = Math.min(n - 1, chunkOf(x1 - view.x + k));
   const cy0 = Math.max(0, chunkOf(y0 - view.y - k)), cy1 = Math.min(n - 1, chunkOf(y1 - view.y + k));
   const lx = x0 - 2, ly = y0 - 2, hx = x1 + 2, hy = y1 + 2;
+  drawRivers(ctx, (cx, cy) => riverPieces(sh, cx, cy), view, k, cx0, cx1, cy0, cy1, x0, y0, x1, y1, hair); // under the shores
   ctx.beginPath();
   for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
     const s = shoreSegments(sh, cx, cy);

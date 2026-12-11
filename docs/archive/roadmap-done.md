@@ -32,3 +32,7 @@
 - [x] Forest 1 (PR 17, D-214): plant forests (the first player tool besides land): roots hold soil, shade keeps moisture, flooded
   woods drown; tree marks on the map; `SAVE_FORMAT` 4 (`systems/forest.md` § slices). Planting ⏳ Q-018, pace ⏳ Q-019
 - [x] Forest 2 (PR 18, D-215): forests spread, age and die in patches; deadwood feeds the soil; the Forest sheet and F key
+
+Debt fixed by Build 38 (PR 38, D-227), moved word for word from `ROADMAP.md`:
+- Rivers are drawn one pixel per cell, scaled up: blocky when zoomed in (lake shores are lines since Build 37). River
+  lines that widen with flow: Shores 2 (`systems/shores.md`, Build 38). Claude: visual details

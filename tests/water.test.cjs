@@ -112,7 +112,8 @@ async function run() {
     const st = await page.evaluate(() => ({ mode: window.__ws.link.mode, steps: window.__ws.water.steps }));
     check('browser: the water runs in the Worker, driven by the clock', st.mode === 'worker' && st.steps >= 240, JSON.stringify(st));
     const after = await blue(page);
-    check('browser: after two years, lakes and rivers show on the map', before < 0.001 && after > 0.02, `${(before * 100).toFixed(2)}% → ${(after * 100).toFixed(1)}% blue`);
+    // 1.5%, not 2%, since Build 38: rivers are thin lines over a softer bed (0.2.37 3.2%, 0.2.38 2.0–2.3% blue)
+    check('browser: after two years, lakes and rivers show on the map', before < 0.001 && after > 0.015, `${(before * 100).toFixed(2)}% → ${(after * 100).toFixed(1)}% blue`);
     await page.waitForTimeout(800);
     check('browser: pause stops the water', await page.evaluate(s => window.__ws.water.steps === s && window.__ws.link.sent === s, st.steps));
     await page.screenshot({ path: require('path').join(require('os').tmpdir(), 'watershed-water-390.png') });

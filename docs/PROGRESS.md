@@ -1,9 +1,9 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 37
-Version: 0.2.37
+PR counter: 38
+Version: 0.2.38
 Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years, Fire 1 and 2, fire
-balance (D-111), the four seasons on the map, lake shores as lines built (PRs 14 to 37; list in `ROADMAP.md`). M1 Water built (PRs 7 to
+balance (D-111), the four seasons on the map, lake shores and rivers as lines built (PRs 14 to 38; list in `ROADMAP.md`). M1 Water built (PRs 7 to
 12). Both Learn steps wait on the owner sharing `playtests/m2.md` (D-015). M3: wetlands, beavers, salmon (D-112)
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -19,13 +19,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 38: Shores 2, rivers drawn as smooth lines that widen with flow (spec `systems/shores.md`; D-110). Claude-led;
-needs nothing.
+Build 39: a first-minute hint for Plant, and the tool bar in one row at 390×844 (Debt; D-110). Claude-led; needs
+nothing. Then Audit 40.
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m2.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/`. It closes both Learn steps, M1 and M2 (D-015).
-- Play 0.2.37 and pinch in on a lake: is its edge now a smooth inked line, and still right as it swells and shrinks?
+- Play 0.2.38 and pinch in on a river: is it a smooth inked line, a hairline brook up high and a firm stroke lower
+  down? (0.2.37: is a lake's edge a smooth line as it swells and shrinks?)
 - Play 0.2.36 at 10× with a wood through a dry spell: fires now come more often and run further (D-111). Too much?
 - Play 0.2.33 at 1× through a year with a wood: does the damp ground green in spring, the woods turn in autumn,
   and frost read in winter?

@@ -4,6 +4,7 @@ import * as C from '../config.js';
 
 // § palette. Claude-led look picks; change any with one line.
 const LAKE = [86, 132, 178], RIVER = [36, 74, 128];
+const RIVER_BED = [0.35, 0.3]; // river ink alpha: base, and more with flow (0.55, 0.4 until Build 37, before river lines)
 
 // Seasons (systems/seasons.md): spring green on damp ground, autumn colour under the woods, frost on the land, ice on still lakes. Claude-led look
 // picks; change any with one line. Two autumn tints, dappled cell by cell so a wood reads as many trees.
@@ -69,7 +70,7 @@ export function renderWater(img, size, depth, flow, look = null, y0 = 0, y1 = si
         lake = true;
       }
       if (f > rf) {
-        const k = Math.min(1, (f - rf) / (full - rf)), ra = 0.55 + 0.4 * k;
+        const k = Math.min(1, (f - rf) / (full - rf)), ra = RIVER_BED[0] + RIVER_BED[1] * k; // a soft bed under the river line (render/rivers.js)
         if (ra > a || d <= show) { c = RIVER; a = Math.max(a, ra); lake = false; }
       }
       if (a === 0) { // dry land: spring green where it is damp, else the season's wash, if any

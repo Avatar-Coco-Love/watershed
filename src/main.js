@@ -4,7 +4,7 @@ import { makeTerrain, applyBrush } from './sim/terrain.js';
 import { makeClock, tickClock } from './sim/clock.js';
 import { renderMapImage, renderMapRegion } from './render/map.js';
 import { makeContours, invalidate } from './render/contours.js';
-import { makeShores, setWater, takeWater, finishWater, stepShores } from './render/shores.js';
+import { makeShores, setWater, takeWater, finishWater, stepShores, staleRiver } from './render/shores.js';
 import { makeCamera, viewOf, setFit, keepInView, fitIn, startView } from './ui/camera.js';
 import { makeInput } from './ui/input.js';
 import { makeHud } from './ui/hud.js';
@@ -46,8 +46,9 @@ landCtx.putImageData(image, 0, 0);
 sheetCtx.drawImage(land, 0, 0);
 const contours = makeContours(terrain);
 const shores = makeShores(terrain.size); // lake shores as lines (render/shores.js), from the water last swept on
-let shoreDepth = null, shoreTake = null, shoreTurn = 0, shoreTakenAt = -1e9; // that water, waiting; the one being taken; whose turn (§ loop)
-const shoreWork = () => !!(shoreDepth || shoreTake || shores.queue.length);
+let shoreWater = null, shoreTake = null, shoreTurn = 0, shoreTakenAt = -1e9; // that water, waiting; the one being taken; whose turn (§ loop)
+const shoreWork = () => !!(shoreWater || shoreTake || shores.queue.length || shores.stale.length);
+let riverTurn = 0; // a block whose river alone changed is relined every RIVER_RELINE_EVERY shore turns (§ shores)
 let sharpQueue = []; // drafted lines to stroke sharp, a block a frame (§ loop)
 document.getElementById('version').textContent = C.VERSION;
 document.getElementById('seed').textContent = 'No. ' + seed;
@@ -135,7 +136,7 @@ function paintWater(now = false, wt = water) {
     look: shownSheet === 'map' && { ...seasonLook(wt.steps / C.WATER_STEPS_PER_SEASON), height: terrain.height, cover: forest.cover } }; // seasons: render/seasons.js
   shownWater = wt;
   waterFresh = false; waterDrawnAt = performance.now(); waterDrawnSteps = wt.steps;
-  if (now) { while (sweep) sweepBand(n); shoreDepth = shoreTake = null; setWater(shores, wt.depth, true); fr.full = fr.dirty = true; }
+  if (now) { while (sweep) sweepBand(n); shoreWater = shoreTake = null; setWater(shores, wt, true); fr.full = fr.dirty = true; }
 }
 function sweepBand(rows = Math.ceil(terrain.size / C.WATER_SWEEP_BANDS)) {
   const n = terrain.size, { sheet, water: wt, soil: sl, look } = sweep, y0 = sweep.row, y1 = Math.min(n - 1, y0 + rows - 1);
@@ -144,7 +145,7 @@ function sweepBand(rows = Math.ceil(terrain.size / C.WATER_SWEEP_BANDS)) {
   else if (sheet === 'forest') renderForestSheet(waterImg, n, forest, sl.depth, wt.depth, { x0: 0, y0, x1: n - 1, y1 });
   else renderWater(waterImg, n, wt.depth, wt.flow || new Float32Array(n * n), look, y0, y1);
   sweep.row = y1 + 1;
-  if (sweep.row >= n) { sweep = null; shoreDepth = wt.depth; }
+  if (sweep.row >= n) { sweep = null; shoreWater = wt; }
   // On the water sheet a band is redrawn whole even if no pixel changed: its flow arrows follow the new water.
   const b = sheet === 'water' ? (changedBox(waterImg.data, drawnWater, n, y0, y1), { x0: 0, y0, x1: n - 1, y1 }) : changedBox(waterImg.data, drawnWater, n, y0, y1);
   sweepBox = b;
@@ -399,18 +400,18 @@ function moveShores() {
   // A new water waits while blocks are queued, up to SHORE_TAKE_GAP_MS: taking every repaint at 10× left no turns to
   // retrace in (measured: the queue stuck at 220 blocks).
   const now = performance.now();
-  if (!shoreTake && shoreDepth && (!shores.queue.length || now - shoreTakenAt >= C.SHORE_TAKE_GAP_MS)) {
-    shoreTake = { depth: shoreDepth, row: 0 }; shoreDepth = null; shoreTakenAt = now;
+  if (!shoreTake && shoreWater && (!shores.queue.length || now - shoreTakenAt >= C.SHORE_TAKE_GAP_MS)) {
+    shoreTake = { water: shoreWater, row: 0 }; shoreWater = null; shoreTakenAt = now;
   }
   if (shoreTake) {
     const n = terrain.size, t = shoreTake;
-    if (!shores.filled) { setWater(shores, t.depth, true); shoreTake = null; fr.full = fr.dirty = true; return; }
+    if (!shores.filled) { setWater(shores, t.water, true); shoreTake = null; fr.full = fr.dirty = true; return; }
     const y1 = Math.min(n - 1, t.row + C.SHORE_TAKE_ROWS - 1);
-    takeWater(shores, t.depth, t.row, y1); t.row = y1 + 1;
+    takeWater(shores, t.water, t.row, y1); t.row = y1 + 1;
     if (t.row >= n) { finishWater(shores); shoreTake = null; }
     return;
   }
-  const b = stepShores(shores, C.SHORE_BLOCKS, onScreen);
+  const b = stepShores(shores, C.SHORE_BLOCKS, onScreen) || ++riverTurn % C.RIVER_RELINE_EVERY === 0 && staleRiver(shores, onScreen);
   if (b) relines(b);
 }
 

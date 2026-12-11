@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.37';
+export const VERSION = '0.2.38';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -181,7 +181,15 @@ export const SHORE_STEP = 1 / 4;  // depth kept in steps of this × WATER_SHOW n
 export const SHORE_BLOCKS = 6;    // at most this many 16-cell blocks retraced a frame, never with a water band or a save slice
 export const SHORE_TAKE_ROWS = 64; // a new water is compared with the last this many rows a frame (~0.5 ms at 4×)
 export const SHORE_TAKE_GAP_MS = 1000; // ... and while blocks wait to retrace, a new water at most this often (real ms)
+export const SHORE_BUDGET_MS = 1.5; // ... and no more once this long has gone on them in a frame (Build 38, with the rivers)
 export const SHORE_JOIN = 1;      // ... redrawn together if within this many blocks of the first that changed
+// River lines (systems/shores.md, Shores 2, Build 38). Claude-led picks; change any with one line. A cell whose
+// season-long flow passes `min` is drawn (below RIVER_FLOW, a brook with no ink under it: a hairline), `hair` to `max`
+// CSS px wide at every zoom, rising with the square root of the flow to `top`, in `widths` steps; flow kept in `step`s;
+// a width step holds until the flow passes it by `hold` of a step, a river until its flow falls under `off` × `min`
+// (render/rivers.js § the field).
+export const RIVER_LINE = { color: 'rgba(30, 62, 112, 0.9)', min: 0.0009, top: 0.006, hair: 0.6, max: 2.4, widths: 6, step: 0.0001, hold: 0.5, off: 0.7 };
+export const RIVER_RELINE_EVERY = 4; // a block where only a river changed is redrawn every this many shore turns (Build 38)
 export const WATER_BATCH_MAX = 120;  // most steps sent to the Worker in one message (a year; catching up after a load)
 export const WATER_MAIN_STEPS_PER_FRAME = 2; // where no Worker can run, at most this many steps a frame on the main thread
 
