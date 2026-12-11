@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.42 (2026-12-11)
+- Behind the scenes: the code that decides when your valley is saved, and the menu's link handling, moved into their
+  own files so the game has room to grow. Nothing changes in play; saves from older versions load as before.
+- **Claude-led picks (change any with one line):** `ui/saver.js` for save timing; the address helpers into `ui/menu.js`; D-228.
+
 ## v0.2.41 (2026-12-11)
 - On the smallest phones (320 px wide, like an iPhone SE first edition), the tool bar now fits in one row: its groups
   join into one plate with a dark rule between them, and every button stays thumb-sized. The map gets the room back.

@@ -54,3 +54,14 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Claude-led picks (change any with one line):** joining the groups over hiding Menu at 320 px (Menu by the title
   has no room: 164 + 97 px plates) or folding Pause into the speed button (pausing would take up to 3 taps); 13 px
   labels, 3 px padding, 2 px side padding; D-114; next up Build 42, `main.js` split (Debt).
+
+## PR 42 · v0.2.42 · Build: save timing and the menu's address helpers out of `main.js` (2026-12-11)
+- **What:** new `ui/saver.js` (`makeSaver`: `save`, `slice`, `tick`, `due`) holds what § save in `main.js` did;
+  `tidyAddress` and the New valley reload moved into `ui/menu.js` as `makeMenu`'s default hooks. `main.js` 462 → 440
+  lines. `__ws.save` and `__ws.saving` work as before.
+- **Observed:** the loop's save rule is unchanged (`!paint && saver.due(brush idle, paused)`); `menu.test` (40),
+  `save.test` (21) and `npm run touch` (all sizes, new and returning) pass unchanged.
+- **Tests:** `saver.test` (9 checks, headless with a fake localStorage; fails on 0.2.41: no `ui/saver.js`). 541 in all.
+- **Bugs:** none found.
+- **Claude-led picks (change any with one line):** `opened()` stays in `main.js` (it owns the brush and stroke); D-228;
+  next up Build 43, the mid-stroke fire scar (Debt).

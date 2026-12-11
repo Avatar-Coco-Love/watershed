@@ -13,9 +13,19 @@ function randomInt(n) {
   try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (_) { return Math.floor(Math.random() * n); }
 }
 
-// § wiring. `game` holds the seed and clock; hooks: hud (sync), opened() (save, end a held brush), start(seed) (load
-// the page again on that seed, as a new valley), kept() (a link was refused: tidy the address).
+// § address (moved from main.js, Build 42). After a start the address goes back to the plain page, so a reload resumes
+// the save, not the link. With no storage the seed stays in the address, so a reload still finds the same valley.
+export function tidyAddress(query) {
+  try { if (location.search !== query) history.replaceState(null, '', location.pathname + query + location.hash); } catch (_) { /* no history */ }
+}
+// New valley: load the page again on the new seed. Until it starts, the old save stays (a failed load keeps it).
+function startSeed(n) { try { location.replace(location.pathname + '?seed=' + n + '&new=1'); } catch (_) { /* nothing to do */ } }
+
+// § wiring. `game` holds the seed and clock; hooks: hud (sync), opened() (save, end a held brush), and optionally
+// start(seed) (default: load the page again on that seed, as a new valley) and kept() (a link was refused; default:
+// tidy the address).
 export function makeMenu(game, hooks) {
+  hooks = { start: startSeed, kept: () => tidyAddress(''), ...hooks };
   const $ = id => document.getElementById(id);
   const btn = $('menu-btn'), root = $('menu'), main = $('menu-main'), confirm = $('menu-confirm');
   const ask = $('menu-ask'), go = $('menu-go');
