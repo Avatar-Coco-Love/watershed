@@ -11,10 +11,8 @@ import { REACH, takeRivers, nearRiver, traceRivers, drawRivers } from './rivers.
 // block is retraced only when a step near a shore changed. The water repaint's changed box is not used: a lake's wash
 // barely changes colour while its edge moves, so the box misses shores that moved (Claude-led, Build 37).
 const LEVEL = 127.5; // a cell's step can move a shore up to 3 cells away (§ tracing)
-export function stepOf(d) {
-  const show = C.WATER_SHOW, inv = 1 / (show * C.SHORE_STEP);
-  return d > show ? Math.min(128 + Math.round(2 / C.SHORE_STEP), 128 + Math.floor((d - show) * inv)) : Math.max(0, 127 - Math.floor((show - d) * inv));
-}
+// A depth's step (written out in `takeWater`, its only user): deeper than WATER_SHOW,
+// min(top, 128 + floor((d − show) / (show × SHORE_STEP))); shallower, max(0, 127 − floor((show − d) / (show × SHORE_STEP))).
 
 export function makeShores(size, chunk = C.CONTOUR_CHUNK) {
   const n = Math.ceil((size - 1) / chunk);
@@ -38,7 +36,7 @@ export function takeWater(sh, water, y0 = 0, y1 = sh.size - 1) {
   for (let y = y0; y <= y1; y++) {
     const cy = Math.floor(y / chunk), cyA = Math.max(0, Math.floor((y - 2) / chunk)), cyB = Math.min(n - 1, Math.floor((y + 1) / chunk));
     for (let x = 0, i = y * size; x < size; x++, i++) {
-      const d = depth[i]; // stepOf, inlined
+      const d = depth[i]; // the step (§ the field)
       let q = d > show ? 128 + Math.floor((d - show) * inv) : 127 - Math.floor((show - d) * inv);
       q = q > top ? top : q < 0 ? 0 : q;
       if (q > LEVEL) wet[cy * n + Math.min(n - 1, Math.floor(x / chunk))] = 1;

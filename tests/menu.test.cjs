@@ -53,6 +53,13 @@ async function run() {
     const s1 = await state(page);
     check('touch: the Menu button opens the menu, pauses the clock and focuses Continue',
       s1.open && s1.step === 'main' && s1.paused && s1.focus === 'menu-continue' && await page.isVisible('#menu-continue'), JSON.stringify(s1));
+    // B-012 (Audit 40): the Menu button in the bar bubbled its click to the bar, which marked the valley changed, so a
+    // second (sliced) save landed while the menu stood open, after the open's own save.
+    const inBar = await page.evaluate(() => document.getElementById('menu-btn').classList.contains('in-bar'));
+    await page.evaluate(() => { window.__writes = 0; const set = window.__set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'watershed.valley') window.__writes++; return set.call(this, k, v); }; });
+    await page.waitForTimeout(1500);
+    const writes = await page.evaluate(() => { Storage.prototype.setItem = window.__set; return window.__writes; });
+    check('the Menu button in the bar: opening saves once, and nothing saves again while the menu stands open', inBar && writes === 0, JSON.stringify({ inBar, writes }));
     check('the menu names this valley and its year', await page.textContent('#menu-line') === `Survey sheet No. 5 · Year ${s1.year}`, await page.textContent('#menu-line'));
     check('the clock plate shows paused and the Pause button says Play while open',
       await page.evaluate(() => document.getElementById('clock').classList.contains('paused') && document.getElementById('pause').textContent === 'Play'));
