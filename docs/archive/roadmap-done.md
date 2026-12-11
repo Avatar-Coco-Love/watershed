@@ -39,3 +39,21 @@ Debt fixed by Build 38 (PR 38, D-227), moved word for word from `ROADMAP.md`:
 
 Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
 - At 390×844 the tool bar wraps to two rows since the Water button (PR 9); the map keeps its size. Claude: UI layout
+
+## M2 Soil and forest (0.2.x), PRs 14 to 30 (moved word for word from ROADMAP.md in Audit 40)
+- [x] Soil depth and moisture; bare slopes wash away; the Soil sheet and S key; saved (SAVE_FORMAT 3) (PR 14,
+  `systems/soil.md`). Rate ⏳ Q-015, the starting valley ⏳ Q-016, the brush and soil ⏳ Q-017
+- [x] Rock wears more slowly than soil under rivers (PR 19, D-216, `erosion.md` § rock). How much ⏳ Q-021
+- [x] Floods lay silt where they stand slow beside a river (PR 21, D-217, `floods.md` § silt). How much ⏳ Q-022
+- [x] The held brush within budget: lines drawn as one-pixel drafts while held, inked sharp after the lift (PR 22,
+  D-218): our work p95 23.4 → 5.4–7.4 ms at 256², 4× throttle (budget 8)
+- [x] Drawing moves into `src/render/frame.js` (PR 23, D-219): `main.js` 456 → 341 lines; tests and perf the same
+- [x] A forest year in less time (PR 24, D-220): 1.4–1.7 → 1.0 ms on a wooded 256², the valley bit for bit the same
+- [x] Design 25 (PR 25): played 0.2.24 at 390×844; specs for the start view (`terrain.md`), dry years (`drought.md`)
+  and fire (`fire.md`); new questions Q-023 to Q-025 (`QUESTIONS-FIRE.md`); order D-108
+- [x] The map fills a tall phone (PR 26, D-107): 390×844 opens at 1.6×, the map on ~88% of the space (was ~55%)
+- [x] Dry years (PR 27, Q-023 a): ~1 year in 11, in spells; a spell's last summer has ~20–50% less open water
+- [x] Fire 1 (PR 28, Q-024 a, Q-025 a): lightning in dry summers, a front you can watch, embers, smoke and stumps,
+  ash, `SAVE_FORMAT` 5; `FIRE_SPREAD` measured to 1.4 (a closed wood's fires: median ~40 cells, largest ~500)
+- [x] Seasons on the map queued (PR 29, D-109, owner): a record-only PR; the clock stays at 10 s a season
+- [x] Audit 30 (PR 30): the autosave in slices (~80 → ~10 ms a frame, D-222), season trees 23 → 1 ms, docs drift

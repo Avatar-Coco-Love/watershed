@@ -71,3 +71,11 @@ once-in-5-s hitch); a frame-gap maximum in the perf tool (headless drawing makes
 The owner sends only `playtests/m2.md`'s message: the current build plays the water too, so its results close M1's and
 M2's Learn steps together; M1's message (`playtests/m1.md`) is not sent. Not chosen: (b) M1's message first, then M2's
 a week later (two rounds of results, slower); (c) wait to share until the first scenario gives the game a goal (Q-004).
+
+### D-016 An Audit's profile and touch sweep are tools; a flaky test is chased in the PR that sees it (Claude: process, Audit 40)
+The code passed D-011's ~3,000 lines (3,400 with tools) and this agent still had no subagents, so the sweeps ran inline
+again. To keep that cheap, the two sweeps that were scripted by hand each audit are now tools: `npm run profile` (D-014's
+10 s at 10×, top functions by self time) and `npm run touch` (button sizes, overlaps, bar rows, console errors at seven
+sizes, new and returning player). And a test seen failing at random gets its cause found, or a B-xxx and a failing
+check, in the PR that saw it: PR 39 left `menu.test`'s flake for this audit, and it was a real bug (B-012).
+Not chosen: a correctness sweep by tool (it needs reading); splitting the Audit over two PRs; leaving flakes to audits.

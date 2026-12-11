@@ -1,9 +1,9 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 39
-Version: 0.2.39
+PR counter: 40
+Version: 0.2.40
 Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years, Fire 1 and 2, fire
-balance (D-111), the four seasons on the map, lake shores and rivers as lines, a Plant hint and a one-row phone bar built (PRs 14 to 39; list in `ROADMAP.md`). M1 Water built (PRs 7 to
+balance (D-111), the four seasons on the map, lake shores and rivers as lines, a Plant hint and a one-row phone bar built, Audit 40 (PRs 14 to 40; list in `ROADMAP.md`). M1 Water built (PRs 7 to
 12). Both Learn steps wait on the owner sharing `playtests/m2.md` (D-015). M3: wetlands, beavers, salmon (D-112)
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -19,8 +19,8 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Audit 40: the rotation's audit (`ORCHESTRATION.md`): four sweeps, the top fixes in one PR, the rest under Debt.
-Claude-led; needs nothing.
+Build 41: the compact tool bar in one row at 320 px wide (ROADMAP Debt, D-113): measure what wraps at 320×568, fit it
+with targets ≥ 44 px (or log why it can't). Claude-led; needs nothing.
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m2.md` with the live-site link to 3+ people to play on their phones,

@@ -355,8 +355,9 @@ hud.setFire(drawnFire.includes(1)); // a valley saved mid-fire says so at once
 // A held Enter or E ends when its key lifts, or when the page loses focus or is hidden, since that key-up never comes (B-002).
 function endKeyHold() { hint.shaped(); brush.key = false; changed = true; sendStroke(); fr.dirty = true; }
 window.addEventListener('blur', () => { if (brush.key) endKeyHold(); });
-// A tool change redraws the brush ring (solid to raise, dashed to lower).
-document.getElementById('bar').addEventListener('click', () => { fr.dirty = true; changed = true; });
+// A tool change redraws the brush ring (solid to raise, dashed to lower). The Menu button can sit in the bar: its click
+// (it opens the menu, which saves) is not a change to save again (B-012: a late save once broke "Keep this one").
+document.getElementById('bar').addEventListener('click', e => { if (e.target.closest('#menu-btn')) return; fr.dirty = true; changed = true; });
 window.addEventListener('keydown', () => { fr.dirty = true; changed = true; });
 
 // § save: soon after a stroke is lifted or a button or key is pressed (at most once per SAVE_MIN_GAP), every

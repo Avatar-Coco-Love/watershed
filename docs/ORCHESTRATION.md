@@ -7,9 +7,12 @@
   decisions; put new owner questions in `QUESTIONS.md`; cut what doesn't serve the pillars in `VISION.md`.
 - **Audit** (PR number % 10 == 0): fan out 4 subagents in parallel (correctness bugs; performance on a throttled phone;
   touch/mobile UX; docs drift against code plus dead code). The performance sweep also profiles 10 s at 10× (4×
-  throttle) and logs the top three functions by self time (D-014). Verify each finding yourself, fix the top ones in
+  throttle, `npm run profile`) and logs the top three functions by self time (D-014); the touch sweep starts from
+  `npm run touch` (D-016). Verify each finding yourself, fix the top ones in
   one PR, log the rest under Debt in `ROADMAP.md`. Archive `LOG.md` entries older than the last audit, word for word. Write a 3-line workflow
   review in `LOG.md` (too much of what, too little of what), and record any change as a D-xxx.
+- **Any PR:** a test seen failing at random gets its cause found (or a B-xxx and a check that fails on it) in that PR,
+  not left for an audit (D-016).
 - **Learn** (end of a milestone): make it easy for real people to play. Publish the build, write the one-paragraph post or
   message the owner can share, list what to watch for, and put "share it" at the top of Waiting on the owner. When results come
   in (owner notes in `docs/inbox/`), turn them into roadmap changes.

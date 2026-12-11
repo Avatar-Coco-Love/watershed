@@ -6,6 +6,8 @@
   "scripts": {
     "test": "node tests/run.cjs",
     "start": "node -e \"require('./tests/serve.cjs').serve().then(s => console.log('Open ' + s.url))\"",
-    "perf": "node tools/perf.cjs"
+    "perf": "node tools/perf.cjs",
+    "profile": "node tools/profile.cjs",
+    "touch": "node tools/touch.cjs"
   }
 }
