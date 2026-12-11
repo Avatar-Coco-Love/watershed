@@ -1,20 +1,26 @@
-// First-minute hints (Learn 13): one short line that tells a new player what to do next, then gets out of the way.
-// 1) how to shape the land, until the first stroke; 2) how to pass the years and see the water, until the water sheet
-// is opened or HINT_TIME_SECONDS pass. Once both are done the game remembers it (its own key, not the save).
+// First-minute hints (Learn 13, Build 39): one short line that tells a new player what to do next, then gets out of the
+// way. 1) how to shape the land, until the first stroke; 2) how to pass the years and see the water, until the water
+// sheet is opened or HINT_TIME_SECONDS pass; 3) how to plant a wood, until saplings take or HINT_PLANT_SECONDS pass
+// (D-113: testers who never plant never see woods, seasons in the woods or fire). The game remembers how far it got
+// under its own key, not the save: 'done' (steps 1 and 2, before Build 39) still shows step 3 once.
 import * as C from '../config.js';
 import { loadFlag, saveFlag } from './store.js';
 
-// § wording (Claude-led; change any with one line)
+// § wording (Claude-led; change any with one line). The compact bar (D-113) has one speed button and one sheet button.
 const coarse = () => window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+const compact = () => document.getElementById('bar').classList.contains('compact');
 const TEXT = {
   shape: () => coarse() ? 'Hold a finger on the map to raise land' : 'Hold the mouse on the map to raise land (right button lowers)',
-  time: () => coarse() ? 'Tap 10× to pass the years, then Water to see where it runs' : 'Tap 10× (or 3) to pass the years, then Water (or W) to see where it runs',
+  time: () => compact() ? 'Tap 1× for faster years, then Map to see where the water runs'
+    : coarse() ? 'Tap 10× to pass the years, then Water to see where it runs' : 'Tap 10× (or 3) to pass the years, then Water (or W) to see where it runs',
+  plant: () => coarse() ? 'Tap Plant, then hold a finger on the map to grow a wood' : 'Tap Plant (or P), then hold the mouse on the map to grow a wood',
 };
 
-// § wiring. place(view, barTop) is called from layout(); tick(dt, game) every frame; shaped() after a stroke.
-export function makeHint() {
-  const el = document.getElementById('hint');
-  let step = loadFlag(C.HINT_KEY) === 'done' ? 'done' : 'shape', shownFor = 0, spot = null;
+// § wiring. place(view, barTop) is called from layout(); tick(dt) every frame; shaped() after a stroke (a Plant stroke
+// that took counts as planting).
+export function makeHint(game) {
+  const el = document.getElementById('hint'), flag = loadFlag(C.HINT_KEY);
+  let step = flag === C.HINT_ALL_DONE ? 'done' : flag === 'done' ? 'plant' : 'shape', shownFor = 0, spot = null, planted = false;
   function show() {
     const on = step !== 'done' && spot !== null;
     el.hidden = !on;
@@ -22,7 +28,13 @@ export function makeHint() {
     el.firstElementChild.textContent = TEXT[step]();
     Object.assign(el.style, { left: spot.x + 'px', top: spot.y + 'px', width: spot.w + 'px' });
   }
-  function next(to) { step = to; shownFor = 0; if (to === 'done') saveFlag(C.HINT_KEY, 'done'); show(); }
+  function next(to) {
+    if (to === 'plant' && planted) to = 'done'; // planted already: nothing to teach
+    step = to; shownFor = 0;
+    if (to === 'plant') saveFlag(C.HINT_KEY, 'done');
+    if (to === 'done') saveFlag(C.HINT_KEY, C.HINT_ALL_DONE);
+    show();
+  }
   return {
     get step() { return step; },
     // Below the map if there is room above the tool bar, else left of the map under the title plate, else nowhere.
@@ -34,11 +46,16 @@ export function makeHint() {
       else spot = null;
       show();
     },
-    shaped() { if (step === 'shape') next('time'); },
-    tick(dt, game) {
-      if (step !== 'time') return;
+    shaped() {
+      if (game && game.tool === 'plant') planted = true;
+      if (step === 'shape') next('time');
+      else if (step === 'plant' && planted) next('done');
+    },
+    tick(dt) {
+      if (step !== 'time' && step !== 'plant') return;
       shownFor += dt;
-      if (game.sheet === 'water' || shownFor >= C.HINT_TIME_SECONDS) next('done');
+      if (step === 'time' && (game.sheet === 'water' || shownFor >= C.HINT_TIME_SECONDS)) next('plant');
+      else if (step === 'plant' && shownFor >= C.HINT_PLANT_SECONDS) next('done');
     },
   };
 }

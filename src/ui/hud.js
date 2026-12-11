@@ -1,11 +1,18 @@
 // The tool bar, clock plate and keyboard: turns taps, clicks and keys into actions on the game state.
 import { setSpeed, clockLabel } from '../sim/clock.js';
 import { isWetYear, isDryYear } from '../sim/weather.js';
+import * as C from '../config.js';
+
+// § compact bar (D-113): where the full bar would wrap (a portrait phone), the three sheet buttons fold into one that
+// steps through the sheets, and the three speeds into one that steps through the speeds. Labels: Claude-led picks.
+const SHEETS = ['map', 'water', 'soil', 'forest'];
+const SHEET_LABEL = { map: 'Map', water: 'Water', soil: 'Soil', forest: 'Forest' };
 
 // § wiring. `game` holds { seed, clock, tool, sheet }; `onKeyBrush(dx, dy, held)` moves the keyboard brush.
 export function makeHud(game, onKeyBrush) {
   const bar = document.getElementById('bar');
   const pauseBtn = document.getElementById('pause');
+  const sheetBtn = document.getElementById('sheet-step'), speedBtn = document.getElementById('speed-step');
   const plate = document.getElementById('clock'), seasonEl = document.getElementById('season'), yearEl = document.getElementById('year');
   const wetEl = document.getElementById('wet'), dryEl = document.getElementById('dry'), fireEl = document.getElementById('fire');
   let shown = '';
@@ -16,6 +23,8 @@ export function makeHud(game, onKeyBrush) {
     speed(s) { setSpeed(game.clock, s); sync(); },
     // One overlay sheet at a time: pressing the one showing goes back to the map (systems/water.md § the water overlay).
     sheet(name) { game.sheet = game.sheet === name ? 'map' : name; sync(); },
+    nextSheet() { game.sheet = SHEETS[(SHEETS.indexOf(game.sheet) + 1) % SHEETS.length]; sync(); },
+    nextSpeed() { setSpeed(game.clock, C.SPEEDS[(C.SPEEDS.indexOf(game.clock.speed) + 1) % C.SPEEDS.length]); sync(); },
   };
 
   // § sync: buttons and the clock plate always reflect the state
@@ -23,6 +32,9 @@ export function makeHud(game, onKeyBrush) {
     for (const b of bar.querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', String(b.dataset.tool === game.tool));
     for (const b of bar.querySelectorAll('[data-sheet]')) b.setAttribute('aria-pressed', String(b.dataset.sheet === game.sheet));
     for (const b of bar.querySelectorAll('[data-speed]')) b.setAttribute('aria-pressed', String(+b.dataset.speed === game.clock.speed));
+    sheetBtn.textContent = SHEET_LABEL[game.sheet] || 'Map';
+    sheetBtn.setAttribute('aria-pressed', String(game.sheet !== 'map'));
+    speedBtn.textContent = game.clock.speed + '×';
     pauseBtn.setAttribute('aria-pressed', String(game.clock.paused));
     pauseBtn.textContent = game.clock.paused ? 'Play' : 'Pause';
     plate.classList.toggle('paused', game.clock.paused);
@@ -43,7 +55,16 @@ export function makeHud(game, onKeyBrush) {
     else if (b.dataset.speed) actions.speed(+b.dataset.speed);
     else if (b.dataset.sheet) actions.sheet(b.dataset.sheet);
     else if (b === pauseBtn) actions.togglePause();
+    else if (b === sheetBtn) actions.nextSheet();
+    else if (b === speedBtn) actions.nextSpeed();
   });
+  // One row or compact: called by layout() in main.js once the Menu button is placed. True if compact.
+  function fitBar() {
+    bar.classList.remove('compact');
+    const rows = () => new Set([...bar.children].map(c => Math.round(c.getBoundingClientRect().top))).size;
+    if (rows() > 1) bar.classList.add('compact');
+    return bar.classList.contains('compact');
+  }
   // Keep a button press from also painting the map underneath.
   bar.addEventListener('pointerdown', e => e.stopPropagation());
 
@@ -71,5 +92,5 @@ export function makeHud(game, onKeyBrush) {
   function setFire(on) { if (fireEl.hidden === on) fireEl.hidden = !on; }
 
   sync();
-  return { sync, updateClock, actions, setFire };
+  return { sync, updateClock, actions, setFire, fitBar, get compact() { return bar.classList.contains('compact'); } };
 }

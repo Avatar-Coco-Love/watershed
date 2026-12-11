@@ -47,8 +47,8 @@ async function run() {
     check('a link with no save starts its valley, saves it at once and tidies the address', s0.seed === 5 && s0.savedSeed === 5 && s0.search === '', JSON.stringify(s0.search));
     const v = await page.evaluate(() => window.__ws.view), px = v.x + v.side * 0.4, py = v.y + v.side * 0.5;
     await page.touchscreen.tap(px, py); // the first stroke ends the first hint
-    await page.tap('[data-sheet="water"]'); await page.tap('[data-sheet="water"]'); // the hints are done
-    await page.tap('[data-speed="3"]'); await page.waitForTimeout(600);
+    for (let i = 0; i < 4; i++) await page.tap('#sheet-step'); // the water sheet ends the second hint; back to the map
+    await page.tap('#speed-step'); await page.waitForTimeout(600);
     await page.tap('#menu-btn');
     const s1 = await state(page);
     check('touch: the Menu button opens the menu, pauses the clock and focuses Continue',

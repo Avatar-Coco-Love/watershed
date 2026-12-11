@@ -61,7 +61,7 @@ async function run() {
     const v = await page.evaluate(() => window.__ws.view);
     const px = v.x + v.side * 0.4, py = v.y + v.side * 0.55;
     for (let i = 0; i < 4; i++) await page.touchscreen.tap(px, py);
-    await page.tap('[data-speed="10"]'); await page.waitForTimeout(1200); await page.tap('#pause');
+    await page.tap('#speed-step'); await page.tap('#speed-step'); await page.waitForTimeout(1200); await page.tap('#pause');
     await page.waitForTimeout(800); // a save follows a button press within SAVE_MIN_GAP
     const before = await page.evaluate(() => ({ h: Array.from(window.__ws.terrain.height), c: { ...window.__ws.game.clock } }));
     await page.reload(); await ready(page);

@@ -110,18 +110,18 @@ async function run() {
     await page.waitForFunction(() => window.__ws && window.__ws.link, null, { timeout: 10000 });
     const o = await page.evaluate(() => ({ seed: window.__ws.seed, resumed: window.__ws.game.resumed, soil: window.__ws.soil.depth.reduce((a, b) => a + b, 0) }));
     check('browser: a save from 0.1.x loads with soil laid on its land', o.seed === 6 && o.resumed && o.soil > 0, JSON.stringify(o));
-    const btn = page.locator('[data-sheet="soil"]'), box = await btn.boundingBox();
-    check('the Soil button is a 44 px target', box && box.width >= 44 && box.height >= 44, box && `${box.width}×${box.height}`);
+    const btn = page.locator('#sheet-step'), box = await btn.boundingBox(); // 390 px: the compact bar (D-113)
+    check('the sheet button is a 44 px target', box && box.width >= 44 && box.height >= 44, box && `${box.width}×${box.height}`);
     const bar = await page.locator('#bar').boundingBox(), v = await page.evaluate(() => window.__ws.view);
     check('the tool bar stays below the map at 390×844', bar && bar.y >= v.y + v.side, `bar top ${bar && bar.y}, map bottom ${v.y + v.side}`);
     await page.evaluate(() => { window.__ws.game.clock.seasons = 12; });
     await page.waitForFunction(() => window.__ws.water && window.__ws.water.steps >= 360, null, { timeout: 30000 });
-    await btn.tap(); await page.waitForTimeout(400);
+    await btn.tap(); await btn.tap(); await page.waitForTimeout(400);
     const on = await page.evaluate(() => ({ sheet: window.__ws.sheet, pressed: document.querySelector('[data-sheet="soil"]').getAttribute('aria-pressed'), water: document.querySelector('[data-sheet="water"]').getAttribute('aria-pressed') }));
-    check('tapping Soil shows the soil sheet (and only it)', on.sheet === 'soil' && on.pressed === 'true' && on.water === 'false', JSON.stringify(on));
+    check('two taps on the sheet button show the soil sheet (and only it)', on.sheet === 'soil' && on.pressed === 'true' && on.water === 'false', JSON.stringify(on));
     await page.screenshot({ path: require('path').join(require('os').tmpdir(), 'watershed-soil-390.png') });
-    await page.locator('[data-sheet="water"]').tap(); await page.waitForTimeout(100);
-    check('tapping Water from the soil sheet swaps to the water sheet', (await page.evaluate(() => window.__ws.sheet)) === 'water');
+    await page.keyboard.press('w'); await page.waitForTimeout(100);
+    check('W from the soil sheet swaps to the water sheet', (await page.evaluate(() => window.__ws.sheet)) === 'water');
     await page.keyboard.press('s'); await page.waitForTimeout(100);
     const sKey = await page.evaluate(() => window.__ws.sheet);
     await page.keyboard.press('S'); await page.waitForTimeout(100);

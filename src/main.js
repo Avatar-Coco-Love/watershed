@@ -190,7 +190,7 @@ function compose(x, y, w, h) {
   sheetCtx.drawImage(land, x, y, w, h, x, y, w, h);
   sheetCtx.drawImage(waterSheet, x, y, w, h, x, y, w, h);
 }
-const hint = makeHint(); // first-minute hints (ui/hint.js)
+const hint = makeHint(game); // first-minute hints (ui/hint.js)
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
 const cam = makeCamera();
@@ -210,12 +210,13 @@ function layout() {
   let best = null;
   for (const where of ['top', 'bar']) {
     if (!menu.place(where)) continue;
+    hud.fitBar(); // one row, or the compact bar where it would wrap (D-113)
     const barTop = document.getElementById('bar').getBoundingClientRect().top || h;
     const side = Math.max(32, Math.min(w - 24, barTop - 24));
     const fit = clearOfPlates({ x: (w - side) / 2, y: Math.max(12, (barTop - side) / 2), side }, w, barTop);
     if (!best || fit.side > best.fit.side + 0.5) best = { where, fit, barTop };
   }
-  if (best.where !== 'bar') menu.place(best.where);
+  if (best.where !== 'bar') { menu.place(best.where); hud.fitBar(); }
   const barTop = best.barTop, box = tallBox(best.fit, w, barTop);
   setFit(cam, box ? fitIn(box) : best.fit, box || undefined);
   if (!viewMoved) startView(cam); // first load, New valley (a fresh page), or a resize before any pinch or pan

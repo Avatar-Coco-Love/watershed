@@ -16,7 +16,7 @@ Not chosen: one season per turn, real time plus "skip a decade" (still possible 
 ### D-104 Sandbox plus scenarios (owner)
 Not chosen: pure sandbox, a campaign of valleys.
 
-### D-105 First-minute hints: one plate under the map, two steps, then gone (Claude: UI wording and layout, PR 13)
+### D-105 First-minute hints: one plate under the map, two steps, then gone (Claude: UI wording and layout, PR 13; a third step: D-113)
 Learn 13's phone check found nothing tells a new player to touch the map. A dashed plate under the map (or under the
 title plate on a short landscape screen) says how to shape land, then after the first stroke how to pass the years and
 open Water; it ends when the water sheet opens or after 25 s, and is remembered under its own storage key (the save
@@ -77,3 +77,10 @@ burn: little loss); (c) keep 2 strikes at 1.4 (5–7% burns, fires rare and stil
 After M2's Learn step and Shores 1 and 2, M3 builds wetlands where water stands slow, then beavers, then salmon (the
 pitch's next promises, D-100). How beavers come stays Q-002; their specs come in a Design PR. Not chosen: (b) the
 first scenario first (Q-004, the owner's story); (c) the river itself first (meanders, snowmelt floods, an erosion sheet).
+
+### D-113 A third hint for Plant; a compact one-row tool bar on portrait phones (Claude: UI wording and layout, PR 39; D-110)
+After the water hint, the plate says "Tap Plant, then hold … to grow a wood" until saplings take or 40 s pass (testers who
+never plant never see woods, seasons in the woods or fire). The flag `'done'` from before still shows it once; `'all'`
+ends it. Where the full bar wraps (portrait phones), one button steps the sheets and one the speeds: one row of 44 px
+targets from 360 px wide (320 px still wraps). Not chosen: a pop-up row for the sheets (2 taps, more code); targets under
+44 px; Menu by the title (no room at 390 px); a Plant hint from the start (three things at once).

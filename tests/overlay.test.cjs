@@ -48,11 +48,11 @@ async function run() {
       return p[0] + p[1] + p[2];
     });
     const before = await centre();
-    const btn = page.locator('[data-sheet="water"]'), box = await btn.boundingBox();
-    check('the Water button is a 44 px target', box && box.width >= 44 && box.height >= 44, box && `${box.width}×${box.height}`);
+    const btn = page.locator('#sheet-step'), box = await btn.boundingBox(); // 390 px: the compact bar (D-113)
+    check('the sheet button is a 44 px target', box && box.width >= 44 && box.height >= 44, box && `${box.width}×${box.height}`);
     await btn.tap(); await page.waitForTimeout(300);
     const on = await page.evaluate(() => ({ sheet: window.__ws.sheet, pressed: document.querySelector('[data-sheet="water"]').getAttribute('aria-pressed'), arrows: window.__ws.arrows.length }));
-    check('tapping Water shows the water sheet', on.sheet === 'water' && on.pressed === 'true', JSON.stringify(on));
+    check('one tap on the sheet button shows the water sheet', on.sheet === 'water' && on.pressed === 'true', JSON.stringify(on));
     check('the water sheet has flow arrows along the rivers', on.arrows >= 3, `${on.arrows} arrows`);
     const after = await centre();
     check('the land fades to pale paper under the water sheet', after > before, `${before} → ${after}`);
@@ -61,9 +61,10 @@ async function run() {
     const v = await page.evaluate(() => window.__ws.view), sum = () => page.evaluate(() => window.__ws.terrain.height.reduce((a, b) => a + b, 0));
     const s0 = await sum(); await page.touchscreen.tap(v.x + v.side * 0.3, v.y + v.side * 0.3);
     check('the brush still shapes the land on the water sheet', (await sum()) > s0);
-    // A tap again goes back; W swaps too.
-    await btn.tap(); await page.waitForTimeout(100);
-    check('tapping Water again goes back to the map', (await page.evaluate(() => window.__ws.sheet)) === 'map');
+    // Three more taps step through soil and forest back to the map; W swaps too.
+    for (let i = 0; i < 3; i++) await btn.tap();
+    await page.waitForTimeout(100);
+    check('the sheet button steps on to the map after the forest sheet', (await page.evaluate(() => window.__ws.sheet)) === 'map');
     await page.keyboard.press('w'); await page.waitForTimeout(100);
     check('W shows the water sheet', (await page.evaluate(() => window.__ws.sheet)) === 'water');
     await page.keyboard.press('W'); await page.waitForTimeout(100);

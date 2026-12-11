@@ -1,9 +1,9 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 38
-Version: 0.2.38
+PR counter: 39
+Version: 0.2.39
 Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years, Fire 1 and 2, fire
-balance (D-111), the four seasons on the map, lake shores and rivers as lines built (PRs 14 to 38; list in `ROADMAP.md`). M1 Water built (PRs 7 to
+balance (D-111), the four seasons on the map, lake shores and rivers as lines, a Plant hint and a one-row phone bar built (PRs 14 to 39; list in `ROADMAP.md`). M1 Water built (PRs 7 to
 12). Both Learn steps wait on the owner sharing `playtests/m2.md` (D-015). M3: wetlands, beavers, salmon (D-112)
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -19,12 +19,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 39: a first-minute hint for Plant, and the tool bar in one row at 390×844 (Debt; D-110). Claude-led; needs
-nothing. Then Audit 40.
+Audit 40: the rotation's audit (`ORCHESTRATION.md`): four sweeps, the top fixes in one PR, the rest under Debt.
+Claude-led; needs nothing.
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m2.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/`. It closes both Learn steps, M1 and M2 (D-015).
+- Play 0.2.39 on the phone as a new player (or after the water hint): does "Tap Plant…" get you to grow a wood?
+  Is the one-row bar clear: one button steps Map, Water, Soil, Forest; one steps 1×, 3×, 10× (D-113)?
 - Play 0.2.38 and pinch in on a river: is it a smooth inked line, a hairline brook up high and a firm stroke lower
   down? (0.2.37: is a lake's edge a smooth line as it swells and shrinks?)
 - Play 0.2.36 at 10× with a wood through a dry spell: fires now come more often and run further (D-111). Too much?
