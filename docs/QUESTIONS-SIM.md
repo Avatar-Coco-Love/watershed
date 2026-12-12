@@ -82,3 +82,9 @@ In a wet year, slow flood water beside a river leaves new soil (it comes from be
 little each flood: over a century the wettest plain and river-fed lakes rise up to about a contour step, the rest a
 skin you see on the Soil sheet; (b) a third of that (silt is barely seen within a sitting); (c) three times or more
 (each flood visibly raises the plain; lakes beside rivers fill within a century or two). One line (`SILT_RATE`).
+
+## Q-029 Should rivers swing sideways (meanders), and how fast? (Shared: mechanics and balance, Design 45, `systems/meanders.md`)
+Rivers would eat the outside of each bend on the plain and build the inside, cutting off loops as ponds. (a,
+recommended) slow: a bend moves about a cell in 25 years, the floor reshapes over a 500-year game; (b) lively: a
+cell in 5 years, bends move within a sitting at 10× and bank woods fall in often; (c) not yet: keep rivers fixed
+until wetlands and beavers, which need a steady channel, are in.

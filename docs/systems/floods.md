@@ -57,5 +57,6 @@ soil on the plain (§ silt). Nothing warns of it ahead of time yet, and no numbe
 
 ## § later (roadmap)
 - Drought years (the other end of Q-014 c; spec `drought.md`, Design 25), snowmelt floods with "Seasons and snowmelt".
-- A flood sheet in the overlay group (where water reached this year beyond its usual banks). Floods laying silt: built
+- A flood sheet in the overlay group (where water reached this year beyond its usual banks): the high-water line on
+  the Water sheet, Build 47 (`sheets.md`). Floods laying silt: built
   in PR 21 (§ silt). Later: silt that makes the ground richer for trees than plain soil (needs a soil-quality layer).

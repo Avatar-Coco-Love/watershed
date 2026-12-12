@@ -1,9 +1,9 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 44
-Version: 0.2.44
+PR counter: 45
+Version: 0.2.45
 Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years, Fire 1 and 2, fire
-balance (D-111), the four seasons on the map, lake shores and rivers as lines, a Plant hint and a one-row phone bar (320 px too), `main.js` split (Build 42), fire scars mid-stroke (Build 43), shore timing out of `main.js` (Build 44) built, Audit 40 (PRs 14 to 40; list in `ROADMAP.md`). M1 Water built (PRs 7 to
+balance (D-111), the four seasons on the map, lake shores and rivers as lines, a Plant hint and a one-row phone bar (320 px too), `main.js` split (Build 42), fire scars mid-stroke (Build 43), shore timing out of `main.js` (Build 44) built, Design 45 (specs: `sheets.md`, Shores 3, options for meanders and wetlands), Audit 40 (PRs 14 to 40; list in `ROADMAP.md`). M1 Water built (PRs 7 to
 12). Both Learn steps wait on the owner sharing `playtests/m2.md` (D-015). M3: wetlands, beavers, salmon (D-112)
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -19,10 +19,12 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Design 45: play 0.2.44 at 390×844 through a year; write specs for the next 3–5 items (what M2 still lacks, M3's
-wetlands as options for the owner, meanders); turn any answers into decisions. Claude-led; new owner calls go to QUESTIONS.
+Build 46: the Change sheet, where the land was lost and gained since Year 1, key C (`systems/sheets.md`, D-115).
+Claude-led and ready; then Build 47 (high water) and 48 (Shores 3).
 
 ## Waiting on the owner
+- **Three new choices (Design 45):** do rivers wander (Q-029, `QUESTIONS-SIM.md`)? What does a wetland do (Q-030)?
+  May M3 start before the share results (Q-031)? Options with recommendations in `QUESTIONS.md`.
 - **Share it.** Send the message in `playtests/m2.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/`. It closes both Learn steps, M1 and M2 (D-015).
 - Play 0.2.39 on the phone as a new player (or after the water hint): does "Tap Plant…" get you to grow a wood?

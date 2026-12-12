@@ -61,7 +61,8 @@ the river's way is worn down. Nothing on screen says "erosion": the map just kee
 - Browser: after two years the map holds the worn land; a held stroke over a season is kept, and the land waits for it.
 
 ## § later (roadmap)
-- Rivers that swing sideways (meanders: cut the outer bank, build the inner), not just deepen and fill.
+- Rivers that swing sideways (meanders: cut the outer bank, build the inner), not just deepen and fill: options in
+  `meanders.md` (Design 45, Q-029).
 - Soil depth (M2): built in PR 14 (`systems/soil.md`): rivers cut soil first, then rock (at the same rate for now);
   bare slopes wash away. Rock wears more slowly than soil: built in PR 19 (§ rock). Roots hold: built in PR 17.
-- An erosion sheet in the overlay group (where land was lost and gained).
+- An erosion sheet in the overlay group (where land was lost and gained): the Change sheet, Build 46 (`sheets.md`).
