@@ -72,7 +72,13 @@ pinching in should make them sharper, not blockier (pillar 2, read the land).
 ## Slices
 1. **Build 37, Shores 1:** shore lines on lakes and ponds, chunked, retraced from the changed box.
 2. **Build 38, Shores 2:** rivers as lines that widen with flow.
+3. **Build 48, Shores 3 (Design 45, ready):** stray brooks. At Year 10 (No. 21, 390×844) the high flats show short
+   squiggles of 4 to 8 cells that start and end on open ground, joined to no river or lake: they read as stray pen
+   marks, not water (pillar 2). Rule: a line that joins nothing downstream (no river, lake or map edge within its
+   last `REACH` cells) is kept only if it runs at least `RIVER_LINE.alone` cells (start at 10; tune by eye at
+   390×844 on Nos. 3, 14, 21 at Years 5 and 15); joined lines keep today's 4-cell floor. Count the pieces dropped per
+   valley in the log. Test: a lone 6-cell brook on a flat draws nothing; the same brook running into a lake draws.
 
 ## Later
-- A dotted high-water line where spring water stood (an option left from seasons slice 2).
+- A dotted high-water line where water stood this year: specced as Build 47 in `sheets.md` (Water sheet only).
 - Rivers that swing sideways (meanders, `erosion.md` § later) will move these lines; nothing extra needed.

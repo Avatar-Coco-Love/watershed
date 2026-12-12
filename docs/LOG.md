@@ -1,21 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`.
-
-## PR 41 · v0.2.41 · Build: the compact tool bar in one row at 320 px (2026-12-11)
-- **What:** `ui/hud.js` `fitBar()`: if the compact bar still wraps, `#bar.joined` (`style.css`) drops the gaps between
-  the groups and Menu so they touch as one plate (shared edges stay full ink, the rules inside a group faint), side
-  padding 2 px, labels 13 px with 3 px padding, the sheet and speed buttons 44 px min. Only 320-ish phones get it.
-- **Measured (320×568, before):** Land 138 + Sheets 58 + Time 94 + Menu 45 + 3 gaps of 5 + padding 8 = 358 px, two
-  rows. Seven 44 px targets need 308 px, so gaps had to go. After: 134 + 45 + 89 + 44 = 316 px, one row, every target
-  44 px, also with Forest, Play and 10× showing; the map's start view grows from 296 to 357 px side. 360 px and wider,
-  landscape and PC unchanged (`bar.test` sizes all pass).
-- **Tests:** `bar.test` gains 320×568 (failed on 0.2.40: `rows: 2`) and a widest-labels check there (5 more checks). 532 in all.
-- **Bugs:** none found.
-- **Claude-led picks (change any with one line):** joining the groups over hiding Menu at 320 px (Menu by the title
-  has no room: 164 + 97 px plates) or folding Pause into the speed button (pausing would take up to 3 taps); 13 px
-  labels, 3 px padding, 2 px side padding; D-114; next up Build 42, `main.js` split (Debt).
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`.
 
 ## PR 42 · v0.2.42 · Build: save timing and the menu's address helpers out of `main.js` (2026-12-11)
 - **What:** new `ui/saver.js` (`makeSaver`: `save`, `slice`, `tick`, `due`) holds what § save in `main.js` did;
@@ -54,3 +40,21 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Bugs:** none. **Claude-led picks (change any with one line):** `ui/shorework.js`, not `render/shores.js`, holds the
   timing; § water sweep is the next move if `main.js` nears 500 again; LOG PR 40 archived word for word (near the 8 KB
   cap); next up Design 45.
+
+## PR 45 · v0.2.45 · Design: a year at 390×844; specs for the Change sheet, high water, stray brooks, meanders, wetlands (2026-12-12)
+- **What:** no gameplay code. Played 0.2.44 with Playwright at 390×844 (touch, 2× pixels), valley No. 21: five Plant
+  taps, 10× to Year 10 with a screenshot each season, then the Water, Soil and Forest sheets. New specs:
+  `systems/sheets.md` (Build 46 Change sheet, Build 47 high water), Shores 3 in `shores.md` (Build 48),
+  `meanders.md` and `wetlands.md` as owner options. New questions Q-029 (meanders), Q-030 (wetlands), Q-031 (M3
+  before M2's results). Inbox empty, no owner answers since PR 36: no question became a decision.
+- **Observed:** no console errors. Spring green, autumn, winter frost on the heights all read; the hints step on as
+  planned (a Plant tap in the first step, then W, ends them). Five taps make five lone trees; by Year 10 each is a
+  small pale grove on the Forest sheet (Q-019's pace). Short river squiggles of 4 to 8 cells sit alone on the high
+  flats (Shores 3). Land change since Year 1 (height, `makeTerrain(seed)` as baseline, the same land to the bit,
+  38 ms to make): No. 3 Year 15: 12.5% of cells lost ≥ 0.004, 11.6% gained, 0.6% moved ≥ 0.012; No. 21 Year 15:
+  16.3% / 14.8% / 1.5%: the Change sheet's steps must start finer than 0.004.
+- **Bugs:** none.
+- **Claude-led picks (change any with one line):** D-115 order (Change sheet, high water, Shores 3); the name
+  "Change" and key C; rust red lost, umber gained, steps 0.002 / 0.006 / 0.02 to tune; strokes count as change; the
+  baseline made in the Worker; high water dashed, Water sheet only, not saved; lone brooks under 10 cells dropped;
+  the recommendations Q-029 (a), Q-030 (a), Q-031 (a); LOG PR 41 archived word for word; next up Build 46.

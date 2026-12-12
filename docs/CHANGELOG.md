@@ -2,6 +2,13 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.45 (2026-12-12)
+- Nothing changes in play. Plans for what comes next: a **Change** sheet showing where your valley has lost and
+  gained land since Year 1, a dashed line on the Water sheet for how high the water stood this year, and no more
+  stray river squiggles on high flats. Two choices are waiting for you: how wetlands work, and whether rivers wander.
+- **Claude-led picks (change any with one line):** the sheet is called Change (key C); rust red for land lost,
+  umber for land gained; the high-water line only on the Water sheet; D-115.
+
 ## v0.2.44 (2026-12-12)
 - Behind the scenes: the code that decides when lake shores and rivers are redrawn moved into its own file, so the
   game has room to grow. Nothing changes in play; saves from older versions load as before.

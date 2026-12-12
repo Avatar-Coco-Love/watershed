@@ -57,4 +57,4 @@ loads; the sheet's steps; in the browser: an old save loads with soil, the Soil 
 ## § later (roadmap)
 Specced in `forest.md` (Design 15). Built: roots hold soil, shade keeps moisture, deadwood adds soil (PRs 17, 18); rock
 wears more slowly than soil under rivers (PR 19); floods lay silt on the plain (PR 21, `floods.md` § silt). Still to
-come: a soil-loss sheet.
+come: a soil-loss sheet (the Change sheet, Build 46, `sheets.md`).
