@@ -21,7 +21,7 @@ export function makeShores(size, chunk = C.CONTOUR_CHUNK) {
     lev: new Uint8Array(size * size), way: new Uint8Array(size * size), wid: new Uint8Array(size * size), rcache: new Array(n * n).fill(null) }; // rivers (render/rivers.js)
 }
 
-// Take a new water, rows y0..y1 of it (main.js takes a few rows a frame: the whole valley cost ~2 ms at 4×): its
+// Take a new water, rows y0..y1 of it (ui/shorework.js takes a few rows a frame: the whole valley cost ~2 ms at 4×): its
 // depth, or { depth, flow, fx, fy } for the rivers too (flow null, as after a load: the rivers wait for the next).
 // Cells whose step changed mark the blocks whose shore they can move; `finishWater` then queues them.
 export function takeWater(sh, water, y0 = 0, y1 = sh.size - 1) {

@@ -66,3 +66,12 @@ menu's `start` (reload on a new seed) and `kept` (tidy the address) became defau
 which only `main.js` owns. 462 → 440 lines; no change in play (`saver.test`, headless, 9 checks). Not chosen: moving
 `opened()` too (it would need the brush, stroke and frame passed in, more wiring than it saves); one `ui/keep.js` for
 both (two topics in one file).
+
+### D-229 Shore timing lives in `ui/shorework.js` (Claude-led, PR 44; D-226, D-228)
+`src/main.js` was at 441 of 500 lines. `makeShoreWork(shores, { onScreen, relines, full })` now holds the water waiting
+to be taken, the take in rows, the turn that gives shores every other free frame, and the river relining every
+`RIVER_RELINE_EVERY` turns: `give(water)` when a sweep ends, `setNow(water)` for a whole repaint, `due`, `turn()` and
+`move()` for the loop. The loop's choice of what each frame does stays in `main.js`. 441 → 420 lines; no change in play
+(`shorework.test`, headless with a fake clock, 9 checks). Not chosen: moving § water sweep first (it shares the water
+canvas, sheet and frame with half of `main.js`, more wiring); folding the timing into `render/shores.js` (that file
+traces lines; when to do so is the game loop's business, as with `ui/saver.js`).
