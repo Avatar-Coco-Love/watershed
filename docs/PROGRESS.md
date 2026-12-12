@@ -1,9 +1,9 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 42
-Version: 0.2.42
+PR counter: 43
+Version: 0.2.43
 Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years, Fire 1 and 2, fire
-balance (D-111), the four seasons on the map, lake shores and rivers as lines, a Plant hint and a one-row phone bar (320 px too), `main.js` split (Build 42) built, Audit 40 (PRs 14 to 40; list in `ROADMAP.md`). M1 Water built (PRs 7 to
+balance (D-111), the four seasons on the map, lake shores and rivers as lines, a Plant hint and a one-row phone bar (320 px too), `main.js` split (Build 42), fire scars mid-stroke (Build 43) built, Audit 40 (PRs 14 to 40; list in `ROADMAP.md`). M1 Water built (PRs 7 to
 12). Both Learn steps wait on the owner sharing `playtests/m2.md` (D-015). M3: wetlands, beavers, salmon (D-112)
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -19,8 +19,8 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 43: a fire reply that lands mid-stroke leaves trees on its new scar in the main thread's copy (ROADMAP Debt): clear
-them at once, with a test that fails on 0.2.42. Claude-led; needs nothing.
+Build 44: move § shores out of `main.js` (441 of 500 lines) into `src/ui/`, nothing changing in play (ROADMAP Debt).
+Claude-led; needs nothing.
 
 ## Waiting on the owner
 - **Share it.** Send the message in `playtests/m2.md` with the live-site link to 3+ people to play on their phones,

@@ -60,3 +60,7 @@ Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
 
 - Below 360 px wide (320×568) the compact tool bar still wraps to two rows (D-113); the map keeps its size. Claude: UI layout
   (Debt, fixed in Build 41, D-114)
+
+- A fire reply that lands mid-stroke leaves the trees on its new scar in the main thread's copy until the season's
+  trees arrive (a save on hide in that window keeps them). Rare; Claude: code
+  (Debt, fixed in Build 43)
