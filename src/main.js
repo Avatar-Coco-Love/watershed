@@ -4,7 +4,8 @@ import { makeTerrain, applyBrush } from './sim/terrain.js';
 import { makeClock, tickClock } from './sim/clock.js';
 import { renderMapImage, renderMapRegion } from './render/map.js';
 import { makeContours, invalidate } from './render/contours.js';
-import { makeShores, setWater, takeWater, finishWater, stepShores, staleRiver } from './render/shores.js';
+import { makeShores } from './render/shores.js';
+import { makeShoreWork } from './ui/shorework.js';
 import { makeCamera, viewOf, setFit, keepInView, fitIn, startView } from './ui/camera.js';
 import { makeInput } from './ui/input.js';
 import { makeHud } from './ui/hud.js';
@@ -47,9 +48,6 @@ landCtx.putImageData(image, 0, 0);
 sheetCtx.drawImage(land, 0, 0);
 const contours = makeContours(terrain);
 const shores = makeShores(terrain.size); // lake shores as lines (render/shores.js), from the water last swept on
-let shoreWater = null, shoreTake = null, shoreTurn = 0, shoreTakenAt = -1e9; // that water, waiting; the one being taken; whose turn (§ loop)
-const shoreWork = () => !!(shoreWater || shoreTake || shores.queue.length || shores.stale.length);
-let riverTurn = 0; // a block whose river alone changed is relined every RIVER_RELINE_EVERY shore turns (§ shores)
 let sharpQueue = []; // drafted lines to stroke sharp, a block a frame (§ loop)
 document.getElementById('version').textContent = C.VERSION;
 document.getElementById('seed').textContent = 'No. ' + seed;
@@ -114,6 +112,9 @@ function burnt(now) {
 const onScreen = b => { const k = view.side / terrain.size; return view.x + (b.x1 + 2) * k >= 0 && view.y + (b.y1 + 2) * k >= 0 && view.x + (b.x0 - 1) * k <= window.innerWidth && view.y + (b.y0 - 1) * k <= window.innerHeight; };
 // Redraw only the lines and marks over a box of cells (the land under it is unchanged).
 const relines = box => fr.relines(box);
+// § shores (ui/shorework.js, systems/shores.md): the water last swept on is taken a few rows a frame, then its moved
+// shores retraced a few blocks a frame and relined where they show.
+const shoreWork = makeShoreWork(shores, { onScreen, relines, full: () => { fr.full = fr.dirty = true; } });
 // § worn land (systems/water.md § erosion, D-211): once a season the Worker sends back the land its rivers have worn.
 // It is taken only when no stroke is in hand or still on its way to the Worker (seq); then only the blocks whose land
 // has moved LAND_REDRAW_DELTA since they were last drawn are queued, and LAND_REDRAW_BLOCKS of them redrawn a frame (all
@@ -138,7 +139,7 @@ function paintWater(now = false, wt = water) {
     look: shownSheet === 'map' && { ...seasonLook(wt.steps / C.WATER_STEPS_PER_SEASON), height: terrain.height, cover: forest.cover } }; // seasons: render/seasons.js
   shownWater = wt;
   waterFresh = false; waterDrawnAt = performance.now(); waterDrawnSteps = wt.steps;
-  if (now) { while (sweep) sweepBand(n); shoreWater = shoreTake = null; setWater(shores, wt, true); fr.full = fr.dirty = true; }
+  if (now) { while (sweep) sweepBand(n); shoreWork.setNow(wt); }
 }
 function sweepBand(rows = Math.ceil(terrain.size / C.WATER_SWEEP_BANDS)) {
   const n = terrain.size, { sheet, water: wt, soil: sl, look } = sweep, y0 = sweep.row, y1 = Math.min(n - 1, y0 + rows - 1);
@@ -147,7 +148,7 @@ function sweepBand(rows = Math.ceil(terrain.size / C.WATER_SWEEP_BANDS)) {
   else if (sheet === 'forest') renderForestSheet(waterImg, n, forest, sl.depth, wt.depth, { x0: 0, y0, x1: n - 1, y1 });
   else renderWater(waterImg, n, wt.depth, wt.flow || new Float32Array(n * n), look, y0, y1);
   sweep.row = y1 + 1;
-  if (sweep.row >= n) { sweep = null; shoreWater = wt; }
+  if (sweep.row >= n) { sweep = null; shoreWork.give(wt); }
   // On the water sheet a band is redrawn whole even if no pixel changed: its flow arrows follow the new water.
   const b = sheet === 'water' ? (changedBox(waterImg.data, drawnWater, n, y0, y1), { x0: 0, y0, x1: n - 1, y1 }) : changedBox(waterImg.data, drawnWater, n, y0, y1);
   sweepBox = b;
@@ -374,28 +375,6 @@ const menu = makeMenu(game, {
 if (linkSeed) menu.askLink(linkSeed);
 else if (asked) tidyAddress(resume || saver.save() ? '' : '?seed=' + seed); // a valley started from a link is kept at once
 
-// § shores (systems/shores.md): the water last swept on is taken SHORE_TAKE_ROWS rows a frame, in frames free of a
-// band or a save slice; then its blocks whose shore may have moved are retraced, SHORE_BLOCKS a frame, and those that
-// changed on screen relined. The first water of a visit is taken and traced whole, at the next full redraw.
-function moveShores() {
-  // A new water waits while blocks are queued, up to SHORE_TAKE_GAP_MS: taking every repaint at 10× left no turns to
-  // retrace in (measured: the queue stuck at 220 blocks).
-  const now = performance.now();
-  if (!shoreTake && shoreWater && (!shores.queue.length || now - shoreTakenAt >= C.SHORE_TAKE_GAP_MS)) {
-    shoreTake = { water: shoreWater, row: 0 }; shoreWater = null; shoreTakenAt = now;
-  }
-  if (shoreTake) {
-    const n = terrain.size, t = shoreTake;
-    if (!shores.filled) { setWater(shores, t.water, true); shoreTake = null; fr.full = fr.dirty = true; return; }
-    const y1 = Math.min(n - 1, t.row + C.SHORE_TAKE_ROWS - 1);
-    takeWater(shores, t.water, t.row, y1); t.row = y1 + 1;
-    if (t.row >= n) { finishWater(shores); shoreTake = null; }
-    return;
-  }
-  const b = stepShores(shores, C.SHORE_BLOCKS, onScreen) || ++riverTurn % C.RIVER_RELINE_EVERY === 0 && staleRiver(shores, onScreen);
-  if (b) relines(b);
-}
-
 // § loop: real seconds drive both the clock (scaled by speed, stopped by pause) and the brush (always real time,
 // so shaping works while paused). A long gap (tab hidden) counts as one short frame.
 let last = performance.now();
@@ -416,15 +395,15 @@ function frame(now) {
   // A save slice (§ save) never shares a frame with a band of water or a block of worn land (Build 34: those frames
   // made the 10× p95).
   const saveNow = !paint && saver.due(brush.pointer === null && !brush.key, game.clock.paused);
-  // Shores take every other free frame when they have work, so worn land or trees never hold them back (nor they those).
-  // Not while a pinch or pan moves the view: a relined box would restroke every line each frame instead of scaling them.
-  const shoreNow = !paint && !saveNow && !fr.moving && shoreWork() && (++shoreTurn & 1);
+  // Shores take every other free frame when they have work (ui/shorework.js). Not while a pinch or pan moves the view:
+  // a relined box would restroke every line each frame instead of scaling them.
+  const shoreNow = !paint && !saveNow && !fr.moving && shoreWork.turn();
   const landNow = !paint && !saveNow && !shoreNow && wornQueue.length > 0; // one kind of block a frame: two far apart join into one wide box
   if (landNow) for (let k = 0; k < C.LAND_REDRAW_BLOCKS && wornQueue.length; k++) redraw(wornQueue.shift()); // not on top of a water repaint
   while (treeQueue.length && !onScreen(treeQueue[0])) treeQueue.shift(); // off screen: drawn whole when the view moves there
-  if (shoreNow) moveShores(); // lake shores: a few blocks a frame
+  if (shoreNow) shoreWork.move(); // lake shores: a few blocks a frame
   else if (landNow) { /* marks and sharp lines wait a frame */ } else if (treeQueue.length && !saveNow) relines(treeQueue.shift()); // tree marks and fire: one block a frame
-  else if (!paint && !saveNow && !fr.moving && shoreWork()) moveShores();
+  else if (!paint && !saveNow && !fr.moving && shoreWork.due) shoreWork.move();
   else if (sharpQueue.length) relines(sharpQueue.shift());
   if (saveNow) saver.slice();
   fr.settle(now); // the view rested: sharpen the lines
@@ -438,4 +417,4 @@ layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, shores, get shoresDue() { return shoreWork(); }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return worn; }, get sweep() { return sweep && sweep.row; }, get sweepBox() { return sweepBox; }, repaintWater: () => shownWater && paintWater(true, shownWater), sheets: { land, water: waterSheet, map: sheet }, hint, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return drawnFire; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return worn; }, get sweep() { return sweep && sweep.row; }, get sweepBox() { return sweepBox; }, repaintWater: () => shownWater && paintWater(true, shownWater), sheets: { land, water: waterSheet, map: sheet }, hint, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return drawnFire; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

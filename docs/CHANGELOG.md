@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.44 (2026-12-12)
+- Behind the scenes: the code that decides when lake shores and rivers are redrawn moved into its own file, so the
+  game has room to grow. Nothing changes in play; saves from older versions load as before.
+
 ## v0.2.43 (2026-12-12)
 - Fix: if a fire burned a wood while your finger was on the map, the burned trees could linger in the saved valley
   until the next season. They now go at once, and a pinch that undoes your stroke no longer brings them back.
