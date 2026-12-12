@@ -1,23 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`.
-
-## PR 39 · v0.2.39 · Build: a first-minute hint for Plant, the tool bar in one row on portrait phones (2026-12-11)
-- **What:** `ui/hint.js` gains a third step, `plant` ("Tap Plant, then hold … on the map to grow a wood"), after the
-  water hint; it ends when a Plant stroke takes (`shaped()` reads `game.tool`) or after `HINT_PLANT_SECONDS` (40).
-  The flag `'done'` (steps 1–2, older players) now opens on the Plant step once; `HINT_ALL_DONE` (`'all'`) ends all.
-  `ui/hud.js` `fitBar()`: where the full bar would wrap, `#bar.compact` hides the three sheet and three speed buttons
-  and shows `#sheet-step` (Map → Water → Soil → Forest, named for what shows) and `#speed-step` (1× → 3× → 10×);
-  `main.js layout()` calls it per Menu placement. New `tests/bar.test.cjs` (22 checks); `hint.test` adds the Plant
-  step (32 checks). Both fail on 0.2.38. Six phone tests now tap the step buttons (W key for one swap).
-- **Observed:** 390×844 one row, 7 targets ≥ 44 px, the map grew (bar 723 → 778 px top); 375 and 360 one row; 320×568
-  still two rows (Debt); 568×320, 844×390 and PC keep the full bar. 526 checks pass. `menu.test` "Keep this one, then
-  Continue" failed 1 of 3 runs alone (`same: false`): likely the Menu button in the bar bubbles a click to the bar's
-  listener, which sets `changed`, so a sliced save can land after the `kept` read. Left for Audit 40 (one topic a PR).
-- **Bugs:** none shipped. **Claude-led picks (change any with one line):** hint wording (touch, mouse, compact time
-  line "Tap 1× for faster years, then Map to see where the water runs"); 40 s; the Plant step right after the water
-  hint; cyclers over a pop-up; labels Map/Water/Soil/Forest; sheet button 56 px min, speed 48 px; D-113; next Audit 40.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`.
 
 ## PR 40 · v0.2.40 · Audit: four sweeps; the Menu button in the bar no longer saves twice (2026-12-11)
 - **What:** the four sweeps inline again (no subagent tool; code 3,400 lines with tools, past D-011's 3,000). Fix:
@@ -65,3 +49,17 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Bugs:** none found.
 - **Claude-led picks (change any with one line):** `opened()` stays in `main.js` (it owns the brush and stroke); D-228;
   next up Build 43, the mid-stroke fire scar (Debt).
+
+## PR 43 · v0.2.43 · Build: a fire reply mid-stroke clears its scar's trees at once (2026-12-12)
+- **What:** `main.js` § fire `burnt()`: a cell just lit or burned loses its trees in the main thread's copy (cover 0,
+  marks 0) even while a stroke is in hand, and in that stroke's copy of the trees too, so a pinch that takes the
+  stroke back (`cancel`) can't restore them. Before, a stroke in hand skipped the clearing until the season's trees came
+  back, and a save on hide in that window kept the trees. Debt item closed (moved to `archive/roadmap-done.md`).
+- **Tests:** new `tests/scar.test.cjs` (4 checks, 390×844: a mouse stroke and a touch stroke with a reply landing
+  mid-stroke, then release, and a second finger within `PINCH_GRACE_MS` that takes the stroke back). All 4 fail on
+  0.2.42 (400 of 400 cells keep trees). 545 in all.
+- **Observed:** a Plant stroke's dabs made before the reply still go to the Worker on release (as before), so the
+  Worker may replant those few cells; the main copy follows with the season's trees. Same as between strokes.
+- **Bugs:** none new (the Debt item). **Claude-led picks (change any with one line):** clear the stroke's copy too
+  rather than defer the clearing to release; tree ages left as they are (as between strokes); LOG PR 39 and
+  CHANGELOG 0.2.24 to 0.2.26 archived word for word (near the 8 KB cap); next up Build 44, § shores out of `main.js`.

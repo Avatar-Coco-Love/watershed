@@ -90,7 +90,8 @@ function queueTrees(boxes) {
   for (const b of boxes) if (!have.has(b.x0 + ',' + b.y0)) treeQueue.push(b);
 }
 // § fire (systems/fire.md): a reply whose steps changed a fire or a scar brings `burn`. Embers and stumps are redrawn by
-// block; a cell just lit or burned loses its tree marks at once (its cover comes back with the season's trees).
+// block; a cell just lit or burned loses its tree marks at once (its cover comes back with the season's trees). Mid-stroke
+// too, and in the stroke's copy of the trees, so a pinch that takes the stroke back can't bring them back (Build 43).
 const fireMark = b => b === 1 ? 1 : b >= 2 && b < 2 + C.FIRE_SCAR_YEARS ? 2 : 0;
 let drawnFire = Uint8Array.from(forest.burn, fireMark);
 function burnt(now) {
@@ -100,7 +101,7 @@ function burnt(now) {
     const b = now[i];
     if (b === 1) fire = true;
     if (b === was[i]) continue;
-    if (!stroke && b > 0 && b <= 2) { forest.cover[i] = 0; drawnMarks[i] = 0; }
+    if (b > 0 && b <= 2) { forest.cover[i] = 0; drawnMarks[i] = 0; if (stroke) stroke.cover[i] = 0; }
     const m = fireMark(b);
     if (m !== drawnFire[i]) { drawnFire[i] = m; hit[Math.floor(i / n / ch) * per + Math.floor((i % n) / ch)] = 1; }
   }

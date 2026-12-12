@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.43 (2026-12-12)
+- Fix: if a fire burned a wood while your finger was on the map, the burned trees could linger in the saved valley
+  until the next season. They now go at once, and a pinch that undoes your stroke no longer brings them back.
+- **Claude-led picks (change any with one line):** the fix clears the stroke's own copy of the trees too.
+
 ## v0.2.42 (2026-12-11)
 - Behind the scenes: the code that decides when your valley is saved, and the menu's link handling, moved into their
   own files so the game has room to grow. Nothing changes in play; saves from older versions load as before.
@@ -86,17 +91,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
   rain halves and summer rain nearly stops, so streams thin, lakes shrink from their shores and open slopes dry out
   (pale on the **Soil** sheet), while the ground under woods stays damp. Valley No. 1's first comes in Year 73;
   try `?seed=3` for one in Year 12.
-
-## v0.2.26 (2026-12-10)
-- On a tall phone the map now fills the screen between the name plate and the buttons when the game opens (about 1.6×
-  closer in). Pinch out, or press 0, to see the whole valley. Turned sideways, and on a computer, it opens as before.
-
-## v0.2.25 (2026-12-10)
-- Nothing new to play yet: this one plans what comes next. Next up, the map fills more of a phone screen when the
-  game opens. After that, dry years (lakes shrink, open slopes dry out, woods keep their ground damp), then wildfire:
-  lightning in a dry summer, a fire front you can watch cross the woods and stop at the river.
-
-## v0.2.24 (2026-12-10)
-- Nothing new to see: each year's forest step (spreading, old trees falling, deadwood rotting) now takes about half the
-  time on a big wooded valley, so fast-forward has more room. The valley grows exactly as before: a test checks every
-  tree, year by year.
