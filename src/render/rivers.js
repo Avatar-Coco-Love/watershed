@@ -12,7 +12,10 @@ import * as C from '../config.js';
 // a channel's strongest line, is taken only with those changes: else a block retraced for its shore would find its
 // river moved a little, and be redrawn (most of the frames' extra drawing at 10×).
 const DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1];
-export const REACH = 6; // a cell's flow or course can change pieces this many cells away (§ tracing)
+// A cell's flow or course can change pieces this many cells away (§ tracing): a lone line's length and its end's ring
+// (Shores 3, Build 49; was 6). Measured on Nos. 3, 14, 21: 19% more blocks queued, ~5% more shore time; marking far only
+// where a river cell comes or goes saved almost none of it.
+export const REACH = Math.max(6, C.RIVER_LINE.alone + C.RIVER_LINE.join + 3);
 export function levelOf(f) { const R = C.RIVER_LINE; return f > R.min ? Math.min(255, 1 + Math.floor((f - R.min) / R.step)) : 0; }
 const reachOf = f => { const R = C.RIVER_LINE; return Math.sqrt(Math.max(0, Math.min(1, (f - R.min) / (R.top - R.min)))) * (R.widths - 1); };
 // The width step (1 up, 0: no river) for flow f, held near the last one, `old`.
@@ -48,7 +51,7 @@ export function takeRivers(sh, depth, flow, fx, fy, y0, y1, markAround) {
       const c = depth[i] > show && lake(x, y) ? 0 : widthCode(f, wid[i]), w = c ? wayOf(fx[i], fy[i]) : 0;
       if (c) wet[cy * n + Math.min(n - 1, Math.floor(x / chunk))] = 1;
       if (c === wid[i] && w === way[i]) continue;
-      wid[i] = c; way[i] = w; lev[i] = c ? Math.max(1, levelOf(f)) : 0;
+            wid[i] = c; way[i] = w; lev[i] = c ? Math.max(1, levelOf(f)) : 0;
       markAround(x, y, REACH);
     }
   }
@@ -66,7 +69,9 @@ export function nearRiver(sh, x, y) {
 // channel, so a river three cells wide gets one line, not three) and it is not inside a lake's shore (the shore is inked
 // instead). Each drawn cell runs to the strongest drawn cell of the three ahead of it. A piece is the curve from
 // the middle of (upstream, cell) through the cell to the middle of (cell, downstream): cell centres joined, rounded at
-// the joins. A line of three cells or fewer is dropped: a flicker of flow, not a brook (they read as dashes).
+// the joins. A line of three cells or fewer is dropped: a flicker of flow, not a brook (they read as dashes). A lone
+// line (Shores 3, Build 49) is dropped under RIVER_LINE.alone cells: one whose end has no open water, map edge or
+// stronger drawn river within RIVER_LINE.join cells (a squiggle on a flat reads as a stray pen mark, not water).
 // Pieces of block (cx, cy) are those through its cells: [x0, y0, qx, qy, x1, y1, width step] (qx NaN: straight).
 export function traceRivers(sh, cx, cy, open) {
   const { size, lev, way, wid, chunk, n } = sh, sx = cx * chunk, sy = cy * chunk;
@@ -86,9 +91,14 @@ export function traceRivers(sh, cx, cy, open) {
     const r = way[y * size + x], a = (r + 2) & 7, c = (r + 6) & 7;
     return l >= L(x + DX[a], y + DY[a]) && l > L(x + DX[c], y + DY[c]) && !lake(x, y);
   };
+  // `down` is kept for the cells within REACH of the block: a lone line's walks ask it again and again
+  const mx0 = sx - REACH, my0 = sy - REACH, mw = ex - sx + 2 * REACH, memo = new Int8Array(mw * (ey - sy + 2 * REACH));
   const down = (x, y) => { // the way to the strongest drawn cell ahead, or -1
+    const mi = x - mx0, mj = y - my0, m = mi >= 0 && mj >= 0 && mi < mw && mj * mw + mi < memo.length ? mj * mw + mi : -1;
+    if (m >= 0 && memo[m]) return memo[m] - 2;
     const r = way[y * size + x]; let best = -1, bl = 0;
     for (const t of [r, (r + 1) & 7, (r + 7) & 7]) { const X = x + DX[t], Y = y + DY[t], l = L(X, Y); if (l > bl && drawn(X, Y)) { bl = l; best = t; } }
+    if (m >= 0) memo[m] = best + 2;
     return best;
   };
   const runsTo = (ax, ay, bx, by) => { const t = down(ax, ay); return t >= 0 && ax + DX[t] === bx && ay + DY[t] === by; };
@@ -97,7 +107,15 @@ export function traceRivers(sh, cx, cy, open) {
     for (let t = 0; t < 8 && best < most; t++) { const X = x + DX[t], Y = y + DY[t]; if (drawn(X, Y) && runsTo(X, Y, x, y)) best = Math.max(best, 1 + (most > 1 ? upTo(X, Y, most - 1) : 0)); }
     return best;
   };
-  const downTo = (x, y, most) => { let k = 0; for (let t = down(x, y); t >= 0 && k < most; k++) { x += DX[t]; y += DY[t]; if (k + 1 < most) t = down(x, y); } return k; };
+  let endX = 0, endY = 0; // where the last downTo walk stopped
+  const downTo = (x, y, most) => { let k = 0; for (let t = down(x, y); t >= 0 && k < most; k++) { x += DX[t]; y += DY[t]; if (k + 1 < most) t = down(x, y); } endX = x; endY = y; return k; };
+  const J = C.RIVER_LINE.join, alone = C.RIVER_LINE.alone;
+  const joined = (x, y) => { // a line ending at (x, y) meets a lake, the map's edge or a stronger river
+    if (x < J || y < J || x >= size - J || y >= size - J) return true;
+    const l = L(x, y);
+    for (let j = y - J; j <= y + J; j++) for (let i = x - J; i <= x + J; i++) if (O(i, j) || L(i, j) > l && drawn(i, j)) return true;
+    return false;
+  };
   const out = [];
   for (let by = sy; by < ey; by++) for (let bx = sx; bx < ex; bx++) {
     if (!lev[by * size + bx] || !drawn(bx, by)) continue;
@@ -106,8 +124,9 @@ export function traceRivers(sh, cx, cy, open) {
     for (let s = 0; s < 8; s++) {
       const ax = bx + DX[s], ay = by + DY[s];
       if (!drawn(ax, ay) || !runsTo(ax, ay, bx, by)) continue;
-      const u = upTo(ax, ay, 2), up = u > 0;
-      if (2 + u + downTo(bx, by, 2) < 4) continue; // a line three cells long or less
+      const d = downTo(bx, by, alone), long = d >= alone - 2, u = upTo(ax, ay, long ? 2 : alone - 2 - d), up = u > 0;
+      if (2 + u + d < 4) continue; // a line three cells long or less
+      if (2 + u + d < alone && !joined(endX, endY)) continue; // a lone squiggle (d < alone: the walk found its end)
       const w = wid[ay * size + ax] - 1, mx = (ax + 0.5 + hx) / 2, my = (ay + 0.5 + hy) / 2;
       if (!up) out.push(ax + 0.5, ay + 0.5, NaN, 0, mx, my, w); // a source: its first half-cell
       if (t >= 0) out.push(mx, my, hx, hy, nx, ny, w); else out.push(mx, my, NaN, 0, hx, hy, w);

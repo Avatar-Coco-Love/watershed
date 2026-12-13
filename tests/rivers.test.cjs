@@ -33,6 +33,19 @@ async function run() {
   // a short trickle (three cells) is a flicker, not a brook
   check('a trickle three cells long gives none', traced(waterOf((x, y) => y === 20 && x >= 10 && x <= 12 ? [f1, 0] : [0, 0])).p.length === 0);
 
+  // § Shores 3 (Build 49): a lone brook under RIVER_LINE.alone cells on a flat draws nothing; the same brook running
+  // into a lake draws, and so does one as long as RIVER_LINE.alone
+  const brook = (len, x0 = 20) => (x, y) => y === 20 && x >= x0 && x < x0 + len ? [f1, 0] : [0, 0];
+  check('a lone 6-cell brook on a flat draws nothing', traced(waterOf(brook(6))).p.length === 0);
+  check(`a lone brook ${R.alone} cells long draws`, traced(waterOf(brook(R.alone))).p.length > 0);
+  const pond = Float32Array.from({ length: N }, (_, i) => i % n >= 26 && i % n <= 34 && Math.abs(Math.floor(i / n) - 20) <= 4 ? C.WATER_SHOW * 3 : 0);
+  check('the same 6-cell brook running into a lake draws', traced(waterOf(brook(7), pond)).p.length > 0);
+  check('… and one running off the map edge', traced(waterOf(brook(6, n - 6))).p.length > 0);
+  const tribs = (x, y) => y === 30 && x >= 4 && x <= 59 ? [f1 * 3, 0] : x === 30 && y >= 24 && y < 30 ? [0, f1] : [0, 0];
+  const tp = traced(waterOf(tribs)).p; let offRow = 0;
+  for (let i = 0; i < tp.length; i += 7) if (tp[i + 1] < 29.5) offRow++;
+  check('… and one joining a stronger river', offRow > 0, offRow + ' pieces off the river');
+
   // § a river ends at a lake's shore: none of its pieces inside the open water
   const lakeDepth = Float32Array.from({ length: N }, (_, i) => i % n >= 40 ? C.WATER_SHOW * 3 : 0);
   const into = traced(waterOf(channel(f1), lakeDepth)).p;
@@ -54,7 +67,7 @@ async function run() {
   const queued = sh.queue.length; let boxes = 0;
   while (sh.queue.length) if (S.stepShores(sh, 1)) boxes++;
   const kept = sh.rcache.filter((c, k) => c === before[k]).length;
-  check('the river drying at its end retraces only the blocks there', queued > 0 && queued <= 4 && boxes > 0 && kept >= sh.rcache.length - 4, `queued ${queued}, redrawn ${boxes}, kept ${kept} of ${sh.rcache.length}`);
+  check('the river drying at its end retraces only the blocks there', queued > 0 && queued <= 6 && boxes > 0 && kept >= sh.rcache.length - 6, `queued ${queued}, redrawn ${boxes}, kept ${kept} of ${sh.rcache.length}`);
   check('the same flow again retraces nothing', S.setWater(sh, waterOf((x, y) => x >= 56 ? [0, 0] : wind(x, y))) === 0 && sh.queue.length === 0);
   // a load: the depth comes back before any flow; the rivers keep their lines until the next flow
   const kept2 = pieces(sh).length; S.setWater(sh, { depth: w1.depth, flow: null, fx: null, fy: null });

@@ -72,7 +72,7 @@ pinching in should make them sharper, not blockier (pillar 2, read the land).
 ## Slices
 1. **Build 37, Shores 1:** shore lines on lakes and ponds, chunked, retraced from the changed box.
 2. **Build 38, Shores 2:** rivers as lines that widen with flow.
-3. **Build 49, Shores 3 (Design 45, ready; was Build 48 before B-013 took PR 46):** stray brooks. At Year 10 (No. 21, 390×844) the high flats show short
+3. **Build 49, Shores 3 (built in PR 49, D-231; `alone` 10, `join` 2):** stray brooks. At Year 10 (No. 21, 390×844) the high flats show short
    squiggles of 4 to 8 cells that start and end on open ground, joined to no river or lake: they read as stray pen
    marks, not water (pillar 2). Rule: a line that joins nothing downstream (no river, lake or map edge within its
    last `REACH` cells) is kept only if it runs at least `RIVER_LINE.alone` cells (start at 10; tune by eye at

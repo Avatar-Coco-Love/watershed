@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.49 (2026-12-13)
+- Better: the short stray squiggles of brook on the high flats, joined to no river or lake, are gone. A brook is
+  drawn alone only once it runs 10 cells; one that reaches a lake, a river or the map's edge still shows from 4.
+- **Claude-led picks (change any with one line):** 10 cells for a lone brook; "reaches" means within 2 cells of its end.
+
 ## v0.2.48 (2026-12-13)
 - New: on the **Water** sheet, a faint dashed blue line shows how far the water reached this year at its highest. After
   a wet spring or a flood you can see where the lakes and rivers spread, even once they have shrunk back. The dashes
@@ -77,18 +82,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - Nothing changes in the game this time: a planning step. We played a whole year on a phone, wrote up what comes
   next (lakes and rivers drawn with smooth, inked edges instead of blocky ones), and readied a short message
   that invites a few people to try the valley on their phones.
-
-## v0.2.34 (2026-12-10)
-- 10× runs smoothly again. The map's water used to be redrawn all at once five times a second, and that showed as a
-  hitch on slower phones; now it is redrawn a strip at a time over a few frames, and only where it changed. The map
-  looks exactly as before. Nothing about the valley changed, and older saves load as before.
-
-## v0.2.33 (2026-12-10)
-- Spring now shows on the map too: where the water has left the ground damp, it greens, ringing the lakes and lining
-  the streams, more where it is wetter. A wet spring greens far more of the valley, a dry one less. It fades by early
-  summer. Nothing about the valley itself changed, and older saves load as before.
-
-## v0.2.32 (2026-12-10)
-- Each year now shows on the map: in autumn the woods turn amber and rust; in winter frost whitens the land (most on
-  the hills, least under the trees) and still lakes ice over, while rivers keep running dark. Spring and summer look
-  as before. Nothing about the valley itself changed, and older saves load as before.
