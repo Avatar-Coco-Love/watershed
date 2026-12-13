@@ -35,3 +35,15 @@ queue. Only a width step (held half a step) or a way change queues a retrace; a 
 relined every fourth shore turn (relining at once cost 35% more copying at 10×). Not chosen: every cell over the flow
 line (three parallel lines down a wide river); `RIVER_FLOW` as the line's start (dashed brooks: 0.0015 left gaps);
 each cell to its lowest neighbour (the flow's own way is already a season-long mean); retracing at every flow step.
+
+### D-230 The year's high water is traced from a kept highest step, joined into lines (Claude-led, PR 48; D-115, D-226)
+`systems/sheets.md`: each cell's highest shore step this year (`render/shores.js` `high`, one byte a cell) is raised in
+the shore take, on every sheet, and cleared when a water of a new year (from spring) is taken. Traced with the shore
+tracer and opening at the same level, in the shore blocks: a block is marked only when its high step rises near some
+high water; while the Water sheet shows it is retraced in the shore queue and turn, else dropped and traced when next
+drawn. The pieces are joined end to end into lines (`render/highwater.js`), since a dash pattern starts again with each
+line and a piece is under a cell long: unjoined, the dashes read as a solid line. Drawn under the shore line, so where
+the water stands at its highest now only the solid shore shows. Perf (3 runs each, 4×, 10× on the Water sheet): work p95
+8.3 to 9.0 ms before, 8.3 to 9.0 after: within the noise, so no every-other-turn trace. Not chosen: tracing it on every
+sheet (work for a line not drawn); a dash offset from the cell's position (dashes jumped at block edges as segments
+turn); clearing on the clock rather than the water taken (the line would vanish before the spring water is drawn).

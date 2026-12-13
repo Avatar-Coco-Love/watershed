@@ -177,6 +177,7 @@ link.onBase = h => { baseHeight = h; if (shownSheet === 'change' && water) paint
 const landFade = () => shownSheet === 'map' ? 0 : C.OVERLAY_FADE;
 function showSheet() {
   shownSheet = game.sheet;
+  shores.showHigh = shownSheet === 'water'; // the year's high water, dashed on the Water sheet only (render/highwater.js)
   if (shownSheet === 'change' && !baseHeight) link.base();
   renderMapRegion(terrain, image, 0, 0, terrain.size - 1, terrain.size - 1, landFade());
   landCtx.putImageData(image, 0, 0);

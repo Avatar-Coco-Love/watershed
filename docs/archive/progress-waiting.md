@@ -30,3 +30,8 @@
   size; the controls (pinch, two fingers to move, one to shape).
 - Open questions in `QUESTIONS.md` (game, UI), `QUESTIONS-SIM.md` and `QUESTIONS-FIRE.md` (systems): Q-018 to Q-025
   among them. Systems are built on the recommended options, one line each in `config.js`. None blocks the next PRs.
+
+Moved word for word from `PROGRESS.md` in PR 48 (near the 4 KB cap):
+- Play 0.2.33 at 1× through a year with a wood: does the damp ground green in spring, the woods turn in autumn,
+  and frost read in winter?
+- Play 0.2.34 at 10× for a minute: smoother than before? The map should look exactly as in 0.2.33.

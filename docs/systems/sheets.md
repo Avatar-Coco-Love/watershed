@@ -31,7 +31,7 @@ and "where did the wet year's water go?". D-101 already names an erosion sheet a
 - **Tests:** the baseline equals the start land; a cut cell washes red and a fan brown, in the right step; no change
   shows nothing; the button cycle and C; one row at 320×568 with "Change" showing; an old save opens the sheet.
 
-## The year's high water (Build 48)
+## The year's high water (Build 48, built in PR 48; D-230)
 - **What shows:** on the Water sheet only, a dashed blue line where water stood this year at its highest, so a wet
   year's spread, and a dry year's shrink, read at a glance against today's shore. Shores and rivers as now.
 - **How:** the main thread keeps one byte a cell, this year's highest shown depth step, raised from each water it

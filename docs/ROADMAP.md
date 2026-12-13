@@ -46,8 +46,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
   `meanders.md` (Q-029), `wetlands.md` (Q-030); M3's start put as Q-031
 - [x] Build 46 (PR 46, B-013): a canvas the phone hands back blank (low graphics memory) is repainted whole
 - [x] Build 47 (PR 47, D-116): the Change sheet, land lost and gained since Year 1, key C; steps tuned to 17 to 23% at Year 15
-- [ ] **Build 48 (next):** this year's high water as a dashed line on the Water sheet (`systems/sheets.md`). Claude-led, ready
-- [ ] Build 49: Shores 3, lone river squiggles under 10 cells dropped (`systems/shores.md`). Claude-led, ready
+- [x] Build 48 (PR 48, D-230): this year's high water as a dashed line on the Water sheet (`systems/sheets.md`)
+- [ ] **Build 49 (next):** Shores 3, lone river squiggles under 10 cells dropped (`systems/shores.md`). Claude-led, ready
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)

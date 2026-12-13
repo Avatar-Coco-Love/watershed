@@ -5,6 +5,7 @@
 import * as C from '../config.js';
 import { square } from './contours.js';
 import { REACH, takeRivers, nearRiver, traceRivers, drawRivers } from './rivers.js';
+import { chain, drawHighWater } from './highwater.js';
 
 // § the field. Depth is kept as one byte a cell, in steps of SHORE_STEP × WATER_SHOW either side of WATER_SHOW (128 and
 // up is open water; water three times WATER_SHOW deep or more is all one step), so the shore is traced at LEVEL and a
@@ -18,14 +19,21 @@ export function makeShores(size, chunk = C.CONTOUR_CHUNK) {
   const n = Math.ceil((size - 1) / chunk);
   return { size, chunk, n, field: new Uint8Array(size * size), cache: new Array(n * n).fill(null), due: new Uint8Array(n * n),
     queue: [], stale: [], staleAt: new Uint8Array(n * n), filled: false, traced: 0, mark: new Uint8Array(n * n), wet: new Uint8Array(n * n),
-    lev: new Uint8Array(size * size), way: new Uint8Array(size * size), wid: new Uint8Array(size * size), rcache: new Array(n * n).fill(null) }; // rivers (render/rivers.js)
+    lev: new Uint8Array(size * size), way: new Uint8Array(size * size), wid: new Uint8Array(size * size), rcache: new Array(n * n).fill(null), // rivers (render/rivers.js)
+    // the year's high water (systems/sheets.md, Build 48): each cell's highest step this year, its lines (§ high water)
+    high: new Uint8Array(size * size), hcache: new Array(n * n).fill(null), hmark: new Uint8Array(n * n), hwet: new Uint8Array(n * n),
+    highYear: -1, highCleared: false, showHigh: false, htraced: 0 };
 }
 
 // Take a new water, rows y0..y1 of it (ui/shorework.js takes a few rows a frame: the whole valley cost ~2 ms at 4×): its
 // depth, or { depth, flow, fx, fy } for the rivers too (flow null, as after a load: the rivers wait for the next).
 // Cells whose step changed mark the blocks whose shore they can move; `finishWater` then queues them.
 export function takeWater(sh, water, y0 = 0, y1 = sh.size - 1) {
-  const { size, chunk, n, field, mark, wet } = sh, depth = water.depth || water;
+  const { size, chunk, n, field, mark, wet, high, hmark, hwet } = sh, depth = water.depth || water;
+  if (water.steps !== undefined) { // a new year (from spring) starts the high water again
+    const year = Math.floor(water.steps / (4 * C.WATER_STEPS_PER_SEASON) + 1e-9);
+    if (year !== sh.highYear) { if (sh.highYear !== -1) sh.highCleared = true; sh.highYear = year; high.fill(0); sh.hcache.fill(null); }
+  }
   const markAround = (x, y, r) => {
     const x0 = Math.max(0, Math.floor((x - r) / chunk)), x1 = Math.min(n - 1, Math.floor((x + r) / chunk));
     const a = Math.max(0, Math.floor((y - r) / chunk)), b = Math.min(n - 1, Math.floor((y + r) / chunk));
@@ -40,6 +48,12 @@ export function takeWater(sh, water, y0 = 0, y1 = sh.size - 1) {
       let q = d > show ? 128 + Math.floor((d - show) * inv) : 127 - Math.floor((show - d) * inv);
       q = q > top ? top : q < 0 ? 0 : q;
       if (q > LEVEL) wet[cy * n + Math.min(n - 1, Math.floor(x / chunk))] = 1;
+      if (q > high[i]) { // the year's high water rose here: the blocks it reaches retrace their dashes (§ high water)
+        high[i] = q;
+        const cx0 = Math.max(0, Math.floor((x - 2) / chunk)), cx1 = Math.min(n - 1, Math.floor((x + 1) / chunk));
+        for (let c = cyA; c <= cyB; c++) for (let cx = cx0; cx <= cx1; cx++) hmark[c * n + cx] = 1;
+      }
+      if (high[i] > LEVEL) hwet[cy * n + Math.min(n - 1, Math.floor(x / chunk))] = 1;
       if (q === field[i]) continue;
       field[i] = q;
       // A cell's step reaches the opened value of the cells beside it (§ tracing), and those the squares one more out.
@@ -67,8 +81,19 @@ export function finishWater(sh, forget = false) {
     touched++;
     if (forget) { cache[k] = rcache[k] = null; if (due[k]) due[k] = 0; } else if (!due[k]) { due[k] = 1; queue.push(k); }
   }
+  // The high water's marked blocks near some of it: shown, they retrace with the shores; else they are traced when drawn.
+  const { hmark, hwet, hcache } = sh;
+  for (let k = 0; k < hmark.length; k++) {
+    if (!hmark[k]) continue;
+    const cx = k % n, cy = Math.floor(k / n);
+    let near = !!(hcache[k] && hcache[k].length);
+    for (let y = Math.max(0, cy - 1); y <= Math.min(n - 1, cy + 1) && !near; y++)
+      for (let x = Math.max(0, cx - 1); x <= Math.min(n - 1, cx + 1); x++) if (hwet[y * n + x]) { near = true; break; }
+    if (!near) continue;
+    if (forget || !sh.showHigh) hcache[k] = null; else if (!due[k]) { due[k] = 1; queue.push(k); }
+  }
   if (forget) sh.queue = queue.filter(k => due[k]);
-  mark.fill(0); wet.fill(0); sh.filled = true;
+  mark.fill(0); wet.fill(0); hmark.fill(0); hwet.fill(0); sh.filled = true;
   return touched;
 }
 
@@ -84,10 +109,10 @@ export function shoreSegments(sh, cx, cy) {
   return sh.cache[k];
 }
 
-function traceShore(sh, cx, cy) {
-  const { size, field } = sh, sx = cx * sh.chunk, sy = cy * sh.chunk;
+function traceShore(sh, cx, cy, field = sh.field) {
+  const { size } = sh, sx = cx * sh.chunk, sy = cy * sh.chunk;
   const ex = Math.min(size - 1, sx + sh.chunk), ey = Math.min(size - 1, sy + sh.chunk); // squares sx..ex-1, cells sx..ex
-  sh.traced++;
+  if (field === sh.field) sh.traced++; else sh.htraced++;
   // Quick out: no open water within a cell of the block.
   const qx0 = Math.max(0, sx - 1), qy0 = Math.max(0, sy - 1), qx1 = Math.min(size - 1, ex + 1), qy1 = Math.min(size - 1, ey + 1);
   let any = false;
@@ -121,6 +146,14 @@ function traceShore(sh, cx, cy) {
 }
 const EMPTY = new Float32Array(0);
 
+// § high water (systems/sheets.md, Build 48): the year's highest step traced as the shore is, then joined into lines
+// (render/highwater.js) so the dashes run on along them. Only drawn on the Water sheet (`showHigh`, set by main.js).
+export function highSegments(sh, cx, cy) {
+  const k = cy * sh.n + cx;
+  if (!sh.hcache[k]) sh.hcache[k] = chain(traceShore(sh, cx, cy, sh.high));
+  return sh.hcache[k];
+}
+
 // The river pieces of a block (render/rivers.js), traced when first asked for.
 const openAt = sh => sh.openAt || (sh.openAt = i => sh.field[i] > LEVEL);
 export function riverPieces(sh, cx, cy) {
@@ -145,7 +178,10 @@ export function stepShores(sh, max = C.SHORE_BLOCKS, shows = () => true) {
     queue.splice(j, 1); sh.due[k] = 0; t++;
     const old = sh.cache[k], s = traceShore(sh, cx, cy), oldR = sh.rcache[k], r = traceRivers(sh, cx, cy, openAt(sh));
     sh.cache[k] = s; sh.rcache[k] = r;
-    const shore = !old || !sameSegs(old, s);
+    let high = false; // the high water's dashes, retraced here only while shown (else traced when next drawn)
+    if (sh.showHigh) { const oldH = sh.hcache[k], h = chain(traceShore(sh, cx, cy, sh.high)); sh.hcache[k] = h; high = !oldH || !sameSegs(oldH, h); }
+    else sh.hcache[k] = null;
+    const shore = !old || !sameSegs(old, s) || high;
     if (!shore && oldR && sameSegs(oldR, r)) continue;
     // A river piece reaches up to a cell past its block (a source's first half): the redraw takes a cell more each side.
     const b = { x0: cx * chunk, y0: cy * chunk, x1: Math.min(size - 1, cx * chunk + chunk), y1: Math.min(size - 1, cy * chunk + chunk) };
@@ -179,6 +215,7 @@ export function drawShores(ctx, sh, view, x0, y0, x1, y1, hair = 0) {
   const cy0 = Math.max(0, chunkOf(y0 - view.y - k)), cy1 = Math.min(n - 1, chunkOf(y1 - view.y + k));
   const lx = x0 - 2, ly = y0 - 2, hx = x1 + 2, hy = y1 + 2;
   drawRivers(ctx, (cx, cy) => riverPieces(sh, cx, cy), view, k, cx0, cx1, cy0, cy1, x0, y0, x1, y1, hair); // under the shores
+  if (sh.showHigh) drawHighWater(ctx, (cx, cy) => highSegments(sh, cx, cy), view, k, cx0, cx1, cy0, cy1, hair); // and the high water
   ctx.beginPath();
   for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
     const s = shoreSegments(sh, cx, cy);
