@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.46';
+export const VERSION = '0.2.47';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -220,6 +220,10 @@ export const OVERLAY_DAMP = 0.001;
 export const OVERLAY_DEEP = 0.025;
 export const OVERLAY_FADE = 0.78;    // how far the land fades toward pale paper under the water sheet (0 none, 1 blank)
 export const ARROW_SPACING_PX = 30;  // flow arrows: at most one in each square this many CSS px wide, at any zoom
+
+// § the Change sheet (systems/sheets.md, D-115): height lost or gained since Year 1 in three steps. Claude-led; tuned so a
+// Year-15 valley shows change on 10 to 25% of its cells, the darkest step on river cuts, fans and strokes (LOG PR 47).
+export const CHANGE_STEPS = [0.0045, 0.008, 0.012];
 
 // § performance budget (D-207), checked by `npm run perf` at 390×844 on a 4× throttled CPU. Claude-led; change any with one line.
 export const FRAME_BUDGET_MS = 20;     // p95 gap between frames: 60 fps with the odd late frame

@@ -47,7 +47,7 @@ async function run() {
     check('a link with no save starts its valley, saves it at once and tidies the address', s0.seed === 5 && s0.savedSeed === 5 && s0.search === '', JSON.stringify(s0.search));
     const v = await page.evaluate(() => window.__ws.view), px = v.x + v.side * 0.4, py = v.y + v.side * 0.5;
     await page.touchscreen.tap(px, py); // the first stroke ends the first hint
-    for (let i = 0; i < 4; i++) await page.tap('#sheet-step'); // the water sheet ends the second hint; back to the map
+    for (let i = 0; i < 5; i++) await page.tap('#sheet-step'); // the water sheet ends the second hint; back to the map
     await page.tap('#speed-step'); await page.waitForTimeout(600);
     await page.tap('#menu-btn');
     const s1 = await state(page);
@@ -75,7 +75,7 @@ async function run() {
     check('time stands still while the menu is open', await page.evaluate(t => window.__ws.game.clock.seasons === t, t0));
     // Strokes, the bar's keys and zoom keys do nothing while open.
     const cam0 = await page.evaluate(() => window.__ws.cam.zoom);
-    for (const k of ['3', 'r', 'l', 'w', 's', '+', '0', 'ArrowLeft', 'e']) await page.keyboard.press(k);
+    for (const k of ['3', 'r', 'l', 'w', 's', 'c', '+', '0', 'ArrowLeft', 'e']) await page.keyboard.press(k);
     const blocked = await page.evaluate(() => ({ speed: window.__ws.game.clock.speed, tool: window.__ws.game.tool, sheet: window.__ws.game.sheet, zoom: window.__ws.cam.zoom, open: window.__ws.menu.open, paused: window.__ws.game.clock.paused }));
     check('keys for the map and bar do nothing while the menu is open',
       blocked.speed === 3 && blocked.tool === 'raise' && blocked.sheet === 'map' && blocked.zoom === cam0 && blocked.open && blocked.paused, JSON.stringify(blocked));

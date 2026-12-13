@@ -1,5 +1,5 @@
 // Browser: the tool bar in one row (Build 39, D-113). Where the full bar would wrap (a portrait phone), the three sheet
-// buttons fold into one that steps map → water → soil → forest, and the three speeds into one that steps 1× → 3× → 10×.
+// buttons fold into one that steps map → water → soil → forest → change (Build 47), and the three speeds into one that steps 1× → 3× → 10×.
 // Phones 360 px and wider keep one row of 44 px targets; landscape and PC keep the full bar. At 320 px the compact
 // bar's groups join into one plate (Build 41) so it stays one row.
 const { serve } = require('./serve.cjs');
@@ -23,27 +23,27 @@ async function run() {
       const page = await ctx.newPage(), errors = []; page.on('pageerror', e => errors.push(e.message));
       await page.goto(srv.url + '?seed=3');
       await page.waitForFunction(() => window.__ws && window.__ws.terrain, null, { timeout: 10000 });
-      const a = await look(page), portrait = h > w;
+      const a = await look(page), portrait = h > w, small = w < 600; // a short landscape phone folds too since the Change button (Build 47)
       check(`${w}×${h}: the tool bar is one row of 44 px targets`, a.rows === 1 && a.small >= 44 && a.inside, JSON.stringify(a));
-      check(`${w}×${h}: ${portrait ? 'compact (one sheet and one speed button)' : 'the full bar'}`, a.compact === portrait && a.n >= (portrait ? 7 : 10) && a.n <= (portrait ? 7 : 11), JSON.stringify(a));
+      check(`${w}×${h}: ${portrait || small ? 'compact (one sheet and one speed button)' : 'the full bar'}`, a.compact === (portrait || small) && a.n >= (portrait || small ? 7 : 11) && a.n <= (portrait || small ? 7 : 12), JSON.stringify(a));
       if (portrait && w === 390) {
         const sheets = [], speeds = [];
-        for (let i = 0; i < 4; i++) { await page.tap('#sheet-step'); sheets.push(await page.evaluate(() => window.__ws.game.sheet + ':' + document.getElementById('sheet-step').textContent)); }
-        check('390: the sheet button steps water, soil, forest, then back to the map, named for what shows', sheets.join() === 'water:Water,soil:Soil,forest:Forest,map:Map', sheets.join());
+        for (let i = 0; i < 5; i++) { await page.tap('#sheet-step'); sheets.push(await page.evaluate(() => window.__ws.game.sheet + ':' + document.getElementById('sheet-step').textContent)); }
+        check('390: the sheet button steps water, soil, forest, change, then back to the map, named for what shows', sheets.join() === 'water:Water,soil:Soil,forest:Forest,change:Change,map:Map', sheets.join());
         await page.tap('#pause');
         for (let i = 0; i < 3; i++) { await page.tap('#speed-step'); speeds.push(await page.evaluate(() => { const c = window.__ws.game.clock; return c.speed + (c.paused ? 'p' : '') + ':' + document.getElementById('speed-step').textContent; })); }
         check('390: the speed button steps 3×, 10×, 1× and plays if paused', speeds.join() === '3:3×,10:10×,1:1×', speeds.join());
-        for (let i = 0; i < 3; i++) { await page.tap('#sheet-step'); }
+        for (let i = 0; i < 4; i++) { await page.tap('#sheet-step'); }
         check('390: one row still with the widest sheet name showing', (await look(page)).rows === 1);
         await page.keyboard.press('2');
         check('390: keys still work and the speed button follows them', (await page.textContent('#speed-step')) === '3×');
       }
-      if (w === 320) { // Build 41: the joined bar; the widest labels (Forest, Play, 10×) must keep it one row
+      if (w === 320) { // Build 41: the joined bar; the widest labels (Change, Play, 10×; Build 47) must keep it one row
         check('320: the groups join into one plate', await page.evaluate(() => document.getElementById('bar').classList.contains('joined')));
-        for (let i = 0; i < 3; i++) await page.tap('#sheet-step');
+        for (let i = 0; i < 4; i++) await page.tap('#sheet-step');
         await page.keyboard.press('3'); await page.tap('#pause');
         const t = await look(page), labels = await page.evaluate(() => ['sheet-step', 'pause', 'speed-step'].map(id => document.getElementById(id).textContent).join());
-        check('320: one row of 44 px targets with Forest, Play and 10× showing', t.rows === 1 && t.small >= 44 && t.inside && labels === 'Forest,Play,10×', labels + ' ' + JSON.stringify(t));
+        check('320: one row of 44 px targets with Change, Play and 10× showing', t.rows === 1 && t.small >= 44 && t.inside && labels === 'Change,Play,10×', labels + ' ' + JSON.stringify(t));
       }
       check(`${w}×${h}: no errors`, errors.length === 0, errors.join(' | '));
       await ctx.close();

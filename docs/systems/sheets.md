@@ -10,7 +10,7 @@ bare ones lose soil, floods lay silt), but nothing shows *where* except contour 
 Pillar 2 (read the land) and pillar 3 (slow cause, visible effect) want one glance to answer "what did my wood save?"
 and "where did the wet year's water go?". D-101 already names an erosion sheet among the atlas's sheets.
 
-## The Change sheet (Build 47)
+## The Change sheet (Build 47, built in PR 47; steps tuned in D-116 to 0.0045 / 0.008 / 0.012)
 - **What shows:** where the land has been lost and gained since the valley began. The land fades to pale paper as on
   the other sheets; ground that has lost height is washed rust red, ground that has gained is washed umber brown, each
   in three steps. Water stays (lakes, rivers, shore lines) so you can tell where you are. Contours stay.

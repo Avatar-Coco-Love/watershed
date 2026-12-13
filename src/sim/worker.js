@@ -4,29 +4,33 @@
 //               { type: 'land', height, seq }       the land changed (after a brush stroke); seq counts the strokes sent
 //               { type: 'plant', dabs, seq }        a Plant stroke: dabs [x, y, radius, amount], planted as on the main thread
 //               { type: 'steps', n }                advance n fixed water steps (each with its own season's weather)
+//               { type: 'base' }                    the valley's start land, made again from its seed (the Change sheet)
 // Message out:  { type: 'water', steps, ms, depth, flow, fx, fy, rainIn, evaporated, outflow, height?, seq }  after each
 //               'steps' (copies; fx, fy: the season-long flow east and south, for the overlay's arrows). The running water
 //               wears the land here (D-211), so once a season (LAND_SYNC_STEPS) the reply carries the land too, with the
 //               seq of the last stroke it includes: the main thread takes it only if no stroke has been sent since. The
 //               same replies carry the soil (soil, moist: depth and moisture, systems/soil.md), which no stroke changes.
 //               `burn` (sim/fire.js) comes with any reply whose steps changed a fire or a scar, so a front can be watched.
+// Message out:  { type: 'base', height }          the start land (sim/terrain.js makeTerrain(seed)), once per 'base'.
 // The same messages drive the main-thread stand-in (ui/waterlink.js) where a Worker can't start.
 import * as C from '../config.js';
 import { makeWater, advanceWater, flowAt } from './water.js';
 import { makeSoil, fitSoil } from './soil.js';
 import { makeForest, plantDab } from './forest.js';
+import { makeTerrain } from './terrain.js';
 
 export function makeWaterHost() {
-  let height = null, water = null, soil = null, forest = null, seq = 0, burnSent = 0;
+  let height = null, water = null, soil = null, forest = null, seq = 0, burnSent = 0, size = 0, seed = 0;
   return function handle(m) {
     if (m.type === 'init') {
-      height = Float32Array.from(m.height); water = makeWater(m.size, m.seed || 0); seq = m.seq | 0;
+      size = m.size; seed = m.seed || 0; height = Float32Array.from(m.height); water = makeWater(m.size, m.seed || 0); seq = m.seq | 0;
       if (m.depth && m.depth.length === water.depth.length) water.depth.set(m.depth);
       water.steps = m.steps | 0;
       soil = makeSoil(height, m.size, m.soil || null, water.depth);
       forest = makeForest(m.size, m.forest || null); burnSent = forest.burnTick = 0;
     } else if (m.type === 'land' && height) { height.set(m.height); fitSoil(soil, height); seq = m.seq | 0; }
     else if (m.type === 'plant' && forest) { for (const d of m.dabs) plantDab(forest, soil.depth, water.depth, d[0], d[1], d[2], d[3]); seq = m.seq | 0; }
+    else if (m.type === 'base' && size) return { type: 'base', height: makeTerrain(seed, size).height };
     else if (m.type === 'steps' && water) {
       const t = performance.now(), from = water.steps;
       advanceWater(water, height, m.n, true, soil, forest);
@@ -48,6 +52,7 @@ if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScop
   const handle = makeWaterHost();
   self.onmessage = ({ data }) => {
     const r = handle(data);
-    if (r) self.postMessage(r, [r.depth.buffer, r.flow.buffer, r.fx.buffer, r.fy.buffer, ...(r.height ? [r.height.buffer, r.soil.buffer, r.moist.buffer, r.cover.buffer, r.age.buffer, r.dead.buffer] : []), ...(r.burn ? [r.burn.buffer] : [])]);
+    if (r && r.type === 'base') self.postMessage(r, [r.height.buffer]);
+    else if (r) self.postMessage(r, [r.depth.buffer, r.flow.buffer, r.fx.buffer, r.fy.buffer, ...(r.height ? [r.height.buffer, r.soil.buffer, r.moist.buffer, r.cover.buffer, r.age.buffer, r.dead.buffer] : []), ...(r.burn ? [r.burn.buffer] : [])]);
   };
 }

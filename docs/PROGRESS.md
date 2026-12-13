@@ -1,9 +1,9 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 46
-Version: 0.2.46
+PR counter: 47
+Version: 0.2.47
 Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years, Fire 1 and 2, fire
-balance (D-111), the four seasons on the map, lake shores and rivers as lines, a Plant hint and a one-row phone bar (320 px too), `main.js` split (Build 42), fire scars mid-stroke (Build 43), shore timing out of `main.js` (Build 44), a blank canvas repainted (Build 46, B-013) built, Design 45 (specs: `sheets.md`, Shores 3, options for meanders and wetlands), Audit 40 (PRs 14 to 40; list in `ROADMAP.md`). M1 Water built (PRs 7 to
+balance (D-111), the four seasons on the map, lake shores and rivers as lines, a Plant hint and a one-row phone bar (320 px too), `main.js` split (Build 42), fire scars mid-stroke (Build 43), shore timing out of `main.js` (Build 44), a blank canvas repainted (Build 46, B-013), the Change sheet (Build 47) built, Design 45 (specs: `sheets.md`, Shores 3, options for meanders and wetlands), Audit 40 (PRs 14 to 40; list in `ROADMAP.md`). M1 Water built (PRs 7 to
 12). Both Learn steps wait on the owner sharing `playtests/m2.md` (D-015). M3: wetlands, beavers, salmon (D-112)
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -19,10 +19,12 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 47: the Change sheet, where the land was lost and gained since Year 1, key C (`systems/sheets.md`, D-115).
-Claude-led and ready; then Build 48 (high water) and 49 (Shores 3).
+Build 48: this year's high water as a dashed line on the Water sheet (`systems/sheets.md`, D-115). Claude-led and
+ready; then Build 49 (Shores 3).
 
 ## Waiting on the owner
+- Play 0.2.47: tap the sheet button to **Change** (or C) after 15 years at 10×. Do the red cuts and brown fans
+  read as "where the land went"? Too much colour, or too little?
 - Play 0.2.46 on the phone that showed the smeared map (B-013): does it stay whole after many tabs or a long pause?
 - **Three new choices (Design 45):** do rivers wander (Q-029, `QUESTIONS-SIM.md`)? What does a wetland do (Q-030)?
   May M3 start before the share results (Q-031)? Options with recommendations in `QUESTIONS.md`.
