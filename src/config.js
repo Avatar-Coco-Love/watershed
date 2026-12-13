@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.48';
+export const VERSION = '0.2.49';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -193,7 +193,8 @@ export const HIGH_WATER_LINE = { color: 'rgba(32, 66, 116, 0.51)', width: 1, das
 // CSS px wide at every zoom, rising with the square root of the flow to `top`, in `widths` steps; flow kept in `step`s;
 // a width step holds until the flow passes it by `hold` of a step, a river until its flow falls under `off` × `min`
 // (render/rivers.js § the field).
-export const RIVER_LINE = { color: 'rgba(30, 62, 112, 0.9)', min: 0.0009, top: 0.006, hair: 0.6, max: 2.4, widths: 6, step: 0.0001, hold: 0.5, off: 0.7 };
+export const RIVER_LINE = { color: 'rgba(30, 62, 112, 0.9)', min: 0.0009, top: 0.006, hair: 0.6, max: 2.4, widths: 6, step: 0.0001, hold: 0.5, off: 0.7,
+  alone: 10, join: 2 }; // Shores 3 (Build 49): a line joining nothing within `join` cells of its end needs `alone` cells
 export const RIVER_RELINE_EVERY = 4; // a block where only a river changed is redrawn every this many shore turns (Build 38)
 export const WATER_BATCH_MAX = 120;  // most steps sent to the Worker in one message (a year; catching up after a load)
 export const WATER_MAIN_STEPS_PER_FRAME = 2; // where no Worker can run, at most this many steps a frame on the main thread

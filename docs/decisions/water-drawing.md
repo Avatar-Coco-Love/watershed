@@ -47,3 +47,11 @@ the water stands at its highest now only the solid shore shows. Perf (3 runs eac
 8.3 to 9.0 ms before, 8.3 to 9.0 after: within the noise, so no every-other-turn trace. Not chosen: tracing it on every
 sheet (work for a line not drawn); a dash offset from the cell's position (dashes jumped at block edges as segments
 turn); clearing on the clock rather than the water taken (the line would vanish before the spring water is drawn).
+
+### D-231 A lone river line under 10 cells is dropped; one ending by water, an edge or a stronger river keeps 4 (Claude-led, PR 49; D-115)
+A line's end is found by walking down it up to `RIVER_LINE.alone` (10) cells; if the end has no open water, map edge
+or stronger drawn river (higher flow level) within `RIVER_LINE.join` (2) cells, the line needs 10 cells to draw.
+`REACH` grows from 6 to 15 so a far change still retraces the block (19% more blocks queued, ~5% more shore time,
+headless on Nos. 3, 14, 21). Dropped: 9 to 82 pieces of 1368 to 3042 per valley at Years 5 and 15. Not chosen: no
+join ring (460 to 1003 more pieces gone: tributaries that stop a cell short of a wide river's drawn line); `alone` 16
+(0 to 30 more); the far reach only where a river cell comes or goes (saved little, two reaches to keep straight).
