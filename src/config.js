@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.47';
+export const VERSION = '0.2.48';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -185,6 +185,9 @@ export const SHORE_TAKE_ROWS = 64; // a new water is compared with the last this
 export const SHORE_TAKE_GAP_MS = 1000; // ... and while blocks wait to retrace, a new water at most this often (real ms)
 export const SHORE_BUDGET_MS = 1.5; // ... and no more once this long has gone on them in a frame (Build 38, with the rivers)
 export const SHORE_JOIN = 1;      // ... redrawn together if within this many blocks of the first that changed
+// The year's high water on the Water sheet (systems/sheets.md, Build 48): dashes `dash` CSS px on and off, `width` CSS px,
+// 60% of the shore line's ink. Claude-led picks; change any with one line.
+export const HIGH_WATER_LINE = { color: 'rgba(32, 66, 116, 0.51)', width: 1, dash: [3, 3] };
 // River lines (systems/shores.md, Shores 2, Build 38). Claude-led picks; change any with one line. A cell whose
 // season-long flow passes `min` is drawn (below RIVER_FLOW, a brook with no ink under it: a hairline), `hair` to `max`
 // CSS px wide at every zoom, rising with the square root of the flow to `top`, in `widths` steps; flow kept in `step`s;

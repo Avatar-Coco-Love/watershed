@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.48 (2026-12-13)
+- New: on the **Water** sheet, a faint dashed blue line shows how far the water reached this year at its highest. After
+  a wet spring or a flood you can see where the lakes and rivers spread, even once they have shrunk back. The dashes
+  start again each spring; after reloading, they grow from the water at hand.
+- **Claude-led picks (change any with one line):** dashes 3 px on, 3 off, 1 px wide, a lighter blue than the shore.
+
 ## v0.2.47 (2026-12-13)
 - New: the **Change** sheet. Tap the sheet button until it says Change (or press **C**, or the Change button on a wide
   screen): the land fades to pale paper, and every place that has worn lower since Year 1 is washed rust red, every
@@ -86,18 +92,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - Each year now shows on the map: in autumn the woods turn amber and rust; in winter frost whitens the land (most on
   the hills, least under the trees) and still lakes ice over, while rivers keep running dark. Spring and summer look
   as before. Nothing about the valley itself changed, and older saves load as before.
-
-## v0.2.31 (2026-12-10)
-- What a fire leaves: on the **Forest** sheet (tap Forest, or F) burned woods now show dark charcoal hatching across
-  the greens for ten years, then a fainter hatch until fifty, so a wood's history reads at a glance. Burned ground
-  also grows back faster: for twenty years after a fire, the woods around a scar seed it twice as readily as bare
-  ground. Older saves load as before.
-
-## v0.2.30 (2026-12-10)
-- Smoother at speed: the game used to stop for a moment every few seconds to keep your valley; now it keeps it a
-  little each frame, so 10× runs without the hitch. The woods' yearly redraw at 10× is quicker too. Nothing else
-  changes in play.
-
-## v0.2.29 (2026-12-10)
-- Nothing changes in play yet. On the roadmap: each year will show on the map (spring high water, autumn colour on
-  the woods, winter frost), so a year reads as a year. The clock stays as it is: a year is 40 seconds at 1×.

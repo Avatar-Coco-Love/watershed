@@ -1,20 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`.
-
-## PR 44 · v0.2.44 · Build: shore timing out of `main.js` (2026-12-12)
-- **What:** new `src/ui/shorework.js` (D-229): `makeShoreWork` holds the water waiting to be taken, the take in
-  `SHORE_TAKE_ROWS` rows, the every-other-free-frame turn and the river relining. `main.js` calls `give` when a sweep
-  ends, `setNow` on a whole repaint, and `turn()`, `due`, `move()` in the loop; the loop's order is unchanged.
-  `main.js` 441 → 420 lines. The module is made right after `relines`, before any repaint can reach it.
-- **Tests:** new `tests/shorework.test.cjs` (9 checks, headless with a fake clock: the first water whole, a later one
-  in rows, the wait under `SHORE_TAKE_GAP_MS`, the alternate turns, all work ending, `setNow`). It fails on 0.2.43 (no
-  module). The browser shore checks (`shores.test`, `rivers.test`) pass unchanged. 554 in all.
-- **Observed:** nothing new in play; the code moved as it was, its comments with it.
-- **Bugs:** none. **Claude-led picks (change any with one line):** `ui/shorework.js`, not `render/shores.js`, holds the
-  timing; § water sweep is the next move if `main.js` nears 500 again; LOG PR 40 archived word for word (near the 8 KB
-  cap); next up Design 45.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`.
 
 ## PR 45 · v0.2.45 · Design: a year at 390×844; specs for the Change sheet, high water, stray brooks, meanders, wetlands (2026-12-12)
 - **What:** no gameplay code. Played 0.2.44 with Playwright at 390×844 (touch, 2× pixels), valley No. 21: five Plant
@@ -63,3 +50,20 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Claude-led picks (change any with one line):** the six washes' colours and alphas; `CHANGE_STEPS` 0.0045 / 0.008 /
   0.012; Change after Forest in the cycle; the button's tooltip; the small landscape bar folds; LOG PR 42 to 43 and
   CHANGELOG 0.2.27 to 0.2.28 archived word for word.
+
+## PR 48 · v0.2.48 · Build: this year's high water, dashed on the Water sheet (2026-12-13)
+- **What:** `systems/sheets.md` second slice (D-115, D-230). `render/shores.js` keeps each cell's highest shore step this
+  year (`high`), raised in the shore take, cleared when a water of a new year is taken; traced with the shore tracer in
+  the shore blocks, retraced only where it rose and only while the Water sheet shows (`showHigh`, set in `showSheet`).
+  New `render/highwater.js` joins the traced pieces into lines (unjoined, every sub-cell piece started on a dash: solid)
+  and strokes them dashed under the shore line. `ui/shorework.js` asks for a whole redraw when a new spring clears it.
+- **Tests:** new `highwater.test.cjs` (19: one closed line from a pond; spreads with the water; a flooded cell gone
+  dry keeps its dashes until spring; spring clears; a fall retraces nothing, a rise does; not shown, dropped to trace
+  later; drawn dashed on the Water sheet only, under the shore; in the game at 390×844). It fails on 0.2.47 (no
+  `render/highwater.js`). 595 in all.
+- **Observed:** No. 14, Year 7, a dry year: the dashes sit just outside the lakes' summer shores, faint as meant. Perf
+  4×, 10× on the Water sheet, 3 runs each: work p95 7.8 / 9.1 / 9.2 ms before, 9.0 / 8.7 / 8.3 after: noise, so
+  the trace stays every turn. That scenario was already over the 8 ms budget before this PR (not new).
+- **Bugs:** none. **Claude-led picks (change any with one line):** `HIGH_WATER_LINE` dashes 3/3 px, 1 px, alpha 0.51;
+  drawn under the shore line; cleared on the water's year, not the clock; lines joined per block; LOG PR 44 and
+  CHANGELOG 0.2.29 to 0.2.31 archived word for word; next up Build 49 (Shores 3).

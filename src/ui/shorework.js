@@ -14,7 +14,7 @@ export function makeShoreWork(shores, { onScreen, relines, full, now = () => per
     // A sweep of the water sheet ended: this water is next to take (a newer one replaces it while it waits).
     give(water) { waiting = water; },
     // The sheet was painted whole at once (a sheet change, a visit's first water): take this water whole, now.
-    setNow(water) { waiting = taking = null; setWater(shores, water, true); full(); },
+    setNow(water) { waiting = taking = null; setWater(shores, water, true); shores.highCleared = false; full(); },
     // Is there shore work left: a water waiting or being taken, blocks to retrace or rivers to reline?
     get due() { return !!(waiting || taking || shores.queue.length || shores.stale.length); },
     // Shores take every other free frame when they have work, so worn land or trees never hold them back (nor they those).
@@ -29,9 +29,10 @@ export function makeShoreWork(shores, { onScreen, relines, full, now = () => per
       }
       if (taking) {
         const n = shores.size, t = taking;
-        if (!shores.filled) { setWater(shores, t.water, true); taking = null; full(); return; }
+        if (!shores.filled) { setWater(shores, t.water, true); shores.highCleared = false; taking = null; full(); return; }
         const y1 = Math.min(n - 1, t.row + C.SHORE_TAKE_ROWS - 1);
         takeWater(shores, t.water, t.row, y1); t.row = y1 + 1;
+        if (shores.highCleared) { shores.highCleared = false; if (shores.showHigh) full(); } // a new spring: the dashes go
         if (t.row >= n) { finishWater(shores); taking = null; }
         return;
       }
