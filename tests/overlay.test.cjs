@@ -61,10 +61,10 @@ async function run() {
     const v = await page.evaluate(() => window.__ws.view), sum = () => page.evaluate(() => window.__ws.terrain.height.reduce((a, b) => a + b, 0));
     const s0 = await sum(); await page.touchscreen.tap(v.x + v.side * 0.3, v.y + v.side * 0.3);
     check('the brush still shapes the land on the water sheet', (await sum()) > s0);
-    // Three more taps step through soil and forest back to the map; W swaps too.
-    for (let i = 0; i < 3; i++) await btn.tap();
+    // Four more taps step through soil, forest and change back to the map; W swaps too.
+    for (let i = 0; i < 4; i++) await btn.tap();
     await page.waitForTimeout(100);
-    check('the sheet button steps on to the map after the forest sheet', (await page.evaluate(() => window.__ws.sheet)) === 'map');
+    check('the sheet button steps on to the map after the change sheet', (await page.evaluate(() => window.__ws.sheet)) === 'map');
     await page.keyboard.press('w'); await page.waitForTimeout(100);
     check('W shows the water sheet', (await page.evaluate(() => window.__ws.sheet)) === 'water');
     await page.keyboard.press('W'); await page.waitForTimeout(100);

@@ -15,8 +15,12 @@ export function makeWaterLink(start, onWater) {
     // Pick up from the last water seen (or the start), so nothing is lost or counted twice.
     const from = link.last ? { size: start.size, height: start.height, depth: link.last.depth, steps: link.last.steps, soil: link.soil || start.soil, forest: start.forest } : start;
     host(init(from)); link.sent = link.done = from.steps; link.busy = false;
+    if (link.wantBase) got(host({ type: 'base' })); // asked of the Worker that failed: asked again here
   }
-  function got(r) { link.busy = false; link.done = r.steps; link.last = r; if (r.soil) link.soil = r.soil; onWater(r); }
+  function got(r) {
+    if (r.type === 'base') { link.wantBase = false; if (link.onBase) link.onBase(r.height); return; }
+    link.busy = false; link.done = r.steps; link.last = r; if (r.soil) link.soil = r.soil; onWater(r);
+  }
   try {
     worker = new Worker(new URL('../sim/worker.js', import.meta.url), { type: 'module' });
     worker.onmessage = e => got(e.data);
@@ -44,6 +48,13 @@ export function makeWaterLink(start, onWater) {
     link.seq++;
     if (worker) worker.postMessage({ type: 'plant', dabs, seq: link.seq });
     else if (host) host({ type: 'plant', dabs, seq: link.seq });
+  };
+  // The valley's start land (the Change sheet): made once, off this thread where it can be; `link.onBase(height)` gets it.
+  link.base = () => {
+    if (link.wantBase) return;
+    link.wantBase = true;
+    if (worker) worker.postMessage({ type: 'base' });
+    else if (host) got(host({ type: 'base' }));
   };
   return link;
 }

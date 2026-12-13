@@ -5,8 +5,8 @@ import * as C from '../config.js';
 
 // § compact bar (D-113): where the full bar would wrap (a portrait phone), the three sheet buttons fold into one that
 // steps through the sheets, and the three speeds into one that steps through the speeds. Labels: Claude-led picks.
-const SHEETS = ['map', 'water', 'soil', 'forest'];
-const SHEET_LABEL = { map: 'Map', water: 'Water', soil: 'Soil', forest: 'Forest' };
+const SHEETS = ['map', 'water', 'soil', 'forest', 'change'];
+const SHEET_LABEL = { map: 'Map', water: 'Water', soil: 'Soil', forest: 'Forest', change: 'Change' };
 
 // § wiring. `game` holds { seed, clock, tool, sheet }; `onKeyBrush(dx, dy, held)` moves the keyboard brush.
 export function makeHud(game, onKeyBrush) {
@@ -70,7 +70,7 @@ export function makeHud(game, onKeyBrush) {
   // Keep a button press from also painting the map underneath.
   bar.addEventListener('pointerdown', e => e.stopPropagation());
 
-  // § keyboard: R raise, L lower, P plant, W the water sheet, S the soil sheet, F the forest sheet, Space pause, 1/2/3 speeds, arrows move the brush, Enter or E holds it down
+  // § keyboard: R raise, L lower, P plant, W the water sheet, S the soil sheet, F the forest sheet, C the change sheet, Space pause, 1/2/3 speeds, arrows move the brush, Enter or E holds it down
   const SPEED_KEYS = { 1: 1, 2: 3, 3: 10 };
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -81,6 +81,7 @@ export function makeHud(game, onKeyBrush) {
     else if (k === 'w' || k === 'W') actions.sheet('water');
     else if (k === 's' || k === 'S') actions.sheet('soil');
     else if (k === 'f' || k === 'F') actions.sheet('forest');
+    else if (k === 'c' || k === 'C') actions.sheet('change');
     else if (k === ' ') { if (e.target.closest && e.target.closest('button')) return; actions.togglePause(); }
     else if (SPEED_KEYS[k]) actions.speed(SPEED_KEYS[k]);
     else if (k.startsWith('Arrow')) onKeyBrush(k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0, null);

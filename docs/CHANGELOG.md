@@ -2,6 +2,14 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.47 (2026-12-13)
+- New: the **Change** sheet. Tap the sheet button until it says Change (or press **C**, or the Change button on a wide
+  screen): the land fades to pale paper, and every place that has worn lower since Year 1 is washed rust red, every
+  place that has built up umber brown, darker the bigger the change. River cuts and the fans below them show after a
+  dozen years or so; your own strokes show at once. Older saves show their whole history.
+- On a small phone held sideways the tool bar now folds into its one-row form, as it does upright.
+- **Claude-led picks (change any with one line):** the colours, the three steps, the fold on small landscape phones.
+
 ## v0.2.46 (2026-12-13)
 - Fixed: on a phone low on memory (many tabs open), the map could suddenly shrink into a corner, smear across the
   screen and show white blocks. The game now repaints the whole map when the phone hands the screen back.
@@ -93,16 +101,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 ## v0.2.29 (2026-12-10)
 - Nothing changes in play yet. On the roadmap: each year will show on the map (spring high water, autumn colour on
   the woods, winter frost), so a year reads as a year. The clock stays as it is: a year is 40 seconds at 1×.
-
-## v0.2.28 (2026-12-10)
-- Fire: in a dry summer lightning can strike a wood. A front of small red flames creeps across the map under a thin
-  smoke (watch it at 1×), fastest through old, dry woods heavy with fallen trees, slowly through young or damp ones,
-  and it stops at rivers, lakes, bare rock and wet ground. The plate reads **Dry year · Fire** while it burns; the
-  winter rain puts every fire out. Burned woods leave black stumps for ten years, a little ash in the soil, and bare
-  ground the next rains can wash away. Older saves load with no fires.
-
-## v0.2.27 (2026-12-10)
-- Dry years: about one year in eleven, often two or three in a row, the clock plate says **Dry year** in ochre. Spring
-  rain halves and summer rain nearly stops, so streams thin, lakes shrink from their shores and open slopes dry out
-  (pale on the **Soil** sheet), while the ground under woods stays damp. Valley No. 1's first comes in Year 73;
-  try `?seed=3` for one in Year 12.

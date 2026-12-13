@@ -1,32 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`.
-
-## PR 42 · v0.2.42 · Build: save timing and the menu's address helpers out of `main.js` (2026-12-11)
-- **What:** new `ui/saver.js` (`makeSaver`: `save`, `slice`, `tick`, `due`) holds what § save in `main.js` did;
-  `tidyAddress` and the New valley reload moved into `ui/menu.js` as `makeMenu`'s default hooks. `main.js` 462 → 440
-  lines. `__ws.save` and `__ws.saving` work as before.
-- **Observed:** the loop's save rule is unchanged (`!paint && saver.due(brush idle, paused)`); `menu.test` (40),
-  `save.test` (21) and `npm run touch` (all sizes, new and returning) pass unchanged.
-- **Tests:** `saver.test` (9 checks, headless with a fake localStorage; fails on 0.2.41: no `ui/saver.js`). 541 in all.
-- **Bugs:** none found.
-- **Claude-led picks (change any with one line):** `opened()` stays in `main.js` (it owns the brush and stroke); D-228;
-  next up Build 43, the mid-stroke fire scar (Debt).
-
-## PR 43 · v0.2.43 · Build: a fire reply mid-stroke clears its scar's trees at once (2026-12-12)
-- **What:** `main.js` § fire `burnt()`: a cell just lit or burned loses its trees in the main thread's copy (cover 0,
-  marks 0) even while a stroke is in hand, and in that stroke's copy of the trees too, so a pinch that takes the
-  stroke back (`cancel`) can't restore them. Before, a stroke in hand skipped the clearing until the season's trees came
-  back, and a save on hide in that window kept the trees. Debt item closed (moved to `archive/roadmap-done.md`).
-- **Tests:** new `tests/scar.test.cjs` (4 checks, 390×844: a mouse stroke and a touch stroke with a reply landing
-  mid-stroke, then release, and a second finger within `PINCH_GRACE_MS` that takes the stroke back). All 4 fail on
-  0.2.42 (400 of 400 cells keep trees). 545 in all.
-- **Observed:** a Plant stroke's dabs made before the reply still go to the Worker on release (as before), so the
-  Worker may replant those few cells; the main copy follows with the season's trees. Same as between strokes.
-- **Bugs:** none new (the Debt item). **Claude-led picks (change any with one line):** clear the stroke's copy too
-  rather than defer the clearing to release; tree ages left as they are (as between strokes); LOG PR 39 and
-  CHANGELOG 0.2.24 to 0.2.26 archived word for word (near the 8 KB cap); next up Build 44, § shores out of `main.js`.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`.
 
 ## PR 44 · v0.2.44 · Build: shore timing out of `main.js` (2026-12-12)
 - **What:** new `src/ui/shorework.js` (D-229): `makeShoreWork` holds the water waiting to be taken, the take in
@@ -70,3 +45,21 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   6 of 8 fail on 0.2.45 (scale 2 → 1, sheet blank).
 - **Claude-led picks (change any with one line):** repaint everything rather than only the lost canvas (rare, one
   repaint); the bug fix takes PR 46, the Change sheet moves to Build 47.
+
+## PR 47 · v0.2.47 · Build: the Change sheet (2026-12-13)
+- **What:** a fifth sheet, **Change** (`systems/sheets.md`, D-115, D-116): new `render/change.js` washes land lower than
+  at the start rust red and higher umber, three steps each (`CHANGE_STEPS`), water blue, nothing elsewhere. The start
+  land is `makeTerrain(seed)` made in the Worker on a new `base` message (`sim/worker.js`, `ui/waterlink.js`
+  `link.base`/`onBase`, asked again on the main thread if the Worker fails), the first time the sheet shows. Painted in
+  the water sweep; a stroke repaints its box at once, even paused. Bar: Change button, step order and key C.
+- **Measured (headless, Year 15, dry cells):** old steps 0.002 / 0.006 / 0.02 washed 51 to 56% of No. 3, 7, 21 and
+  the top step never showed. Tuned to 0.0045 / 0.008 / 0.012: No. 3 17.1%, No. 7 18.5%, No. 21 23.1% (target 10 to
+  25%); the darkest step 0.2 to 0.6%, on fans and cuts. Year 5: 1 to 2.5%. The 568×320 landscape bar (now 12 buttons)
+  wrapped, so it folds to the compact one row as D-113 allows; 844×390 and PC keep the full bar.
+- **Tests:** new `change.test.cjs` (14: baseline to the bit, steps, washes, plain paper before the baseline, button
+  cycle, C, an old format-4 save's dug pit deep red, a paused stroke). `bar`, `overlay`, `menu` follow the 5-step
+  cycle; `bar` checks 320×568 with "Change" showing. 576 in all. The new file fails on 0.2.46 (no `render/change.js`).
+- **Bugs:** none found.
+- **Claude-led picks (change any with one line):** the six washes' colours and alphas; `CHANGE_STEPS` 0.0045 / 0.008 /
+  0.012; Change after Forest in the cycle; the button's tooltip; the small landscape bar folds; LOG PR 42 to 43 and
+  CHANGELOG 0.2.27 to 0.2.28 archived word for word.

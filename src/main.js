@@ -23,6 +23,7 @@ import { renderSoilSheet } from './render/soil.js';
 import { makeMenu, tidyAddress } from './ui/menu.js';
 import { makeForest, plantDab, canTake } from './sim/forest.js';
 import { renderForestSheet, findAllMarks } from './render/forest.js';
+import { renderChangeSheet } from './render/change.js';
 import { makeFrame, union } from './render/frame.js';
 
 // § setup
@@ -146,6 +147,7 @@ function sweepBand(rows = Math.ceil(terrain.size / C.WATER_SWEEP_BANDS)) {
   if (sheet === 'water') renderDepthSheet(waterImg, n, wt.depth, y0, y1);
   else if (sheet === 'soil') renderSoilSheet(waterImg, n, sl.depth, sl.moist, wt.depth, y0, y1);
   else if (sheet === 'forest') renderForestSheet(waterImg, n, forest, sl.depth, wt.depth, { x0: 0, y0, x1: n - 1, y1 });
+  else if (sheet === 'change') renderChangeSheet(waterImg, n, terrain.height, baseHeight, wt.depth, { x0: 0, y0, x1: n - 1, y1 });
   else renderWater(waterImg, n, wt.depth, wt.flow || new Float32Array(n * n), look, y0, y1);
   sweep.row = y1 + 1;
   if (sweep.row >= n) { sweep = null; shoreWork.give(wt); }
@@ -168,11 +170,14 @@ function putWater(x, y, w, h) {
 }
 // § sheets: the map, the water overlay (systems/water.md § the water overlay: the land fades to pale paper, depth
 // shows in four blue steps and arrows run along the rivers), the soil overlay (systems/soil.md) or the forest overlay
-// (systems/forest.md § drawing). The brush works on each.
-let shownSheet = 'map', arrows = [], arrowsKey = '';
+// (systems/forest.md § drawing) or the Change sheet (systems/sheets.md: land lost and gained since Year 1, against the
+// start land the Worker makes again from the seed, asked for when first shown). The brush works on each.
+let shownSheet = 'map', arrows = [], arrowsKey = '', baseHeight = null;
+link.onBase = h => { baseHeight = h; if (shownSheet === 'change' && water) paintWater(); };
 const landFade = () => shownSheet === 'map' ? 0 : C.OVERLAY_FADE;
 function showSheet() {
   shownSheet = game.sheet;
+  if (shownSheet === 'change' && !baseHeight) link.base();
   renderMapRegion(terrain, image, 0, 0, terrain.size - 1, terrain.size - 1, landFade());
   landCtx.putImageData(image, 0, 0);
   if (water) paintWater(true); // the whole sheet at once; only the water that changed is copied, but the land changed everywhere:
@@ -306,6 +311,10 @@ function redraw(box) {
   // Off screen, the lines wait for the view to move there (it then strokes them all). Relined anyway, worn blocks off
   // screen joined the next one on screen into a box as wide as the valley: the top cost at 10× after the water (Build 34).
   if (onScreen(box)) fr.relines(box);
+  if (shownSheet === 'change' && baseHeight && water) { // a stroke is change: it shows at once, even paused
+    renderChangeSheet(waterImg, terrain.size, terrain.height, baseHeight, water.depth, r);
+    putWater(r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1); compose(r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
+  }
 }
 function toCells(e) {
   const k = terrain.size / view.side;
@@ -421,4 +430,4 @@ layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return worn; }, get sweep() { return sweep && sweep.row; }, get sweepBox() { return sweepBox; }, repaintWater: () => shownWater && paintWater(true, shownWater), sheets: { land, water: waterSheet, map: sheet }, hint, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return drawnFire; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return worn; }, get sweep() { return sweep && sweep.row; }, get sweepBox() { return sweepBox; }, repaintWater: () => shownWater && paintWater(true, shownWater), sheets: { land, water: waterSheet, map: sheet }, hint, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return drawnFire; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

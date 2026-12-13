@@ -14,3 +14,10 @@ line on the Water sheet. Build 48 drops lone river squiggles under 10 cells that
 (Q-029) and wetlands (Q-030) are specced as options; M3's start waits on Q-031. Not chosen: an "Erosion" label (wider
 than "Forest": the 320 px bar would wrap); strokes left out of Change (a saved layer, a format bump); a sixth sheet
 for floods (one more tap to cycle); meanders built now on (a) (a mechanic the owner has not seen; D-112 chose life first).
+
+### D-116 The Change sheet's steps, and the short landscape bar folds (Claude: UI and look, PR 47; refines D-115)
+`CHANGE_STEPS` = 0.0045 / 0.008 / 0.012 (Proposed). Measured at Year 15 on No. 3, 7, 21: 17 to 23% of dry cells
+washed, the darkest step on fans and cuts only. The spec's start (0.002 / 0.006 / 0.02) washed over half the valley
+and never showed its top step. With a sixth sheet button the full bar wraps at 568×320, so a short landscape phone
+gets the compact bar (D-113's rule: compact wherever the full bar would wrap). Not chosen: dropping a full-bar sheet
+button (the cycle stays one tap per sheet); smaller labels (under the 44 px targets at 568 px).
