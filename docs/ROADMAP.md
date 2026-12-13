@@ -20,7 +20,7 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
   D-105). Closed by M2's share message instead (D-015); results via `inbox/`
 - [ ] After Learn (or in M2): rivers swing sideways (meanders: cut the outer bank, build the inner); an erosion sheet
   in the overlay group. Moved behind Learn in PR 12 so the milestone can close on what is built. Design 45: the
-  erosion sheet is Build 46 (Change); meanders specced as options ⏳ Q-029 (`systems/meanders.md`)
+  erosion sheet is Build 47 (Change); meanders specced as options ⏳ Q-029 (`systems/meanders.md`)
 
 ## M2 Soil and forest (0.2.x)
 Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the Learn step.
@@ -44,9 +44,10 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Build 44 (PR 44, D-229): § shores' timing moved out of `main.js` into `ui/shorework.js` (441 → 420 lines)
 - [x] Design 45 (PR 45, D-115): played 0.2.44 to Year 15 at 390×844; specs `sheets.md`, Shores 3 in `shores.md`,
   `meanders.md` (Q-029), `wetlands.md` (Q-030); M3's start put as Q-031
-- [ ] **Build 46 (next):** the Change sheet: land lost and gained since Year 1, key C (`systems/sheets.md`). Claude-led, ready
-- [ ] Build 47: this year's high water as a dashed line on the Water sheet (`systems/sheets.md`). Claude-led, ready
-- [ ] Build 48: Shores 3, lone river squiggles under 10 cells dropped (`systems/shores.md`). Claude-led, ready
+- [x] Build 46 (PR 46, B-013): a canvas the phone hands back blank (low graphics memory) is repainted whole
+- [ ] **Build 47 (next):** the Change sheet: land lost and gained since Year 1, key C (`systems/sheets.md`). Claude-led, ready
+- [ ] Build 48: this year's high water as a dashed line on the Water sheet (`systems/sheets.md`). Claude-led, ready
+- [ ] Build 49: Shores 3, lone river squiggles under 10 cells dropped (`systems/shores.md`). Claude-led, ready
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)

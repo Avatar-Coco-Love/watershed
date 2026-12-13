@@ -1,7 +1,7 @@
 # Two new readings of the map: the Change sheet and the year's high water (spec, Design 45)
 
 Status: **Proposed**, Claude-led (UI layout, look and code, within D-101's survey atlas and D-115). Two slices:
-the Change sheet (Build 46) and the high-water line (Build 47). Closes the "erosion sheet" and "soil-loss sheet" lines
+the Change sheet (Build 47) and the high-water line (Build 48). Closes the "erosion sheet" and "soil-loss sheet" lines
 in `erosion.md` and `soil.md`, and "a flood sheet" in `floods.md`. No new mechanic: they show what the land already does.
 
 ## Why
@@ -10,7 +10,7 @@ bare ones lose soil, floods lay silt), but nothing shows *where* except contour 
 Pillar 2 (read the land) and pillar 3 (slow cause, visible effect) want one glance to answer "what did my wood save?"
 and "where did the wet year's water go?". D-101 already names an erosion sheet among the atlas's sheets.
 
-## The Change sheet (Build 46)
+## The Change sheet (Build 47)
 - **What shows:** where the land has been lost and gained since the valley began. The land fades to pale paper as on
   the other sheets; ground that has lost height is washed rust red, ground that has gained is washed umber brown, each
   in three steps. Water stays (lakes, rivers, shore lines) so you can tell where you are. Contours stay.
@@ -31,7 +31,7 @@ and "where did the wet year's water go?". D-101 already names an erosion sheet a
 - **Tests:** the baseline equals the start land; a cut cell washes red and a fan brown, in the right step; no change
   shows nothing; the button cycle and C; one row at 320×568 with "Change" showing; an old save opens the sheet.
 
-## The year's high water (Build 47)
+## The year's high water (Build 48)
 - **What shows:** on the Water sheet only, a dashed blue line where water stood this year at its highest, so a wet
   year's spread, and a dry year's shrink, read at a glance against today's shore. Shores and rivers as now.
 - **How:** the main thread keeps one byte a cell, this year's highest shown depth step, raised from each water it
