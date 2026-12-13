@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.46 (2026-12-13)
+- Fixed: on a phone low on memory (many tabs open), the map could suddenly shrink into a corner, smear across the
+  screen and show white blocks. The game now repaints the whole map when the phone hands the screen back.
+
 ## v0.2.45 (2026-12-12)
 - Nothing changes in play. Plans for what comes next: a **Change** sheet showing where your valley has lost and
   gained land since Year 1, a dashed line on the Water sheet for how high the water stood this year, and no more

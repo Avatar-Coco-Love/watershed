@@ -58,3 +58,15 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   "Change" and key C; rust red lost, umber gained, steps 0.002 / 0.006 / 0.02 to tune; strokes count as change; the
   baseline made in the Worker; high water dashed, Water sheet only, not saved; lone brooks under 10 cells dropped;
   the recommendations Q-029 (a), Q-030 (a), Q-031 (a); LOG PR 41 archived word for word; next up Build 46.
+
+## PR 46 · v0.2.46 · Build: a canvas the phone hands back blank is repainted (2026-12-13)
+- **What:** **B-013**, reported by the owner with three screenshots from a phone with 52 tabs (Year 104, 0.2.45): the map
+  drawn at half size in the top-left over smeared stale frames, white blocks in the sheet. Cause: Android Chrome took
+  the canvases away under graphics-memory pressure and gave them back blank, scale reset to 1; nothing listened.
+  Now `render/frame.js` § lost canvas listens for `contextrestored` on the screen and line layer, `main.js` on the
+  three sheets, and each frame checks the screen's scale (browsers without the event). Any of these: `restored()`
+  repaints the sheets from the images kept in memory (`showSheet`), then `layout()` resizes and restrokes.
+- **Tests:** new `lostcanvas.test.cjs` (8 checks: wipe all canvases, reset the scale, with and without the event).
+  6 of 8 fail on 0.2.45 (scale 2 → 1, sheet blank).
+- **Claude-led picks (change any with one line):** repaint everything rather than only the lost canvas (rare, one
+  repaint); the bug fix takes PR 46, the Change sheet moves to Build 47.

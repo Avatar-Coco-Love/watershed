@@ -24,7 +24,7 @@ export function makeFrame(o) {
   let layerView = null, layerBox = null, viewMovedAt = -1e9, fullStrokes = 0, linesAt = -1e9, drafted = null, drafts = 0;
   // § draw. The whole screen when the view moved; otherwise only the damaged box (land that changed, the brush ring
   // before and after), since filling every pixel twice over at 2× is most of a slow phone's frame (D-207).
-  let damage = null, lastRing = null, drawnView = null;
+  let damage = null, lastRing = null, drawnView = null, dpr = 1;
   // Getters stay getters here (Object.assign below would copy their values once).
   const f = { full: true, dirty: true, get moving() { return performance.now() - viewMovedAt < C.CONTOUR_SETTLE_MS; }, get drafting() { return !!drafted; }, get fullStrokes() { return fullStrokes; }, get drafts() { return drafts; } };
   function ringBox() {
@@ -33,6 +33,7 @@ export function makeFrame(o) {
     return { x0: cx - r, y0: cy - r, x1: cx + r, y1: cy + r };
   }
   function draw() {
+    if (lost()) return;
     const w = window.innerWidth, h = window.innerHeight, view = o.view(), { x, y, side } = view;
     const moved = !drawnView || drawnView.x !== x || drawnView.y !== y || drawnView.side !== side, ring = ringBox();
     // Lines stroked this frame (a held brush's catch-up) cover land changed in earlier frames too: copy all of them (B-006).
@@ -132,6 +133,19 @@ export function makeFrame(o) {
     return { x0: view.x + (b.x0 - 1) * k - pad, y0: view.y + (b.y0 - 1) * k - pad, x1: view.x + (b.x1 + 2) * k + pad, y1: view.y + (b.y1 + 2) * k + pad };
   }
 
+  // § lost canvas (B-013). A phone short of graphics memory may take a canvas away and hand it back blank, its scale
+  // reset to 1: the frame then drew at half size in a corner over stale pixels. Chrome fires `contextrestored`; an
+  // older browser does not, so a frame also checks the scale. Either way main.js repaints every sheet (o.restored).
+  // While lost, nothing draws; back with the wrong scale, every sheet is repainted and the next frame draws whole.
+  const lost = () => {
+    if (ctx.isContextLost && ctx.isContextLost()) return true;
+    const t = ctx.getTransform && ctx.getTransform();
+    if (!t || (t.a === dpr && t.d === dpr)) return false;
+    o.restored();
+    return true;
+  };
+  for (const c of [canvas, layer]) c.addEventListener('contextrestored', () => o.restored());
+
   // § what main.js tells the frame
   return Object.assign(f, {
     draw,
@@ -139,7 +153,8 @@ export function makeFrame(o) {
     relines(box) { layerBox = union(layerBox, box); damage = join(damage, screenBox(box)); f.dirty = true; },
     damageScreen(box) { damage = join(damage, box); f.dirty = true; },
     // The screen was resized: both canvases at device pixels (at most 2×), the layer restroked whole.
-    resize(w, h, dpr) {
+    resize(w, h, scale) {
+      dpr = scale;
       canvas.width = layer.width = Math.round(w * dpr); canvas.height = layer.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); layerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       layerView = null; f.full = true;

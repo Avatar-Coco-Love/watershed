@@ -202,7 +202,11 @@ let viewMoved = false; // the player has pinched, panned or zoomed: a resize the
 let view = viewOf(cam);
 // § draw (render/frame.js): the frame on screen, redrawn only where something changed (D-207).
 const fr = makeFrame({ canvas, ctx, sheet, terrain, contours, shores, forest, brush, game, view: () => view, water: () => water,
-  brushRadius, takesAt, overlay: drawFlowArrows });
+  brushRadius, takesAt, overlay: drawFlowArrows, restored });
+// A canvas handed back blank by the phone (B-013): the sheets are painted again from the images kept in memory, the
+// screen canvases sized and scaled again, and the lines restroked whole.
+function restored() { showSheet(); layout(); }
+for (const c of [sheet, land, waterSheet]) c.addEventListener('contextrestored', restored);
 
 // § layout: at zoom 1 the whole valley fits the space above the tool bar, on survey-paper margins (ui/camera.js)
 function layout() {
