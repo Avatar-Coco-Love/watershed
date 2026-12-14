@@ -62,13 +62,22 @@ async function run() {
       }
       await page.keyboard.press('c'); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
       check(`${label}: back on the map the key goes`, (await key(page)).hidden);
+      // Salmon 1: in autumn, while the run's chevrons show, the Water key's note ends with the run, still within two lines.
+      await page.keyboard.press('w');
+      await page.evaluate(() => { const f = window.__ws.forest; f.gravel = [0, 0]; f.salmon[4] = 12345; });
+      await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
+      const sk = await key(page);
+      check(`${label}: the Water key shows the salmon run in autumn, clear and inside${sk.below ? ', in two lines at most' : ''}`, !sk.hidden && sk.text.endsWith('salmon: 12345') && sk.clear && sk.inside && (!sk.below || sk.lines <= 2), JSON.stringify(sk));
+      await page.evaluate(() => { window.__ws.forest.gravel = []; }); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
+      check(`${label}: with no chevrons the Water key has no run`, !(await key(page)).text.includes('salmon'));
+      await page.keyboard.press('w'); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
       // Beavers 1: the arrival note takes the key's place on any sheet for a season, in one plate within two lines.
       await page.evaluate(() => window.__ws.key.tell('beavers')); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
       const nt = await key(page);
       check(`${label}: the beavers' note shows on the map, clear of the bar and the map, its words inside`, !nt.hidden && nt.text === 'Beavers have dammed a stream' && nt.clear && nt.inside, JSON.stringify(nt));
       if (nt.below) check(`${label}: the note takes two lines at most`, nt.lines <= 2, `${nt.lines} lines`);
       // Beavers 2: the leaving note and the Invite tool's notes fit the same plate.
-      for (const w of ['left', 'invited', 'inviteMiss', 'inviteNone']) {
+      for (const w of ['left', 'invited', 'inviteMiss', 'inviteNone', 'salmon']) { // Salmon 1: the first run's note too
         await page.evaluate(w => window.__ws.key.tell(w), w); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
         const n2 = await key(page);
         check(`${label}: the "${w}" note shows clear of the bar and the map, its words inside${n2.below ? ', in two lines at most' : ''}`, !n2.hidden && n2.clear && n2.inside && (!n2.below || n2.lines <= 2), JSON.stringify(n2));

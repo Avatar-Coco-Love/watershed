@@ -1,8 +1,8 @@
-# Salmon: a run up the river from the mouth (spec, Design 65)
+# Salmon: a run up the river from the mouth (spec, Design 65; Salmon 1 built in Build 68)
 
 Status: **Confirmed:** salmon come on their own when the land is ready, and the player can invite them when it is
 close (owner, D-123); the pitch says "open salmon runs" (D-100). Everything else is **Proposed**: rule and numbers
-(Shared) use the recommended options of Q-036 and Q-037 until answered; look and code are Claude-led (D-241). No
+(Shared) use the recommended options of Q-036, Q-037 and Q-040 until answered; look and code are Claude-led (D-241, D-244). No
 names or story; "salmon", "run" and "mouth" are plain words for what the map shows.
 
 ## Why
@@ -47,17 +47,25 @@ Salmon come after beavers (D-112), so the ponds are there to help them.
 `salmon`: the last `SALMON_RETURN` years' spawners (4 numbers) with the trees (D-238's path). `SAVE_FORMAT` 8 → 9 (8 is Beavers 2's invite),
 upgrade to no run, plus a test. Nothing per cell: the way and the gravel are worked out each autumn.
 
-## Before building Salmon 1 (`tools/salmon-run.cjs`, 256², seeds 1 to 8, 200 years, novice, idle and a bot that
-plants by streams)
-- The share of river cells reached, by seed; gravel cells by decade; the run by year (aim: starts within 10 years of
-  gravel, settles within 20 to 40, swings by the wet years, never runs away or below zero).
-- A valley opened by hand: lower one lake's rim to the mouth on seed 2 and see the run come.
-- Cost: one flood-fill a year (~65k cells), under 2 ms at 256².
+## Built (Salmon 1, Build 68, D-244)
+- `src/sim/salmon.js`, at the start of each autumn. The way climbs 4 ways (as the pipes) to water (open, river or
+  wetland) standing no lower than here (less 1e-4) and at most `SALMON_LEAP` higher; `BEAVER_DAM` more at a dam. Silt
+  "this year" is `soil.siltYear` (zeroed at each year's end). Ponds: each colony whose dam is on the way and each
+  wetland patch on it, counted only where there is gravel (spawning needs gravel). The flood halves the young when the
+  spring after spawning is a wet year's. Saved as 5 numbers (4 years' spawners, this year's run).
+- Chevrons: one per 16 px square on screen, the square root of the run's share of its gravel of them, at least 6;
+  8 px, red with a pale edge. Cleared at the start of winter. The Water key's note ends "· salmon: N" in autumn.
+- **Measured** (`tools/salmon-run.cjs`, 256², seeds 1 to 8, 200 years): reach of river cells 0 to 76% (seeds 2, 4,
+  5: 0 to 1%: Q-037). Idle: no gravel, no run. Novice and streamside: first run Year 6 to 24 (seed 5 novice 44;
+  streamside never), settles by Year 40 to 50 at 200 to 24,000 fish by seed; wet years' mud empties a year-class and
+  the empty autumn echoes every 4 years (1 to 35 empty autumns: Q-040). Cost 0.3 to 1.5 ms an autumn. Browser
+  390×844, No. 1, woods along the lower streams in Year 8: first run Year 13 (20 fish), note and 6 chevrons shown.
+  Not yet: a valley opened by hand (Salmon 2's measure, with the ring).
 
 ## Tests (Salmon 1)
 No run without gravel or without a way to the mouth; a step over `SALMON_LEAP` stops the way; silt or no shade
 removes gravel; the run returns 4 years later and a wet year halves it; strays start a run; the same seed gives
-the same run; save round-trip and the 7 → 8 upgrade; chevrons in autumn only.
+the same run; save round-trip and the 8 → 9 upgrade; chevrons in autumn only (`tests/salmon.test.cjs`, 39).
 
 ## Salmon 2 (after Salmon 1)
 - **Invite (D-123; Q-035's tool):** when the way reaches within a few cells of gravel, or gravel waits above a step

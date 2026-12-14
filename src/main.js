@@ -78,7 +78,8 @@ let dabs = [];
 const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
   r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 // The tree marks (ui/treework.js, Build 59): taken on the worn land's terms, redrawn a block a frame.
-const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), arrived: () => key.tell('beavers'), left: () => key.tell('left') });
+const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), arrived: () => key.tell('beavers'), left: () => key.tell('left'),
+  ran: () => key.tell('salmon') }); // Salmon 1: a valley's first run
 // § invite (ui/invite.js, Beavers 2): a tap on a site's ring brings beavers the next spring.
 const invite = makeInvite(forest, terrain.size, { link, tell: w => key.tell(w), relines: b => relines(b), box: treeWork.box });
 const grownTrees = r => treeWork.take(r, link.seq, !!(stroke || brush.key));
@@ -142,7 +143,7 @@ function compose(x, y, w, h) {
   sheetCtx.drawImage(waterSheet, x, y, w, h, x, y, w, h);
 }
 const hint = makeHint(game); // first-minute hints (ui/hint.js)
-const key = makeKey(game, hint); // the shown sheet's key, in the hint's place (ui/key.js)
+const key = makeKey(game, hint, () => (forest.gravel && forest.gravel.length ? forest.salmon[4] : 0)); // the shown sheet's key, in the hint's place (ui/key.js); the run in autumn
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
 const cam = makeCamera();

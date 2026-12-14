@@ -81,7 +81,7 @@ async function run() {
     const N = 8, terrain = { seed: 5, size: N, height: new Float32Array(N * N).fill(0.3) }, clock = { seasons: 9, speed: 1, paused: false };
     const fo = Fo.makeForest(N); fo.beavers = [10, 4, 37]; fo.invite = 50;
     const text = Sv.makeSave(terrain, clock, null, null, fo), back = Sv.readSave(text);
-    check(`the save is format 8 (SAVE_FORMAT ${C.SAVE_FORMAT}) and keeps the invite`, C.SAVE_FORMAT === 8 && JSON.parse(text).format === 8 && back.forest.invite === 50 && back.forest.beavers.join() === '10,4,37');
+    check(`the save is format 8 or later (SAVE_FORMAT ${C.SAVE_FORMAT}) and keeps the invite`, C.SAVE_FORMAT >= 8 && JSON.parse(text).format === C.SAVE_FORMAT && back.forest.invite === 50 && back.forest.beavers.join() === '10,4,37');
     const old = JSON.parse(text); old.format = 7; delete old.forest.invite;
     const up = Sv.readSave(JSON.stringify(old));
     check('a format-7 save loads with no invite, its colonies kept', !up.error && up.forest.invite === -1 && up.forest.beavers.join() === '10,4,37', up.error || '');

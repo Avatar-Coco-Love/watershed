@@ -1,6 +1,16 @@
 # Decisions: M3, life in the river (D-120+ game picks; Claude's code picks share D-2xx with `tech.md`)
 
 Wetlands, meanders, beavers and salmon (D-112). Split from `design.md` (near its cap) in PR 62; newest first.
+D-238 to D-240 (wetlands and meanders code picks) moved to `life-water.md` in PR 68.
+
+### D-244 Salmon 1: a 4-way climb, gravel counted each autumn, chevrons thinned on screen (Claude-led code, Proposed numbers; PR 68)
+On Q-036 a and Q-037 a. `sim/salmon.js` runs at the start of autumn: the way from the mouth climbs 4 ways to water no
+lower than here (1e-4 slack in a lake) and at most `SALMON_LEAP` higher, a dam `BEAVER_DAM` more; this year's silt is
+`soil.siltYear`; ponds (dams and wetland patches on the way) count only beside gravel; the flood falls on the spring
+after spawning. The run rides with the trees (format 9). Chevrons: one per 16 px square, √share of them, at least 6.
+Not chosen: the spec's 8-way steepest descent (lake surfaces are near flat, so a lake's cells end at its own low
+point); ponds that make a run alone (seeds 2 and 4 ran on marsh with no chevron to show); one chevron per gravel cell
+(a smear at phone size); the plain share (a first run of 20 fish showed one chevron); the run at the year's end.
 
 ### D-243 Beavers 2: they eat 3 a year, leave at half, rings and an Invite tool (Claude-led code, Proposed numbers; PR 67)
 On Q-033 a and Q-035 a. Each year a colony fells `BEAVER_EAT` 3 of cover nearest its dam (whole cells, as deadwood)
@@ -27,34 +37,6 @@ Shared picks wait as Q-033 to Q-037; Beavers 1 builds on their recommended optio
 Measured: valleys start bare, so no stream is ready until the player plants (idle: none in 60 years); water reaches
 the mouth from 1 to 59% of river cells by seed. Not chosen: a dam as its own layer over the land (one more array in
 the hot water loop); animals drawn moving each frame; a dam that holds unkept; a salmon run per stream.
-
-### D-240 Meanders 1: edge cells read a 7-cell bend and may cut to a pool below the bed (Claude-led, PR 64; D-122)
-`src/sim/meander.js`, every 9th water step. Only a river's edge cells act; the bend is the turn between the 3×3-summed
-heading 3 cells up and down the river; the outer bank may be cut to `MEANDER_POOL` below the bed; the land goes to the
-river cell by the inner bank. Measured (`meanders.md`): 3 to 12% of the plain's river cells shift 1.2 to 1.7 cells by
-Year 300 and hold there; soil kept to 1e-15; rivers and open water as before. Short of D-122's cell in 25 years: the
-stream's wear refills the cut. Meanders 2 (roadmap) goes after that. Not chosen: the spec's one-cell bend (8 ways;
-noise on 6- to 8-cell-wide rivers, nothing moved); cutting only to the bed (held at a cell at any rate); a faster rate
-now (0.2: more cells shifted, the same hold, more bank woods lost for no more wander).
-
-### D-239 The sponge is slower drying; the other three are one check each (Claude-led, PR 63; D-121)
-A wetland's evaporation × (1 − `WETLAND_HOLD`) in `stepWater` (inlined: a closure there cost 15% a step); its water
-still runs downhill, so the streams below get it. Silt × `WETLAND_SILT` in `staySilt`; `canLight` and `canTake`/`sow`
-each refuse a wetland. Measured: dry-summer water +11 to 14%, rivers up, wetland 2.2 to 4.7%. Not chosen: outflows
-slowed too (a true holding back): wetland spread to 3.3 to 8.1% (slow water makes more marsh) and dry-summer river
-cells fell 0.4 to 1.2 points, against the spec; drowning the trees already there (a mechanic, Q-032).
-
-### D-238 The wetland count lives with the trees; "shallow" is under the open-water step (Claude-led, PR 62; D-121)
-`forest.wet` (`src/sim/wetland.js`): one signed byte a cell (0 dry; 1 to 2 soaked years; 3+ wetland; −1, −2 a wetland
-drying), kept with the trees because the Worker owns both, a reply carries both once a season and the save already
-writes the trees (format 6, `forest.wet`; 5 → 6 starts every cell at 0). Each soil wash (8 a year) looks at every cell
-(moisture ≥ `WETLAND_MOIST` 0.9, water under `WETLAND_DEEP`, flow under `RIVER_FLOW`); a year counts as soaked at
-`WETLAND_SHARE` 0.5 of its looks. The looks are not saved: a valley loaded mid-year judges that year on the looks
-after the load. "Shallow" as the spec wrote it (under `OVERLAY_DEEP`) measured 5 to 7.5% of the valley, half of it
-the floor of shallow ponds; under `WATER_SHOW` (soaked ground, not open water) gives 1.9 to 4.4% on seeds 1 to 4 over
-100 years, the spec's 1 to 4% aim. Map: tufts on the tree marks' spots (in rows), a wash in the map sheet. Not
-chosen: a separate wetland object through the link and save (four more plumbing paths for one byte); sampling every
-step (15× the cost, the same years); saving the looks (a byte a cell for less than a year's precision).
 
 ### D-123 Beavers and salmon come on their own when the land is ready; the player can invite one when it is close (owner, 2026-12-14; Q-002 a)
 Animals are life, not tools: they arrive when the conditions are right, and the player can invite one when the

@@ -77,3 +77,9 @@ A ring shows once a streamside wood is half of what a colony needs; invited then
 (left alone or invited to an older wood, 20 to 60). (a, recommended) as built: an early invite gives a short pond, and
 planting more first makes it last; (b) rings only where a site is ready (fewer rings, longer stays); (c) invited
 colonies eat half as fast.
+
+## Q-040 A wet year's mud leaves an empty autumn every 4 years (Shared: balance, Build 68, `systems/salmon.md`)
+A wet year's flood lays mud on the gravel, so that year's fish spawn nowhere and four years later no salmon come; the
+gap repeats every 4 years until strays fill it (1 to 35 empty autumns in 200 years by seed). (a, recommended) as
+built: the gap is the cost of a flood, shown plainly; (b) mud buries at most half the gravel, so a year is thin, never
+empty; (c) once a valley has had a run, strays fill any empty year at once.

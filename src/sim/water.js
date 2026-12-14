@@ -11,6 +11,7 @@ import { stepForest, yearForest } from './forest.js';
 import { stepFire, strike, quench, ageScars } from './fire.js';
 import { lookWet, yearWet } from './wetland.js';
 import { yearBeavers } from './beaver.js';
+import { yearSalmon } from './salmon.js';
 
 // § state: depth per cell, four outflows (right, down, left, up) and the season-long average flow across each cell
 // (east and south; water sloshing to and fro in a lake cancels out, a river's steady run does not), the same size and
@@ -41,7 +42,9 @@ export function weatherOfStep(k, seed = 0) {
 // the end of every year woods spread, old stands thin and deadwood rots into soil; in dry summers fires burn (sim/fire.js).
 // At each wash every cell is looked at for soaked ground, and at each year's end wetlands form or fade (sim/wetland.js),
 // then (with `erode`: the land can change) beavers come to ready streams and top up their dams (sim/beaver.js).
+// At the start of each autumn the salmon run (sim/salmon.js); its chevrons go at the start of winter.
 export function advanceWater(water, height, n, erode = false, soil = null, forest = null) {
+  if (soil && forest && !soil.siltYear) soil.siltYear = new Float32Array(water.size * water.size); // silt laid this year (sim/silt.js)
   for (let i = 0; i < n; i++) {
     const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed);
     stepWater(water, height, rain, evaporation, film, C.OPEN_EDGES, forest && forest.wet); // a wetland holds its water (D-121)
@@ -60,7 +63,10 @@ export function advanceWater(water, height, n, erode = false, soil = null, fores
       ageScars(forest);
       yearWet(forest); // three soaked years make a wetland, three dry ones undo it
       if (erode) yearBeavers(forest, soil, height, water, water.seed, yearOfStep(water.steps) - 1); // colonies come and keep their dams (sim/beaver.js)
+      soil.siltYear.fill(0);
     }
+    if (soil && forest && water.steps % (4 * C.WATER_STEPS_PER_SEASON) === 2 * C.WATER_STEPS_PER_SEASON) yearSalmon(forest, soil, height, water, water.seed, yearOfStep(water.steps));
+    if (forest && water.steps % (4 * C.WATER_STEPS_PER_SEASON) === 3 * C.WATER_STEPS_PER_SEASON && forest.gravel && forest.gravel.length) forest.gravel = [];
   }
   return water;
 }

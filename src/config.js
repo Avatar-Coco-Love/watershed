@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.67';
+export const VERSION = '0.3.68';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -43,7 +43,7 @@ export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
-export const SAVE_FORMAT = 8;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers; 8: and an invite
+export const SAVE_FORMAT = 9;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers; 8: and an invite; 9: and the salmon run
 export const SAVE_KEY = 'watershed.valley';
 
 // § first-minute hints (Learn 13). Claude-led picks; change any with one line.
@@ -218,6 +218,26 @@ export const BEAVER_LEAVE = 0.5;
 export const BEAVER_RING_PX = 12;  // a site's dotted ring, radius in CSS px (Claude-led look)
 export const BEAVER_HIT_PX = 22;   // a tap this near a ring's centre invites (a 44 px target)
 export const BEAVER_INK = 'rgba(70, 52, 30, 0.95)'; // dam and lodge: the land's dark brown ink (Claude-led look)
+// § salmon (systems/salmon.md, Salmon 1; D-123, D-241, Q-036 a and Q-037 a as Proposed). Each autumn the run climbs
+// from the mouth through water that runs down to it, no step of water surface over SALMON_LEAP (a beaver dam leapt);
+// gravel: a reached stream (RIVER_FLOW to BEAVER_FLOW × it) with this year's silt under SALMON_SILT, soil under
+// SALMON_SOIL and wood within SALMON_SHADE summing SALMON_SHADE_WOOD. Proposed numbers (Shared: balance).
+export const SALMON_LEAP = 0.02;      // the highest step of water surface a fish climbs
+export const SALMON_SILT = 1e-4;      // silt laid this year under this: clean gravel
+export const SALMON_SOIL = 0.02;      // soil under this: the bed is stones
+export const SALMON_SHADE = 4;        // cells round a gravel cell where its shade grows ...
+export const SALMON_SHADE_WOOD = 6;   // ... and the cover summed there it needs
+export const SALMON_PER_CELL = 4;     // spawners a gravel cell holds
+export const SALMON_RETURN = 4;       // years until the young come back
+export const SALMON_GROW = 3;         // fish back per spawner
+export const SALMON_FLOOD = 0.5;      // share of the eggs a wet spring scours
+export const SALMON_STRAY = 20;       // fish that stray in to a valley with gravel and no run ...
+export const SALMON_STRAY_CHANCE = 0.2; // ... with this chance a year
+export const SALMON_POND = 2;         // a beaver pond or a wetland on the run counts as this many gravel cells
+export const SALMON_INK = 'rgba(172, 40, 28, 0.95)'; // chevrons: the survey's red ink (Claude-led look)
+export const SALMON_SPOT_PX = 16;     // at most one chevron in each square this many CSS px wide (Claude-led look)
+export const SALMON_PX = 5;           // a chevron's half-width, CSS px (Claude-led look)
+export const SALMON_MIN_MARKS = 6;    // a run shows at least this many chevrons (or all its squares) (Claude-led look)
 // § water drawing. Claude-led look picks; change any with one line.
 export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map
 export const WATER_DEEP = 0.04;  // this deep or more is drawn at the full lake wash

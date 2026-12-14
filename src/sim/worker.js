@@ -13,6 +13,7 @@
 //               same replies carry the soil (soil, moist: depth and moisture, systems/soil.md), which no stroke changes,
 //               and the trees (cover, age, dead) with the wetlands (wet, sim/wetland.js) and the beavers (a plain list, sim/beaver.js),
 //               with `rings` (the sites one could invite them to) and `invite` (the site invited, or −1).
+//               With them too the salmon (sim/salmon.js): `salmon` (the run), `gravel` (cells and ways, autumn only), `share`.
 //               `burn` (sim/fire.js) comes with any reply whose steps changed a fire or a scar, so a front can be watched.
 // Message out:  { type: 'base', height }          the start land (sim/terrain.js makeTerrain(seed)), once per 'base'.
 // The same messages drive the main-thread stand-in (ui/waterlink.js) where a Worker can't start.
@@ -48,7 +49,8 @@ export function makeWaterHost() {
         height: sync ? height.slice() : null, soil: sync ? soil.depth.slice() : null, moist: sync ? soil.moist.slice() : null,
         cover: sync ? forest.cover.slice() : null, age: sync ? forest.age.slice() : null, dead: sync ? forest.dead.slice() : null,
         wet: sync ? forest.wet.slice() : null, beavers: sync ? forest.beavers.slice() : null, burn, seq,
-        invite: forest.invite, rings: sync ? ringSites(forest, water, height) : null };
+        invite: forest.invite, rings: sync ? ringSites(forest, water, height) : null,
+        salmon: sync ? forest.salmon.slice() : null, gravel: sync ? forest.gravel.slice() : null, share: forest.share };
     }
     return null;
   };
