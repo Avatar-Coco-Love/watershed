@@ -37,3 +37,30 @@ Wetlands 2 stops new trees taking on a wetland, but a wood already there stays (
 the wetland at Year 100 lies under such trees, against 50 to 63% before). (a, recommended) they stay until they fall
 of age, then marsh takes the gap (as built); (b) a wetland drowns them slowly into deadwood, as open water does;
 (c) they thin faster there, a middle way.
+
+## Q-033 How do beavers leave? (Shared: mechanics, Design 65, `systems/beavers.md`)
+Beavers 1 builds arrival and the dam; Beavers 2 builds what follows. (a, recommended) they eat the wood near their
+pond and leave when it runs low; the dam is no longer kept, wears away, and the pond drains to rich flat ground, then
+woods regrow and beavers can return decades later (a cycle); (b) they stay until a fire or a flood breaks the dam;
+(c) they never leave once come.
+
+## Q-034 How many beaver colonies in a valley? (Shared: balance, Design 65, `systems/beavers.md`)
+With random planting, 13 to 32 stream spots are ready by Year 10 and up to 112 by Year 60. (a, recommended) at most 3
+at a time, 12+ cells apart: each one is an event you notice; (b) as many as there are ready spots 12+ cells apart
+(10 or more on a wooded valley, ponds everywhere); (c) one, the valley's single colony.
+
+## Q-035 How do you invite beavers (or salmon) when the land is close? (Shared: mechanics, Design 65, D-123)
+(a, recommended) a spot that is close shows a dotted ring on the map; a fourth tool, Invite, beside Plant, then a tap
+on a ring brings them the next spring; (b) no new tool: the ring shows, and planting woods by it is the invitation
+(they come sooner); (c) the Invite tool works on any stream, ready or not, with no rings.
+
+## Q-036 Do beaver dams stop the salmon? (Shared: mechanics, Design 65, `systems/salmon.md`)
+(a, recommended) no: salmon leap a beaver dam, and a beaver pond or marsh on the run raises more young (as in real
+rivers); (b) a dam blocks the run above it until the beavers leave and it wears away; (c) the player decides, a dam
+can be opened with Lower (it is rebuilt next year while the beavers stay).
+
+## Q-037 Salmon in a valley whose rivers end in lakes (Shared: mechanics, Design 65, `systems/salmon.md`)
+On 3 of 4 seeds measured, almost all river water ends in lakes with no outlet, so a run from the mouth reaches
+almost nothing. (a, recommended) the run starts only at the mouth: opening a way from a lake to it with Lower is the
+player's task, and the ring shows where it is close; (b) salmon can also start in the biggest lake (lake fish), so
+every valley gets a run; (c) make lakes spill to the mouth more often (a change to the valley's shape and water).

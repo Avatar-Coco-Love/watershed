@@ -2,6 +2,14 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.65 (2026-12-14)
+- Nothing changes in play. Plans for what comes next: **beavers** that come to a gentle stream once your woods grow
+  beside it, and dam it into a pond ringed with marsh; then **salmon** that run up from the river's mouth to clean,
+  shaded gravel. Five choices are waiting for you: how beavers leave, how many, how you invite them, whether dams
+  stop salmon, and what salmon do in valleys whose rivers end in lakes.
+- **Claude-led picks (change any with one line):** the dam drawn as a weir bar with ticks, a half-disc lodge, red
+  chevrons for salmon in autumn; one-season notes when beavers and salmon first come.
+
 ## v0.3.64 (2026-12-14)
 - Rivers start to wander: on the valley floor, a river bend slowly eats into its outer bank and lays the soil down
   by its inner bank, so over the decades bends shift a cell or two sideways. Trees on an undercut bank hold it a
@@ -74,33 +82,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - Fixed: in Firefox on a screen scaled to 110% or 175% (some laptops and desktops), the map never appeared; the game
   took the screen's scale for a sign the phone had wiped it, and repainted forever instead of drawing.
 - Behind the scenes: a check-up of the last nine updates (speed, phones, docs). Nothing else changes in play.
-
-## v0.2.49 (2026-12-13)
-- Better: the short stray squiggles of brook on the high flats, joined to no river or lake, are gone. A brook is
-  drawn alone only once it runs 10 cells; one that reaches a lake, a river or the map's edge still shows from 4.
-- **Claude-led picks (change any with one line):** 10 cells for a lone brook; "reaches" means within 2 cells of its end.
-
-## v0.2.48 (2026-12-13)
-- New: on the **Water** sheet, a faint dashed blue line shows how far the water reached this year at its highest. After
-  a wet spring or a flood you can see where the lakes and rivers spread, even once they have shrunk back. The dashes
-  start again each spring; after reloading, they grow from the water at hand.
-- **Claude-led picks (change any with one line):** dashes 3 px on, 3 off, 1 px wide, a lighter blue than the shore.
-
-## v0.2.47 (2026-12-13)
-- New: the **Change** sheet. Tap the sheet button until it says Change (or press **C**, or the Change button on a wide
-  screen): the land fades to pale paper, and every place that has worn lower since Year 1 is washed rust red, every
-  place that has built up umber brown, darker the bigger the change. River cuts and the fans below them show after a
-  dozen years or so; your own strokes show at once. Older saves show their whole history.
-- On a small phone held sideways the tool bar now folds into its one-row form, as it does upright.
-- **Claude-led picks (change any with one line):** the colours, the three steps, the fold on small landscape phones.
-
-## v0.2.46 (2026-12-13)
-- Fixed: on a phone low on memory (many tabs open), the map could suddenly shrink into a corner, smear across the
-  screen and show white blocks. The game now repaints the whole map when the phone hands the screen back.
-
-## v0.2.45 (2026-12-12)
-- Nothing changes in play. Plans for what comes next: a **Change** sheet showing where your valley has lost and
-  gained land since Year 1, a dashed line on the Water sheet for how high the water stood this year, and no more
-  stray river squiggles on high flats. Two choices are waiting for you: how wetlands work, and whether rivers wander.
-- **Claude-led picks (change any with one line):** the sheet is called Change (key C); rust red for land lost,
-  umber for land gained; the high-water line only on the Water sheet; D-115.

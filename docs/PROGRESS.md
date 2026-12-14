@@ -1,10 +1,10 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 64
-Version: 0.3.64
+PR counter: 65
+Version: 0.3.65
 Milestone: M3 Life in the river (0.3.x): wetlands, then meanders, beavers and salmon (D-112, D-120 to D-123). Started
 before M2's share results (D-120). The owner's run of 6 (D-010): 62 Wetlands 1, 63 Wetlands 2, 64 Meanders 1 (built),
-65 Design (beavers, salmon), 66 and 67 Beavers. M1 and M2 are built (PRs 7 to 61, `ROADMAP.md`); both Learn steps
+65 Design (beavers, salmon; specced), 66 and 67 Beavers. M1 and M2 are built (PRs 7 to 61, `ROADMAP.md`); both Learn steps
 wait on the owner sharing `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -20,11 +20,13 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Design 65: specs for Beavers 1 and 2 and Salmon (`decisions/life.md` D-123: they come on their own when the land is
-ready, and the player can invite one when it is close). Options for any Owner or Shared picks go to `QUESTIONS.md`.
-Ready, needs nothing.
+Build 66: Beavers 1 (`systems/beavers.md`: § the rule, § saved, § before building, § tests). Colonies come to gentle
+streams with woods near and keep a dam; the pond and its marsh follow by the rules in place; format 7. Built on
+Q-034 (a) as Proposed; needs nothing from the owner.
 
 ## Waiting on the owner
+- Q-033 to Q-037 (Shared, Design 65): how beavers leave, how many, how you invite them, do dams stop salmon, salmon
+  where rivers end in lakes. Read `systems/beavers.md` and `salmon.md`; Beavers 1 builds on the recommended options.
 - Play 0.3.64 at 10× for 50+ years, then the Change sheet: do river bends on the valley floor show red on the outer
   bank and brown inside? Bends shift a cell or two, then hold (D-240); Meanders 2 aims at D-122's speed.
 - Play 0.3.63 at 10×: does a fire stop at the marsh tufts? Try planting on a marsh (the ring goes dashed).
