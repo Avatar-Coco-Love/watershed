@@ -79,7 +79,8 @@ const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, d
   r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 // The tree marks (ui/treework.js, Build 59): taken on the worn land's terms, redrawn a block a frame.
 const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), arrived: () => key.tell('beavers'), left: () => key.tell('left'),
-  ran: () => key.tell('salmon') }); // Salmon 1: a valley's first run
+  ran: () => key.tell('salmon'), // Salmon 1: a valley's first run
+  fedBanks: () => key.tell('fed'), ringed: () => key.tell('fishRing') }); // Salmon 2: the banks fed; red rings
 // § invite (ui/invite.js, Beavers 2): a tap on a site's ring brings beavers the next spring.
 const invite = makeInvite(forest, terrain.size, { link, tell: w => key.tell(w), relines: b => relines(b), box: treeWork.box });
 const grownTrees = r => treeWork.take(r, link.seq, !!(stroke || brush.key));

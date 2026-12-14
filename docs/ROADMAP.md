@@ -29,17 +29,14 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] PRs 39 to 49 (Build 39 to Shores 3): moved word for word to `archive/roadmap-done.md` in Design 55
 - [x] PRs 50 to 54 (Audit 50 to Build 54): moved word for word to `archive/roadmap-done.md` in Audit 60
 - [x] PRs 55 to 58 (Design 55 to Build 58): moved word for word to `archive/roadmap-done.md` in Build 64
-- [x] Build 59 (PR 59, D-236): § the tree queue moved out of `main.js` into `ui/treework.js` (388 → 377 lines)
-- [x] Audit 60 (PR 60, D-119): How to play names the buttons the screen shows (a landscape phone's full bar has no
-  sheet or speed step); PRs 51 to 59 cost no frame time (measured beside Audit 50's build)
-- [x] Build 61 (PR 61, D-237): smoother pinch and pan: the drawn frame moved by a CSS transform while two fingers are
-  down, the bare sheet behind it, drawn sharp at rest or lift (pinch 39 → 60 fps, gap p95 53 → 19 ms); B-016 fixed
+- [x] PRs 59 to 61 (Build 59 to Build 61): moved word for word to `archive/roadmap-done.md` in Build 69
 - [ ] How to play follows a turned phone: was Build 62's plan; the owner started M3 first (D-120), so it waits in Debt
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)
 Wetlands, beavers and salmon, in that order. Started before M2's share results (D-120); they are folded in when they
-come. The owner's run of 6 (D-010): PRs 62 to 67.
+come. The owner's runs of 6 (D-010): PRs 62 to 67, then 68 to 73 (D-124); for 69 to 73 every Shared question takes
+its recommended option (D-018).
 - [x] Wetlands 1 (PR 62, D-121, D-238): wetlands form where water stands shallow and slow on soaked ground for 3 years
   (1.9 to 4.4% of a valley, mostly by lakes and streams), drawn as marsh tufts over a faint wash; saved (format 6)
 - [x] Wetlands 2 (PR 63, D-239): a sponge (dries half as fast; dry summers keep 11 to 14% more water), twice the
@@ -50,15 +47,19 @@ come. The owner's run of 6 (D-010): PRs 62 to 67.
 - [x] Beavers 1 (PR 66, D-242): up to 3 colonies come to wooded gentle streams (8 to 26 years after a wood is
   planted) and keep a dam; marsh grows round most ponds; format 7. A dam that leaks: Q-038
 - [x] Beavers 2 (PR 67, D-243): they eat the wood, leave after 14 to 61 years, rings and Invite; format 8. Q-039
-- [ ] Meanders 2 (Build, ready, after Beavers): bends that keep travelling, toward D-122's cell in 25 years (D-240)
+- [ ] Meanders 2 (Build 71, ready): bends that keep travelling, toward D-122's cell in 25 years (D-240)
 - [x] Salmon 1 (PR 68, D-244): the run from the mouth to shaded clean gravel, red chevrons in autumn; format 9. Q-040
-- [ ] Salmon 2 (Build 69, ready): ring and Invite, salmon feed the banks, a valley opened by hand; Q-036, Q-037 as Proposed
+- [x] Salmon 2 (PR 69, D-245): red rings where salmon nearly reach gravel, Invite brings them over; spawned fish feed
+  the banks (soil, faster woods), shown as red dots; format 10
+- [ ] Audit 70 (next): the four sweeps (D-016, D-017); the new rings and dots at 320 px
+- [ ] A dam leaks a little (Q-038 a, D-125; Build, ready): a share of the pond seeps to the stream below each step
+- [ ] Sound 1 (Build 72, D-124): ambient wind, rain and river that follow the map (Web Audio, made in code, no files)
+- [ ] Sound 2 (Build 73, D-124): event sounds (fire, flood, beavers, salmon) and a mute and volume control
 
 ## Later (order to be decided in Design PRs)
 - Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 and 28)
 - The first scenario ("heal a ruined valley") with a goal and a share card ⏳ Q-004
 - Year-500 time-lapse and share image · Daily seeded scenario
-- Sound: wind, rain, river (Web Audio)
 
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.

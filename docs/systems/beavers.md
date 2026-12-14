@@ -1,8 +1,8 @@
 # Beavers: dams that make ponds and wetlands (spec, Design 65)
 
 Status: **Confirmed:** beavers come on their own when the land is ready, and the player can invite them when it is
-close (owner, D-123). **Beavers 1 and 2 are built** (PRs 66, 67; D-242, D-243). Everything else here is **Proposed**: the rule and numbers (Shared: mechanics, balance) use the
-recommended options of Q-033 to Q-035 until the owner answers; look and code are Claude-led (D-241). No names or
+close (owner, D-123). **Beavers 1 and 2 are built** (PRs 66, 67; D-242, D-243). The rule (Q-033 to Q-035, Q-038, Q-039 a) is **Confirmed** (owner,
+D-125); numbers not named there stay **Proposed**; look and code are Claude-led (D-241). A leaking dam (Q-038 a) is not built yet. No names or
 story: "beaver", "dam", "pond" and "wetland" are the pitch's own words (D-100).
 
 ## Why
@@ -50,7 +50,7 @@ A stroke sent while the Worker built a dam may cover it for a season; the colony
 Beavers 1 (PR 66, D-242): measured and tested as in `archive/beavers1-built.md` (`sim/beaver.js`, `tools/beaver-run.cjs`,
 `tests/beaver.test.cjs`). Beavers 2 (PR 67, D-243): below.
 
-## Beavers 2 (built, PR 67, D-243; Q-033 and Q-035 recommended options until answered)
+## Beavers 2 (built, PR 67, D-243; Q-033 a and Q-035 a, Confirmed by D-125)
 - **They eat the wood:** each year the colony fells `BEAVER_EAT` (3; the spec's 0.5 never ran a wood low) of cover from
   the wooded cells within reach nearest the dam, whole cells first, left as deadwood (fuel, then soil as it rots).
 - **They leave (Q-033 a):** when the wood within reach falls under half of `BEAVER_WOOD`. The dam is no longer kept:

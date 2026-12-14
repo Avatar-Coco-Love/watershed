@@ -24,7 +24,7 @@ slow water spread around the lake heads and where streams meet the flats, drawn 
   wetland carries trees (Wetlands 2: trees do not take on it).
 - **What it does (Wetlands 2, PR 63, D-239):** its water dries `WETLAND_HOLD` (0.5) slower and still runs on
   downhill; floods lay `WETLAND_SILT` (2) times the silt on it; it never lights, trees on it or not; no sapling
-  takes on it, planted or seeded (the Plant ring is dashed). Trees standing when it forms stay (Q-032).
+  takes on it, planted or seeded (the Plant ring is dashed). Trees standing when it forms stay (Q-032 a, Confirmed: D-125).
 - **Measured (PR 63, same run, novice, after Year 10, before → after):** at the end of dry summers the valley holds
   11 to 14% more water and has 0.1 to 0.6 points more river cells; a wetland cell gets 2.1 to 2.7× the silt of a
   cell beside it (1.1 to 1.4× before); wetland cells burned 26 to 61 → 0; wetland under trees at Year 100 50 to

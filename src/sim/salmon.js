@@ -29,15 +29,21 @@ export const runOf = forest => (forest.salmon ? forest.salmon[4] : 0);
 // to each of the 4 neighbours that holds water (open, a river, or a wetland) whose surface stands no lower than this
 // cell's (less FLAT: water there runs down to here) and no more than SALMON_LEAP above it; a step onto, off or past a
 // beaver's dam may be BEAVER_DAM higher (Q-036 a: salmon leap a dam). The set does not depend on the order of visits.
-export function salmonWay(water, height, forest = null, open = C.OPEN_EDGES) {
+// Salmon 2: once the way reaches an invited ring (`forest.fishInvite`), it takes in the water within SALMON_NEAR cells
+// of it too (the invited fish are brought over the step or the strip of land) and climbs on from there. `leap` other
+// than SALMON_LEAP (fishRings: a step "just over the leap") sets it everywhere; `from` starts the climb from a way
+// already found (only its cells' neighbours are new) and `root` then gets, for each new cell, the way cell it left from.
+export function salmonWay(water, height, forest = null, open = C.OPEN_EDGES, leap = C.SALMON_LEAP, from = null, root = null) {
   const { size, depth, fx, fy } = water, n = size * size, way = new Uint8Array(n), wet = forest && forest.wet;
+  const inv = forest && forest.fishInvite >= 0 && forest.fishInvite < n ? forest.fishInvite : -1;
   const r2 = C.RIVER_FLOW * C.RIVER_FLOW;
   const holds = i => depth[i] > C.WATER_SHOW || fx[i] * fx[i] + fy[i] * fy[i] > r2 || (wet && isWet(wet[i]));
   const dam = new Uint8Array(n), b = (forest && forest.beavers) || [];
   for (let q = 0; q < b.length; q += 3) { for (const c of damCells(size, b[q], b[q + 2])) dam[c] = 1; dam[belowDam(size, b[q], b[q + 2])] = 1; }
   const stack = [];
   const seed = i => { if (!way[i] && holds(i)) { way[i] = 1; stack.push(i); } };
-  for (let k = 0; k < size; k++) {
+  if (from) for (let i = 0; i < n; i++) { if (from[i]) { way[i] = 1; stack.push(i); if (root) root[i] = i; } }
+  else for (let k = 0; k < size; k++) {
     if (open.bottom) seed((size - 1) * size + k);
     if (open.top) seed(k);
     if (open.left) seed(k * size);
@@ -45,14 +51,17 @@ export function salmonWay(water, height, forest = null, open = C.OPEN_EDGES) {
   }
   while (stack.length) {
     const i = stack.pop(), x = i % size, y = (i - x) / size, s = height[i] + depth[i];
+    if (i === inv) { const R = C.SALMON_NEAR; // the invited ring: the water near it joins the way
+      for (let Y = Math.max(0, y - R); Y <= Math.min(size - 1, y + R); Y++) for (let X = Math.max(0, x - R); X <= Math.min(size - 1, x + R); X++) {
+        const j = Y * size + X; if (!way[j] && holds(j)) { way[j] = 1; stack.push(j); if (root) root[j] = root[i]; } } }
     for (let d = 0; d < 4; d++) {
       const X = x + DX[d], Y = y + DY[d];
       if (X < 0 || Y < 0 || X >= size || Y >= size) continue;
       const j = Y * size + X;
       if (way[j] || !holds(j)) continue;
       const up = height[j] + depth[j] - s;
-      if (up < -FLAT || up > C.SALMON_LEAP + (dam[i] || dam[j] ? C.BEAVER_DAM : 0)) continue;
-      way[j] = 1; stack.push(j);
+      if (up < -FLAT || up > leap + (dam[i] || dam[j] ? C.BEAVER_DAM : 0)) continue;
+      way[j] = 1; stack.push(j); if (root) root[j] = root[i];
     }
   }
   return way;
@@ -63,14 +72,16 @@ export function salmonWay(water, height, forest = null, open = C.OPEN_EDGES) {
 // within SALMON_SHADE cells summing SALMON_SHADE_WOOD (shade keeps it cool). Returns { cells: [cell, upstream way, ...],
 // ponds }: ponds counts each beaver colony whose dam is on the run and each patch (4 ways) of wetland on it, each worth
 // SALMON_POND gravel cells (Q-036 a: the young grow there) where there is gravel to spawn on at all.
+// A cell that would be gravel if the run reached it (the stream, silt, bed and shade tests above).
+export function gravelBed(water, soil, forest, i) {
+  const { size, fx, fy } = water, f2 = fx[i] * fx[i] + fy[i] * fy[i], silt = soil.siltYear || null;
+  if (!(f2 > C.RIVER_FLOW * C.RIVER_FLOW) || f2 > (C.RIVER_FLOW * C.BEAVER_FLOW) ** 2 || !(soil.depth[i] < C.SALMON_SOIL) || (silt && !(silt[i] < C.SALMON_SILT))) return false;
+  return woodNear(forest.cover, size, i, C.SALMON_SHADE) >= C.SALMON_SHADE_WOOD;
+}
 export function findGravel(water, height, soil, forest, way) {
-  const { size, fx, fy } = water, n = size * size, lo = C.RIVER_FLOW * C.RIVER_FLOW, hi = (C.RIVER_FLOW * C.BEAVER_FLOW) ** 2;
-  const silt = soil.siltYear || null, cells = [];
+  const { size, fx, fy } = water, n = size * size, cells = [];
   for (let i = 0; i < n; i++) {
-    if (!way[i]) continue;
-    const f2 = fx[i] * fx[i] + fy[i] * fy[i];
-    if (!(f2 > lo) || f2 > hi || !(soil.depth[i] < C.SALMON_SOIL) || (silt && !(silt[i] < C.SALMON_SILT))) continue;
-    if (woodNear(forest.cover, size, i, C.SALMON_SHADE) < C.SALMON_SHADE_WOOD) continue;
+    if (!way[i] || !gravelBed(water, soil, forest, i)) continue;
     // Upstream is against the flow: its angle in eighths of a turn, 0 east, 2 south (the page's y runs down).
     cells.push(i, (Math.round(Math.atan2(-fy[i], -fx[i]) / (Math.PI / 4)) + 8) % 8);
   }
@@ -98,7 +109,7 @@ export function findGravel(water, height, soil, forest, way) {
 // § a year's run, at the start of autumn (sim/water.js). The young of the spawners SALMON_RETURN years ago come back:
 // spawners × SALMON_GROW, less SALMON_FLOOD of them if the spring after they were laid was a wet year's (floods scour
 // the eggs). A valley with gravel and no run gets SALMON_STRAY fish with chance SALMON_STRAY_CHANCE (a draw per seed
-// and year). The run spawns on the gravel, at most SALMON_PER_CELL a gravel cell. Sets `forest.salmon`, and
+// and year), or for sure if salmon are invited (Salmon 2) and none came in the last SALMON_RETURN years. The run spawns on the gravel, at most SALMON_PER_CELL a gravel cell. Sets `forest.salmon`, and
 // `forest.gravel` (the gravel cells and their upstream way, for the chevrons; cleared in winter) and `forest.share`
 // (the share of the gravel the run fills, 0 to 1). Returns the run.
 export function yearSalmon(forest, soil, height, water, seed, year) {
@@ -106,9 +117,95 @@ export function yearSalmon(forest, soil, height, water, seed, year) {
   const { cells, ponds } = findGravel(water, height, soil, forest, salmonWay(water, height, forest));
   const room = cells.length ? C.SALMON_PER_CELL * (cells.length / 2 + C.SALMON_POND * ponds) : 0; // ponds rear young; gravel is where they spawn
   let run = Math.round(s[slot] * C.SALMON_GROW * (isWetYear(seed, year - C.SALMON_RETURN + 1) ? 1 - C.SALMON_FLOOD : 1));
-  if (run === 0 && room > 0 && hash32(seed, SALT_STRAY, year) / 4294967296 < C.SALMON_STRAY_CHANCE) run = C.SALMON_STRAY;
+  const invited = forest.fishInvite >= 0 && s.every(v => !v); // Salmon 2: an invite starts a run (not fills a gap) at once
+  if (run === 0 && room > 0 && (invited || hash32(seed, SALT_STRAY, year) / 4294967296 < C.SALMON_STRAY_CHANCE)) run = C.SALMON_STRAY;
   s[slot] = Math.min(run, room); s[4] = run;
   forest.gravel = run > 0 ? cells : [];
   forest.share = room > 0 ? Math.min(1, run / room) : 0;
+  if (run > 0) forest.fed = feedBanks(forest, soil, height, water, cells, forest.share); // kept through an empty autumn
+  forest.fishRings = fishRings(forest, soil, height, water); // Salmon 2: once a year (30 to 100 ms at 256²)
   return run;
+}
+
+// § feeding the land (Salmon 2, Proposed): the spawned-out fish feed the banks within SALMON_FEED_R cells of the
+// gravel they spawned on (cells not under water nor streams themselves): soil SALMON_FEED_SOIL deeper (the land rises
+// with it, as with deadwood that rots) and woods SALMON_FEED_GROW × cover × (1 − cover) thicker, each by the run's share
+// of its gravel. Returns the cells fed.
+export function feedBanks(forest, soil, height, water, cells, share) {
+  const { size, depth } = water, fed = new Uint8Array(size * size), out = [], R = C.SALMON_FEED_R, r2 = C.RIVER_FLOW * C.RIVER_FLOW;
+  const ds = C.SALMON_FEED_SOIL * share, grow = C.SALMON_FEED_GROW * share, cover = forest.cover;
+  for (let q = 0; q < cells.length; q += 2) {
+    const c = cells[q], x = c % size, y = (c - x) / size;
+    for (let Y = Math.max(0, y - R); Y <= Math.min(size - 1, y + R); Y++) for (let X = Math.max(0, x - R); X <= Math.min(size - 1, x + R); X++) {
+      const i = Y * size + X;
+      if (fed[i] || depth[i] > C.WATER_SHOW || water.fx[i] * water.fx[i] + water.fy[i] * water.fy[i] > r2) continue;
+      fed[i] = 1; out.push(i);
+    }
+  }
+  for (const i of out) {
+    const h = Math.fround(height[i] + ds);
+    if (h <= 1) { soil.depth[i] += h - height[i]; height[i] = h; }
+    const k = cover[i]; if (k > 0) cover[i] = Math.min(1, k + grow * k * (1 - k));
+  }
+  return out;
+}
+
+// § rings (Salmon 2, D-123; Q-035 a, Q-037 a): where the run nearly reaches gravel, worked out on the way as it would be
+// with no invite. Sites to try: (a) where the way climbed again with steps up to SALMON_STEP (just over the leap) leaves
+// the way, ranked by the gravel beds (gravelBed) above; (b) for each patch of water off the way (a lake with no outlet,
+// a cut-off stream) within SALMON_NEAR cells of it, the way cell nearest the patch, ranked by the patch's size. The
+// best SALMON_RING_TRY are each tried as if invited (salmonWay takes in the water near the site and climbs on): a ring
+// where that wins SALMON_RING_GAIN gravel cells or more, the most first (then by cell), each SALMON_RING_APART from the
+// others, SALMON_RINGS at most. The invited ring is kept first while it is a site. A list of cells.
+export function fishRings(forest, soil, height, water) {
+  const { size, depth, fx, fy } = water, n = size * size, bare = { ...forest, fishInvite: -1 }, way = salmonWay(water, height, bare);
+  const r2 = C.RIVER_FLOW * C.RIVER_FLOW, wet = forest.wet;
+  const holds = i => depth[i] > C.WATER_SHOW || fx[i] * fx[i] + fy[i] * fy[i] > r2 || (wet && isWet(wet[i]));
+  const prio = new Map(), bump = (c, v) => prio.set(c, Math.max(prio.get(c) || 0, v));
+  const root = new Int32Array(n).fill(-1), wide = salmonWay(water, height, bare, C.OPEN_EDGES, C.SALMON_STEP, way, root);
+  const above = new Map();
+  for (let i = 0; i < n; i++) if (wide[i] && !way[i] && gravelBed(water, soil, forest, i)) above.set(root[i], (above.get(root[i]) || 0) + 1);
+  for (const [c, k] of above) bump(c, k);
+  // (b) patches of water off the way: label them, then each way cell looks SALMON_NEAR round it for one.
+  const patch = new Int32Array(n).fill(-1), sizes = [], stack = [];
+  for (let i = 0; i < n; i++) {
+    if (way[i] || patch[i] >= 0 || !holds(i)) continue;
+    const id = sizes.length; let k = 0; patch[i] = id; stack.push(i);
+    while (stack.length) {
+      const c = stack.pop(), x = c % size, y = (c - x) / size; k++;
+      for (let d = 0; d < 4; d++) {
+        const X = x + DX[d], Y = y + DY[d], j = Y * size + X;
+        if (X >= 0 && Y >= 0 && X < size && Y < size && patch[j] < 0 && !way[j] && holds(j)) { patch[j] = id; stack.push(j); }
+      }
+    }
+    sizes.push(k);
+  }
+  if (sizes.length) {
+    const site = new Int32Array(sizes.length).fill(-1), best = new Float64Array(sizes.length).fill(Infinity), R = C.SALMON_NEAR;
+    for (let i = 0; i < n; i++) {
+      if (!way[i]) continue;
+      const x = i % size, y = (i - x) / size;
+      for (let Y = Math.max(0, y - R); Y <= Math.min(size - 1, y + R); Y++) for (let X = Math.max(0, x - R); X <= Math.min(size - 1, x + R); X++) {
+        const p = patch[Y * size + X], d = (X - x) * (X - x) + (Y - y) * (Y - y);
+        if (p >= 0 && d < best[p]) { best[p] = d; site[p] = i; }
+      }
+    }
+    for (let p = 0; p < sizes.length; p++) if (site[p] >= 0) bump(site[p], sizes[p]);
+  }
+  const tried = [...prio.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, C.SALMON_RING_TRY), gains = [];
+  for (const [c] of tried) {
+    const more = salmonWay(water, height, { ...bare, fishInvite: c }, C.OPEN_EDGES, C.SALMON_LEAP, way);
+    let gain = 0;
+    for (let i = 0; i < n; i++) if (more[i] && !way[i] && gravelBed(water, soil, forest, i)) gain++;
+    if (gain >= C.SALMON_RING_GAIN) gains.push([c, gain]);
+  }
+  gains.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  const out = [], A2 = C.SALMON_RING_APART ** 2, inv = forest.fishInvite;
+  if (inv >= 0 && gains.some(([c]) => c === inv)) out.push(inv);
+  for (const [c] of gains) {
+    if (out.length >= C.SALMON_RINGS) break;
+    const x = c % size, y = (c - x) / size;
+    if (out.every(o => (o % size - x) ** 2 + (Math.floor(o / size) - y) ** 2 >= A2)) out.push(c);
+  }
+  return out;
 }

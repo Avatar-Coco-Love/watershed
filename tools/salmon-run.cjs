@@ -6,7 +6,9 @@
 // - the cost of one autumn's salmon work at 256² (the way, the gravel, the run).
 // Three bots (CLAUDE.md: bots are evidence, not players): `novice` plants at random in the first 30 years as in
 // tools/beaver-run.cjs; `idle` plants nothing; `streamside` plants 5 dabs a year on random stream cells (flow over
-// RIVER_FLOW) in the first 30 years, as a player who plants along the rivers.
+// RIVER_FLOW) in the first 30 years, as a player who plants along the rivers; `inviter` (Salmon 2) plants as streamside
+// and invites salmon to the first red ring whenever one shows and none is invited.
+// Salmon 2 adds: the red rings and the banks fed by decade. Without beavers: `--set BEAVER_ARRIVE=0`.
 // Run: `node tools/salmon-run.cjs` (8 seeds × 200 years at 256², 3 bots, ~20 min on 4 cores);
 // `node tools/salmon-run.cjs --seeds 2 --years 60 --bots streamside` for a quick look. `--set NAME=v[,NAME=v]` tries config numbers.
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
@@ -22,18 +24,19 @@ async function runValley({ seed, years, size, bot, root }) {
     if (stream && !(W.flowAt(w, i) > C.RIVER_FLOW)) continue;
     if (Fo.canTake(soil.depth, w.depth, i, fo.wet) || stream) { Fo.plantDab(fo, soil.depth, w.depth, i % size, Math.floor(i / size), 16 * size / 256, C.PLANT_RATE); return; } } };
   const reach = () => { const way = Sa.salmonWay(w, t.height, fo); let r = 0, k = 0; for (let i = 0; i < n; i++) if (W.flowAt(w, i) > C.RIVER_FLOW) { r++; if (way[i]) k++; } return r ? k / r : 0; };
-  const runs = [], gravel = [], ponds = [];
-  let firstGravel = -1, firstRun = -1, reach30 = 0;
+  const runs = [], gravel = [], ponds = [], rings = [], fed = [];
+  let invited = -1, firstGravel = -1, firstRun = -1, reach30 = 0;
   for (let y = 0; y < years; y++) {
     if (y < 30 && bot === 'novice') for (let s = 0; s < 5; s++) plant(y * 5 + s, false);
-    if (y < 30 && bot === 'streamside') for (let s = 0; s < 5; s++) plant(y * 5 + s, true);
+    if (y < 30 && (bot === 'streamside' || bot === 'inviter')) for (let s = 0; s < 5; s++) plant(y * 5 + s, true);
+    if (bot === 'inviter' && fo.fishInvite < 0 && fo.fishRings.length) { fo.fishInvite = fo.fishRings[0]; if (invited < 0) invited = y + 1; }
     W.advanceWater(w, t.height, 2 * SS, true, soil, fo); // to the start of autumn: the run is worked out
     const run = fo.salmon[4];
     const p = Sa.findGravel(w, t.height, soil, fo, Sa.salmonWay(w, t.height, fo));
     if (firstGravel < 0 && p.cells.length > 0) firstGravel = y + 1;
     if (firstRun < 0 && run > 0) firstRun = y + 1;
     runs.push(run);
-    if ((y + 1) % 10 === 0) { gravel.push(p.cells.length / 2); ponds.push(p.ponds); }
+    if ((y + 1) % 10 === 0) { gravel.push(p.cells.length / 2); ponds.push(p.ponds); rings.push(fo.fishRings.length); fed.push(fo.fed.length); }
     if (y === 29) reach30 = reach();
     W.advanceWater(w, t.height, 2 * SS, true, soil, fo);
   }
@@ -42,14 +45,14 @@ async function runValley({ seed, years, size, bot, root }) {
   for (let k = 0; k < 20; k++) { const t0 = process.hrtime.bigint(); Sa.yearSalmon(fo, soil, t.height, w, seed, 10000 + k); ns += process.hrtime.bigint() - t0; fo.salmon = keep.slice(); }
   const byDecade = []; for (let d = 0; d < runs.length; d += 10) byDecade.push(Math.round(runs.slice(d, d + 10).reduce((s, v) => s + v, 0) / 10));
   const last = runs.slice(-100), zeros = firstRun < 0 ? 0 : runs.slice(firstRun - 1).filter(v => v === 0).length;
-  return { reach30, reachEnd: reach(), gravel, ponds, firstGravel, firstRun, byDecade, lo: Math.min(...last), hi: Math.max(...last), zeros, ms: Number(ns) / 1e6 / 20 };
+  return { reach30, reachEnd: reach(), gravel, ponds, rings, fed, invited, firstGravel, firstRun, byDecade, lo: Math.min(...last), hi: Math.max(...last), zeros, ms: Number(ns) / 1e6 / 20 };
 }
 
 if (!isMainThread) { runValley(workerData).then(r => parentPort.postMessage(r)); return; }
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const seeds = +arg('seeds', 8), years = +arg('years', 200), size = +arg('size', 256), first = +arg('from', 1);
-const bots = arg('bots', 'novice,idle,streamside').split(','), threads = Math.max(1, os.cpus().length);
+const bots = arg('bots', 'novice,idle,streamside,inviter').split(','), threads = Math.max(1, os.cpus().length);
 const here = path.join(__dirname, '..');
 const set = arg('set', null);
 let root = here;
@@ -78,6 +81,7 @@ if (set) {
     const r = results[q]; if (!r) return;
     console.log(`${j.bot} seed ${j.seed}: reach ${pct(r.reach30)} at Y30, ${pct(r.reachEnd)} at the end; first gravel Y${r.firstGravel}, first run Y${r.firstRun}; ` +
       `gravel by decade ${r.gravel.join(' ')} (ponds ${r.ponds.join(' ')}); run by decade ${r.byDecade.join(' ')}; last 100 years ${r.lo} to ${r.hi}, ` +
-      `${r.zeros} years with none after the first; ${r.ms.toFixed(2)} ms an autumn`);
+      `${r.zeros} years with none after the first; rings by decade ${r.rings.join(' ')}${r.invited > 0 ? ` (invited Y${r.invited})` : ''}; ` +
+      `banks fed by decade ${r.fed.join(' ')}; ${r.ms.toFixed(2)} ms an autumn`);
   });
 })();
