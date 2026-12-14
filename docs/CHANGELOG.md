@@ -2,6 +2,15 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.70 (2026-12-14)
+- **A reloaded valley carries on as it was.** Coming back to a saved valley used to start every river from still
+  water for a season: salmon arriving soon after found almost no gravel and that year's spawners were lost, and
+  beavers and their invites missed their streams. Saves now keep how the water runs, so rivers, gravel and dam sites
+  read the same the moment you return.
+- The red salmon rings and the red dots on fed banks now stay on the map when you come back, instead of vanishing
+  until the next autumn's run (or longer).
+- Saves are a little larger (about 1.4 MB for a grown valley). Older saves load as before.
+
 ## v0.3.69 (2026-12-14)
 - **Salmon feed the land.** After each run, the fish that spawned feed the banks of their streams: the soil there
   grows deeper and the woods grow faster, a little each year. Small red dots along the banks show where, all year

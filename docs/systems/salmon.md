@@ -72,7 +72,7 @@ the same run; save round-trip and the 8 → 9 upgrade; chevrons in autumn only (
   `SALMON_NEAR` (6) cells of it, or the way climbed with steps up to `SALMON_STEP` (0.04) leaves it, each site is tried
   as if invited; a ring where that wins `SALMON_RING_GAIN` (6) gravel cells or more, the most first, 3 at most, 10 apart.
   Drawn as a dotted red circle with a chevron inside; the invited one solid. Notes for the first ring and the invite.
-- **Invite:** the Invite tool's tap on a red ring sets `forest.fishInvite` (format 10). Once the way reaches the ring,
+- **Invite:** the Invite tool's tap on a red ring sets `forest.fishInvite` (format 10; rings and fed banks saved from format 11, D-246). Once the way reaches the ring,
   the water within 6 cells joins it and the climb goes on from there; strays come at once if no fish came for 4 years
   (an invite starts a run, it does not fill a flood's gap: Q-040 a). Lowering a way by hand still works without one.
 - **Fed banks:** each run, land within `SALMON_FEED_R` (2) of the spawning gravel gains `SALMON_FEED_SOIL` (0.0002) of

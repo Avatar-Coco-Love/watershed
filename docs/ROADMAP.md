@@ -47,11 +47,11 @@ its recommended option (D-018).
 - [x] Beavers 1 (PR 66, D-242): up to 3 colonies come to wooded gentle streams (8 to 26 years after a wood is
   planted) and keep a dam; marsh grows round most ponds; format 7. A dam that leaks: Q-038
 - [x] Beavers 2 (PR 67, D-243): they eat the wood, leave after 14 to 61 years, rings and Invite; format 8. Q-039
-- [ ] Meanders 2 (Build 71, ready): bends that keep travelling, toward D-122's cell in 25 years (D-240)
+- [ ] Meanders 2 (Build 71, next): bends that keep travelling, toward D-122's cell in 25 years (D-240)
 - [x] Salmon 1 (PR 68, D-244): the run from the mouth to shaded clean gravel, red chevrons in autumn; format 9. Q-040
 - [x] Salmon 2 (PR 69, D-245): red rings where salmon nearly reach gravel, Invite brings them over; spawned fish feed
   the banks (soil, faster woods), shown as red dots; format 10
-- [ ] Audit 70 (next): the four sweeps (D-016, D-017); the new rings and dots at 320 px
+- [x] Audit 70 (D-246): a reload keeps the flow, the red rings and fed banks (format 11); rings and dots read at 320 px
 - [ ] A dam leaks a little (Q-038 a, D-125; Build, ready): a share of the pond seeps to the stream below each step
 - [ ] Sound 1 (Build 72, D-124): ambient wind, rain and river that follow the map (Web Audio, made in code, no files)
 - [ ] Sound 2 (Build 73, D-124): event sounds (fire, flood, beavers, salmon) and a mute and volume control
@@ -63,18 +63,18 @@ its recommended option (D-018).
 
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
-- At 10× (4×, this container, 3 runs, medians) our work p95 is 7.3 ms (ok) but the frame gap p95 is 24 ms (budget 20;
-  idle is 18 here); "10× with a fire front" work p95 11.3 ms. Next costs: autosave slices (5–10 ms), tree-mark blocks.
-  Check on a real phone before more work. Audit 40 (3 runs, medians, work / gap p95 ms): 10× 7.5 / 20.6, water sheet
-  8.1 / 19.5, fire front 9.9 / 23.7, pinch 6.2 / 50.4. Audit 50 (3 runs): 10× 9.2 / 25.3, water sheet 9.9 / 26.5, fire
-  front 13.4 / 35.2, pinch 8.1 / 57.0; Audit 40's build the same hour (2 runs): 10× 10.1–10.8 / 25.5–28.7, water sheet
-  10.5–13.6, fire front 12.5–14.4: the container is slower, not the game (D-017). Audit 60 (3 runs): 10× 9.2 / 22.3,
-  water sheet 9.3 / 20.7, fire front 10.3 / 26.3, pinch 6.7 / 57.3; Audit 50's build: 10× 7.7–8.9 / 22.2–23.0. Build 61 (3 runs): pinch 7.2 / 53.2 → 5.6 / 19.3. Claude: code
-- ~~A fire step with a 300-cell front: ~0.5 ms unthrottled (spec target 0.3; PR 28).~~ Audit 30: 0.04 ms warm (Node,
-  256²); the perf tool was rebuilding the burning list each run. Claude: performance
+- Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
+  has not grown its cost since (each audit against the last one's build, D-017). Audit 70 (one run each, work / gap):
+  10× 12.2 / 24.2, fire front 14.4 / 32.2, pinch 7.1 / 18.8; Audit 60's build 11.7 / 25.2, 14.9 / 43.9, 9.3 / 68.2.
+  Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
+- At 10× on a grown, planted valley the tree-mark queue holds ~150 blocks (one a frame, so marks lag ~2.5 s) while
+  seasons pass each second (Audit 70, No. 1 Year 20). Reline more than one block a frame when the queue is long, or
+  only blocks whose marks changed by a step. Claude: code
+- The Worker's autumn step reaches 64 ms unthrottled (Audit 70, 256²: `fishRings` tries up to `SALMON_RING_TRY` ways),
+  ~250 ms on a 4× phone: the water lags a beat, the frames don't. The main-thread stand-in would hitch. Claude: code
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
-  JSON text ~10 ms). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
+  JSON text ~10 ms); 28 ms at 1.41 MB once the flow is saved (Audit 70, D-246). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
   Claude: code
 - `src/main.js` is at 377 of 500 lines (Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
   timing, Build 51 § water sweep, Build 53 § worn land, Build 54 § fire's marks, Build 59 § the tree queue). Next near

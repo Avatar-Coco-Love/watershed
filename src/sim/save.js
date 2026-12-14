@@ -3,9 +3,10 @@ import * as C from '../config.js';
 import { readBeavers, readInvite } from './beaver.js';
 import { readSalmon } from './salmon.js';
 
-// § shape (SAVE_FORMAT 10)
-// { format: 10, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
-//   water: { steps, depth: base64 of Uint16 little-endian (√depth × 65535) } or null,
+// § shape (SAVE_FORMAT 11)
+// { format: 11, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
+//   water: { steps, depth: base64 of Uint16 little-endian (√depth × 65535),
+//            fx, fy: the season-long flow east and south, as heights of (1 + sign × √(|flow| / FLOW_SAVE_MAX)) / 2, or null } or null,
 //   soil: base64 of Uint16 little-endian (√soil depth × 65535) or null,
 //   forest: { cover: base64 of Uint8 (cover × 255), age: base64 of Uint8 (nearest whole year, at most 255), dead: as soil,
 //             burn: base64 of Uint8 (sim/fire.js: 1 burning, 2+ years since a fire + 1),
@@ -13,7 +14,8 @@ import { readSalmon } from './salmon.js';
 //             beavers: [dam cell, year come, flags, ...] (sim/beaver.js: 3 whole numbers a colony),
 //             invite: the site invited for next spring, a cell or −1 (sim/beaver.js),
 //             salmon: [spawners at year % 4 for the last 4 years, this year's run] (sim/salmon.js: 5 whole numbers),
-//             fishInvite: the salmon ring invited, a cell or −1 (sim/salmon.js, Salmon 2) } or null }
+//             fishInvite: the salmon ring invited, a cell or −1 (sim/salmon.js, Salmon 2),
+//             fishRings: the red rings, cells, and fed: base64 of one bit a cell, the banks the last run fed (Audit 70) } or null }
 // Depth is stored as its square root, so a thin film keeps fine steps and a deep lake still fits.
 
 // § upgrades: UPGRADES[n] turns a format-n save into format n+1.
@@ -37,6 +39,9 @@ export const UPGRADES = {
   8: s => ({ ...s, format: 9, forest: s.forest ? { ...s.forest, salmon: [0, 0, 0, 0, 0] } : null }),
   // 9 → 10: salmon can be invited (Salmon 2). An old valley has invited none.
   9: s => ({ ...s, format: 10, forest: s.forest ? { ...s.forest, fishInvite: -1 } : null }),
+  // 10 → 11: the flow, the red rings and the fed banks are kept (Audit 70, B-018). An old valley's flow settles from its
+  // first steps (sim/water.js), its rings come at the next autumn and its banks at the next run, as before.
+  10: s => ({ ...s, format: 11, water: s.water ? { ...s.water, fx: null, fy: null } : null, forest: s.forest ? { ...s.forest, fishRings: [], fed: null } : null }),
 };
 
 // § heights ↔ base64 (Uint16: steps of 1/65535, far finer than any brush stroke)
@@ -71,17 +76,32 @@ function decodeBytes(b64, n, f) {
   return out;
 }
 const decodeDepth = (b64, n) => decodeHeights(b64, n, v => v * v);
+// § flow ↔ heights (Audit 70): signed, kept as its square root so a trickle keeps fine steps and a river still fits.
+const flowUp = v => (1 + Math.sign(v) * Math.sqrt(Math.min(1, Math.abs(v) / C.FLOW_SAVE_MAX))) / 2;
+const flowDown = u => { const t = 2 * u - 1; return Math.sign(t) * t * t * C.FLOW_SAVE_MAX; };
+// § cells ↔ bits (Audit 70): a set of cells, one bit a cell, base64.
+function bits(cells, n) { const b = new Uint8Array((n + 7) >> 3); for (const c of cells) if (c >= 0 && c < n) b[c >> 3] |= 1 << (c & 7); return base64(b); }
+function readBits(b64, n) {
+  const s = atob(b64), out = [];
+  if (s.length !== (n + 7) >> 3) return null;
+  for (let k = 0; k < s.length; k++) { const v = s.charCodeAt(k); if (v) for (let j = 0; j < 8; j++) if (v & (1 << j) && k * 8 + j < n) out.push(k * 8 + j); }
+  return out;
+}
+// A list of cells (the red rings): anything not a cell is dropped.
+const readCells = (a, n) => Array.isArray(a) ? a.filter(c => Number.isInteger(c) && c >= 0 && c < n) : [];
 
 // § write. `water` is { steps, depth } (the water as last seen, and how many steps it has taken), or null; `soil` a soil
-// depth per cell (as last seen), or null; `forest` sim/forest.js's { cover, age, dead, burn, wet, beavers, invite, salmon, fishInvite }, or null.
+// depth per cell (as last seen), or null; `forest` sim/forest.js's { cover, age, dead, burn, wet, beavers, invite, salmon, fishInvite, fishRings, fed }, or null;
+// `water` may carry fx, fy (the season-long flow, Audit 70).
 // `saveSteps` does it in slices (Audit 30): it copies the valley first, then pauses (yield) after each slice of work,
 // none over ~10 ms on a 4× throttled phone (the write is its own slice), and returns the save. The game runs one slice a frame for its autosave, so
 // a save no longer stalls a frame for ~85 ms; `makeSave` runs every slice at once (on hide, close, the menu).
 export function* saveSteps(terrain, clock, water = null, soil = null, forest = null) {
-  const w = water && water.depth ? { steps: water.steps, depth: water.depth.slice() } : null;
+  const w = water && water.depth ? { steps: water.steps, depth: water.depth.slice(), fx: water.fx ? water.fx.slice() : null, fy: water.fy ? water.fy.slice() : null } : null;
   const f = forest ? { cover: forest.cover.slice(), age: forest.age.slice(), dead: forest.dead.slice(), burn: forest.burn ? forest.burn.slice() : new Uint8Array(forest.cover.length),
     wet: forest.wet ? forest.wet.slice() : new Int8Array(forest.cover.length), beavers: forest.beavers ? forest.beavers.slice() : [], invite: forest.invite >= 0 ? forest.invite : -1,
-    salmon: readSalmon(forest.salmon), fishInvite: forest.fishInvite >= 0 ? forest.fishInvite : -1 } : null;
+    salmon: readSalmon(forest.salmon), fishInvite: forest.fishInvite >= 0 ? forest.fishInvite : -1,
+    fishRings: (forest.fishRings || []).slice(), fed: (forest.fed || []).slice() } : null;
   const head = { format: C.SAVE_FORMAT, version: C.VERSION, seed: terrain.seed, size: terrain.size }, height = terrain.height.slice();
   const cl = { seasons: clock.seasons, speed: clock.speed, paused: clock.paused }, so = soil ? soil.slice() : null;
   yield;
@@ -89,10 +109,11 @@ export function* saveSteps(terrain, clock, water = null, soil = null, forest = n
   const b8 = function* (a, g) { const s = base64(bytes8(a, g)); yield; return s; };
   const heights = yield* b16(height);
   const depth = w ? yield* b16(w.depth, Math.sqrt) : null;
+  const fx = w && w.fx ? yield* b16(w.fx, flowUp) : null, fy = w && w.fy ? yield* b16(w.fy, flowUp) : null;
   const soilText = so ? yield* b16(so, Math.sqrt) : null;
   let trees = null;
-  if (f) trees = { cover: yield* b8(f.cover, c => c * 255), age: yield* b8(f.age, Math.round), dead: yield* b16(f.dead, Math.sqrt), burn: yield* b8(f.burn, v => v), wet: yield* b8(f.wet, v => v & 255), beavers: f.beavers, invite: f.invite, salmon: f.salmon, fishInvite: f.fishInvite };
-  const text = JSON.stringify({ ...head, heights, clock: cl, water: w ? { steps: w.steps, depth } : null, soil: soilText, forest: trees });
+  if (f) trees = { cover: yield* b8(f.cover, c => c * 255), age: yield* b8(f.age, Math.round), dead: yield* b16(f.dead, Math.sqrt), burn: yield* b8(f.burn, v => v), wet: yield* b8(f.wet, v => v & 255), beavers: f.beavers, invite: f.invite, salmon: f.salmon, fishInvite: f.fishInvite, fishRings: f.fishRings, fed: bits(f.fed, f.cover.length) };
+  const text = JSON.stringify({ ...head, heights, clock: cl, water: w ? { steps: w.steps, depth, fx, fy } : null, soil: soilText, forest: trees });
   yield; // the caller writes it in a slice of its own
   return text;
 }
@@ -100,6 +121,9 @@ export function makeSave(terrain, clock, water = null, soil = null, forest = nul
   const g = saveSteps(terrain, clock, water, soil, forest);
   for (;;) { const r = g.next(); if (r.done) return r.value; }
 }
+
+// Fed banks that can't be read are none (they come back with the next run).
+function fedOf(b64, n) { if (typeof b64 !== 'string') return []; try { return readBits(b64, n) || []; } catch (_) { return []; } }
 
 // § read: returns { seed, size, height, clock, water, soil, forest } or { error } (never throws). Older formats are upgraded step by step;
 // a save from a newer game, or a broken one, is refused so the caller starts a fresh valley instead of misreading it.
@@ -130,7 +154,13 @@ export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
   if (w && Number.isInteger(w.steps) && w.steps >= 0 && typeof w.depth === 'string') {
     let depth = null;
     try { depth = decodeDepth(w.depth, size * size); } catch (_) { depth = null; }
-    if (depth) water = { steps: w.steps, depth };
+    // A flow that can't be read is none: it settles from the next steps (sim/water.js), never a reason to lose the water.
+    let fx = null, fy = null;
+    if (depth && typeof w.fx === 'string' && typeof w.fy === 'string') {
+      try { fx = decodeHeights(w.fx, size * size, flowDown); fy = decodeHeights(w.fy, size * size, flowDown); } catch (_) { fx = fy = null; }
+      if (!fx || !fy) fx = fy = null;
+    }
+    if (depth) water = { steps: w.steps, depth, fx, fy };
   }
   // Soil that can't be read is laid afresh on the land (soil: null), like an upgraded save's.
   let soil = null;
@@ -149,7 +179,8 @@ export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
       if (typeof f.wet === 'string') { try { const b = decodeBytes(f.wet, size * size, v => v > 127 ? v - 256 : v); wet = b && Int8Array.from(b); } catch (_) { wet = null; } }
       // Colonies that can't be read are dropped one by one (sim/beaver.js readBeavers); their dams are land, kept. A run
       // that can't be read is none (sim/salmon.js readSalmon).
-      if (cover && age && dead) forest = { cover, age, dead, burn: burn || new Uint8Array(size * size), wet: wet || new Int8Array(size * size), beavers: readBeavers(f.beavers, size * size), invite: readInvite(f.invite, size * size), salmon: readSalmon(f.salmon), fishInvite: readInvite(f.fishInvite, size * size) };
+      if (cover && age && dead) forest = { cover, age, dead, burn: burn || new Uint8Array(size * size), wet: wet || new Int8Array(size * size), beavers: readBeavers(f.beavers, size * size), invite: readInvite(f.invite, size * size), salmon: readSalmon(f.salmon), fishInvite: readInvite(f.fishInvite, size * size),
+        fishRings: readCells(f.fishRings, size * size), fed: fedOf(f.fed, size * size) };
     } catch (_) { forest = null; }
   }
   return { seed, size, height, clock, water, soil, forest };

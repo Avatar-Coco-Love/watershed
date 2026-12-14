@@ -84,7 +84,8 @@ async function run() {
     const up = readSave(JSON.stringify(v1));
     check('a format-1 save (before water) loads its land and starts dry', !up.error && up.water === null && up.seed === 2, up.error);
     const big = makeSave(makeTerrain(1), clock, W.makeWater(C.MAP_SIZE));
-    check('a full-size valley save with its water stays under 400 KB', big.length < 400000, `${big.length} chars`);
+    // Audit 70 (D-246): the season-long flow is kept too, two more Uint16 layers (~350 KB).
+    check('a full-size valley save with its water and flow stays under 750 KB', big.length < 750000, `${big.length} chars`);
     const broken = readSave(JSON.stringify({ ...s, water: { steps: 3, depth: '!!' } }));
     check('broken water is dropped, the land still loads', !broken.error && broken.water === null);
   }

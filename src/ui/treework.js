@@ -15,6 +15,8 @@ const WET_BIT = 128;
 export const markOf = (forest, i) => markStep(forest.cover[i]) | (forest.wet && isWet(forest.wet[i]) ? WET_BIT : 0);
 // A plain loop: `Uint8Array.from(cover, markStep)` took ~23 ms on a 4× throttled phone, once a season (Audit 30).
 export const marksOf = forest => { const m = new Uint8Array(forest.cover.length); for (let i = 0; i < m.length; i++) m[i] = markOf(forest, i); return m; };
+// Two lists hold the same numbers in the same order.
+const same = (a, b) => a.length === b.length && a.every((v, k) => v === b[k]);
 
 // § tree work. `forest` holds the trees shown (`cover`, `age`, `dead`) and the wetlands (`wet`); `size` is the map's side in cells.
 // `onScreen(box)` says whether a box of cells shows; `relines(box)` redraws the lines and marks over a box.
@@ -66,10 +68,11 @@ export function makeTreeWork(forest, size, { onScreen, relines, arrived = null, 
     salmon(list, gravel, share, fed = []) {
       const was = forest.salmon || [0, 0, 0, 0, 0], old = forest.gravel || [], oldFed = forest.fed || [];
       forest.salmon = list; forest.gravel = gravel; forest.share = share; forest.fed = fed;
-      if (old.length || gravel.length) tw.add(tw.blocks([old, gravel], 4));
-      if (oldFed.length || fed.length) tw.add(tw.blocks([pairs(oldFed), pairs(fed)], 2));
+      // Only what changed is relined: the Worker sends the same banks every season (B-019, Audit 70: ~176 blocks a season).
+      if (!same(old, gravel)) tw.add(tw.blocks([old, gravel], 4));
+      if (!same(oldFed, fed)) tw.add(tw.blocks([pairs(oldFed), pairs(fed)], 2));
       if (ran && list[4] > 0 && was.every(v => !v)) ran();
-      else if (fedBanks && fed.length && !tw.fedTold) { tw.fedTold = true; fedBanks(); } // once a session, not with the first run's note
+      else if (fedBanks && fed.length && !tw.fedTold && !same(oldFed, fed)) { tw.fedTold = true; fedBanks(); } // once a session, not with the first run's note
     },
     // Salmon 2: the red rings (where the run nearly reaches gravel) and the one invited (or −1); a ring that came, went
     // or changed is relined.

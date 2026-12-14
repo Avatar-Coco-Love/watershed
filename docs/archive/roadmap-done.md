@@ -123,3 +123,5 @@ Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
   sheet or speed step); PRs 51 to 59 cost no frame time (measured beside Audit 50's build)
 - [x] Build 61 (PR 61, D-237): smoother pinch and pan: the drawn frame moved by a CSS transform while two fingers are
   down, the bare sheet behind it, drawn sharp at rest or lift (pinch 39 → 60 fps, gap p95 53 → 19 ms); B-016 fixed
+- ~~A fire step with a 300-cell front: ~0.5 ms unthrottled (spec target 0.3; PR 28).~~ Audit 30: 0.04 ms warm (Node,
+  256²); the perf tool was rebuilding the burning list each run. Claude: performance
