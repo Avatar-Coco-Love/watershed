@@ -4,7 +4,7 @@ import * as C from '../config.js';
 import { soilStep } from '../sim/soil.js';
 
 // § palette. Claude-led look picks; change any with one line. [r, g, b, alpha] for bare rock, thin soil, deep soil.
-const STEPS = [[136, 132, 124, 0.7], [196, 160, 108, 0.6], [128, 88, 52, 0.75]];
+export const STEPS = [[136, 132, 124, 0.7], [196, 160, 108, 0.6], [128, 88, 52, 0.75]];
 const WATER = [86, 132, 178, 0.85];
 const MOIST_DARKEN = 0.35; // soaked ground is this much darker than dry (moisture 1)
 

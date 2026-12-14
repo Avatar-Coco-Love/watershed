@@ -35,9 +35,9 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Build 54 (PR 54, D-235): § fire's marks moved out of `main.js` into `ui/firework.js` (400 → 385 lines)
 - [x] Design 55 (PR 55, D-117): played 0.2.54 to Year 11 at 390×844 (and 844×390, 1280×800, 320×568); specs: the
   sheet key (`sheets.md`), How to play and the hints again (`help.md`). No answers in: no question became a decision
-- [ ] **Build 56 (next, ready, Claude):** a key for the shown sheet in the hint's place, swatches in the sheet's own
-  colours, yielding to the hints (`systems/sheets.md` § the sheet key)
-- [ ] Build 57 (ready, Claude): **How to play** in the menu, key H or ?: touch, mouse and keys (`systems/help.md`)
+- [x] Build 56 (PR 56, D-118): a key for the shown sheet in the hint's place, swatches in the sheet's own colours,
+  yielding to the hints; the start view keeps its band for every player
+- [ ] **Build 57 (next, ready, Claude):** **How to play** in the menu, key H or ?: touch, mouse and keys (`systems/help.md`)
 - [ ] Build 58 (ready, Claude): **Show the first hints again** at the foot of How to play (`systems/help.md`)
 - [ ] Build 59 (ready, Claude): the tree queue (§ forest) out of `main.js` into `src/ui/` (Debt), unless an answer
   readies a mechanic first

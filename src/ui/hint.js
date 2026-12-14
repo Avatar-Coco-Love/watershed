@@ -37,6 +37,8 @@ export function makeHint(game) {
   }
   return {
     get step() { return step; },
+    get spot() { return spot; }, // where the hint goes, shared with the sheet key (ui/key.js)
+    get showing() { return step !== 'done' && spot !== null; },
     // Below the map if there is room above the tool bar, else left of the map under the title plate, else nowhere.
     place(view, barTop) {
       const t = document.getElementById('title').getBoundingClientRect(), w = window.innerWidth;

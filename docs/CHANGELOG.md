@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.56 (2026-12-14)
+- The Water, Soil, Forest and Change sheets now have a key: once the first hints are done, a small plate under the map
+  (or beside it on a wide screen) names the sheet and shows a swatch of each colour it uses, such as Damp, Pooled and
+  Deep on the Water sheet. While a hint shows, the hint comes first. The map keeps the same room for it from the start.
+
 ## v0.2.55 (2026-12-14)
 - Behind the scenes: a play-through to Year 11 on a phone-sized screen, and plans for the next three updates: a key
   that says what each sheet's colours mean, a How to play page in the menu, and a way to see the first hints again.
@@ -98,13 +103,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - Lakes and ponds now have a smooth, inked shoreline in deep survey blue, drawn as sharp as the contour lines at
   every zoom, instead of a blocky edge of darker squares. It follows the water as lakes swell and shrink through the
   year, and shows on every sheet. Narrow streams stay as they were (smooth rivers come next).
-
-## v0.2.36 (2026-12-10)
-- Fires are larger and more frequent. In a dry summer lightning now strikes five times as often, so fires come more
-  often, and a quarter or more of the woods burn each century. Once the woods have grown old and joined up, a
-  single fire can sweep a whole side of the valley. Water, rock and bare ground still stop it. Older saves load as before.
-
-## v0.2.35 (2026-12-10)
-- Nothing changes in the game this time: a planning step. We played a whole year on a phone, wrote up what comes
-  next (lakes and rivers drawn with smooth, inked edges instead of blocky ones), and readied a short message
-  that invites a few people to try the valley on their phones.

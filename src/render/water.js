@@ -88,7 +88,7 @@ export function renderWater(img, size, depth, flow, look = null, y0 = 0, y1 = si
 
 // § the water overlay sheet (systems/water.md § the water overlay): depth as a flat wash in four steps over pale land.
 // Claude-led look picks; change any with one line. [r, g, b, alpha] for damp, pooled, deep (dry stays clear).
-const STEPS = [[150, 178, 196, 0.5], [86, 132, 178, 0.82], [36, 74, 128, 0.92]];
+export const STEPS = [[150, 178, 196, 0.5], [86, 132, 178, 0.82], [36, 74, 128, 0.92]];
 export function depthStep(d) { return d > C.OVERLAY_DEEP ? 3 : d > C.WATER_SHOW ? 2 : d > C.OVERLAY_DAMP ? 1 : 0; }
 export function renderDepthSheet(img, size, depth, y0 = 0, y1 = size - 1) {
   const px = img.data;

@@ -30,3 +30,9 @@ help a player read what is already there (pillar 2) and need nothing from the ow
 Change sheet's pepper of small patches (measured on No. 3 at Year 15: only 5% of changed cells stand alone; a 3×3 mean cuts the sheet
 from 18% to 12% of the valley, under D-116's range); the tree queue out of `main.js` (385 of 500 lines, not urgent);
 a "?" button in the bar (no room at 320 px); a tutorial valley (Q-004 is the owner's).
+
+### D-118 The start view always keeps the band under the map, for the hint or the sheet key (Claude: UI layout, PR 56; refines D-107)
+Once the hints ended, a tall phone's start view filled the band too (390×844: 48 px left, under the key's 56), so the
+sheet key had no place. Now the band is kept for every player: the map opens the same with or without hints.
+Not chosen: keeping it only while a sheet shows (the map would jump on each sheet tap); a smaller key that fits 48 px
+(one line, too little to read at 320 px); the key over the map's foot (it would hide land the player shapes).
