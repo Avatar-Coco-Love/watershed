@@ -1,30 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`; PR 54: `archive/log-pr54.md`; PR 55: `archive/log-pr55.md`; PR 56 to 58: `archive/log-pr56-58.md`; PR 59 to 60: `archive/log-pr59-60.md`; PR 61: `archive/log-pr61.md`.
-
-## PR 62 · v0.3.62 · Build: Wetlands 1, M3 begins (2026-12-14)
-- **What:** the owner answered four questions (D-120 Q-031 a: M3 now; D-121 Q-030 a: sponge and firebreak; D-122
-  Q-029 a: slow meanders; D-123 Q-002 a: animals come on their own) and set a run of 6 (D-010: PRs 62 to 67). New
-  `sim/wetland.js`: each soil wash looks at every cell (soaked, shallow, slow); each year's end counts soaked years in
-  `forest.wet` (signed byte): 3 in a row make a wetland, 3 dry undo it. The Worker sends it with the trees; saved as
-  format 6 (5 → 6: none yet). Map: marsh tufts (three strokes on a ground line, in rows, water's ink) on the tree
-  marks' spots, a faint blue-green wash in the map sheet. Version 0.3.62 (M3). Old Next up (How to play on a turned
-  phone) left in ROADMAP Debt.
-- **Tests:** new `wetland.test.cjs` (18: the count, a look, a 128² valley finds 0.5 to 8%, any batching and the Worker
-  alike, format 6 round trip, a format-5 save loads with none, broken count dropped, tufts in rows and not under a
-  wood); `treework.test` +1 (a wetland's marks reline). Fails on 0.2.61 (no `sim/wetland.js`). 877 in all.
-- **Observed:** `node tools/wetland-run.cjs` (256², seeds 1 to 4, 100 years, novice and idle): 1.9 to 4.4% wetland
-  by decade; at Year 100, 45 to 64% by lakes, 15 to 26% by streams; a dry year −0.13 to −0.20%, a wet year −0.02
-  to −0.17% (marsh flooded to open water), an ordinary year +0.03 to +0.06%; novice: half the wetland under trees.
-  With the spec's `OVERLAY_DEEP` as "shallow": 5 to 7.5%, half on pond floors. Screenshot 390×844, seed 1, Year 16:
-  tufts ring the lakes and the wet flats, no page errors.
-- **Bugs:** none new.
-- **Claude-led picks (change any with one line):** `WETLAND_DEEP` 0.01 (under open water, D-238), `WETLAND_MOIST`
-  0.9, `WETLAND_SHARE` 0.5 of 8 looks a year; the count on `forest.wet` (D-238); tufts: `MARSH_INK` (shore blue at
-  0.8), `MARSH_DENSITY` 0.55, 0.9 px strokes, 6 px ground line, rows at the spot's middle; `MARSH_WASH` (104, 156,
-  138) at 0.3 over dry wetland in every season, over the spring green; decisions in new `decisions/life.md`; LOG PR
-  59 to 60 archived word for word; next up Build 63, Wetlands 2.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`; PR 54: `archive/log-pr54.md`; PR 55: `archive/log-pr55.md`; PR 56 to 58: `archive/log-pr56-58.md`; PR 59 to 60: `archive/log-pr59-60.md`; PR 61: `archive/log-pr61.md`; PR 62: `archive/log-pr62.md`.
 
 ## PR 63 · v0.3.63 · Build: Wetlands 2 (2026-12-14)
 - **What:** D-121's effects, each in the sim: a wetland's water dries `WETLAND_HOLD` (0.5) slower (`stepWater`'s
@@ -45,3 +22,24 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Claude-led picks (change any with one line):** the sponge as slower drying only (D-239); `WETLAND_HOLD` 0.5,
   `WETLAND_SILT` 2 (Proposed); a wetland under trees still never burns; trees already there stay (Q-032 queued);
   CHANGELOG 0.2.42 to 0.2.44 and LOG PR 61 archived word for word; next up Build 64, Meanders 1.
+
+## PR 64 · v0.3.64 · Build: Meanders 1 (2026-12-14)
+- **What:** new `src/sim/meander.js` (D-240), run from `advanceWater` every `MEANDER_EVERY` (9) steps after the wear:
+  a river's edge cells on gentle ground read the bend over 7 cells and wear the outer bank (to a pool under the bed),
+  laying the same land on the river by the inner bank; roots slow it, undercut woods lose cover. Nothing new to save.
+  New `tools/meander-run.cjs` runs each valley beside itself with `MEANDER_RATE` 0 under the same weather.
+- **Measured** (256², seeds 1 to 4, 300 years, novice and idle; `meanders.md` § measured): by Year 300, 3.4 to 11.6%
+  of the plain's river cells lie 1.2 to 1.7 cells off the before-river; 370 to 1000 banks cut through; oxbows as
+  before (0 to 2); soil made or lost 1e-15 of 8 to 23 moved; river cells and open water within 0.2 points of the
+  before (they never fill the plain). The shift holds near a cell instead of growing: short of D-122's cell in 25
+  years, because the stream's wear and the wash refill an undercut bank. Meanders 2 goes after that (roadmap).
+  Tried and dropped: the spec's one-cell bend (moved nothing on wide rivers), cutting only to the bed (held at any
+  rate). Cost 1.2 ms a pass at 256² (a water step 1.7), every 9th step: ~5%.
+- **Tests:** new `meander.test.cjs` (15: a ring of river wears its outer bank and builds the inside; soil kept to
+  1e-12; never below the pool; steep and straight reaches and rate 0 stay put; roots ×0.1, cover falls, rock at
+  `ROCK_WEAR`; a 64² valley over 15 years). All fail on 0.3.63 (no module). 903 in all.
+- **Bugs:** none new.
+- **Claude-led picks (change any with one line):** `MEANDER_RATE` 0.05, `MEANDER_EVERY` 9, `MEANDER_SHARE` 0.5,
+  `MEANDER_POOL` 0.002, `MEANDER_REACH` 3, `MEANDER_MIN_BEND` 0.1, `MEANDER_SLOPE` 0.004 (all Proposed); edge cells
+  only; the beach on the river cell by the inner bank; undercut trees wash away (no deadwood); the CHANGELOG line;
+  ROADMAP PRs 55 to 58 and LOG PR 62 archived word for word; next up Design 65 (beavers and salmon specs).

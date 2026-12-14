@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.64 (2026-12-14)
+- Rivers start to wander: on the valley floor, a river bend slowly eats into its outer bank and lays the soil down
+  by its inner bank, so over the decades bends shift a cell or two sideways. Trees on an undercut bank hold it a
+  while, then fall in. Watch it on the Change sheet: red on the outer bank, brown inside. Mountain streams keep their cuts.
+
 ## v0.3.63 (2026-12-14)
 - Wetlands now work: a marsh soaks up a wet season's water and lets it go slowly, so the streams below it run longer
   into a dry summer; a flood lays twice the silt on a marsh as on the land beside it; a fire stops at a marsh's edge,

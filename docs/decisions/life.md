@@ -2,6 +2,15 @@
 
 Wetlands, meanders, beavers and salmon (D-112). Split from `design.md` (near its cap) in PR 62; newest first.
 
+### D-240 Meanders 1: edge cells read a 7-cell bend and may cut to a pool below the bed (Claude-led, PR 64; D-122)
+`src/sim/meander.js`, every 9th water step. Only a river's edge cells act; the bend is the turn between the 3×3-summed
+heading 3 cells up and down the river; the outer bank may be cut to `MEANDER_POOL` below the bed; the land goes to the
+river cell by the inner bank. Measured (`meanders.md`): 3 to 12% of the plain's river cells shift 1.2 to 1.7 cells by
+Year 300 and hold there; soil kept to 1e-15; rivers and open water as before. Short of D-122's cell in 25 years: the
+stream's wear refills the cut. Meanders 2 (roadmap) goes after that. Not chosen: the spec's one-cell bend (8 ways;
+noise on 6- to 8-cell-wide rivers, nothing moved); cutting only to the bed (held at a cell at any rate); a faster rate
+now (0.2: more cells shifted, the same hold, more bank woods lost for no more wander).
+
 ### D-239 The sponge is slower drying; the other three are one check each (Claude-led, PR 63; D-121)
 A wetland's evaporation × (1 − `WETLAND_HOLD`) in `stepWater` (inlined: a closure there cost 15% a step); its water
 still runs downhill, so the streams below get it. Silt × `WETLAND_SILT` in `staySilt`; `canLight` and `canTake`/`sow`
