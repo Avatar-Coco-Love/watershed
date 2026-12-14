@@ -2,6 +2,13 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.61 (2026-12-14)
+- Pinching and dragging the map with two fingers is smooth now: the map follows your fingers at full speed on a slow
+  phone (about 60 frames a second, from about 40). The lines look soft while you move and go sharp the moment you stop
+  or lift; land that slides into view shows its colours at once and gets its lines then too.
+- Fixed: after a pinch, a few contour lines could stay missing near the edge the map had moved in from until the
+  next redraw.
+
 ## v0.2.60 (2026-12-14)
 - How to play names the buttons your screen shows: on a phone held sideways or a tablet, where every sheet and speed
   has its own button, it says "Water, Soil, Forest, Change show a sheet; tap it again for the map" and "1×, 3×, 10× set
@@ -93,20 +100,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - Behind the scenes: the code that decides when your valley is saved, and the menu's link handling, moved into their
   own files so the game has room to grow. Nothing changes in play; saves from older versions load as before.
 - **Claude-led picks (change any with one line):** `ui/saver.js` for save timing; the address helpers into `ui/menu.js`; D-228.
-
-## v0.2.41 (2026-12-11)
-- On the smallest phones (320 px wide, like an iPhone SE first edition), the tool bar now fits in one row: its groups
-  join into one plate with a dark rule between them, and every button stays thumb-sized. The map gets the room back.
-- **Claude-led picks (change any with one line):** join the groups (no gaps) rather than hide Menu or shrink targets;
-  13 px labels with 3 px padding; full-ink rules between groups, faint ones inside; D-114.
-
-## v0.2.40 (2026-12-11)
-- Fix: on a phone, tapping **Menu** could save the valley a second time while the menu stood open, after the save it
-  makes on opening. Nothing was lost, but the menu now saves just once.
-- Nothing else new to see: this was a check-up of the code, speed, phone layout and notes.
-
-## v0.2.39 (2026-12-11)
-- After the first hints, a new one shows you how to grow a wood: tap **Plant**, then hold on the map. It goes once
-  your first saplings take (or after 40 seconds). If you saw the earlier hints before, you get this one once.
-- On a portrait phone the tool bar fits in one row: one sheet button steps Map → Water → Soil → Forest, and one speed
-  button steps 1× → 3× → 10×. Landscape phones and PC keep every button; W, S, F and 1, 2, 3 work as before.

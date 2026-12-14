@@ -103,3 +103,8 @@ Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
 - [x] Build 52 (PR 52, D-233): every sheet repainted when the page is shown again (a 1× canvas wiped without the event)
 - [x] Build 53 (PR 53, D-234): § worn land moved out of `main.js` into `ui/wornwork.js` (407 → 400 lines)
 - [x] Build 54 (PR 54, D-235): § fire's marks moved out of `main.js` into `ui/firework.js` (400 → 385 lines)
+
+## Debt fixed in Build 61 (moved word for word)
+- Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
+  real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
+  Audit 60: 37 fps, gap p95 57 ms, the worst measured miss two audits running: Build 61 takes it.

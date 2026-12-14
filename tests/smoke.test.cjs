@@ -19,11 +19,11 @@ async function run() {
       const info = await page.evaluate(() => {
         const c = document.getElementById('map'), ctx = c.getContext('2d');
         const d = ctx.getImageData(c.width / 2, c.height / 2, 1, 1).data;
-        return { cw: c.width, ch: c.height, centre: [...d.slice(0, 3)], version: document.getElementById('version').textContent,
+        return { cw: c.width, ch: c.height, centre: [...d], version: document.getElementById('version').textContent,
           scroll: document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight };
       });
       check(`${label}: canvas fills the screen`, info.cw >= w && info.ch >= h, `${info.cw}×${info.ch}`);
-      check(`${label}: the map is drawn (centre is not paper)`, info.centre.join() !== '233,226,207', info.centre.join());
+      check(`${label}: the map is drawn (centre is not paper or blank)`, info.centre.join() !== '233,226,207,255' && info.centre[3] === 255, info.centre.join());
       check(`${label}: version shown`, /^0\.\d+\.\d+$/.test(info.version), info.version);
       check(`${label}: no scrolling`, !info.scroll);
       await page.close();

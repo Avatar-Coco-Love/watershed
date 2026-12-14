@@ -52,12 +52,17 @@ async function run() {
     const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
     const v = await page.evaluate(() => window.__ws.view), cx = v.x + v.side / 2, cy = v.y + v.side / 2;
     await page.waitForTimeout(300);
-    const s0 = await page.evaluate(() => window.__ws.fullStrokes);
+    const s0 = await page.evaluate(() => window.__ws.fullStrokes), n0 = await page.evaluate(() => window.__ws.drawn);
     await touch('touchStart', [[cx - 30, cy], [cx + 30, cy]]);
     for (let i = 1; i <= 8; i++) { await touch('touchMove', [[cx - 30 - i * 12, cy], [cx + 30 + i * 12, cy]]); await page.waitForTimeout(20); }
     const s1 = await page.evaluate(() => window.__ws.fullStrokes);
+    const g1 = await page.evaluate(() => ({ drawn: window.__ws.drawn, css: document.getElementById('map').style.transform }));
     await touch('touchEnd', []); await page.waitForTimeout(400);
     const s2 = await page.evaluate(() => window.__ws.fullStrokes);
+    const g2 = await page.evaluate(() => ({ drawn: window.__ws.drawn, css: document.getElementById('map').style.transform }));
+    // Build 61 (§ glide): while the fingers are down the drawn frame is moved by a CSS transform, not redrawn.
+    check('a pinch moves the drawn frame by a CSS transform instead of redrawing it', /scale\(/.test(g1.css) && g1.drawn - n0 <= 1, `${g1.drawn - n0} draws in 8 moves, transform "${g1.css}"`);
+    check('the lift draws the frame at its new view and clears the transform', g2.css === '' && g2.drawn > g1.drawn, `transform "${g2.css}", draws ${g1.drawn} → ${g2.drawn}`);
     check('a pinch does not re-stroke every contour line on each move', s1 - s0 <= 1, `${s1 - s0} full strokes in 8 moves`);
     check('the lines are stroked sharp again once the pinch rests', s2 > s1, `${s0} → ${s1} → ${s2}`);
 
@@ -76,6 +81,24 @@ async function run() {
       return { worst, count };
     });
     check('after brush taps and ring moves, the partly repainted screen matches a full repaint (within 8 of 255)', diff.count === 0, JSON.stringify(diff));
+    // B-016: a pinch, then every frame damaged (here the brush ring) as the view comes to rest: the frame that strokes
+    // the lines whole must copy them whole, or the scaled lines (with gaps at the old edges) stay outside the ring.
+    await touch('touchStart', [[cx - 30, cy], [cx + 30, cy]]);
+    for (let i = 1; i <= 6; i++) { await touch('touchMove', [[cx - 30 - i * 10, cy - i * 6], [cx + 30 + i * 10, cy - i * 6]]); await page.waitForTimeout(20); }
+    await touch('touchEnd', []);
+    const rest = await page.evaluate(async () => {
+      const ws = window.__ws; ws.brush.visible = true;
+      const end = performance.now() + 400;
+      await new Promise(r => { const tick = () => { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F13' })); if (performance.now() < end) requestAnimationFrame(tick); else r(); }; tick(); });
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const c = document.getElementById('map'), g = c.getContext('2d'), grab = () => g.getImageData(0, 0, c.width, c.height).data;
+      const a = grab(); ws.draw(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const b = grab(); let count = 0;
+      for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 8) count++;
+      ws.brush.visible = false; ws.draw();
+      return { count };
+    });
+    check('a pinch that rests under a damaged frame leaves the screen matching a full repaint (B-016)', rest.count === 0, JSON.stringify(rest));
     // A held brush strokes its lines as one-pixel drafts (Build 22); once it lifts they are stroked sharp, block by
     // block, until the screen matches a full repaint again.
     const d0 = await page.evaluate(() => window.__ws.drafts);
