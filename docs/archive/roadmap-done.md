@@ -76,3 +76,7 @@ Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
   Q-026 and Q-028 recorded (D-015, D-112)
 - [x] Build 37 (PR 37, D-226): Shores 1, lake shores inked as smooth lines (`systems/shores.md`)
 - [x] Build 38 (PR 38, D-227): Shores 2, rivers as smooth lines that widen with flow (`systems/shores.md`)
+- A canvas handed back blank at 1× pixels without `contextrestored` is not noticed: its scale is 1 either way, so the
+  scale check in `render/frame.js` (B-013) can't see it, and only the next whole redraw paints it (Audit 50). Rare: a
+  1× phone short of graphics memory on a browser without the event. Claude: code
+  (Fixed in Build 52, PR 52, D-233: every sheet repainted when the page is shown again.)

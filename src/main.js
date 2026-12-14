@@ -395,7 +395,9 @@ function frame(now) {
   if (fr.dirty) fr.draw();
   requestAnimationFrame(frame);
 }
-document.addEventListener('visibilitychange', () => { last = performance.now(); if (document.hidden) { if (brush.key) endKeyHold(); saver.save(); } });
+// Shown again: every sheet is repainted once. A 1× canvas handed back blank without `contextrestored` keeps scale 1, so
+// the frame's scale check can't see it (Audit 50); a phone most often takes canvases away while the page is hidden.
+document.addEventListener('visibilitychange', () => { last = performance.now(); if (document.hidden) { if (brush.key) endKeyHold(); saver.save(); } else restored(); });
 window.addEventListener('pagehide', saver.save);
 window.addEventListener('resize', layout);
 layout(); fr.draw();
