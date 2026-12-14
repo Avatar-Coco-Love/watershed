@@ -2,7 +2,7 @@
 
 Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localStorage), `src/ui/saver.js` (when). Decision: D-205.
 
-- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 7: seed, size, every height, the clock
+- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 10: seed, size, every height, the clock
   (seasons, speed, paused), the water (its step count and every depth, stored as √depth in 16 bits), the soil depth
   (the same way; `systems/soil.md`), the trees (cover and age, to the nearest year, in 8 bits, deadwood as soil;
   `systems/forest.md`) fires and scars (`burn`, 8 bits; `systems/fire.md`) and wetlands (`wet`, soaked years signed, 8 bits;
@@ -16,7 +16,8 @@ Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localSt
   Format 6 (before beavers, PR 62 to 65) upgrades to 7 with no colonies; a colony that can't be read is dropped (its
   dam is land, kept). Format 7 (PR 66) upgrades to 8 with no invite. Format 8 (before salmon, PR 67) upgrades to 9
   with no run (`forest.salmon`: 4 years' spawners and this year's run); a number that can't be read is 0. The
-  gravel and the way are worked out each autumn, never saved: a valley reloaded in autumn shows its chevrons next year.
+  gravel and the way are worked out each autumn, never saved: a valley reloaded in autumn shows its chevrons next year. Format 9 (PR 68) upgrades to 10 with no salmon invite
+  (`forest.fishInvite`, a cell or −1); red rings and fed banks are worked out at the next run, never saved.
 - It saves `SAVE_MIN_GAP` (0.5 s) after a stroke is lifted or a button or key is pressed, every `AUTOSAVE_SECONDS` (5 s)
   while the clock runs, and when the page is hidden or closed. Never in the middle of a stroke, except on hide.
   The timed saves run in slices, one a frame (`saveSteps`, D-222: the largest ~10 ms at 4×, against ~80 ms at once),

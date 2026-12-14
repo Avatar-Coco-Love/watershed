@@ -45,3 +45,50 @@ export function drawChevrons(ctx, forest, view, x0, y0, x1, y1) {
   ctx.lineJoin = 'miter'; ctx.lineCap = 'butt';
   return marks.length;
 }
+// § red rings (Salmon 2, Claude-led look): where the run nearly reaches gravel, a dotted circle SALMON_RING_PX round
+// the way cell in the red ink, a small chevron inside pointing up the page; the ring invited, solid, its chevron bolder.
+export function fishRingMarks(forest, view, size = forest.size) {
+  const k = view.side / size, out = [];
+  for (const c of forest.fishRings || []) out.push({ cell: c, x: view.x + (c % size + 0.5) * k, y: view.y + (Math.floor(c / size) + 0.5) * k, invited: c === forest.fishInvite });
+  return out;
+}
+export function drawFishRings(ctx, forest, view, x0, y0, x1, y1) {
+  const R = C.SALMON_RING_PX, marks = fishRingMarks(forest, view).filter(m => m.x + R + 3 >= x0 && m.x - R - 3 <= x1 && m.y + R + 3 >= y0 && m.y - R - 3 <= y1);
+  if (!marks.length) return 0;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const m of marks) {
+    ctx.setLineDash(m.invited ? [] : [2, 3]);
+    ctx.strokeStyle = 'rgba(246, 240, 226, 0.85)'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(m.x, m.y, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = C.SALMON_INK; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(m.x - 4, m.y + 2.5); ctx.lineTo(m.x, m.y - 2.5); ctx.lineTo(m.x + 4, m.y + 2.5);
+    ctx.lineWidth = m.invited ? 2.6 : 1.8; ctx.stroke();
+  }
+  ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+  return marks.length;
+}
+// § fed banks (Salmon 2, Claude-led look): the banks the last run fed, small red dots over a pale edge, at most one in
+// each SALMON_FED_PX square on screen (the first fed cell in it), so a fed stream reads as a dotted red border all
+// year. Returns the dots' centres in CSS px.
+export function fedMarks(forest, view, size = forest.size) {
+  const f = forest.fed, out = [];
+  if (!f || !f.length) return out;
+  const k = view.side / size, s = Math.max(1, C.SALMON_FED_PX / k), taken = new Set();
+  for (const c of f) {
+    const x = c % size, y = (c - x) / size, key = Math.floor(y / s) * 65536 + Math.floor(x / s);
+    if (taken.has(key)) continue;
+    taken.add(key); out.push({ x: view.x + (x + 0.5) * k, y: view.y + (y + 0.5) * k });
+  }
+  return out;
+}
+export function drawFed(ctx, forest, view, x0, y0, x1, y1) {
+  const dots = fedMarks(forest, view).filter(d => d.x >= x0 - 3 && d.x <= x1 + 3 && d.y >= y0 - 3 && d.y <= y1 + 3);
+  if (!dots.length) return 0;
+  ctx.fillStyle = 'rgba(246, 240, 226, 0.8)'; ctx.beginPath();
+  for (const d of dots) { ctx.moveTo(d.x + 2.6, d.y); ctx.arc(d.x, d.y, 2.6, 0, Math.PI * 2); }
+  ctx.fill();
+  ctx.fillStyle = C.SALMON_INK; ctx.beginPath();
+  for (const d of dots) { ctx.moveTo(d.x + 1.6, d.y); ctx.arc(d.x, d.y, 1.6, 0, Math.PI * 2); }
+  ctx.fill();
+  return dots.length;
+}

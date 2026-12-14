@@ -3,7 +3,8 @@
 //                                                   saved depth, step count, soil depth and trees; the seed picks the wet and dry years)
 //               { type: 'land', height, seq }       the land changed (after a brush stroke); seq counts the strokes sent
 //               { type: 'plant', dabs, seq }        a Plant stroke: dabs [x, y, radius, amount], planted as on the main thread
-//               { type: 'invite', cell, seq }      the player invited beavers to a ring (sim/beaver.js; the next spring)
+//               { type: 'invite', cell, seq, fish } the player invited beavers to a ring (sim/beaver.js; the next spring),
+//                                                  or with `fish` salmon to a red ring (sim/salmon.js, Salmon 2)
 //               { type: 'steps', n }                advance n fixed water steps (each with its own season's weather)
 //               { type: 'base' }                    the valley's start land, made again from its seed (the Change sheet)
 // Message out:  { type: 'water', steps, ms, depth, flow, fx, fy, rainIn, evaporated, outflow, height?, seq }  after each
@@ -13,7 +14,8 @@
 //               same replies carry the soil (soil, moist: depth and moisture, systems/soil.md), which no stroke changes,
 //               and the trees (cover, age, dead) with the wetlands (wet, sim/wetland.js) and the beavers (a plain list, sim/beaver.js),
 //               with `rings` (the sites one could invite them to) and `invite` (the site invited, or −1).
-//               With them too the salmon (sim/salmon.js): `salmon` (the run), `gravel` (cells and ways, autumn only), `share`.
+//               With them too the salmon (sim/salmon.js): `salmon` (the run), `gravel` (cells and ways, autumn only), `share`,
+//               and Salmon 2's `fishRings`, `fishInvite` (a cell or −1) and `fed` (the banks the last run fed).
 //               `burn` (sim/fire.js) comes with any reply whose steps changed a fire or a scar, so a front can be watched.
 // Message out:  { type: 'base', height }          the start land (sim/terrain.js makeTerrain(seed)), once per 'base'.
 // The same messages drive the main-thread stand-in (ui/waterlink.js) where a Worker can't start.
@@ -35,7 +37,7 @@ export function makeWaterHost() {
       forest = makeForest(m.size, m.forest || null); burnSent = forest.burnTick = 0;
     } else if (m.type === 'land' && height) { height.set(m.height); fitSoil(soil, height); seq = m.seq | 0; }
     else if (m.type === 'plant' && forest) { for (const d of m.dabs) plantDab(forest, soil.depth, water.depth, d[0], d[1], d[2], d[3]); seq = m.seq | 0; }
-    else if (m.type === 'invite' && forest) { forest.invite = m.cell; seq = m.seq | 0; } // Beavers 2: a colony comes next spring if it still can
+    else if (m.type === 'invite' && forest) { if (m.fish) forest.fishInvite = m.cell; else forest.invite = m.cell; seq = m.seq | 0; } // Beavers 2; Salmon 2 (fish)
     else if (m.type === 'base' && size) return { type: 'base', height: makeTerrain(seed, size).height };
     else if (m.type === 'steps' && water) {
       const t = performance.now(), from = water.steps;
@@ -50,7 +52,8 @@ export function makeWaterHost() {
         cover: sync ? forest.cover.slice() : null, age: sync ? forest.age.slice() : null, dead: sync ? forest.dead.slice() : null,
         wet: sync ? forest.wet.slice() : null, beavers: sync ? forest.beavers.slice() : null, burn, seq,
         invite: forest.invite, rings: sync ? ringSites(forest, water, height) : null,
-        salmon: sync ? forest.salmon.slice() : null, gravel: sync ? forest.gravel.slice() : null, share: forest.share };
+        salmon: sync ? forest.salmon.slice() : null, gravel: sync ? forest.gravel.slice() : null, share: forest.share,
+        fishRings: sync ? forest.fishRings.slice() : null, fishInvite: forest.fishInvite, fed: sync ? forest.fed.slice() : null };
     }
     return null;
   };

@@ -50,10 +50,11 @@ export function makeWaterLink(start, onWater) {
     else if (host) host({ type: 'plant', dabs, seq: link.seq });
   };
   // Beavers 2: the player invited a colony to a ring's site (a cell); it comes the next spring if it still can.
-  link.invite = cell => {
+  // Salmon 2: with `fish`, salmon to a red ring (sim/salmon.js).
+  link.invite = (cell, fish = false) => {
     link.seq++;
-    if (worker) worker.postMessage({ type: 'invite', cell, seq: link.seq });
-    else if (host) host({ type: 'invite', cell, seq: link.seq });
+    if (worker) worker.postMessage({ type: 'invite', cell, fish, seq: link.seq });
+    else if (host) host({ type: 'invite', cell, fish, seq: link.seq });
   };
   // The valley's start land (the Change sheet): made once, off this thread where it can be; `link.onBase(height)` gets it.
   link.base = () => {

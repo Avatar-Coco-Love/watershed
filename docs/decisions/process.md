@@ -86,3 +86,8 @@ run in a git worktree beside it, measured 10.1 to 10.8. The container's speed dr
 from different days don't compare. Now the perf sweep runs `npm run perf` on the last audit's merge too (one run is
 enough) and judges the change against that. Not chosen: a fixed budget only (it can't tell the game from the machine);
 a CPU calibration step in the tool (more code for the same answer).
+
+### D-018 For PRs 69 to 73, every Shared question resolves to its recommended option (owner, 2026-12-14)
+"I will go with all of your recommendations throughout the implementation process." Open Shared questions (Q-032 to
+Q-040, and any asked in this run) are answered with option (a) and built as Confirmed (D-125). Owner-led areas (world,
+story, names, look) are not covered: Claude still never invents them. Not chosen: answering each question one by one.

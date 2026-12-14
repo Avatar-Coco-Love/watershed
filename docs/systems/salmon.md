@@ -1,8 +1,8 @@
-# Salmon: a run up the river from the mouth (spec, Design 65; Salmon 1 built in Build 68)
+# Salmon: a run up the river from the mouth (spec, Design 65; Salmon 1 built in Build 68, Salmon 2 in Build 69)
 
 Status: **Confirmed:** salmon come on their own when the land is ready, and the player can invite them when it is
-close (owner, D-123); the pitch says "open salmon runs" (D-100). Everything else is **Proposed**: rule and numbers
-(Shared) use the recommended options of Q-036, Q-037 and Q-040 until answered; look and code are Claude-led (D-241, D-244). No
+close (owner, D-123); the pitch says "open salmon runs" (D-100). The rule (Q-035 to Q-037, Q-040, Q-041 a) is
+**Confirmed** (owner, D-125); numbers stay **Proposed** (Shared); look and code are Claude-led (D-241, D-244, D-245). No
 names or story; "salmon", "run" and "mouth" are plain words for what the map shows.
 
 ## Why
@@ -67,13 +67,24 @@ No run without gravel or without a way to the mouth; a step over `SALMON_LEAP` s
 removes gravel; the run returns 4 years later and a wet year halves it; strays start a run; the same seed gives
 the same run; save round-trip and the 8 → 9 upgrade; chevrons in autumn only (`tests/salmon.test.cjs`, 39).
 
-## Salmon 2 (after Salmon 1)
-- **Invite (D-123; Q-035's tool):** when the way reaches within a few cells of gravel, or gravel waits above a step
-  just over the leap, a dotted ring there; an invite starts the run the next autumn (strays at once).
-- **Feeding the land (Proposed):** spawned-out fish feed the banks: soil a little deeper and woods a little faster
-  within 2 cells of gravel (real streams' forests grow on salmon), so a run pays back pillar 1.
-- **Measure:** the run on seeds 1 to 8 with and without beavers; that a fire or a bare slope upstream shows in the run.
-
+## Built (Salmon 2, Build 69, D-245; Q-035 a, Q-037 a, Q-041 a)
+- **Red rings** (`fishRings`, once a year at the run): where water off the way (a cut-off stream, a lake) lies within
+  `SALMON_NEAR` (6) cells of it, or the way climbed with steps up to `SALMON_STEP` (0.04) leaves it, each site is tried
+  as if invited; a ring where that wins `SALMON_RING_GAIN` (6) gravel cells or more, the most first, 3 at most, 10 apart.
+  Drawn as a dotted red circle with a chevron inside; the invited one solid. Notes for the first ring and the invite.
+- **Invite:** the Invite tool's tap on a red ring sets `forest.fishInvite` (format 10). Once the way reaches the ring,
+  the water within 6 cells joins it and the climb goes on from there; strays come at once if no fish came for 4 years
+  (an invite starts a run, it does not fill a flood's gap: Q-040 a). Lowering a way by hand still works without one.
+- **Fed banks:** each run, land within `SALMON_FEED_R` (2) of the spawning gravel gains `SALMON_FEED_SOIL` (0.0002) of
+  soil (the land rises with it) and its trees grow `SALMON_FEED_GROW` (0.1) × c(1 − c) more, both by the run's share of
+  its gravel. Kept through an empty autumn; drawn all year as red dots, one per 9 px, with a note once.
+- **Measured** (`tools/salmon-run.cjs`, 256², seeds 1 to 8, 100 years): streamside against an
+  inviter bot (invites the first red ring): rings show on 6 of 8 seeds (none on 5; seeds 2 and 4 in 1 to 3 decades);
+  invited, the first run comes sooner (seed 1 Year 13 → 5, seed 6 7 → 4) and Year 30's run is larger (seed 1 242 →
+  2114, seed 8 79 → 212), after which the gravel caps both alike. Without beavers (`BEAVER_ARRIVE=0`) the run is the
+  same or larger (seed 6 at Year 100: 1795 → 5215, seed 7 5477 → 6741): colonies fell the shade. Banks fed 20 to
+  3,500 cells. Cost 2.8 to 13 ms an autumn in the Worker (rings tried). Browser 390×844, No. 1: ring, invite note and
+  red dots shown, no console errors. Not yet: a fire or a bare slope upstream against the run.
 ## Not chosen (D-241)
 Fish as moving dots each frame (cost on a phone for no more reading of the land); a run per stream (one valley-wide
-number reads plainly and the gravel already says where); salmon from any lake (Q-037 b, open to the owner).
+number reads plainly and the gravel already says where); salmon from any lake (Q-037 b; not chosen, D-125).

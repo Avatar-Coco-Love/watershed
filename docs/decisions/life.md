@@ -3,6 +3,19 @@
 Wetlands, meanders, beavers and salmon (D-112). Split from `design.md` (near its cap) in PR 62; newest first.
 D-238 to D-240 (wetlands and meanders code picks) moved to `life-water.md` in PR 68.
 
+### D-125 Q-032 to Q-041 answered with the recommended option (owner, 2026-12-14; D-018)
+Confirmed: standing trees stay when a wetland forms (Q-032 a); beavers eat out their wood and leave, then may return
+(Q-033 a); at most 3 colonies, 12+ cells apart (Q-034 a); rings and an Invite tool (Q-035 a); salmon leap dams and
+ponds rear young (Q-036 a); the run starts only at the mouth, opening a lake is the player's task (Q-037 a); **a dam
+leaks a little** (Q-038 a: not built yet, on the roadmap); early invites give short stays (Q-039 a); a flood's empty
+autumn stays (Q-040 a); a salmon invite brings the fish over the strip by its ring (Q-041 a). Not chosen: each (b), (c).
+
+### D-124 The rest of the run of 6: Audit 70, Meanders 2, then Sound 1 and 2 (owner, 2026-12-14)
+The run is 68 Salmon 1, 69 Salmon 2, 70 Audit, 71 Meanders 2, 72 Sound 1, 73 Sound 2. Sound is Web Audio made in
+code, no audio files (D-200): Sound 1 is ambient wind, rain and river that follow the map; Sound 2 is event sounds
+(fire, flood, beavers, salmon) and a mute and volume control. Aim: lots to see and hear for a new player. Not chosen
+for 72 and 73: a year-500 time-lapse, snowmelt, the first scenario.
+
 ### D-244 Salmon 1: a 4-way climb, gravel counted each autumn, chevrons thinned on screen (Claude-led code, Proposed numbers; PR 68)
 On Q-036 a and Q-037 a. `sim/salmon.js` runs at the start of autumn: the way from the mouth climbs 4 ways to water no
 lower than here (1e-4 slack in a lake) and at most `SALMON_LEAP` higher, a dam `BEAVER_DAM` more; this year's silt is

@@ -20,9 +20,12 @@ export const KEYS = {
 export const NOTES = { beavers: 'Beavers have dammed a stream',
   // Beavers 2: leaving, and the Invite tool (ui/invite.js).
   left: 'Beavers have left their pond', invited: 'Invited: beavers come next spring',
-  inviteMiss: 'Tap a dotted ring by a stream to invite beavers', inviteNone: 'No stream is close yet: plant woods by a gentle stream',
+  inviteMiss: 'Tap a dotted ring to invite beavers (brown) or salmon (red)', inviteNone: 'No stream is close yet: plant woods by a gentle stream',
   // Salmon 1 (systems/salmon.md § look): a valley's first run.
-  salmon: 'Salmon are running up the river' };
+  salmon: 'Salmon are running up the river',
+  // Salmon 2: the red rings, inviting salmon, and the banks they feed.
+  fishRing: 'Red ring: salmon nearly reach clean gravel. Invite them there, or dig a way with Lower',
+  fishInvited: 'Invited: salmon climb here from next autumn', fed: 'Salmon feed the banks: red dots, woods grow faster' };
 export const swatchColour = c => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${c[3]})`;
 
 // Salmon 1: while the run's chevrons show (autumn), the Water sheet's note ends with the run, so no hidden number decides.
@@ -50,7 +53,7 @@ export function makeKey(game, hint, run = () => 0) {
     const fish = !note && game.sheet === 'water' ? run() : 0;
     const k = note ? { name: note, steps: [], note: '' } : fish ? { ...KEYS.water, note: salmonNote(KEYS.water.note, fish) } : KEYS[game.sheet];
     const spot = hint.spot, on = !!k && !!spot && !hint.showing;
-    const id = on ? `${note ? 'note' : game.sheet} ${fish} ${spot.x} ${spot.y} ${spot.w}` : '';
+    const id = on ? `${note ? 'note ' + note : game.sheet} ${fish} ${spot.x} ${spot.y} ${spot.w}` : '';
     if (id === shown) return;
     shown = id; el.hidden = !on;
     if (!on) return;

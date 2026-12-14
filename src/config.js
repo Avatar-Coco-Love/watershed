@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.68';
+export const VERSION = '0.3.69';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -43,7 +43,7 @@ export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
-export const SAVE_FORMAT = 9;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers; 8: and an invite; 9: and the salmon run
+export const SAVE_FORMAT = 10;  // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers; 8: and an invite; 9: and the salmon run; 10: and a salmon invite
 export const SAVE_KEY = 'watershed.valley';
 
 // § first-minute hints (Learn 13). Claude-led picks; change any with one line.
@@ -211,14 +211,14 @@ export const BEAVER_APART = 12;     // cells between colonies, at least
 export const BEAVER_ARRIVE = 0.1;   // a year's chance that the best ready site gets a colony (about a decade)
 export const BEAVER_DAM_WIDE = 7;   // a dam's cells at most, bank to bank (odd: as many each side of the site)
 export const BEAVER_DAM = 0.02;     // a dam's crest over the stream bed below it, topped up every year
-// Beavers 2 (Q-033 a, Q-035 a as Proposed): a colony fells BEAVER_EAT of cover a year near its dam and leaves when the
+// Beavers 2 (Q-033 a, Q-035 a, Confirmed: D-125): a colony fells BEAVER_EAT of cover a year near its dam and leaves when the
 // wood within reach falls under BEAVER_LEAVE of BEAVER_WOOD; a site with half of BEAVER_WOOD or more shows a ring.
 export const BEAVER_EAT = 3;         // cover a year (spec started 0.5: no colony ever left in 100 years; 3 stays 14 to 61, D-243)
 export const BEAVER_LEAVE = 0.5;
 export const BEAVER_RING_PX = 12;  // a site's dotted ring, radius in CSS px (Claude-led look)
 export const BEAVER_HIT_PX = 22;   // a tap this near a ring's centre invites (a 44 px target)
 export const BEAVER_INK = 'rgba(70, 52, 30, 0.95)'; // dam and lodge: the land's dark brown ink (Claude-led look)
-// § salmon (systems/salmon.md, Salmon 1; D-123, D-241, Q-036 a and Q-037 a as Proposed). Each autumn the run climbs
+// § salmon (systems/salmon.md, Salmon 1; D-123, D-241, Q-036 a and Q-037 a, Confirmed: D-125). Each autumn the run climbs
 // from the mouth through water that runs down to it, no step of water surface over SALMON_LEAP (a beaver dam leapt);
 // gravel: a reached stream (RIVER_FLOW to BEAVER_FLOW × it) with this year's silt under SALMON_SILT, soil under
 // SALMON_SOIL and wood within SALMON_SHADE summing SALMON_SHADE_WOOD. Proposed numbers (Shared: balance).
@@ -238,6 +238,21 @@ export const SALMON_INK = 'rgba(172, 40, 28, 0.95)'; // chevrons: the survey's r
 export const SALMON_SPOT_PX = 16;     // at most one chevron in each square this many CSS px wide (Claude-led look)
 export const SALMON_PX = 5;           // a chevron's half-width, CSS px (Claude-led look)
 export const SALMON_MIN_MARKS = 6;    // a run shows at least this many chevrons (or all its squares) (Claude-led look)
+// Salmon 2 (systems/salmon.md § Salmon 2; D-123, Q-035 a, Q-041 a). A red ring where the way nearly reaches gravel:
+// gravel above a step of up to SALMON_STEP (just over the leap), or within SALMON_NEAR cells of the way. Invite on a
+// ring: once the run reaches it, the water within SALMON_NEAR cells joins the way (over the step or the strip of land),
+// and strays come the first autumn there is gravel. Spawned-out fish feed the banks within SALMON_FEED_R of the gravel: soil and growth, by the run's share.
+export const SALMON_STEP = 0.04;      // a step this high or less is "just over the leap" (twice SALMON_LEAP)
+export const SALMON_NEAR = 6;         // cells: water or gravel this close to the way is "nearly reached" (3 showed rings on 1 seed in 8, 6 on 3)
+export const SALMON_RING_TRY = 12;    // sites tried as if invited, the most gravel near first ...
+export const SALMON_RING_GAIN = 6;    // ... a ring where an invite would win this many gravel cells or more
+export const SALMON_RINGS = 3;        // red rings at most, the most gravel won first ...
+export const SALMON_RING_APART = 10;  // ... each this many cells from the others
+export const SALMON_FEED_R = 2;       // banks fed: cells within this of the spawning gravel (not under water)
+export const SALMON_FEED_SOIL = 0.0002; // soil a fed bank gains a year at a full run (40 years: thin to deep)
+export const SALMON_FEED_GROW = 0.1;  // a fed wood grows this × cover × (1 − cover) more a year at a full run (about +45%)
+export const SALMON_RING_PX = 13;     // a salmon ring's radius, CSS px (Claude-led look)
+export const SALMON_FED_PX = 9;       // fed banks: at most one dot in each square this many CSS px wide (Claude-led look)
 // § water drawing. Claude-led look picks; change any with one line.
 export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map
 export const WATER_DEEP = 0.04;  // this deep or more is drawn at the full lake wash

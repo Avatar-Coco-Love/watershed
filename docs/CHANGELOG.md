@@ -2,6 +2,17 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.69 (2026-12-14)
+- **Salmon feed the land.** After each run, the fish that spawned feed the banks of their streams: the soil there
+  grows deeper and the woods grow faster, a little each year. Small red dots along the banks show where, all year
+  round; the first time, a note says "Salmon feed the banks: red dots, woods grow faster".
+- **Invite salmon.** Where salmon nearly reach clean gravel (a cut-off stream or a lake a few steps from their way, or
+  a step just too high to leap), a dotted **red ring** shows. With the **Invite** tool, tap it: the fish are brought
+  over and a run starts the next autumn. Or dig a way through with Lower. Brown rings are still for beavers.
+- **Claude-led picks (change any with one line):** red ring 13 px with a chevron inside (solid when invited); fed
+  banks as red dots, one per 9 px; rings only where an invite would open 6+ gravel cells, at most 3; the notes' wording.
+- Fixed: a note that replaced another note kept showing the first one's words.
+
 ## v0.3.68 (2026-12-14)
 - **Salmon.** Each autumn salmon swim up from the river's mouth (the bottom edge of the map) as far as the water lets
   them, and spawn on clean, shaded gravel: a stony stream bed with woods along its banks and no fresh flood mud. Small
@@ -72,24 +83,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
   has its own button, it says "Water, Soil, Forest, Change show a sheet; tap it again for the map" and "1×, 3×, 10× set
   the speed", not the one sheet button and one speed button a phone held upright has.
 
-## v0.2.59 (2026-12-14)
-- Behind the scenes: the code that redraws the tree marks as woods grow, burn or are planted moved to its own file,
-  to keep the main file small. Nothing changes in play.
-
-## v0.2.58 (2026-12-14)
-- How to play ends with **Show the first hints again**: the three first-minute hints start over from "hold a finger
-  on the map". Your valley is kept as it is.
-
-## v0.2.57 (2026-12-14)
-- The menu has a **How to play** page (or press H or ?): how to shape, zoom, move the map and switch sheets with touch,
-  mouse and keys, with the way you are playing listed first. Back, or Esc, returns to the menu.
-
-## v0.2.56 (2026-12-14)
-- The Water, Soil, Forest and Change sheets now have a key: once the first hints are done, a small plate under the map
-  (or beside it on a wide screen) names the sheet and shows a swatch of each colour it uses, such as Damp, Pooled and
-  Deep on the Water sheet. While a hint shows, the hint comes first. The map keeps the same room for it from the start.
-
-## v0.2.55 (2026-12-14)
-- Behind the scenes: a play-through to Year 11 on a phone-sized screen, and plans for the next three updates: a key
-  that says what each sheet's colours mean, a How to play page in the menu, and a way to see the first hints again.
-  Nothing changes in play.

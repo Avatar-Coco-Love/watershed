@@ -116,3 +116,10 @@ Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
   yielding to the hints; the start view keeps its band for every player
 - [x] Build 57 (PR 57, D-117): **How to play** in the menu, key H or ?: touch, mouse and keys, the device's own first
 - [x] Build 58 (PR 58, D-117): **Show the first hints again** at the foot of How to play; the save untouched
+
+## M2, PRs 59 to 61 (moved from ROADMAP.md in Build 69)
+- [x] Build 59 (PR 59, D-236): § the tree queue moved out of `main.js` into `ui/treework.js` (388 → 377 lines)
+- [x] Audit 60 (PR 60, D-119): How to play names the buttons the screen shows (a landscape phone's full bar has no
+  sheet or speed step); PRs 51 to 59 cost no frame time (measured beside Audit 50's build)
+- [x] Build 61 (PR 61, D-237): smoother pinch and pan: the drawn frame moved by a CSS transform while two fingers are
+  down, the bare sheet behind it, drawn sharp at rest or lift (pinch 39 → 60 fps, gap p95 53 → 19 ms); B-016 fixed

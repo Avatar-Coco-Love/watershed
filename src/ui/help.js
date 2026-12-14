@@ -8,7 +8,7 @@ export const HELP = {
   touch: { name: 'Touch', rows: [
     ['Hold a finger', 'to shape the land'],
     ['Raise, Lower or Plant', 'picks what it does'],
-    ['Invite, then a dotted ring', 'beavers come next spring'],
+    ['Invite, then a dotted ring', 'brown: beavers come · red: salmon come'],
     ['Two fingers', 'pinch to zoom, drag to move'],
   ],
   // The bar's own buttons, as this screen shows them (Audit 60): the compact bar (D-113) folds the sheets and the

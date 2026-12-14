@@ -8,6 +8,8 @@ import { changedBoxes } from '../sim/erosion.js';
 import { isWet } from '../sim/wetland.js';
 
 export const markStep = c => Math.floor(c / C.FOREST_MARK_STEP);
+// Cells as [cell, 0, ...] pairs, for blocks().
+const pairs = cells => { const out = []; for (const c of cells) out.push(c, 0); return out; };
 // A cell's marks as drawn: its cover's step, and 128 if it is wetland (marsh tufts, Wetlands 1), so either change relines.
 const WET_BIT = 128;
 export const markOf = (forest, i) => markStep(forest.cover[i]) | (forest.wet && isWet(forest.wet[i]) ? WET_BIT : 0);
@@ -17,8 +19,9 @@ export const marksOf = forest => { const m = new Uint8Array(forest.cover.length)
 // § tree work. `forest` holds the trees shown (`cover`, `age`, `dead`) and the wetlands (`wet`); `size` is the map's side in cells.
 // `onScreen(box)` says whether a box of cells shows; `relines(box)` redraws the lines and marks over a box.
 // `arrived(cell)` hears of each colony new since the last reply (sim/beaver.js), for the note (ui/key.js); `left(cell)` of
-// each that left (Beavers 2); `ran()` of a run of salmon in a valley that had none (Salmon 1).
-export function makeTreeWork(forest, size, { onScreen, relines, arrived = null, left = null, ran = null }) {
+// each that left (Beavers 2); `ran()` of a run of salmon in a valley that had none (Salmon 1); `fedBanks()` of a run
+// that fed the banks (once, and not in the first run's season), `ringed()` of salmon rings where there were none (Salmon 2).
+export function makeTreeWork(forest, size, { onScreen, relines, arrived = null, left = null, ran = null, fedBanks = null, ringed = null }) {
   const n = size;
   const tw = {
     drawn: marksOf(forest), // each cell's mark step as last drawn
@@ -29,7 +32,8 @@ export function makeTreeWork(forest, size, { onScreen, relines, arrived = null, 
       forest.cover = r.cover; forest.age = r.age; forest.dead = r.dead; if (r.wet) forest.wet = r.wet;
       if (r.beavers) tw.beavers(r.beavers);
       if (r.rings) tw.rings(r.rings, r.invite);
-      if (r.salmon) tw.salmon(r.salmon, r.gravel || [], r.share || 0);
+      if (r.salmon) tw.salmon(r.salmon, r.gravel || [], r.share || 0, r.fed || []);
+      if (r.fishRings) tw.fishRings(r.fishRings, r.fishInvite);
       const now = marksOf(forest);
       tw.add(changedBoxes(tw.drawn, now, n, C.CONTOUR_CHUNK, 0.5)); tw.drawn = now;
       return true;
@@ -58,11 +62,24 @@ export function makeTreeWork(forest, size, { onScreen, relines, arrived = null, 
     // Salmon 1: the run as the Worker has it (sim/salmon.js). The blocks under the chevrons that came or went are
     // relined (a chevron reaches SALMON_PX past its cell, ~4 cells at the widest view); a valley that had no run at all
     // and now has one is told to `ran`.
-    salmon(list, gravel, share) {
-      const was = forest.salmon || [0, 0, 0, 0, 0], old = forest.gravel || [];
-      forest.salmon = list; forest.gravel = gravel; forest.share = share;
+    // Salmon 2: `fed`, the banks the run fed (cells), relined where they came or went.
+    salmon(list, gravel, share, fed = []) {
+      const was = forest.salmon || [0, 0, 0, 0, 0], old = forest.gravel || [], oldFed = forest.fed || [];
+      forest.salmon = list; forest.gravel = gravel; forest.share = share; forest.fed = fed;
       if (old.length || gravel.length) tw.add(tw.blocks([old, gravel], 4));
+      if (oldFed.length || fed.length) tw.add(tw.blocks([pairs(oldFed), pairs(fed)], 2));
       if (ran && list[4] > 0 && was.every(v => !v)) ran();
+      else if (fedBanks && fed.length && !tw.fedTold) { tw.fedTold = true; fedBanks(); } // once a session, not with the first run's note
+    },
+    // Salmon 2: the red rings (where the run nearly reaches gravel) and the one invited (or −1); a ring that came, went
+    // or changed is relined.
+    fishRings(list, invite = -1) {
+      const old = forest.fishRings || [], was = forest.fishInvite, on = new Set(list), had = new Set(old);
+      forest.fishRings = list; forest.fishInvite = invite;
+      const moved = [...old.filter(c => !on.has(c)), ...list.filter(c => !had.has(c))];
+      if (was !== invite) moved.push(was, invite);
+      tw.add(moved.filter(c => c >= 0).map(c => tw.box(c)), true); // first in the queue: a ring is a call to act
+      if (ringed && list.length && !old.length) ringed();
     },
     // The CONTOUR_CHUNK blocks within `pad` cells of the cells in lists of [cell, way, ...].
     blocks(lists, pad) {
@@ -79,10 +96,10 @@ export function makeTreeWork(forest, size, { onScreen, relines, arrived = null, 
     },
     // A box of cells round a dam or ring, wide enough for its marks at any zoom (BEAVER_HIT_PX at zoom 1 is ~16 cells).
     box(c) { const x = c % n, y = Math.floor(c / n), R = 16; return { x0: Math.max(0, x - R), y0: Math.max(0, y - R), x1: Math.min(n - 1, x + R), y1: Math.min(n - 1, y + R) }; },
-    // Blocks of marks to redraw, each block queued once.
-    add(boxes) {
-      const have = new Set(tw.queue.map(b => b.x0 + ',' + b.y0));
-      for (const b of boxes) if (!have.has(b.x0 + ',' + b.y0)) tw.queue.push(b);
+    // Blocks of marks to redraw, each block queued once; `first` puts them at the head of the queue.
+    add(boxes, first = false) {
+      const have = new Set(tw.queue.map(b => b.x0 + ',' + b.y0)), fresh = boxes.filter(b => !have.has(b.x0 + ',' + b.y0));
+      if (first) tw.queue.unshift(...fresh); else tw.queue.push(...fresh);
     },
     // A cell lost its trees (fire): its marks count as gone.
     clear(i) { tw.drawn[i] = 0; },
