@@ -5,15 +5,17 @@
 // The Worker owns the forest with the soil; a Plant stroke reaches it as dabs (sim/worker.js).
 import * as C from '../config.js';
 import { hashStart, hashMore } from './rng.js';
+import { makeWet } from './wetland.js';
 
 const SALT_SPREAD = 801, SALT_DIE = 802;
 
 // § state per cell: cover 0 (none) to 1 (closed canopy), the stand's age in years (cover-weighted when stands mix),
-// deadwood on the ground in soil-depth units, and `burn` (sim/fire.js: burning, or years since a fire). A new valley has no trees.
+// deadwood on the ground in soil-depth units, `burn` (sim/fire.js: burning, or years since a fire) and `wet` (sim/wetland.js:
+// soaked years, signed). A new valley has no trees and no wetlands.
 export function makeForest(size, saved = null) {
   const n = size * size, f = a => a && a.length === n ? Float32Array.from(a) : new Float32Array(n);
   const b = saved && saved.burn && saved.burn.length === n ? Uint8Array.from(saved.burn) : new Uint8Array(n); // sim/fire.js
-  return { size, cover: f(saved && saved.cover), age: f(saved && saved.age), dead: f(saved && saved.dead), burn: b, drowned: 0 };
+  return { size, cover: f(saved && saved.cover), age: f(saved && saved.age), dead: f(saved && saved.dead), burn: b, wet: makeWet(n, saved && saved.wet), drowned: 0 };
 }
 // Water this deep or more is open water: saplings won't take there and grown trees drown.
 export const drownDepth = () => C.SOIL_WET_DEPTH * 4;

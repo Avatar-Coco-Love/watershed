@@ -131,7 +131,7 @@ async function run() {
     const ts = makeTerrain(7), so = S.makeSoil(ts.height, ts.size), fo = Fo.makeForest(ts.size), clock = makeClock();
     fo.cover.fill(0.5); for (let i = 0; i < fo.burn.length; i += 5) fo.burn[i] = 1 + (i % 255);
     const text = makeSave(ts, clock, null, so.depth, fo), back = readSave(text);
-    check('a save round-trips the burn of every cell', C.SAVE_FORMAT === 5 && !back.error && back.forest.burn.every((v, i) => v === fo.burn[i]), back.error);
+    check('a save round-trips the burn of every cell', C.SAVE_FORMAT >= 5 && !back.error && back.forest.burn.every((v, i) => v === fo.burn[i]), back.error);
     const v4 = JSON.parse(text); v4.format = 4; delete v4.forest.burn;
     const up = readSave(JSON.stringify(v4));
     check('a format-4 save loads with its trees, no fires and no scars', !!UPGRADES[4] && !up.error && up.forest.burn.every(v => v === 0) && Math.abs(up.forest.cover[9] - 0.5) < 0.01, up.error);

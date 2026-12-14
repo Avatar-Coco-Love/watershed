@@ -8,10 +8,6 @@ Simulation questions (water, erosion, floods, soil, forest) live in `QUESTIONS-S
 How do you act on the valley? Options: (a, recommended) a few "hands": raise/lower land, plant, and later water and fire
 tools, each unlocked by what the valley has grown; (b) all tools from the start; (c) seeds only: you plant life and life does the rest.
 
-## Q-002 Animals as tools or as life? (Shared)
-Do you place beavers and salmon, or do they arrive when the land is ready? (a, recommended) they arrive on their own when the
-conditions are right, and you can invite one when it's close; (b) you place them like tools; (c) both, by scenario.
-
 ## Q-003 How big is a valley? (Shared)
 (a, recommended) one screen-and-a-half on a phone, about 256×256 cells, zoom to see the detail; (b) a large valley that scrolls
 (512×512+), harder on phones; (c) a few sizes to pick from.
@@ -35,14 +31,3 @@ to "up to 3 PRs, or the count you name (D-004, D-010)"; (b) leave CLAUDE.md as i
 ## Q-020 A title screen on first launch? (Shared: UI and mechanics, Design 15, `systems/menu.md`)
 (a, recommended) no: the valley opens straight away, with the hints, and the Menu holds the rest (play in one tap);
 (b) a title plate over the map on the very first visit only, with one "Begin" button; (c) the menu opens on every launch.
-
-## Q-030 What does a wetland do? (Shared: mechanics, Design 45, `systems/wetlands.md`)
-M3 starts with wetlands where water stands slow (D-112). (a, recommended) a sponge and a firebreak: it holds water
-so streams below run longer into a dry summer, catches twice the flood silt, does not burn, and trees do not take on
-it; (b) a mark first: drawn as marsh tufts, changing nothing until you have seen where they form; (c) only with
-beavers: no wetlands until a beaver dam makes one (Q-002).
-
-## Q-031 May M3 start before M2's share results come back? (Owner: order, Design 45; D-112, D-015)
-D-112 puts M3 after M2's Learn step, which waits on sharing `playtests/m2.md`. After Builds 46 to 48 there is little
-ready work that needs nothing from you. (a, recommended) yes: start Wetlands 1 once Q-030 is answered, and fold in
-the share results when they come; (b) no: wait for the results, and do small fixes and debt until then.

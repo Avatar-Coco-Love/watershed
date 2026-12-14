@@ -36,3 +36,28 @@ river:** wetlands where water stands slow, then beavers that arrive when a strea
 the pitch's next promises (D-100), each feeding the others through water and soil; (b) **the first scenario**
 (Q-004, your story): a goal and an ending before more systems; (c) **the river itself:** meanders, snowmelt floods,
 an erosion sheet: deeper water before new life. Shores 1 and 2 (drawing, Claude-led) go first whichever you pick.
+
+<!-- Answered 2026-12-14 by the owner: option (a). Decision D-123 (decisions/life.md). -->
+## Q-002 Animals as tools or as life? (Shared)
+Do you place beavers and salmon, or do they arrive when the land is ready? (a, recommended) they arrive on their own when the
+conditions are right, and you can invite one when it's close; (b) you place them like tools; (c) both, by scenario.
+
+<!-- Answered 2026-12-14 by the owner: option (a). Decision D-122 (decisions/life.md). -->
+## Q-029 Should rivers swing sideways (meanders), and how fast? (Shared: mechanics and balance, Design 45, `systems/meanders.md`)
+Rivers would eat the outside of each bend on the plain and build the inside, cutting off loops as ponds. (a,
+recommended) slow: a bend moves about a cell in 25 years, the floor reshapes over a 500-year game; (b) lively: a
+cell in 5 years, bends move within a sitting at 10× and bank woods fall in often; (c) not yet: keep rivers fixed
+until wetlands and beavers, which need a steady channel, are in.
+
+<!-- Answered 2026-12-14 by the owner: option (a). Decision D-121 (decisions/life.md). -->
+## Q-030 What does a wetland do? (Shared: mechanics, Design 45, `systems/wetlands.md`)
+M3 starts with wetlands where water stands slow (D-112). (a, recommended) a sponge and a firebreak: it holds water
+so streams below run longer into a dry summer, catches twice the flood silt, does not burn, and trees do not take on
+it; (b) a mark first: drawn as marsh tufts, changing nothing until you have seen where they form; (c) only with
+beavers: no wetlands until a beaver dam makes one (Q-002).
+
+<!-- Answered 2026-12-14 by the owner: option (a). Decision D-120 (decisions/life.md). -->
+## Q-031 May M3 start before M2's share results come back? (Owner: order, Design 45; D-112, D-015)
+D-112 puts M3 after M2's Learn step, which waits on sharing `playtests/m2.md`. After Builds 46 to 48 there is little
+ready work that needs nothing from you. (a, recommended) yes: start Wetlands 1 once Q-030 is answered, and fold in
+the share results when they come; (b) no: wait for the results, and do small fixes and debt until then.

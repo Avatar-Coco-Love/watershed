@@ -2,6 +2,13 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.62 (2026-12-14)
+- Wetlands: where water stands shallow and slow on soaked ground for three years running, the land turns to marsh,
+  drawn as rows of small blue tufts over a faint blue-green wash, as on a survey map. They gather by lakes and on wet
+  stream flats, a few hundredths of the valley, and fade again after three dry years. They do nothing else yet: next
+  they will hold water, catch flood silt and stop fires.
+- Life in the river begins (version 0.3). Your saved valley keeps going; its wetlands appear over the next years.
+
 ## v0.2.61 (2026-12-14)
 - Pinching and dragging the map with two fingers is smooth now: the map follows your fingers at full speed on a slow
   phone (about 60 frames a second, from about 40). The lines look soft while you move and go sharp the moment you stop
