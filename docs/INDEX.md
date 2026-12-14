@@ -10,7 +10,7 @@
 | `QUESTIONS-FIRE.md` | Open questions: drought and fire | Before asking about dry years or fire |
 | `decisions/process.md` | How we work (D-001+) | Changing the workflow |
 | `decisions/design.md` | Game decisions (D-100+) | Touching a mechanic or the look |
-| `decisions/ui.md` | UI layout and wording picks (D-114+; older ones in `design.md`) | Touching the bar, hints or layout |
+| `decisions/ui.md` | UI layout, wording and sound picks (D-114+; older ones in `design.md`) | Touching the bar, hints, layout or sound |
 | `decisions/tech.md` | Code and tool decisions (D-200+) | Touching architecture or tests |
 | `decisions/drawing.md` | How the map is drawn within budget (D-204, D-209, D-210, D-218, D-219, D-223, D-224, D-233, D-234, D-235, D-236) | Touching drawing or perf |
 | `decisions/frame.md` | A frame on screen while the view moves: the pinch's glide (D-237) | Touching pinch, pan or zoom drawing |
@@ -18,7 +18,7 @@
 | `decisions/life.md` | M3, life in the river: wetlands, meanders, beavers, salmon; the connected-ecosystem pillar (D-120 to D-126, D-241 to D-244) | Touching M3 |
 | `decisions/life-water.md` | M3 code picks for wetlands, meanders 1 and 2, Salmon 2 and the saved flow (D-238 to D-240, D-245 to D-247) | Touching wetlands, meanders, salmon or the save |
 | `decisions/sim.md` | Simulation decisions: water, erosion, weather (D-206, D-208, D-211+), soil, forest, rock, silt (D-213 to D-217) | Touching a sim system |
-| `systems/<name>.md` | One page of current rules per system (`terrain`, `time`, `save`, `water`, `erosion`, `floods`, `soil`, `forest`, `menu`, `drought`, `fire`, `seasons`, `shores`, `sheets`, `help`, `wetlands`, `meanders`, `beavers`, `salmon`) | Working on that system |
+| `systems/<name>.md` | One page of current rules per system (`terrain`, `time`, `save`, `water`, `erosion`, `floods`, `soil`, `forest`, `menu`, `drought`, `fire`, `seasons`, `shores`, `sheets`, `help`, `wetlands`, `meanders`, `beavers`, `salmon`, `sound`) | Working on that system |
 | `playtests/<milestone>.md` | A Learn step: the share message, what to watch for, results | Sharing a build, or results arrive |
 | `ORCHESTRATION.md` | PR types, subagent brief | A "continue" run, a Design, Audit or Learn PR |
 | `CHANGELOG.md` | Player-facing history | Writing the record (top entry only) |

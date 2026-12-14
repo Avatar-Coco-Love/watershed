@@ -136,8 +136,8 @@ async function run() {
     await p.evaluate(() => document.activeElement.blur()); await p.keyboard.press(' '); // play again
     await p.keyboard.press('m');
     const order = [];
-    for (let i = 0; i < 5; i++) { await p.keyboard.press('Tab'); order.push(await p.evaluate(() => document.activeElement.id)); }
-    check('keys: Tab moves only between the menu\'s buttons', order.join() === 'menu-help-btn,menu-new,menu-continue,menu-help-btn,menu-new', order.join());
+    for (let i = 0; i < 7; i++) { await p.keyboard.press('Tab'); order.push(await p.evaluate(() => document.activeElement.id)); }
+    check('keys: Tab moves only between the menu\'s buttons', order.join() === 'menu-help-btn,menu-sound,menu-new,menu-continue,menu-help-btn,menu-sound,menu-new', order.join());
     await p.keyboard.press('Enter'); // on New valley
     check('keys: Enter on New valley shows the confirm step', (await state(p)).step === 'confirm');
     await p.keyboard.press('Escape');

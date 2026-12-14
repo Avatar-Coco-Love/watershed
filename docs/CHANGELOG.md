@@ -2,6 +2,23 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.72 (2026-12-14)
+- **The valley has a sound.** After your first tap or key, a quiet bed of sound plays, all of it made by the game
+  as it runs (no recordings), and all of it from the map:
+  - **Wind in the trees:** a soft, low rush that rises and falls in slow gusts. A bare valley has none; it grows as
+    your woods grow, loudest in old woods, softer in winter with the leaves down.
+  - **Wind over the heights:** a thinner, airier breeze, its pitch drifting, over high open ground. Plant the
+    ridges and it fades; it never quite stops.
+  - **Rain:** a gentle hiss in showers that come and go, with the season and the year: most in spring, a heavy
+    downpour in a wet year, hardly any in a dry summer, hushed in winter as snow.
+  - **The river:** a low, steady rumble that grows as your rivers grow. In a flood it swells and turns brighter,
+    a rush, then settles as the river finds its new usual over a year or two.
+- It falls silent when you pause, open the menu or leave the page, and comes back when you return.
+- **Mute:** Menu, then **Sound: on / off**, or key **N**. The game remembers your choice.
+- **Claude-led picks (change any with one line):** the four voices and their mix (quiet: a fifth of full scale at
+  the loudest); sound on by default; mute in the menu and on N (no room in the bar at 320 px); rain in 8 showers a
+  season; a flood from 1.3 times the usual river, full at 2.5.
+
 ## v0.3.71 (2026-12-14)
 - **Rivers wander.** On the valley floor a river now keeps eating the outside of each bend and laying a beach on the
   inside, so its bends creep sideways over the decades, about a cell every 25 years at first, then more slowly. After
@@ -70,20 +87,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **Claude-led picks (change any with one line):** the dam drawn as a weir bar with ticks, a half-disc lodge, red
   chevrons for salmon in autumn; one-season notes when beavers and salmon first come.
 
-## v0.3.64 (2026-12-14)
-- Rivers start to wander: on the valley floor, a river bend slowly eats into its outer bank and lays the soil down
-  by its inner bank, so over the decades bends shift a cell or two sideways. Trees on an undercut bank hold it a
-  while, then fall in. Watch it on the Change sheet: red on the outer bank, brown inside. Mountain streams keep their cuts.
-
-## v0.3.63 (2026-12-14)
-- Wetlands now work: a marsh soaks up a wet season's water and lets it go slowly, so the streams below it run longer
-  into a dry summer; a flood lays twice the silt on a marsh as on the land beside it; a fire stops at a marsh's edge,
-  even where trees stand on it; and no new trees take on a marsh, whether you plant or a wood seeds (the Plant ring
-  is dashed over one).
-
-## v0.3.62 (2026-12-14)
-- Wetlands: where water stands shallow and slow on soaked ground for three years running, the land turns to marsh,
-  drawn as rows of small blue tufts over a faint blue-green wash, as on a survey map. They gather by lakes and on wet
-  stream flats, a few hundredths of the valley, and fade again after three dry years. They do nothing else yet: next
-  they will hold water, catch flood silt and stop fires.
-- Life in the river begins (version 0.3). Your saved valley keeps going; its wetlands appear over the next years.

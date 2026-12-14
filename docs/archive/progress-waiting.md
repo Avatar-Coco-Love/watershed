@@ -73,3 +73,4 @@ balance (D-111), the four seasons on the map, lake shores and rivers as lines, a
   look soft while you move and go sharp when you stop or lift.)
 - Play 0.2.60 on a phone held sideways: Menu, How to play. Do the Touch lines name the buttons you see?
 - Play 0.2.58: Menu, How to play, then **Show the first hints again** at its foot. Do the hints come back as you expect?
+- Play 0.3.62 at 10× for 10 to 15 years: do blue marsh tufts gather by the lakes and wet flats? Too many, too few? (moved in Build 72)

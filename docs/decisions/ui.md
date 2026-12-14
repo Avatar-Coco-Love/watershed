@@ -43,3 +43,12 @@ Audit 60 found the touch rows naming "the sheet button" and "the speed button" o
 when the page opens, as the first hints already did, and `help.test` checks every button they name is shown.
 Not chosen: one wording for both bars ("the sheet buttons", vaguer on both); dropping the bar rows from Touch (the
 sheets are the second thing a new player needs).
+
+### D-127 Sound 1: four voices read from the map, quiet, mute in the menu and on N (Claude: sound details, PR 72; D-124, D-126)
+Wind in the trees (age-weighted wood), wind over open heights, rain (season, wet and dry years, seeded showers) and
+the river (river cells; a flood against the river's own usual), as filtered noise made in code, master 0.2. On by
+default after the first tap or key; silent when paused, in the menu or hidden. Rules: `systems/sound.md`.
+Not chosen: a mute button in the bar (eight targets already at 320 px; the bar would wrap); off by default (the
+pillar asks that the land be heard, and a quiet mix is easy to mute); birdsong or other creatures (a new
+creature in the valley is the owner's call); sound weighted by what is on screen (later, if playtests ask); a saved usual
+river (the save shape stays; a loaded valley starts from what runs now).
