@@ -47,3 +47,11 @@ Moved word for word from `PROGRESS.md` in Audit 50:
 - Play 0.2.36 at 10× with a wood through a dry spell: fires now come more often and run further (D-111). Too much?
 - Play 0.2.31: after a fire, tap **Forest** (or F). Do the dark hatches read as burned woods?
 - Play 0.2.27: `?seed=3` at 10× to Year 12, a **Dry year**. Do lakes shrink, woods stay damp? Hard enough (Q-023)?
+
+## Audit 60 (2026-12-14): moved from Waiting on the owner
+- Play 0.2.49 at Year 10: the short stray squiggles on the high flats are gone. Do the brooks left still read as water?
+- Play 0.2.48: tap the sheet button to **Water** (or W) after a wet spring. Does the faint dashed line read as "how far
+  the water reached this year"? Too faint, or too busy?
+- Play 0.2.47: tap the sheet button to **Change** (or C) after 15 years at 10×. Do the red cuts and brown fans
+  read as "where the land went"? Too much colour, or too little?
+- Play 0.2.46 on the phone that showed the smeared map (B-013): does it stay whole after many tabs or a long pause?

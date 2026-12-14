@@ -36,3 +36,10 @@ Once the hints ended, a tall phone's start view filled the band too (390×844: 4
 sheet key had no place. Now the band is kept for every player: the map opens the same with or without hints.
 Not chosen: keeping it only while a sheet shows (the map would jump on each sheet tap); a smaller key that fits 48 px
 (one line, too little to read at 320 px); the key over the map's foot (it would hide land the player shapes).
+
+### D-119 How to play names the bar's buttons as the screen shows them (Claude: wording, Audit 60; refines D-117)
+Audit 60 found the touch rows naming "the sheet button" and "the speed button" on every touch screen, but the full bar
+(a landscape phone, a tablet) has a button per sheet and per speed instead. Now the touch rows follow the bar as it is
+when the page opens, as the first hints already did, and `help.test` checks every button they name is shown.
+Not chosen: one wording for both bars ("the sheet buttons", vaguer on both); dropping the bar rows from Touch (the
+sheets are the second thing a new player needs).

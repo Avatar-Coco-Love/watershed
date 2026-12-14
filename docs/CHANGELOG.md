@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.60 (2026-12-14)
+- How to play names the buttons your screen shows: on a phone held sideways or a tablet, where every sheet and speed
+  has its own button, it says "Water, Soil, Forest, Change show a sheet; tap it again for the map" and "1×, 3×, 10× set
+  the speed", not the one sheet button and one speed button a phone held upright has.
+
 ## v0.2.59 (2026-12-14)
 - Behind the scenes: the code that redraws the tree marks as woods grow, burn or are planted moved to its own file,
   to keep the main file small. Nothing changes in play.
