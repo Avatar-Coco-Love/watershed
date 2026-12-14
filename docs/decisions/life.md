@@ -2,6 +2,13 @@
 
 Wetlands, meanders, beavers and salmon (D-112). Split from `design.md` (near its cap) in PR 62; newest first.
 
+### D-239 The sponge is slower drying; the other three are one check each (Claude-led, PR 63; D-121)
+A wetland's evaporation × (1 − `WETLAND_HOLD`) in `stepWater` (inlined: a closure there cost 15% a step); its water
+still runs downhill, so the streams below get it. Silt × `WETLAND_SILT` in `staySilt`; `canLight` and `canTake`/`sow`
+each refuse a wetland. Measured: dry-summer water +11 to 14%, rivers up, wetland 2.2 to 4.7%. Not chosen: outflows
+slowed too (a true holding back): wetland spread to 3.3 to 8.1% (slow water makes more marsh) and dry-summer river
+cells fell 0.4 to 1.2 points, against the spec; drowning the trees already there (a mechanic, Q-032).
+
 ### D-238 The wetland count lives with the trees; "shallow" is under the open-water step (Claude-led, PR 62; D-121)
 `forest.wet` (`src/sim/wetland.js`): one signed byte a cell (0 dry; 1 to 2 soaked years; 3+ wetland; −1, −2 a wetland
 drying), kept with the trees because the Worker owns both, a reply carries both once a season and the save already

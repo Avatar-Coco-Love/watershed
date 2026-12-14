@@ -31,3 +31,9 @@ to "up to 3 PRs, or the count you name (D-004, D-010)"; (b) leave CLAUDE.md as i
 ## Q-020 A title screen on first launch? (Shared: UI and mechanics, Design 15, `systems/menu.md`)
 (a, recommended) no: the valley opens straight away, with the hints, and the Menu holds the rest (play in one tap);
 (b) a title plate over the map on the very first visit only, with one "Begin" button; (c) the menu opens on every launch.
+
+## Q-032 Trees already standing when a wetland forms (Shared: mechanics, Build 63, `systems/wetlands.md`)
+Wetlands 2 stops new trees taking on a wetland, but a wood already there stays (with the novice bot, 27 to 43% of
+the wetland at Year 100 lies under such trees, against 50 to 63% before). (a, recommended) they stay until they fall
+of age, then marsh takes the gap (as built); (b) a wetland drowns them slowly into deadwood, as open water does;
+(c) they thin faster there, a middle way.

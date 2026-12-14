@@ -231,10 +231,10 @@ function plant(amount) {
   }
   relines(box);
 }
-// Will saplings take under this screen point? (The Plant ring is dashed where they won't.)
+// Will saplings take under this screen point? (The Plant ring is dashed where they won't: rock, open water, wetland.)
 function takesAt(px, py) {
   const k = terrain.size / view.side, x = Math.floor((px - view.x) * k), y = Math.floor((py - view.y) * k);
-  return x >= 0 && y >= 0 && x < terrain.size && y < terrain.size && canTake(soil.depth, water && water.depth, y * terrain.size + x);
+  return x >= 0 && y >= 0 && x < terrain.size && y < terrain.size && canTake(soil.depth, water && water.depth, y * terrain.size + x, forest.wet);
 }
 // A stroke is over: the Worker gets the new land, or the stroke's dabs to plant.
 function sendStroke() {

@@ -41,12 +41,12 @@ export function weatherOfStep(k, seed = 0) {
 export function advanceWater(water, height, n, erode = false, soil = null, forest = null) {
   for (let i = 0; i < n; i++) {
     const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed);
-    stepWater(water, height, rain, evaporation, film);
+    stepWater(water, height, rain, evaporation, film, C.OPEN_EDGES, forest && forest.wet); // a wetland holds its water (D-121)
     if (erode && water.steps % C.EROSION_EVERY === 0) stepErosion(water, height, C.EROSION_RATE * C.EROSION_EVERY, undefined, undefined, soil);
     if (soil && water.steps % C.SOIL_WASH_EVERY === 0) {
       stepWash(soil, height, water.depth, rain / C.RAIN_SCALE, C.SOIL_WASH_EVERY, undefined, forest && forest.cover);
       // A wet year's floods lay silt where they stand slow beside a river (sim/silt.js); `rain` is that step's season's.
-      staySilt(soil, height, water, rain / (C.RAIN[seasonOfStep(water.steps - 1)] * C.RAIN_SCALE) - 1, C.SOIL_WASH_EVERY);
+      staySilt(soil, height, water, rain / (C.RAIN[seasonOfStep(water.steps - 1)] * C.RAIN_SCALE) - 1, C.SOIL_WASH_EVERY, C.OPEN_EDGES, forest && forest.wet);
       if (forest) lookWet(forest, soil.moist, water.depth, water.fx, water.fy); // is each cell soaked now? (sim/wetland.js)
     }
     if (soil && forest) fireOfStep(water, height, soil, forest, water.steps - 1);
@@ -75,10 +75,13 @@ function fireOfStep(water, height, soil, forest, k) {
 // `evaporation` is the depth a cell of standing water loses per step; `film` the share of its water any cell loses.
 // Open edges (Q-007, OPEN_EDGES in config.js; the placeholder opens only the bottom, the mouth) let water leave:
 // beyond them the ground keeps falling at the same slope as the last step down. Closed edges are walls (ridges).
-export function stepWater(water, height, rain = 0, evaporation = 0, film = 0, open = C.OPEN_EDGES) {
+// With `wet` (forest.wet, sim/wetland.js), a wetland is a sponge (D-121, D-239): its water dries WETLAND_HOLD slower
+// (evaporation × (1 − WETLAND_HOLD)) and still runs on downhill, so it feeds the streams below into a dry summer.
+export function stepWater(water, height, rain = 0, evaporation = 0, film = 0, open = C.OPEN_EDGES, wet = null) {
   const { size, depth, out, fx, fy } = water, [oR, oD, oL, oU] = out, n = size * size;
   const keep = C.PIPE_KEEP, rate = C.PIPE_RATE, last = size - 1;
   const eR = !!open.right, eD = !!open.bottom, eL = !!open.left, eU = !!open.top;
+  const Y = C.WETLAND_YEARS, slow = 1 - C.WETLAND_HOLD, hasWet = wet !== null;
   // Rain, and the water surface (land + water) each cell's neighbours compare against.
   const surf = water.surf || (water.surf = new Float32Array(n));
   for (let i = 0; i < n; i++) { depth[i] += rain; surf[i] = height[i] + depth[i]; }
@@ -112,7 +115,8 @@ export function stepWater(water, height, rain = 0, evaporation = 0, film = 0, op
       const fromN = y > 0 ? oD[i - size] : 0, fromS = y < last ? oU[i + size] : 0;
       if (x === 0) left += l; if (x === last) left += r; if (y === 0) left += u; if (y === last) left += dn;
       const d = Math.max(0, d0 - lose + fromW + fromE + fromN + fromS);
-      const still = d0 > 0 ? 1 - lose / d0 : 1, e = Math.min(d, d * film + evaporation * still);
+      const v = hasWet ? wet[i] : 0; // a wetland (sim/wetland.js isWet, inlined: this loop is the hot one) dries slower
+      const still = d0 > 0 ? 1 - lose / d0 : 1, e = Math.min(d, (d * film + evaporation * still) * (v >= Y || v < 0 ? slow : 1));
       depth[i] = d - e; gone += e;
       // Net flow across the cell (signed, east and south): the mean of what crosses its two sides each way.
       fx[i] += ((r - l + fromW - fromE) * 0.5 - fx[i]) * avg;

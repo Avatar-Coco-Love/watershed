@@ -5,6 +5,7 @@
 // The Worker owns the fire with the forest (sim/water.js calls it each water step); the map reads `burn`.
 import * as C from '../config.js';
 import { hashStart, hashMore, rand01 } from './rng.js';
+import { isWet } from './wetland.js';
 
 const SALT_STRIKE = 901, SALT_SPREAD = 902;
 
@@ -18,8 +19,8 @@ export function burning(forest) {
 export function fuelAt(forest, i) {
   return Math.min(C.FIRE_FUEL_MAX, forest.cover[i] + C.FIRE_DEAD_FUEL * forest.dead[i] / C.FOREST_WOOD);
 }
-// Open water, soaked ground and bare rock never light.
-const canLight = (soil, water, i) => soil.depth[i] >= C.SOIL_BARE && !(water && water[i] >= C.SOIL_WET_DEPTH);
+// Open water, soaked ground, bare rock and a wetland (D-121: a firebreak, trees on it or not) never light.
+const canLight = (forest, soil, water, i) => soil.depth[i] >= C.SOIL_BARE && !(water && water[i] >= C.SOIL_WET_DEPTH) && !(forest.wet && isWet(forest.wet[i]));
 
 // § lightning: FIRE_STRIKES strikes at cells drawn from (seed, year, strike); each lights a cell with fuel ≥ FIRE_LIGHT.
 // The caller strikes only at the start of a dry summer. Returns the cells lit.
@@ -28,7 +29,7 @@ export function strike(forest, soil, water, seed, year) {
   let lit = 0;
   for (let s = 0; s < C.FIRE_STRIKES; s++) {
     const i = Math.floor(rand01(seed, SALT_STRIKE, year, s) * n);
-    if (forest.burn[i] === 1 || !canLight(soil, water, i) || fuelAt(forest, i) < C.FIRE_LIGHT) continue;
+    if (forest.burn[i] === 1 || !canLight(forest, soil, water, i) || fuelAt(forest, i) < C.FIRE_LIGHT) continue;
     forest.burn[i] = 1; list.push(i); lit++;
   }
   if (lit) forest.burnTick = (forest.burnTick || 0) + 1;
@@ -51,7 +52,7 @@ export function stepFire(forest, soil, height, water, seed, step) {
   if (!list.length) return 0;
   const { size, burn } = forest, moist = soil.moist, last = size - 1, hs = hashStart(seed, SALT_SPREAD, step), next = [];
   const tryLight = (j, h) => {
-    if (burn[j] === 1 || !canLight(soil, water, j)) return;
+    if (burn[j] === 1 || !canLight(forest, soil, water, j)) return;
     const f = fuelAt(forest, j);
     if (!(f > 0)) return;
     const dry = 1 - Math.min(1, moist[j]);

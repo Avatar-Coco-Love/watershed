@@ -3,6 +3,7 @@
 // the flood stands slow beside a river (the plain, a river-fed lake), it settles as new soil. Rivers themselves run too
 // fast to drop it. The more the plain rises, the less water stands on it, so a plain builds up to its banks and no more.
 import * as C from '../config.js';
+import { isWet } from './wetland.js';
 
 // § near a river: 1 where a cell lies within SILT_REACH cells (square) of a river cell (season-long flow > RIVER_FLOW).
 // Two passes of a running count (rows, then columns), so the cost does not grow with the reach.
@@ -39,8 +40,9 @@ function nearRiver(water, reach, buf) {
 // SILT_RATE × extra / SILT_EXTRA_PER_YEAR × steps / (steps a season) × (its water / SILT_DEPTH, at most 1) × (how slow its
 // water runs: 1 − flow / RIVER_FLOW), so a cell flooded slow and deep all through a wet year gets SILT_RATE.
 // With `soil.siltMap` (a Float32Array) each cell's silt is also added there.
+// A wetland (`wet`: forest.wet) catches WETLAND_SILT times as much (D-121: reeds slow the flood and hold what it drops).
 // Nothing settles in the mouth's row (it leaves with the river) or on a cell already at the top. Returns silt laid.
-export function staySilt(soil, height, water, extra, steps = 1, open = C.OPEN_EDGES) {
+export function staySilt(soil, height, water, extra, steps = 1, open = C.OPEN_EDGES, wet = null) {
   if (!(extra > 0) || !(C.SILT_RATE > 0)) return 0;
   const { size, depth, fx, fy } = water, n = size * size;
   const near = nearRiver(water, C.SILT_REACH, soil.siltBuf || (soil.siltBuf = {}));
@@ -53,7 +55,7 @@ export function staySilt(soil, height, water, extra, steps = 1, open = C.OPEN_ED
     if (d <= C.SILT_MIN_DEPTH) continue;
     const slow = 1 - Math.sqrt(fx[i] * fx[i] + fy[i] * fy[i]) / C.RIVER_FLOW;
     if (slow <= 0) continue;
-    const s = Math.min(k * Math.min(1, d / C.SILT_DEPTH) * slow, 1 - height[i]);
+    const s = Math.min(k * Math.min(1, d / C.SILT_DEPTH) * slow * (wet && isWet(wet[i]) ? C.WETLAND_SILT : 1), 1 - height[i]);
     if (s <= 0) continue;
     height[i] += s; soil.depth[i] += s; laid += s;
     if (soil.siltMap) soil.siltMap[i] += s; // where it settled (tests and measuring only)
