@@ -4,7 +4,7 @@
 // (D-113: testers who never plant never see woods, seasons in the woods or fire). The game remembers how far it got
 // under its own key, not the save: 'done' (steps 1 and 2, before Build 39) still shows step 3 once.
 import * as C from '../config.js';
-import { loadFlag, saveFlag } from './store.js';
+import { loadFlag, saveFlag, dropFlag } from './store.js';
 
 // § wording (Claude-led; change any with one line). The compact bar (D-113) has one speed button and one sheet button.
 const coarse = () => window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
@@ -17,7 +17,7 @@ const TEXT = {
 };
 
 // § wiring. place(view, barTop) is called from layout(); tick(dt) every frame; shaped() after a stroke (a Plant stroke
-// that took counts as planting).
+// that took counts as planting); again() starts the steps over (Build 58, How to play's "Show the first hints again").
 export function makeHint(game) {
   const el = document.getElementById('hint'), flag = loadFlag(C.HINT_KEY);
   let step = flag === C.HINT_ALL_DONE ? 'done' : flag === 'done' ? 'plant' : 'shape', shownFor = 0, spot = null, planted = false;
@@ -48,6 +48,9 @@ export function makeHint(game) {
       else spot = null;
       show();
     },
+    // Clears the flag (the only storage it touches; the save is untouched) and starts over from "shape" on this visit.
+    // With no storage it still works until the page is closed.
+    again() { dropFlag(C.HINT_KEY); step = 'shape'; shownFor = 0; planted = false; show(); },
     shaped() {
       if (game && game.tool === 'plant') planted = true;
       if (step === 'shape') next('time');

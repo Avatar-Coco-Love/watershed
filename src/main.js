@@ -336,6 +336,7 @@ const menu = makeMenu(game, {
     if (brush.pointer !== null) { if (stroke && stroke.box) { sendStroke(); hint.shaped(); } brush.pointer = null; stroke = null; }
     brush.visible = false; fr.dirty = true; saver.save();
   },
+  hintsAgain() { hint.again(); key.sync(); fr.dirty = true; },
 });
 if (linkSeed) menu.askLink(linkSeed);
 else if (asked) tidyAddress(resume || saver.save() ? '' : '?seed=' + seed); // a valley started from a link is kept at once

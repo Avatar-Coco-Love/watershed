@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.58 (2026-12-14)
+- How to play ends with **Show the first hints again**: the three first-minute hints start over from "hold a finger
+  on the map". Your valley is kept as it is.
+
 ## v0.2.57 (2026-12-14)
 - The menu has a **How to play** page (or press H or ?): how to shape, zoom, move the map and switch sheets with touch,
   mouse and keys, with the way you are playing listed first. Back, or Esc, returns to the menu.

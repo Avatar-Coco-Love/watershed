@@ -29,7 +29,7 @@ Lower exists on touch, or what the keys are. On a PC the keys are named only in 
   Esc steps back then closes; the clock stays paused while it is open and resumes as before; every key it names
   does something in `hud.js`/`input.js`; the plate fits or scrolls at 320×568; touch first on a coarse pointer.
 
-## The hints again (Build 58)
+## The hints again (Build 58, built in 0.2.58)
 - **Where:** at the foot of the How to play plate, a button **Show the first hints again**.
 - **What it does:** clears the hints' flag (`HINT_KEY`) and starts the hint steps over from "shape" on this visit,
   then closes the menu (the clock resumes as before). The valley and its save are untouched. With no storage it

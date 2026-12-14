@@ -1,7 +1,8 @@
 // Browser: the first-minute hints (Learn 13, Build 39). A new player is told to hold a finger on the map; after the first
 // stroke, to pass the years and open the water sheet; then to plant a wood (D-113); once saplings take the hints go and
 // stay gone after a reload. A player who finished the first two before Build 39 sees the Plant hint once. They never cover the map
-// or the tool bar, at phone, small-phone, landscape and PC sizes.
+// or the tool bar, at phone, small-phone, landscape and PC sizes. How to play's "Show the first hints again" (Build 58)
+// starts them over without touching the save.
 const { serve } = require('./serve.cjs');
 const SIZES = [['phone portrait', 390, 844, true], ['small phone', 320, 568, true], ['phone landscape', 844, 390, true], ['PC', 1280, 800, false]];
 
@@ -77,6 +78,47 @@ async function run() {
     const o = await hint(page);
     check('an older player (first two hints done) sees the Plant hint', !o.hidden && o.step === 'plant' && o.clear, `${o.step}: ${o.text}`);
     await ctx.close();
+
+    // § the hints again (Build 58, systems/help.md): a player who finished them asks for them again from How to play.
+    for (const [label, w, h, touch] of [['phone portrait', 390, 844, true], ['PC', 1280, 800, false]]) {
+      const c2 = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch });
+      await c2.addInitScript(() => { if (!sessionStorage.getItem('seen')) { sessionStorage.setItem('seen', '1'); localStorage.setItem('watershed.hints', 'all'); } });
+      const p2 = await c2.newPage(), errs = []; p2.on('pageerror', e => errs.push(e.message));
+      await p2.goto(srv.url + '?seed=3');
+      await p2.waitForFunction(() => window.__ws && window.__ws.water, null, { timeout: 10000 });
+      check(`${label}: hints done stay gone before asking`, (await hint(p2)).step === 'done');
+      const tap = sel => touch ? p2.tap(sel) : p2.click(sel);
+      await tap('#menu-btn'); await tap('#menu-help-btn');
+      const store = () => p2.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])));
+      const before = JSON.parse(await store());
+      await tap('#help-hints'); await p2.waitForTimeout(50);
+      const after = JSON.parse(await store()), m = await p2.evaluate(() => ({ open: window.__ws.menu.open, paused: window.__ws.game.clock.paused }));
+      const a2 = await hint(p2);
+      check(`${label}: the button closes the menu, the clock runs again, and the shape hint shows`, !m.open && !m.paused && !a2.hidden && a2.step === 'shape' && a2.clear, JSON.stringify([m, a2.step]));
+      const changed = [...new Set([...before, ...after].map(e => e[0]))].filter(k => JSON.stringify(before.find(e => e[0] === k)) !== JSON.stringify(after.find(e => e[0] === k)));
+      check(`${label}: the hint flag is the only storage touched; the save is byte for byte the same`, changed.length === 1 && changed[0] === 'watershed.hints', changed.join(' '));
+      const v = await p2.evaluate(() => window.__ws.view), cx = v.x + v.side / 2, cy = v.y + v.side / 2;
+      if (touch) await p2.touchscreen.tap(cx, cy); else { await p2.mouse.move(cx, cy); await p2.mouse.down(); await p2.waitForTimeout(80); await p2.mouse.up(); }
+      await p2.waitForTimeout(50);
+      check(`${label}: a stroke moves it on as on a first visit`, (await hint(p2)).step === 'time', (await hint(p2)).step);
+      await p2.evaluate(() => { window.__ws.game.sheet = 'water'; }); await p2.waitForTimeout(100);
+      check(`${label}: then the Plant hint`, (await hint(p2)).step === 'plant');
+      await p2.reload(); await p2.waitForFunction(() => window.__ws && window.__ws.terrain, null, { timeout: 10000 });
+      check(`${label}: a reload keeps the steps where they got to`, (await hint(p2)).step === 'plant');
+      check(`${label}: no errors (hints again)`, errs.length === 0, errs.join(' | '));
+      await c2.close();
+    }
+    // With no storage at all it still works for this visit.
+    const c3 = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    await c3.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('no storage'); } }); });
+    const p3 = await c3.newPage(), errs3 = []; p3.on('pageerror', e => errs3.push(e.message));
+    await p3.goto(srv.url + '?seed=3');
+    await p3.waitForFunction(() => window.__ws && window.__ws.water, null, { timeout: 10000 });
+    await p3.evaluate(() => window.__ws.hint.again());
+    await p3.tap('#menu-btn'); await p3.tap('#menu-help-btn'); await p3.tap('#help-hints'); await p3.waitForTimeout(50);
+    const n3 = await hint(p3);
+    check('with no storage the hints still start over', !n3.hidden && n3.step === 'shape' && errs3.length === 0, `${n3.step} ${errs3.join(' | ')}`);
+    await c3.close();
   } finally { await browser.close(); srv.close(); }
   return out;
 }
