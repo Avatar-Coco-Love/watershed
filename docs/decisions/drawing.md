@@ -50,4 +50,11 @@ water the map already holds. So damp dry land takes a fresh green in spring, str
 rivers drawn wider in spring (shows water that is not there); a dotted high-water line kept through summer (a new
 per-cell record and a line pass, for a ~10% swing); greening by the calendar alone (would not follow wet or dry years).
 
+### D-233 Every sheet is repainted once when the page is shown again (Claude-led, PR 52; B-013, Audit 50)
+A canvas handed back blank at 1× pixels without `contextrestored` keeps scale 1, so the frame's scale check can't see
+it. A phone most often takes canvases away while the page is hidden, so `visibilitychange` to shown now calls the same
+`restored()` as the event: every sheet repainted from memory, the screen resized, the lines restroked. Measured ~22 ms
+at 4× CPU, once per return (no frame-time cost). Not chosen: reading pixels back to test for a blank canvas (slow on a
+phone, and a paused blank map can look like paper); a repaint on a timer (costs every few seconds for a rare case).
+
 The water's drawing (D-225 to D-227, and new ones) moved word for word to `water-drawing.md` in Build 38 (size cap).

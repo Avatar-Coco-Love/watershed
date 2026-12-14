@@ -1,6 +1,7 @@
 // Browser: a canvas the phone takes away and hands back blank (B-013). The screen and the three map sheets are wiped
 // and the screen's scale reset to 1, as Chrome on Android does under graphics-memory pressure; the game must paint
-// everything again, whether the browser says so (`contextrestored`) or not (the scale check in render/frame.js).
+// everything again, whether the browser says so (`contextrestored`) or not (the scale check in render/frame.js), and
+// at 1×, where the scale can't tell, once the page is shown again.
 const { serve } = require('./serve.cjs');
 
 async function run() {
@@ -9,8 +10,10 @@ async function run() {
   try { ({ chromium } = require('playwright')); } catch (_) { return [{ name: 'playwright is available', ok: false, detail: 'npm i --no-save playwright' }]; }
   const srv = await serve(), browser = await chromium.launch();
   try {
-    for (const how of ['event', 'scale only']) {
-      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    // Audit 50: at 1× the scale is 1 either way, so only the page being shown again can tell the canvas was wiped.
+    for (const how of ['event', 'scale only', 'shown again at 1×']) {
+      const one = how === 'shown again at 1×';
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: one ? 1 : 2 });
       const errors = []; page.on('pageerror', e => errors.push(e.message));
       await page.addInitScript(() => { try { localStorage.setItem('watershed.hints', 'all'); } catch (_) { /* none */ } });
       await page.goto(srv.url + '?seed=3');
@@ -37,7 +40,10 @@ async function run() {
         for (const c of [sheets.map, sheets.land, sheets.water]) c.getContext('2d').clearRect(0, 0, c.width, c.height);
         ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, map.width, map.height);
         if (how === 'event') sheets.map.dispatchEvent(new Event('contextrestored'));
-        window.__ws.draw();
+        if (how === 'shown again at 1×') for (const hidden of [true, false]) {
+          Object.defineProperty(document, 'hidden', { value: hidden, configurable: true });
+          document.dispatchEvent(new Event('visibilitychange'));
+        } else window.__ws.draw();
       }, how);
       await page.waitForTimeout(800);
       const after = await shot(), off = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));

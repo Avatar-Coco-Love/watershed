@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.52 (2026-12-14)
+- Fixed (rare): on a phone short of memory, coming back to the game could show a blank or half-drawn map until the
+  next big change. The map is now painted whole each time you come back to it.
+
 ## v0.2.51 (2026-12-14)
 - Behind the scenes: the code that repaints the water a band at a time moved to its own file, to keep the main
   file small. Nothing changes in play.
