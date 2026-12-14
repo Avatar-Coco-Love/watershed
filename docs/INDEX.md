@@ -16,7 +16,7 @@
 | `decisions/frame.md` | A frame on screen while the view moves: the pinch's glide (D-237) | Touching pinch, pan or zoom drawing |
 | `decisions/water-drawing.md` | Drawing the water, shores and rivers within budget (D-225, D-226, D-227, D-230, D-231) | Touching water drawing or perf |
 | `decisions/life.md` | M3, life in the river: wetlands, meanders, beavers, salmon (D-120 to D-125, D-241 to D-244) | Touching M3 |
-| `decisions/life-water.md` | M3 code picks for wetlands, meanders and Salmon 2 (D-238 to D-240, D-245) | Touching wetlands, meanders or salmon |
+| `decisions/life-water.md` | M3 code picks for wetlands, meanders, Salmon 2 and the saved flow (D-238 to D-240, D-245, D-246) | Touching wetlands, meanders, salmon or the save |
 | `decisions/sim.md` | Simulation decisions: water, erosion, weather (D-206, D-208, D-211+), soil, forest, rock, silt (D-213 to D-217) | Touching a sim system |
 | `systems/<name>.md` | One page of current rules per system (`terrain`, `time`, `save`, `water`, `erosion`, `floods`, `soil`, `forest`, `menu`, `drought`, `fire`, `seasons`, `shores`, `sheets`, `help`, `wetlands`, `meanders`, `beavers`, `salmon`) | Working on that system |
 | `playtests/<milestone>.md` | A Learn step: the share message, what to watch for, results | Sharing a build, or results arrive |

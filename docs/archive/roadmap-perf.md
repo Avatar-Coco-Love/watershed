@@ -1,0 +1,9 @@
+# Roadmap archive: the perf Debt item's history (moved word for word from ROADMAP.md in Audit 70)
+
+- At 10× (4×, this container, 3 runs, medians) our work p95 is 7.3 ms (ok) but the frame gap p95 is 24 ms (budget 20;
+  idle is 18 here); "10× with a fire front" work p95 11.3 ms. Next costs: autosave slices (5–10 ms), tree-mark blocks.
+  Check on a real phone before more work. Audit 40 (3 runs, medians, work / gap p95 ms): 10× 7.5 / 20.6, water sheet
+  8.1 / 19.5, fire front 9.9 / 23.7, pinch 6.2 / 50.4. Audit 50 (3 runs): 10× 9.2 / 25.3, water sheet 9.9 / 26.5, fire
+  front 13.4 / 35.2, pinch 8.1 / 57.0; Audit 40's build the same hour (2 runs): 10× 10.1–10.8 / 25.5–28.7, water sheet
+  10.5–13.6, fire front 12.5–14.4: the container is slower, not the game (D-017). Audit 60 (3 runs): 10× 9.2 / 22.3,
+  water sheet 9.3 / 20.7, fire front 10.3 / 26.3, pinch 6.7 / 57.3; Audit 50's build: 10× 7.7–8.9 / 22.2–23.0. Build 61 (3 runs): pinch 7.2 / 53.2 → 5.6 / 19.3. Claude: code

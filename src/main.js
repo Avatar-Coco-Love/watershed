@@ -62,7 +62,7 @@ const game = { seed, clock: resume ? Object.assign(makeClock(), resume.clock) : 
 // and sends back depth and flow, painted into a one-pixel-per-cell layer over the map. A valley saved before water
 // existed starts dry from today, not from year 1.
 const waterTarget = () => Math.floor(game.clock.seasons * C.WATER_STEPS_PER_SEASON + 1e-9);
-let water = resume && resume.water ? { steps: resume.water.steps, depth: resume.water.depth, flow: null, fx: null, fy: null } : null;
+let water = resume && resume.water ? { steps: resume.water.steps, depth: resume.water.depth, flow: null, fx: resume.water.fx || null, fy: resume.water.fy || null } : null;
 let waterFresh = !!water, waterDrawnAt = -1e9, waterDrawnSteps = -1e9;
 const waterSheet = document.createElement('canvas');
 waterSheet.width = waterSheet.height = terrain.size;
@@ -75,7 +75,7 @@ const soil = makeSoil(terrain.height, terrain.size, resume && resume.soil, water
 // the same terms as the worn land; tree marks are redrawn by block (ui/treework.js).
 const forest = makeForest(terrain.size, resume && resume.forest);
 let dabs = [];
-const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
+const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, fx: water && water.fx, fy: water && water.fy, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
   r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 // The tree marks (ui/treework.js, Build 59): taken on the worn land's terms, redrawn a block a frame.
 const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), arrived: () => key.tell('beavers'), left: () => key.tell('left'),

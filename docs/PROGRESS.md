@@ -1,9 +1,9 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 69
-Version: 0.3.69
+PR counter: 70
+Version: 0.3.70
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-125). The owner's
-second run of 6 (D-124): 68 Salmon 1 and 69 Salmon 2 (built), 70 Audit, 71 Meanders 2, 72 Sound 1 (wind, rain and
+second run of 6 (D-124): 68 Salmon 1, 69 Salmon 2 and 70 Audit (built), 71 Meanders 2, 72 Sound 1 (wind, rain and
 river that follow the map), 73 Sound 2 (event sounds, mute and volume). For 69 to 73 every Shared question takes its
 recommended option (D-018). M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
@@ -20,11 +20,13 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Audit 70: the four sweeps (`ORCHESTRATION.md`: correctness, performance with `npm run profile` and `npm run perf`
-against Audit 60's merge, touch from `npm run touch`, docs drift); check the red rings and fed-bank dots at 320 px;
-archive `LOG.md` entries older than Audit 60. Needs nothing from the owner. Then Build 71: Meanders 2.
+Build 71: Meanders 2, bends that keep travelling toward D-122's cell in 25 years (`systems/meanders.md` § Built and
+§ Measured, `decisions/life-water.md` D-240). Needs nothing from the owner. Also ready: a dam leaks a little (Q-038 a,
+`systems/beavers.md`), small. Then Build 72: Sound 1.
 
 ## Waiting on the owner
+- **Play 0.3.70:** close the page mid-game at 10× and open it again: red rings and red dots stay, and the
+  salmon run goes on as if you never left.
 - **Play 0.3.69 at 10×:** on No. 1, plant woods along the streams near the bottom edge. Within about ten years
   salmon run (red chevrons in autumn), and red dots then line the banks they feed: woods there grow faster. A dotted
   **red ring** may show where salmon nearly reach more gravel: pick Invite, tap it, and they come over next autumn.

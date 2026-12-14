@@ -1,6 +1,6 @@
 // The simulation's own thread (D-207): water steps run here, off the thread that draws and listens to fingers.
-// Messages in:  { type: 'init', size, seed, height, depth?, steps?, seq?, soil?, forest? }  a valley (heights copied in; a
-//                                                   saved depth, step count, soil depth and trees; the seed picks the wet and dry years)
+// Messages in:  { type: 'init', size, seed, height, depth?, fx?, fy?, steps?, seq?, soil?, forest? }  a valley (heights copied in; a
+//                                                   saved depth, season-long flow, step count, soil depth and trees; the seed picks the wet and dry years)
 //               { type: 'land', height, seq }       the land changed (after a brush stroke); seq counts the strokes sent
 //               { type: 'plant', dabs, seq }        a Plant stroke: dabs [x, y, radius, amount], planted as on the main thread
 //               { type: 'invite', cell, seq, fish } the player invited beavers to a ring (sim/beaver.js; the next spring),
@@ -32,6 +32,8 @@ export function makeWaterHost() {
     if (m.type === 'init') {
       size = m.size; seed = m.seed || 0; height = Float32Array.from(m.height); water = makeWater(m.size, m.seed || 0); seq = m.seq | 0;
       if (m.depth && m.depth.length === water.depth.length) water.depth.set(m.depth);
+      // The saved season-long flow (Audit 70, B-018): rivers, gravel and dam sites read as before the load from its first step.
+      if (m.fx && m.fy && m.fx.length === water.fx.length && m.fy.length === water.fy.length) { water.fx.set(m.fx); water.fy.set(m.fy); water.flowN = C.WATER_STEPS_PER_SEASON; }
       water.steps = m.steps | 0;
       soil = makeSoil(height, m.size, m.soil || null, water.depth);
       forest = makeForest(m.size, m.forest || null); burnSent = forest.burnTick = 0;

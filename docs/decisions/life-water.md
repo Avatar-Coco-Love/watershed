@@ -1,6 +1,17 @@
-# Decisions: M3 wetlands and meanders, Claude's code picks (D-238 to D-240)
+# Decisions: M3 wetlands and meanders, Claude's code picks (D-238 to D-240, D-245, D-246)
 
 Moved word for word from `life.md` (near its cap) in PR 68; newest first. The owner's M3 decisions stay in `life.md`.
+
+### D-246 A save keeps the season-long flow, the red rings and the fed banks (Claude-led code, Audit 70; B-018)
+The flow (`fx`, `fy`: what tells a river from a trickle) was never saved, so a reload started each river at no flow
+for a season: a load in late summer found no gravel at the run (seed 1, Year 24: 540 spawners → 0), and dam sites and
+invites missed their streams. `SAVE_FORMAT` 11 keeps it as two Uint16 layers of its signed square root up to
+`FLOW_SAVE_MAX` (within 1% above a tenth of `RIVER_FLOW`), with the red rings (cells) and the fed banks (one bit a
+cell); a save without it takes the plain mean of its steps since the load (over a third of the flow from the first
+step, not 1/30). Cost: ~350 KB more (1.05 → 1.41 MB grown), the autosave's write slice 21 → 28 ms and the hide save
+92 → 143 ms at 4×. Not chosen: settling the flow on load with 30 steps on a copy (~1 s in the Worker on a phone, and
+still not the flow as it was); keeping it sparse (54% of cells run over a tenth of `RIVER_FLOW`); 8 bits (~9% steps
+at `RIVER_FLOW`, where gravel and dam sites are judged).
 
 ### D-245 Salmon 2: rings tried as if invited, an invite joins the water near it, banks fed by the run's share (Claude-led code, PR 69)
 On Q-035 a, Q-037 a and Q-041 a. Once a year (`fishRings`, at the run): sites where the way climbed again with steps up

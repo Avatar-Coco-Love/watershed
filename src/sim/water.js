@@ -117,7 +117,9 @@ export function stepWater(water, height, rain = 0, evaporation = 0, film = 0, op
   // Then evaporation: standing water loses up to `evaporation` a step (a pond lasts only while its slopes bring in more
   // than its surface loses), water on the move hardly any; every cell also loses `film` of what it holds.
   let left = 0, gone = 0;
-  const avg = 1 / C.WATER_STEPS_PER_SEASON;
+  // The season-long flow is a running mean over the last WATER_STEPS_PER_SEASON steps; a valley just made or loaded
+  // (fx, fy are not saved) takes the plain mean of the steps since, so a river reads as one from its first step (B-018).
+  const avg = 1 / Math.min(C.WATER_STEPS_PER_SEASON, water.flowN = (water.flowN || 0) + 1);
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const i = y * size + x, d0 = depth[i], r = oR[i], dn = oD[i], l = oL[i], u = oU[i], lose = r + dn + l + u;
