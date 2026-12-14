@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.63';
+export const VERSION = '0.3.64';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -85,6 +85,17 @@ export const EROSION_SPREAD = 0.4;      // share of each cell's change passed to
 // Q-021 placeholder (a): rock wears at a quarter of soil's pace under a river (measured in systems/erosion.md § rock).
 // (b) 0.5, (c) 0.1. Only the part of a cut that goes below the soil is slowed; without a soil layer all land wears alike.
 export const ROCK_WEAR = 0.25;
+// § meanders (systems/meanders.md, D-122 (a) slow wander, sim/meander.js): on gentle ground the outer bank of a river
+// bend loses MEANDER_RATE × flow × bend (sin of the turn) of land a water step, at most MEANDER_SHARE of its step down to
+// a pool below the bed, and the inner side of the river gains it. Measured on seeds 1 to 4 (spec § measured): bends shift a cell or
+// two off their course and hold, short of D-122's cell in 25 years (Meanders 2). All Claude-led (Proposed), D-240.
+export const MEANDER_RATE = 0.05;
+export const MEANDER_EVERY = 9;     // bends wear every 9th water step (every 3rd wearing step), 9 times as hard: ~5% of a step's cost
+export const MEANDER_SHARE = 0.5;    // a pass never cuts more than this share of the bank's height over the pool
+export const MEANDER_POOL = 0.002;   // an outer bank may be cut this far below the river bed beside it (the pool at a bend)
+export const MEANDER_REACH = 3;      // the bend is read between the heading this many cells upstream and downstream
+export const MEANDER_MIN_BEND = 0.1; // a turn gentler than this (sin) is a straight reach: no wander
+export const MEANDER_SLOPE = 0.004;  // a river falling this much a cell or more is a mountain stream: no wander
 export const LAND_SYNC_STEPS = 30;      // the Worker sends the worn land back once a season (Claude-led)
 export const LAND_REDRAW_DELTA = 0.002; // a block of the map is redrawn once its land has moved this much since last drawn (Claude-led)
 export const LAND_REDRAW_BLOCKS = 1;    // ... at most this many 16-cell blocks a frame, never with a water repaint (Claude-led)

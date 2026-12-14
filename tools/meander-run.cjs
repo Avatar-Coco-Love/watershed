@@ -1,0 +1,103 @@
+// Meanders 1 measuring run (docs/systems/meanders.md § before building, D-122): each valley is run twice headless, side by
+// side under the same weather: once as built and once with MEANDER_RATE 0 (rivers that only cut and fill, the before).
+// Wet and dry years move rivers about by themselves, so the bends' own work is what differs between the two:
+// - shift: how far the river cells (season-long flow over RIVER_FLOW, at the year's end) on gentle ground lie from the
+//   before-valley's rivers (cells, by 8-way steps, capped at 30): the mean, and the share a cell or more away, by look;
+//   how far the moved ones lie, over the years since Year 20, is the bend speed (cells a century);
+// - banks cut through: undercut banks whose land fell by at least their first step above the river;
+// - oxbows: still open water of 3 to 400 cells (4-way) that is at least half old river (river at some look) and none
+//   now; in both valleys;
+// - soil the bends moved, and the land they made or lost (0 but for rounding: soil is kept exactly);
+// - rivers and open water at the end, against the before (rivers never fill the plain).
+// Two bots (CLAUDE.md: bots are evidence, not players): `novice` plants at random in the first 30 years as in
+// tools/fire-run.cjs; `idle` plants nothing. `--rate r` runs the built valley with MEANDER_RATE = r (a copy of src).
+// Run: `node tools/meander-run.cjs` (4 seeds × 300 years at 256², novice and idle, ~12 min on 4 cores);
+// `node tools/meander-run.cjs --seeds 2 --years 60 --bots idle` for a quick look.
+const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
+const os = require('os'), fs = require('fs'), path = require('path');
+
+async function makeValley(root, seed, size) {
+  const src = f => require('url').pathToFileURL(path.join(root, 'src', f)).href;
+  const C = await import(src('config.js')), W = await import(src('sim/water.js')), S = await import(src('sim/soil.js'));
+  const Fo = await import(src('sim/forest.js')), { rand01 } = await import(src('sim/rng.js')), { makeTerrain } = await import(src('sim/terrain.js'));
+  const n = size * size, t = makeTerrain(seed, size), w = W.makeWater(size, seed), soil = S.makeSoil(t.height, size), fo = Fo.makeForest(size);
+  w.meanderCut = new Float64Array(n); w.meanderStep = new Float64Array(n);
+  const v = { C, W, t, w, soil, fo, ever: new Uint8Array(n) };
+  v.river = j => W.flowAt(w, j) > C.RIVER_FLOW;
+  v.plant = k => { for (let a = 0; a < 50; a++) { const i = Math.floor(rand01(seed, 990, k, a) * n);
+    if (Fo.canTake(soil.depth, w.depth, i, fo.wet)) { Fo.plantDab(fo, soil.depth, w.depth, i % size, Math.floor(i / size), 16 * size / 256, C.PLANT_RATE); return; } } };
+  v.year = () => W.advanceWater(w, t.height, 4 * C.WATER_STEPS_PER_SEASON, true, soil, fo);
+  return v;
+}
+
+async function runValley({ seed, years, size, bot, root, before, every }) {
+  const n = size * size, last = size - 1;
+  const a = await makeValley(root, seed, size), b = await makeValley(before, seed, size), C = a.C;
+  const slope = C.MEANDER_SLOPE;
+  const gentle = (v, j) => { const x = j % size, y = (j - x) / size, h = v.t.height; if (!x || !y || x === last || y === last) return false;
+    return Math.max(h[j] - h[j - 1], h[j] - h[j + 1], h[j] - h[j - size], h[j] - h[j + size]) < slope; };
+  // Distance (8-way steps) from every cell to the nearest cell of `mask`, capped at 30.
+  const dist = mask => { const d = new Uint8Array(n).fill(30), q = []; for (let i = 0; i < n; i++) if (mask[i]) { d[i] = 0; q.push(i); }
+    for (let h = 0; h < q.length; h++) { const i = q[h], x = i % size, y = (i - x) / size; if (d[i] >= 29) continue;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X > last || Y > last) continue;
+        const k = Y * size + X; if (d[k] > d[i] + 1) { d[k] = d[i] + 1; q.push(k); } } }
+    return d; };
+  const looks = [];
+  for (let y = 0; y < years; y++) {
+    if (bot === 'novice' && y < 30) for (let s = 0; s < 5; s++) { a.plant(y * 5 + s); b.plant(y * 5 + s); }
+    a.year(); b.year();
+    if ((y + 1) % every && y + 1 !== years) continue;
+    for (const v of [a, b]) for (let i = 0; i < n; i++) if (v.river(i)) v.ever[i] = 1;
+    const mb = new Uint8Array(n); for (let i = 0; i < n; i++) if (b.river(i)) mb[i] = 1;
+    const d = dist(mb); let cnt = 0, s = 0, off = 0, far = 0;
+    for (let i = 0; i < n; i++) if (a.river(i) && gentle(a, i)) { cnt++; s += d[i]; if (d[i] >= 1) { off++; far += d[i]; } }
+    looks.push({ year: y + 1, shift: s / (cnt || 1), off: off / (cnt || 1), far: far / (off || 1) });
+  }
+  const oxbows = v => { const { w, river } = v, still = i => w.depth[i] > C.WATER_SHOW && !river(i), seen = new Uint8Array(n); let k = 0;
+    for (let i = 0; i < n; i++) { if (seen[i] || !still(i)) continue;
+      const q = [i]; seen[i] = 1; let was = 0;
+      for (let h = 0; h < q.length; h++) { const c = q[h], x = c % size; if (v.ever[c]) was++;
+        for (const j of [x > 0 ? c - 1 : -1, x < last ? c + 1 : -1, c - size, c + size]) if (j >= 0 && j < n && !seen[j] && still(j)) { seen[j] = 1; q.push(j); } }
+      if (q.length >= 3 && q.length <= 400 && was * 2 >= q.length) k++; }
+    return k; };
+  const shares = v => { let r = 0, o = 0; for (let i = 0; i < n; i++) { if (v.river(i)) r++; if (v.w.depth[i] > C.WATER_SHOW) o++; } return [r / n, o / n]; };
+  let cut = 0; for (let i = 0; i < n; i++) if (a.w.meanderCut[i] && a.w.meanderCut[i] >= a.w.meanderStep[i]) cut++;
+  return { looks, cut, ox: [oxbows(a), oxbows(b)], sa: shares(a), sb: shares(b), moved: a.w.meandered || 0, net: a.w.meanderNet || 0 };
+}
+
+if (!isMainThread) { runValley(workerData).then(r => parentPort.postMessage(r)); return; }
+
+const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
+const seeds = +arg('seeds', 4), years = +arg('years', 300), size = +arg('size', 256), every = +arg('every', 50);
+const bots = arg('bots', 'novice,idle').split(','), rate = arg('rate', null), threads = Math.max(1, os.cpus().length);
+const here = path.join(__dirname, '..');
+const copy = r => { // a copy of src with MEANDER_RATE = r
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'meander-'));
+  fs.cpSync(path.join(here, 'src'), path.join(tmp, 'src'), { recursive: true });
+  const cf = path.join(tmp, 'src', 'config.js');
+  fs.writeFileSync(cf, fs.readFileSync(cf, 'utf8').replace(/export const MEANDER_RATE = [^;]+;/, `export const MEANDER_RATE = ${+r};`));
+  return tmp;
+};
+const root = rate === null ? here : copy(rate), before = copy(0);
+(async () => {
+  const jobs = [];
+  for (const bot of bots) for (let seed = 1; seed <= seeds; seed++) jobs.push({ seed, years, size, bot, root, before, every });
+  const results = new Array(jobs.length);
+  let next = 0;
+  const one = () => new Promise(res => {
+    if (next >= jobs.length) return res();
+    const j = next++, wk = new Worker(__filename, { workerData: jobs[j] });
+    wk.on('message', r => { results[j] = r; wk.terminate(); one().then(res); });
+    wk.on('error', e => { console.error(e); one().then(res); });
+  });
+  await Promise.all(Array.from({ length: Math.min(threads, jobs.length) }, one));
+  const pct = v => (100 * v).toFixed(1) + '%';
+  console.log(`MEANDER_RATE ${rate === null ? '(config)' : rate}, ${size}², ${years} years, a look every ${every}`);
+  jobs.forEach((j, q) => {
+    const r = results[q]; if (!r) return;
+    const L = r.looks[r.looks.length - 1];
+    console.log(`${j.bot} seed ${j.seed}: shift from the before by look ${r.looks.map(l => `Y${l.year} ${l.shift.toFixed(2)} (${pct(l.off)} moved, by ${l.far.toFixed(1)})`).join(', ')}; ` +
+      `bend speed ${(L.far / ((L.year - 20) / 100)).toFixed(1)} cells a century; banks cut through ${r.cut}; oxbows ${r.ox[0]} (before ${r.ox[1]}); ` +
+      `rivers ${pct(r.sa[0])} (before ${pct(r.sb[0])}), open water ${pct(r.sa[1])} (${pct(r.sb[1])}); bends moved ${r.moved.toExponential(2)} of soil, land made or lost ${r.net.toExponential(1)}`);
+  });
+})();

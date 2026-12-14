@@ -108,3 +108,11 @@ Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
   Audit 60: 37 fps, gap p95 57 ms, the worst measured miss two audits running: Build 61 takes it.
+
+## M2, PRs 55 to 58 (moved word for word from ROADMAP.md in Build 64)
+- [x] Design 55 (PR 55, D-117): played 0.2.54 to Year 11 at 390×844 (and 844×390, 1280×800, 320×568); specs: the
+  sheet key (`sheets.md`), How to play and the hints again (`help.md`). No answers in: no question became a decision
+- [x] Build 56 (PR 56, D-118): a key for the shown sheet in the hint's place, swatches in the sheet's own colours,
+  yielding to the hints; the start view keeps its band for every player
+- [x] Build 57 (PR 57, D-117): **How to play** in the menu, key H or ?: touch, mouse and keys, the device's own first
+- [x] Build 58 (PR 58, D-117): **Show the first hints again** at the foot of How to play; the save untouched

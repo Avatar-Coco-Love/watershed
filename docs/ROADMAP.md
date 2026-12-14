@@ -28,12 +28,7 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] PRs 31 to 38 (Fire 2 to Shores 2): moved word for word to `archive/roadmap-done.md` in Audit 50
 - [x] PRs 39 to 49 (Build 39 to Shores 3): moved word for word to `archive/roadmap-done.md` in Design 55
 - [x] PRs 50 to 54 (Audit 50 to Build 54): moved word for word to `archive/roadmap-done.md` in Audit 60
-- [x] Design 55 (PR 55, D-117): played 0.2.54 to Year 11 at 390×844 (and 844×390, 1280×800, 320×568); specs: the
-  sheet key (`sheets.md`), How to play and the hints again (`help.md`). No answers in: no question became a decision
-- [x] Build 56 (PR 56, D-118): a key for the shown sheet in the hint's place, swatches in the sheet's own colours,
-  yielding to the hints; the start view keeps its band for every player
-- [x] Build 57 (PR 57, D-117): **How to play** in the menu, key H or ?: touch, mouse and keys, the device's own first
-- [x] Build 58 (PR 58, D-117): **Show the first hints again** at the foot of How to play; the save untouched
+- [x] PRs 55 to 58 (Design 55 to Build 58): moved word for word to `archive/roadmap-done.md` in Build 64
 - [x] Build 59 (PR 59, D-236): § the tree queue moved out of `main.js` into `ui/treework.js` (388 → 377 lines)
 - [x] Audit 60 (PR 60, D-119): How to play names the buttons the screen shows (a landscape phone's full bar has no
   sheet or speed step); PRs 51 to 59 cost no frame time (measured beside Audit 50's build)
@@ -49,7 +44,9 @@ come. The owner's run of 6 (D-010): PRs 62 to 67.
   (1.9 to 4.4% of a valley, mostly by lakes and streams), drawn as marsh tufts over a faint wash; saved (format 6)
 - [x] Wetlands 2 (PR 63, D-239): a sponge (dries half as fast; dry summers keep 11 to 14% more water), twice the
   flood silt, a firebreak (no wetland burns), no new trees; trees already there: Q-032
-- [ ] **Meanders 1 (Build 64, next, ready):** a bend moves about a cell in 25 years (D-122, `systems/meanders.md`)
+- [x] Meanders 1 (PR 64, D-240): on the plain a bend's outer bank wears and the river lays it by the inner bank;
+  soil kept exactly. Bends shift about a cell off their old course and hold there (the stream's own wear refills the cut)
+- [ ] Meanders 2 (Build, ready, after Beavers): bends that keep travelling, toward D-122's cell in 25 years (D-240)
 - [ ] Design 65: specs for beavers and salmon: they come on their own when the land is ready, and can be invited
   when it is close (D-123)
 - [ ] Beavers (Builds 66 and 67, from Design 65's spec)

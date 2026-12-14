@@ -3,6 +3,7 @@
 // season clock (D-203), in the Worker (D-207) or, where a Worker can't start, on the main thread with the same steps.
 import * as C from '../config.js';
 import { stepErosion } from './erosion.js';
+import { stepMeander } from './meander.js';
 import { rainShare, evapShare, isDryYear } from './weather.js';
 import { stepWash } from './soil.js';
 import { staySilt } from './silt.js';
@@ -43,6 +44,7 @@ export function advanceWater(water, height, n, erode = false, soil = null, fores
     const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed);
     stepWater(water, height, rain, evaporation, film, C.OPEN_EDGES, forest && forest.wet); // a wetland holds its water (D-121)
     if (erode && water.steps % C.EROSION_EVERY === 0) stepErosion(water, height, C.EROSION_RATE * C.EROSION_EVERY, undefined, undefined, soil);
+    if (erode && water.steps % C.MEANDER_EVERY === 0) stepMeander(water, height, C.MEANDER_RATE * C.MEANDER_EVERY, soil, forest && forest.cover); // bends wander (D-122)
     if (soil && water.steps % C.SOIL_WASH_EVERY === 0) {
       stepWash(soil, height, water.depth, rain / C.RAIN_SCALE, C.SOIL_WASH_EVERY, undefined, forest && forest.cover);
       // A wet year's floods lay silt where they stand slow beside a river (sim/silt.js); `rain` is that step's season's.
