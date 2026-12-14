@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.51 (2026-12-14)
+- Behind the scenes: the code that repaints the water a band at a time moved to its own file, to keep the main
+  file small. Nothing changes in play.
+
 ## v0.2.50 (2026-12-14)
 - Fixed: in Firefox on a screen scaled to 110% or 175% (some laptops and desktops), the map never appeared; the game
   took the screen's scale for a sign the phone had wiped it, and repainted forever instead of drawing.

@@ -41,7 +41,9 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Build 49 (PR 49, D-231): Shores 3, lone river squiggles under 10 cells dropped (`systems/shores.md`)
 - [x] Audit 50 (PR 50, D-017): the map draws again in Firefox at a 110% or 175% screen scale (B-014); PRs 41 to 49
   cost no frame time (measured beside Audit 40's build)
-- [ ] **Build 51 (next):** § water sweep moved out of `main.js` into `src/ui/` (Debt; nothing changes in play). Claude-led, ready
+- [x] Build 51 (PR 51, D-232): § water sweep moved out of `main.js` into `ui/sweep.js` (434 → 405 lines)
+- [ ] **Build 52 (next):** a 1× canvas handed back blank without `contextrestored` is noticed when the page is shown again
+  (Debt, Audit 50; nothing else changes in play). Claude-led, ready
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)
@@ -70,8 +72,8 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
   Claude: code
-- `src/main.js` is at 434 of 500 lines (Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
-  timing; 14 lines added since). Next near the cap: § water sweep into `src/ui/` (Build 51). Claude: code
+- `src/main.js` is at 405 of 500 lines (Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
+  timing, Build 51 § water sweep). Next near the cap: § fire's marks or § worn land into `src/ui/`. Claude: code
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit

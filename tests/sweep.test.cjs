@@ -50,11 +50,14 @@ async function run() {
     await page.waitForFunction(() => window.__ws && window.__ws.game, null, { timeout: 10000 });
     await page.evaluate(() => window.__ws.hud.actions.speed(10));
     await page.waitForTimeout(2500);
-    const spread = await page.evaluate(() => new Promise(res => { // frames from the start of a sweep to its end
+    // Frames from the start of a sweep to its end. Counted only from a sweep's first band (B-015): one caught part way
+    // through, under a loaded test run, ended a frame later and read as "1 frame".
+    const first = Math.ceil(C.MAP_SIZE / C.WATER_SWEEP_BANDS);
+    const spread = await page.evaluate(first => new Promise(res => {
       const ws = window.__ws; let frames = 0, started = false;
-      const f = () => { const r = ws.sweep; if (r === 0 || r && !started) started = true; if (started) frames++; if (started && r === null) return res(frames - 1); requestAnimationFrame(f); };
+      const f = () => { const r = ws.sweep; if (r === 0 || r === first) started = true; if (started) frames++; if (started && r === null) return res(frames - 1); requestAnimationFrame(f); };
       requestAnimationFrame(f);
-    }));
+    }), first);
     check('a water repaint is spread over several frames', spread >= C.WATER_SWEEP_BANDS - 1, `${spread} frames`);
     await page.evaluate(() => window.__ws.hud.actions.togglePause());
     await page.waitForFunction(() => window.__ws.sweep === null && !window.__ws.shoresDue, null, { timeout: 5000 }); // shores retraced too
