@@ -6,6 +6,7 @@
 import * as C from '../config.js';
 import { hash32 } from '../sim/rng.js';
 import { isWet } from '../sim/wetland.js';
+import { damCells, belowDam } from '../sim/beaver.js';
 
 const SALT_X = 701, SALT_Y = 702, SALT_KEEP = 703, SALT_TUFT = 704;
 const HEAD_PX = 2.3, STEM_PX = 2.6; // Claude-led look picks
@@ -91,7 +92,11 @@ export function drawTrees(ctx, forest, water, view, x0, y0, x1, y1) {
     }
     ctx.stroke(); ctx.lineCap = 'butt';
   }
-  if (!m.length) return 0;
+  if (m.length) drawMarks(ctx, m);
+  drawDams(ctx, forest, view, x0, y0, x1, y1); // over the trees, so a lodge in a wood still shows
+  return m.length / 2;
+}
+function drawMarks(ctx, m) {
   ctx.fillStyle = C.FOREST_INK; ctx.strokeStyle = C.FOREST_INK; ctx.lineWidth = 1;
   ctx.beginPath();
   for (let i = 0; i < m.length; i += 2) { ctx.moveTo(m[i], m[i + 1] + STEM_PX); ctx.lineTo(m[i], m[i + 1]); }
@@ -99,7 +104,45 @@ export function drawTrees(ctx, forest, water, view, x0, y0, x1, y1) {
   ctx.beginPath();
   for (let i = 0; i < m.length; i += 2) { ctx.moveTo(m[i] + HEAD_PX, m[i + 1] - HEAD_PX); ctx.arc(m[i], m[i + 1] - HEAD_PX, HEAD_PX, 0, Math.PI * 2); }
   ctx.fill();
-  return m.length / 2;
+}
+// § dams (systems/beavers.md § look, Claude-led): each colony's dam as a short bar across the stream in the land's dark
+// brown ink, 2 CSS px, with three small ticks on its downstream side (the survey sign for a weir), and its lodge, a
+// small filled half-disc (6 CSS px across) in the pond just upstream. On every sheet; never under DAM_MIN_PX long.
+const DAM_MIN_PX = 8, TICK_PX = 3, LODGE_PX = 3;
+export function damMarks(forest, view, size = forest.size) {
+  const b = forest.beavers, k = view.side / size, out = [];
+  if (!b || !b.length) return out;
+  const at = c => [view.x + (c % size + 0.5) * k, view.y + (Math.floor(c / size) + 0.5) * k];
+  for (let q = 0; q < b.length; q += 3) {
+    const cells = damCells(size, b[q], b[q + 2]), [sx, sy] = at(b[q]), [bx, by] = at(belowDam(size, b[q], b[q + 2]));
+    let [ax, ay] = at(cells[0]), [ex, ey] = at(cells[cells.length - 1]);
+    const dx = bx - sx, dy = by - sy, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d; // downstream, unit
+    const px = -uy, py = ux, half = Math.max(DAM_MIN_PX, Math.hypot(ex - ax, ey - ay) + k) / 2;
+    const mx = (ax + ex) / 2, my = (ay + ey) / 2;
+    ax = mx - px * half; ay = my - py * half; ex = mx + px * half; ey = my + py * half;
+    const up = Math.max(k, LODGE_PX * 2 + 1);
+    out.push({ ax, ay, ex, ey, ux, uy, lx: sx - ux * up, ly: sy - uy * up });
+  }
+  return out;
+}
+export function drawDams(ctx, forest, view, x0, y0, x1, y1) {
+  const pad = 12, marks = damMarks(forest, view).filter(m => Math.max(m.ax, m.ex, m.lx) >= x0 - pad && Math.min(m.ax, m.ex, m.lx) <= x1 + pad &&
+    Math.max(m.ay, m.ey, m.ly) >= y0 - pad && Math.min(m.ay, m.ey, m.ly) <= y1 + pad);
+  if (!marks.length) return 0;
+  ctx.strokeStyle = C.BEAVER_INK; ctx.fillStyle = C.BEAVER_INK; ctx.lineWidth = 2; ctx.lineCap = 'butt';
+  ctx.beginPath();
+  for (const m of marks) { ctx.moveTo(m.ax, m.ay); ctx.lineTo(m.ex, m.ey); }
+  ctx.stroke();
+  ctx.lineWidth = 1; ctx.beginPath();
+  for (const m of marks) for (const t of [0.2, 0.5, 0.8]) {
+    const x = m.ax + (m.ex - m.ax) * t + m.ux, y = m.ay + (m.ey - m.ay) * t + m.uy;
+    ctx.moveTo(x, y); ctx.lineTo(x + m.ux * TICK_PX, y + m.uy * TICK_PX);
+  }
+  ctx.stroke();
+  ctx.beginPath(); // the lodge: flat side down, the dome up the page
+  for (const m of marks) { ctx.moveTo(m.lx + LODGE_PX, m.ly); ctx.arc(m.lx, m.ly, LODGE_PX, 0, Math.PI, true); ctx.closePath(); }
+  ctx.fill();
+  return marks.length;
 }
 // § smoke: a thin grey wash over each burning cell in the screen box, drawn before (under) the contours.
 export function drawSmoke(ctx, forest, view, x0, y0, x1, y1) {

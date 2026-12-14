@@ -10,6 +10,7 @@ import { staySilt } from './silt.js';
 import { stepForest, yearForest } from './forest.js';
 import { stepFire, strike, quench, ageScars } from './fire.js';
 import { lookWet, yearWet } from './wetland.js';
+import { yearBeavers } from './beaver.js';
 
 // § state: depth per cell, four outflows (right, down, left, up) and the season-long average flow across each cell
 // (east and south; water sloshing to and fro in a lake cancels out, a river's steady run does not), the same size and
@@ -38,7 +39,8 @@ export function weatherOfStep(k, seed = 0) {
 // With `soil` (sim/soil.js) too, rivers cut its soil first, and every SOIL_WASH_EVERY steps rain washes it down slopes.
 // With `forest` (sim/forest.js) and soil, roots hold the washing soil, at the end of every season the trees grow, and at
 // the end of every year woods spread, old stands thin and deadwood rots into soil; in dry summers fires burn (sim/fire.js).
-// At each wash every cell is looked at for soaked ground, and at each year's end wetlands form or fade (sim/wetland.js).
+// At each wash every cell is looked at for soaked ground, and at each year's end wetlands form or fade (sim/wetland.js),
+// then (with `erode`: the land can change) beavers come to ready streams and top up their dams (sim/beaver.js).
 export function advanceWater(water, height, n, erode = false, soil = null, forest = null) {
   for (let i = 0; i < n; i++) {
     const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed);
@@ -57,6 +59,7 @@ export function advanceWater(water, height, n, erode = false, soil = null, fores
       yearForest(forest, soil, height, water.depth, water.seed, yearOfStep(water.steps) - 1);
       ageScars(forest);
       yearWet(forest); // three soaked years make a wetland, three dry ones undo it
+      if (erode) yearBeavers(forest, soil, height, water, water.seed, yearOfStep(water.steps) - 1); // colonies come and keep their dams (sim/beaver.js)
     }
   }
   return water;

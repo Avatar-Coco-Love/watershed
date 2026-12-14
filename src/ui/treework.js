@@ -16,7 +16,8 @@ export const marksOf = forest => { const m = new Uint8Array(forest.cover.length)
 
 // § tree work. `forest` holds the trees shown (`cover`, `age`, `dead`) and the wetlands (`wet`); `size` is the map's side in cells.
 // `onScreen(box)` says whether a box of cells shows; `relines(box)` redraws the lines and marks over a box.
-export function makeTreeWork(forest, size, { onScreen, relines }) {
+// `arrived(cell)` hears of each colony new since the last reply (sim/beaver.js), for the note (ui/key.js).
+export function makeTreeWork(forest, size, { onScreen, relines, arrived = null }) {
   const n = size;
   const tw = {
     drawn: marksOf(forest), // each cell's mark step as last drawn
@@ -25,9 +26,22 @@ export function makeTreeWork(forest, size, { onScreen, relines }) {
     take(r, seq, held) {
       if (r.seq !== seq || held) return false;
       forest.cover = r.cover; forest.age = r.age; forest.dead = r.dead; if (r.wet) forest.wet = r.wet;
+      if (r.beavers) tw.beavers(r.beavers);
       const now = marksOf(forest);
       tw.add(changedBoxes(tw.drawn, now, n, C.CONTOUR_CHUNK, 0.5)); tw.drawn = now;
       return true;
+    },
+    // The colonies as the Worker has them: a dam that came or went is relined (a box round it, wide enough for the
+    // lodge at any zoom), and each new one is told to `arrived`.
+    beavers(list) {
+      const old = forest.beavers || [], had = new Set(), have = new Set();
+      for (let q = 0; q < old.length; q += 3) had.add(old[q]);
+      for (let q = 0; q < list.length; q += 3) have.add(list[q]);
+      forest.beavers = list;
+      const box = c => { const x = c % n, y = Math.floor(c / n), R = 8; return { x0: Math.max(0, x - R), y0: Math.max(0, y - R), x1: Math.min(n - 1, x + R), y1: Math.min(n - 1, y + R) }; };
+      const gone = [...had].filter(c => !have.has(c)), came = [...have].filter(c => !had.has(c));
+      tw.add([...gone, ...came].map(box));
+      if (arrived) for (const c of came) arrived(c);
     },
     // Blocks of marks to redraw, each block queued once.
     add(boxes) {

@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.65';
+export const VERSION = '0.3.66';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -43,7 +43,7 @@ export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
-export const SAVE_FORMAT = 6;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands
+export const SAVE_FORMAT = 7;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers
 export const SAVE_KEY = 'watershed.valley';
 
 // § first-minute hints (Learn 13). Claude-led picks; change any with one line.
@@ -198,6 +198,20 @@ export const WETLAND_SILT = 2;
 export const MARSH_INK = 'rgba(32, 66, 116, 0.8)';
 export const MARSH_WASH = [104, 156, 138, 0.3]; // r, g, b, alpha: under the tufts, over dry land
 export const MARSH_DENSITY = 0.55;  // share of tree-mark spots on a wetland that carry a tuft
+// § beavers (systems/beavers.md, Beavers 1; D-123, D-241). A ready site: a stream cell (flow over RIVER_FLOW, at most
+// BEAVER_FLOW times it, water under BEAVER_DEEP), gentle (surface drop under MEANDER_SLOPE, bed two cells apart under
+// twice that), with cover summed over the square within BEAVER_REACH of BEAVER_WOOD or more. Proposed numbers (Shared:
+// balance; Q-034 a), measured in the spec (D-242).
+export const BEAVER_MAX = 3;        // colonies at a time in a valley (Q-034 a)
+export const BEAVER_FLOW = 6;
+export const BEAVER_DEEP = 0.03;
+export const BEAVER_REACH = 4;
+export const BEAVER_WOOD = 12;      // about a closed wood on a third of the 9 × 9 square
+export const BEAVER_APART = 12;     // cells between colonies, at least
+export const BEAVER_ARRIVE = 0.1;   // a year's chance that the best ready site gets a colony (about a decade)
+export const BEAVER_DAM_WIDE = 7;   // a dam's cells at most, bank to bank (odd: as many each side of the site)
+export const BEAVER_DAM = 0.02;     // a dam's crest over the stream bed below it, topped up every year
+export const BEAVER_INK = 'rgba(70, 52, 30, 0.95)'; // dam and lodge: the land's dark brown ink (Claude-led look)
 // § water drawing. Claude-led look picks; change any with one line.
 export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map
 export const WATER_DEEP = 0.04;  // this deep or more is drawn at the full lake wash

@@ -64,3 +64,10 @@ On 3 of 4 seeds measured, almost all river water ends in lakes with no outlet, s
 almost nothing. (a, recommended) the run starts only at the mouth: opening a way from a lake to it with Lower is the
 player's task, and the ring shows where it is close; (b) salmon can also start in the biggest lake (lake fish), so
 every valley gets a run; (c) make lakes spill to the mouth more often (a change to the valley's shape and water).
+
+## Q-038 Should a beaver dam leak? (Shared: mechanics, Build 66, `systems/beavers.md` § built)
+Built as land, a dam holds its pond: a wet spring's flood below it falls 2 to 27×, as hoped, but in a dry summer the
+stream below runs thin too (the pond keeps the water; the spec hoped the stream would run longer). (a, recommended)
+a dam leaks a little: a small share of the pond seeps to the stream below every step, so the stream keeps running
+through a dry summer, as real dams do; (b) as built: the pond and its marsh hold the water, the stream below waits;
+(c) a leak only once the pond is full.

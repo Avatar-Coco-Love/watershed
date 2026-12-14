@@ -16,6 +16,8 @@ export const KEYS = {
     note: 'brown hatch: deadwood · dark hatch: burned' },
   change: { name: 'Change since Year 1', steps: [['Lost', LOST[1]], ['Gained', GAINED[1]]], note: 'darker: more' },
 };
+// A note (Beavers 1, systems/beavers.md § look): one line in the key's place for one season, on any sheet, then the key.
+export const NOTES = { beavers: 'Beavers have dammed a stream' };
 export const swatchColour = c => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${c[3]})`;
 
 // § wiring. sync() is called every frame and after layout; it touches the page only when the key or its spot changes.
@@ -31,17 +33,21 @@ export function makeKey(game, hint) {
       step.className = 'key-step'; sw.style.background = swatchColour(c);
       step.append(sw, label); head.append(step);
     }
-    note.textContent = k.note;
+    note.textContent = k.note; note.hidden = !k.note;
     el.firstElementChild.replaceChildren(head, note);
   }
+  let note = null, noteUntil = 0;
   function sync() {
-    const k = KEYS[game.sheet], spot = hint.spot, on = !!k && !!spot && !hint.showing;
-    const id = on ? `${game.sheet} ${spot.x} ${spot.y} ${spot.w}` : '';
+    if (note && !(game.clock.seasons < noteUntil)) note = null;
+    const k = note ? { name: note, steps: [], note: '' } : KEYS[game.sheet], spot = hint.spot, on = !!k && !!spot && !hint.showing;
+    const id = on ? `${note ? 'note' : game.sheet} ${spot.x} ${spot.y} ${spot.w}` : '';
     if (id === shown) return;
     shown = id; el.hidden = !on;
     if (!on) return;
     build(k);
     Object.assign(el.style, { left: spot.x + 'px', top: spot.y + 'px', width: spot.w + 'px' });
   }
-  return { sync, get sheet() { return shown ? shown.split(' ')[0] : null; } };
+  // Show NOTES[which] from now until a season has passed on the clock.
+  function tell(which) { note = NOTES[which]; noteUntil = game.clock.seasons + 1; sync(); }
+  return { sync, tell, get note() { return note; }, get sheet() { return shown && !note ? shown.split(' ')[0] : null; } };
 }
