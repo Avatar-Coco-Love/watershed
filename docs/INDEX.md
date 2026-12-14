@@ -12,7 +12,7 @@
 | `decisions/design.md` | Game decisions (D-100+) | Touching a mechanic or the look |
 | `decisions/ui.md` | UI layout and wording picks (D-114+; older ones in `design.md`) | Touching the bar, hints or layout |
 | `decisions/tech.md` | Code and tool decisions (D-200+) | Touching architecture or tests |
-| `decisions/drawing.md` | How the map is drawn within budget (D-204, D-209, D-210, D-218, D-219, D-223, D-224, D-233) | Touching drawing or perf |
+| `decisions/drawing.md` | How the map is drawn within budget (D-204, D-209, D-210, D-218, D-219, D-223, D-224, D-233, D-234) | Touching drawing or perf |
 | `decisions/water-drawing.md` | Drawing the water, shores and rivers within budget (D-225, D-226, D-227, D-230, D-231) | Touching water drawing or perf |
 | `decisions/sim.md` | Simulation decisions: water, erosion, weather (D-206, D-208, D-211+), soil, forest, rock, silt (D-213 to D-217) | Touching a sim system |
 | `systems/<name>.md` | One page of current rules per system (`terrain`, `time`, `save`, `water`, `erosion`, `floods`, `soil`, `forest`, `menu`, `drought`, `fire`, `seasons`, `shores`, `sheets`; options awaiting the owner: `meanders`, `wetlands`) | Working on that system |

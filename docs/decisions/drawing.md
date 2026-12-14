@@ -58,3 +58,10 @@ at 4× CPU, once per return (no frame-time cost). Not chosen: reading pixels bac
 phone, and a paused blank map can look like paper); a repaint on a timer (costs every few seconds for a rare case).
 
 The water's drawing (D-225 to D-227, and new ones) moved word for word to `water-drawing.md` in Build 38 (size cap).
+
+### D-234 The worn land lives in `ui/wornwork.js` (Claude-led, PR 53; D-229, D-232)
+`src/main.js` was at 407 of 500 lines. `makeWornWork(terrain, { redraw })` now holds the land as last drawn, the count
+of worn lands taken, the queue of blocks to redraw, `take` (the seq and stroke-in-hand guard), `mark` and `move` (one
+frame's LAND_REDRAW_BLOCKS). `main.js` keeps `redraw` (it reads the map, the sheets and the view) and the loop's turn.
+407 → 400 lines; no change in play (`wornwork.test`, headless, 9 checks). Not chosen: moving `redraw` too (it would
+need half of `main.js` passed in); folding it into `ui/shorework.js` (one topic a file).
