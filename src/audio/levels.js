@@ -64,12 +64,12 @@ export function gust(t) {
 }
 
 // § gains: what each voice plays at, given whether sound is on (`on`: started, not muted, the clock running and the
-// page shown). Off is silence; on, each level times its voice's gain, all under SOUND_MASTER. A flood adds to the
-// river and opens its filter (`bright`, 0 to 1).
-export function soundGains(lv, on, t = 0) {
+// page shown). Off is silence; on, each level times its voice's gain, all under SOUND_MASTER × the menu's `volume`
+// (Sound 2: a SOUND_VOLUMES step, 1 at most). A flood adds to the river and opens its filter (`bright`, 0 to 1).
+export function soundGains(lv, on, t = 0, volume = 1) {
   if (!on) return { master: 0, trees: 0, ridge: 0, rain: 0, river: 0, bright: 0 };
   const G = C.SOUND_GAIN, g = gust(t);
-  return { master: C.SOUND_MASTER, trees: lv.trees * G.trees * g, ridge: lv.ridge * G.ridge * (0.5 + 0.5 * g), rain: lv.rain * G.rain,
+  return { master: C.SOUND_MASTER * Math.min(1, Math.max(0, volume)), trees: lv.trees * G.trees * g, ridge: lv.ridge * G.ridge * (0.5 + 0.5 * g), rain: lv.rain * G.rain,
     river: Math.min(1, lv.river * G.river + lv.flood * G.flood), bright: lv.flood };
 }
 // Is sound on? Started by a tap or key, not muted, the clock running (the menu pauses it) and the page shown.

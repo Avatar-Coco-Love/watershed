@@ -1,0 +1,15 @@
+# Waiting on the owner: older asks (2)
+
+Moved word for word from `PROGRESS.md` in Build 73 (`progress-waiting.md` is near its cap).
+
+- **Listen to 0.3.72** (phone speaker, then headphones): tap once and the valley sounds. Plant woods and watch a wet
+  year at 10×: wind in the trees, rain, the river swelling. Too loud, too dull, tiring? Mute: Menu, Sound, or N.
+- **Play 0.3.71 at 10× for 100 years**, then the Change sheet: river bends on the valley floor creep sideways (red
+  outer bank, brown inner); now and then a cut-off loop is left as a pond that grows marsh. Too fast, too slow?
+- **Play 0.3.70:** close the page mid-game at 10× and open it again: red rings and red dots stay, and the
+  salmon run goes on as if you never left.
+- **Play 0.3.69 at 10×:** on No. 1, plant woods along the streams near the bottom edge. Within about ten years
+  salmon run (red chevrons in autumn), and red dots then line the banks they feed: woods there grow faster. A dotted
+  **red ring** may show where salmon nearly reach more gravel: pick Invite, tap it, and they come over next autumn.
+- **Play 0.3.67 at 10×:** plant two holds of Plant beside a gentle stream on the valley floor. A dotted brown ring
+  shows: Invite, tap it, and beavers dam the stream next spring. Also 0.3.66: does the pond and its marsh read?

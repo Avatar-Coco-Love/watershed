@@ -106,5 +106,9 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
 .menu-text { margin: 0 0 4px; font-size: 16px; font-style: italic; text-align: center; text-wrap: balance; }
 #menu button { min-height: 48px; width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: transparent;
   border: 1px solid var(--ink); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* Sound 2: Quieter, the volume, Louder, in one row under Sound */
+#menu .menu-row { display: flex; align-items: center; gap: 8px; }
+#menu .menu-row button { width: 56px; flex: 0 0 56px; font-size: 22px; line-height: 1; }
+#menu-volume { flex: 1; text-align: center; font-size: 16px; }
 #menu button.ink { background: var(--ink); color: var(--paper); }
 #menu-version { margin: 4px 0 0; font-size: 12px; font-style: italic; text-align: center; opacity: 0.7; }

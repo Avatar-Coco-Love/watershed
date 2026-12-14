@@ -52,3 +52,11 @@ Not chosen: a mute button in the bar (eight targets already at 320 px; the bar w
 pillar asks that the land be heard, and a quiet mix is easy to mute); birdsong or other creatures (a new
 creature in the valley is the owner's call); sound weighted by what is on screen (later, if playtests ask); a saved usual
 river (the save shape stays; a loaded valley starts from what runs now).
+
+### D-128 Sound 2: event sounds from the map, rate-limited and pooled; volume in five steps (Claude: sound details, PR 73; D-124, D-126, D-127)
+A fire's crackle, a flood's surge, a new dam's slap, a colony's gnaw, the salmon run's splash, each read from the map
+once a real second, panned by where it happens; at most 3 in 6 real seconds and 3 at once, each kind its own gap;
+dropped while sound is off. Volume: − and + in the menu under Sound, five steps, kept. Rules: `systems/sound.md`.
+Not chosen: a slider (the menu's keys are buttons-only, and a thumb under 44 px); queuing sounds while paused (a burst
+on return); a sound per tree felled or cell burned (spam at 10×); birdsong or new creatures (the owner's call); a
+preview tick on a volume change (the menu is paused, so silent by Sound 1's rule).
