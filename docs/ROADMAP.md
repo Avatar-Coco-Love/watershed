@@ -26,26 +26,21 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the Learn step.
 - [x] PRs 14 to 30 (soil to Audit 30): moved word for word to `archive/roadmap-done.md` in Audit 40
 - [x] PRs 31 to 38 (Fire 2 to Shores 2): moved word for word to `archive/roadmap-done.md` in Audit 50
-- [x] Build 39 (PR 39, D-113): a first-minute hint for Plant; the tool bar in one row on portrait phones (360 px and up)
-- [x] Audit 40 (PR 40, D-016): the Menu button in the bar no longer starts a second save (B-012, the flaky menu test);
-  `npm run profile` and `npm run touch` for the audits' sweeps
-- [x] Build 41 (PR 41, D-114): the compact tool bar in one row at 320 px wide (its groups join into one plate)
-- [x] Build 42 (PR 42, D-228): § save and the menu's address helpers moved out of `main.js` (462 → 440 lines)
-- [x] Build 43 (PR 43): a fire reply that lands mid-stroke clears its scar's trees in the main thread's copy too (Debt)
-- [x] Build 44 (PR 44, D-229): § shores' timing moved out of `main.js` into `ui/shorework.js` (441 → 420 lines)
-- [x] Design 45 (PR 45, D-115): played 0.2.44 to Year 15 at 390×844; specs `sheets.md`, Shores 3 in `shores.md`,
-  `meanders.md` (Q-029), `wetlands.md` (Q-030); M3's start put as Q-031
-- [x] Build 46 (PR 46, B-013): a canvas the phone hands back blank (low graphics memory) is repainted whole
-- [x] Build 47 (PR 47, D-116): the Change sheet, land lost and gained since Year 1, key C; steps tuned to 17 to 23% at Year 15
-- [x] Build 48 (PR 48, D-230): this year's high water as a dashed line on the Water sheet (`systems/sheets.md`)
-- [x] Build 49 (PR 49, D-231): Shores 3, lone river squiggles under 10 cells dropped (`systems/shores.md`)
+- [x] PRs 39 to 49 (Build 39 to Shores 3): moved word for word to `archive/roadmap-done.md` in Design 55
 - [x] Audit 50 (PR 50, D-017): the map draws again in Firefox at a 110% or 175% screen scale (B-014); PRs 41 to 49
   cost no frame time (measured beside Audit 40's build)
 - [x] Build 51 (PR 51, D-232): § water sweep moved out of `main.js` into `ui/sweep.js` (434 → 405 lines)
 - [x] Build 52 (PR 52, D-233): every sheet repainted when the page is shown again (a 1× canvas wiped without the event)
 - [x] Build 53 (PR 53, D-234): § worn land moved out of `main.js` into `ui/wornwork.js` (407 → 400 lines)
 - [x] Build 54 (PR 54, D-235): § fire's marks moved out of `main.js` into `ui/firework.js` (400 → 385 lines)
-- [ ] **Design 55 (next):** play 0.2.54; specs for the next Build items; answered questions into decisions
+- [x] Design 55 (PR 55, D-117): played 0.2.54 to Year 11 at 390×844 (and 844×390, 1280×800, 320×568); specs: the
+  sheet key (`sheets.md`), How to play and the hints again (`help.md`). No answers in: no question became a decision
+- [ ] **Build 56 (next, ready, Claude):** a key for the shown sheet in the hint's place, swatches in the sheet's own
+  colours, yielding to the hints (`systems/sheets.md` § the sheet key)
+- [ ] Build 57 (ready, Claude): **How to play** in the menu, key H or ?: touch, mouse and keys (`systems/help.md`)
+- [ ] Build 58 (ready, Claude): **Show the first hints again** at the foot of How to play (`systems/help.md`)
+- [ ] Build 59 (ready, Claude): the tree queue (§ forest) out of `main.js` into `src/ui/` (Debt), unless an answer
+  readies a mechanic first
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)

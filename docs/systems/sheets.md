@@ -44,3 +44,25 @@ and "where did the wet year's water go?". D-101 already names an erosion sheet a
   high water only every other shore turn.
 - **Tests:** a cell flooded then dried keeps the dashes until spring; the line is drawn on the Water sheet only;
   a new spring clears it; old saves load.
+
+## The sheet key (Build 56, spec Design 55; D-117)
+- **Why:** played 0.2.54 at 390×844 (Design 55, No. 21, 10× to Year 11): the Water, Soil, Forest and Change sheets
+  each paint the valley in three or four washes, but nothing on screen says what a wash means. A new player sees
+  "blue patches" and "pink pepper", not "damp ground" and "land lost". Pillar 2 (read the land) wants the answer on
+  the screen. Once the hints end, the band between the map and the bar on a portrait phone stands empty (~100 px).
+- **What shows:** while a sheet other than Map is shown and no hint is up, one plate in the hint's place (same spot
+  rule, `hint.place`: below the map, else left under the title, else nowhere) with the sheet's name and its steps
+  as small swatches, each a 14 px square of the sheet's own colour (read from the render palettes, never copied):
+  - **Water:** Damp · Pooled · Deep, then "arrows: which way it flows · dashes: this year's high water".
+  - **Soil:** Bare rock · Thin · Deep, then "darker where wet".
+  - **Forest:** Young · Grown · Old, then "brown hatch: deadwood · dark hatch: burned".
+  - **Change since Year 1:** Lost · Gained (the middle step of each), then "darker: more".
+  Paper plate with a dotted border like the hint, italic serif, at most two lines at 320 px; no button, no tap target
+  (it takes no pointer events, so a stroke under it still reaches the map where it overlaps).
+- **Rules:** the hint wins: while a hint shows, the key waits, and appears when the hint goes. Map shows no key.
+  Switching sheets swaps the key in the same frame as the button's label. Wording and swatch size Claude-led.
+- **Not chosen:** a key drawn on the canvas (it would pan and zoom with the map); a "?" button per sheet (one more
+  target in a full bar); a key only the first time a sheet opens (the band is empty anyway, and players forget).
+- **Tests (`tests/key.test.cjs`):** each sheet shows its own key with the right step count; Map shows none; a hint
+  showing hides the key and its end shows it; no overlap with the bar, the map's edge stays clear at 390×844,
+  320×568, 844×390 and 1280×800; the swatch colours equal the palettes; keys S, F, C and the sheet button agree.

@@ -67,7 +67,7 @@ Every button full plate width, at least 48 px tall, 8 px apart.
 ## § later (not in Build 16)
 Rows appear only when there is something behind them: **Scenarios** (Q-004, D-104), **Settings** (sound, show the
 hints again, type a seed), **How to play** (the controls for touch, mouse and keys), **Share** (the year-500 map).
-A title screen on first launch is Q-020.
+A title screen on first launch is Q-020. How to play and "show the hints again": specced in `help.md` (Design 55).
 
 ## § tests (`tests/menu.test.cjs`, Build 16)
 Menu button ≥ 44 px at 390×844, 320×568, 844×390 and 1280×800, not overlapping the title or clock plates; M and Esc

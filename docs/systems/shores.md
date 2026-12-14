@@ -80,5 +80,5 @@ pinching in should make them sharper, not blockier (pillar 2, read the land).
    valley in the log. Test: a lone 6-cell brook on a flat draws nothing; the same brook running into a lake draws.
 
 ## Later
-- A dotted high-water line where water stood this year: specced as Build 47 in `sheets.md` (Water sheet only).
+- A dotted high-water line where water stood this year: built in Build 48 (`sheets.md`, Water sheet only).
 - Rivers that swing sideways (meanders, `erosion.md` § later) will move these lines; nothing extra needed.

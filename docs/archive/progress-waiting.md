@@ -39,3 +39,11 @@ Moved word for word from `PROGRESS.md` in PR 48 (near the 4 KB cap):
 Moved word for word from `PROGRESS.md` in Audit 50:
 - Play 0.2.38 and pinch in on a river: is it a smooth inked line, a hairline brook up high and a firm stroke lower
   down? (0.2.37: is a lake's edge a smooth line as it swells and shrinks?)
+
+## Design 55 (2026-12-14): moved from Waiting on the owner
+- Play 0.2.39 on the phone as a new player (or after the water hint): does "Tap Plant…" get you to grow a wood?
+  Is the one-row bar clear: one button steps Map, Water, Soil, Forest; one steps 1×, 3×, 10× (D-113)? On a 320 px
+  phone (0.2.41) the groups join into one plate (D-114): still easy to tell apart?
+- Play 0.2.36 at 10× with a wood through a dry spell: fires now come more often and run further (D-111). Too much?
+- Play 0.2.31: after a fire, tap **Forest** (or F). Do the dark hatches read as burned woods?
+- Play 0.2.27: `?seed=3` at 10× to Year 12, a **Dry year**. Do lakes shrink, woods stay damp? Hard enough (Q-023)?
