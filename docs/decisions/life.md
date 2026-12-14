@@ -2,6 +2,15 @@
 
 Wetlands, meanders, beavers and salmon (D-112). Split from `design.md` (near its cap) in PR 62; newest first.
 
+### D-241 Beavers and salmon specs: a kept dam of land, colonies and the run with the trees (Claude-led, Design 65; D-123)
+`systems/beavers.md`, `systems/salmon.md`. A dam is soil laid on the stream's cells, topped up each year by its
+colony, so water, wetlands (D-238), meanders (D-240), silt and drowning act on it by their own rules; colonies
+(`forest.beavers`, format 7) and the run's last 4 years (`salmon`, format 8) ride with the trees as D-238's wetlands do.
+Shared picks wait as Q-033 to Q-037; Beavers 1 builds on their recommended options (Proposed), and needs none of them.
+Measured: valleys start bare, so no stream is ready until the player plants (idle: none in 60 years); water reaches
+the mouth from 1 to 59% of river cells by seed. Not chosen: a dam as its own layer over the land (one more array in
+the hot water loop); animals drawn moving each frame; a dam that holds unkept; a salmon run per stream.
+
 ### D-240 Meanders 1: edge cells read a 7-cell bend and may cut to a pool below the bed (Claude-led, PR 64; D-122)
 `src/sim/meander.js`, every 9th water step. Only a river's edge cells act; the bend is the turn between the 3×3-summed
 heading 3 cells up and down the river; the outer bank may be cut to `MEANDER_POOL` below the bed; the land goes to the
