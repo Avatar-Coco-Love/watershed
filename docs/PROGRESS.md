@@ -1,11 +1,12 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 67
-Version: 0.3.67
+PR counter: 68
+Version: 0.3.68
 Milestone: M3 Life in the river (0.3.x): wetlands, then meanders, beavers and salmon (D-112, D-120 to D-123). Started
-before M2's share results (D-120). The owner's run of 6 (D-010): 62 Wetlands 1, 63 Wetlands 2, 64 Meanders 1 (built),
-65 Design (beavers, salmon; specced), 66 Beavers 1, 67 Beavers 2 (all built). M1 and M2 are built (PRs 7 to 61, `ROADMAP.md`); both Learn steps
-wait on the owner sharing `playtests/m2.md` (D-015).
+before M2's share results (D-120). The owner's first run of 6 (D-010), PRs 62 to 67, is built (wetlands, meanders 1,
+beavers). The owner's second run of 6: 68 Salmon 1 (built), 69 Salmon 2, 70 Audit, 71 Meanders 2, 72 and 73 to be
+decided; aim: lots to see for a new player. M1 and M2 are built (PRs 7 to 61, `ROADMAP.md`); both Learn steps wait
+on the owner sharing `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -20,11 +21,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 68: Salmon 1 (`systems/salmon.md` § Salmon 1): the run from the river mouth to shaded clean gravel, a 4-year
-return, measured first with `tools/salmon-run.cjs`; saved as format 9. Built on the recommended options of Q-036 and
-Q-037 as Proposed; needs nothing from the owner. Meanders 2 is the other ready item.
+Build 69: Salmon 2 (`systems/salmon.md` § Salmon 2): a ring where the way nearly reaches gravel or gravel waits above
+a step just over the leap, Invite for salmon, and spawned-out fish feeding the banks. Built on the recommended options
+of Q-035 to Q-037 and Q-040 as Proposed; needs nothing from the owner. Meanders 2 is the other ready item.
 
 ## Waiting on the owner
+- **Play 0.3.68 at 10×:** on No. 1, plant woods along the streams near the bottom edge (the mouth). Within about ten
+  years, one autumn, red chevrons show on those streams and a note says salmon are running; the Water key shows the
+  run. Q-040 (Shared): a wet year's mud leaves no salmon 4 years later, again every 4 years: (a, recommended) keep.
 - **Play 0.3.67 at 10×:** plant two holds of Plant beside a gentle stream on the valley floor. A dotted ring shows:
   pick Invite, tap it, and beavers dam the stream next spring. Watch them eat the wood and leave. Q-039 (Shared):
   invited to a young wood they leave in 2 to 15 years: (a, recommended) keep it, plant more first; (b) rings only

@@ -2,6 +2,20 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.68 (2026-12-14)
+- **Salmon.** Each autumn salmon swim up from the river's mouth (the bottom edge of the map) as far as the water lets
+  them, and spawn on clean, shaded gravel: a stony stream bed with woods along its banks and no fresh flood mud. Small
+  red chevrons on those streams point the way they swim, and the Water sheet's key gives the run's size ("salmon: 120").
+  The first time, a note says "Salmon are running up the river".
+- Plant woods along the streams that run to the mouth, and a few salmon stray in within a few years. Their young come
+  back four years later, three for each fish that spawned, so the run grows until the gravel is full. A wet spring
+  scours half the eggs; mud from a flood or bare banks shrinks the gravel. Salmon leap beaver dams, and a beaver pond
+  or marsh on their way raises more young.
+- In valleys whose rivers end in lakes, salmon only reach the streams below the lowest lake: open a way down to the
+  mouth with Lower to let them further up.
+- **Claude-led picks (change any with one line):** chevrons 10 px wide in red with a pale edge, at most one per 16 px,
+  at least 6 for any run; the run's number on the Water key in autumn; the note's wording.
+
 ## v0.3.67 (2026-12-14)
 - **Beavers eat and move on.** A colony fells the trees nearest its pond, year by year. When the wood runs low they
   leave ("Beavers have left their pond"); the dam is no longer mended, the stream wears it down in a few years and the
@@ -79,24 +93,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - Behind the scenes: a play-through to Year 11 on a phone-sized screen, and plans for the next three updates: a key
   that says what each sheet's colours mean, a How to play page in the menu, and a way to see the first hints again.
   Nothing changes in play.
-
-## v0.2.54 (2026-12-14)
-- Behind the scenes: the code that draws fire's embers and burned stumps moved to its own file, to keep the main file
-  small. Nothing changes in play.
-
-## v0.2.53 (2026-12-14)
-- Behind the scenes: the code that redraws the land your rivers wear away moved to its own file, to keep the main
-  file small. Nothing changes in play.
-
-## v0.2.52 (2026-12-14)
-- Fixed (rare): on a phone short of memory, coming back to the game could show a blank or half-drawn map until the
-  next big change. The map is now painted whole each time you come back to it.
-
-## v0.2.51 (2026-12-14)
-- Behind the scenes: the code that repaints the water a band at a time moved to its own file, to keep the main
-  file small. Nothing changes in play.
-
-## v0.2.50 (2026-12-14)
-- Fixed: in Firefox on a screen scaled to 110% or 175% (some laptops and desktops), the map never appeared; the game
-  took the screen's scale for a sign the phone had wiped it, and repainted forever instead of drawing.
-- Behind the scenes: a check-up of the last nine updates (speed, phones, docs). Nothing else changes in play.

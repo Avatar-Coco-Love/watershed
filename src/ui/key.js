@@ -20,11 +20,16 @@ export const KEYS = {
 export const NOTES = { beavers: 'Beavers have dammed a stream',
   // Beavers 2: leaving, and the Invite tool (ui/invite.js).
   left: 'Beavers have left their pond', invited: 'Invited: beavers come next spring',
-  inviteMiss: 'Tap a dotted ring by a stream to invite beavers', inviteNone: 'No stream is close yet: plant woods by a gentle stream' };
+  inviteMiss: 'Tap a dotted ring by a stream to invite beavers', inviteNone: 'No stream is close yet: plant woods by a gentle stream',
+  // Salmon 1 (systems/salmon.md § look): a valley's first run.
+  salmon: 'Salmon are running up the river' };
 export const swatchColour = c => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${c[3]})`;
 
+// Salmon 1: while the run's chevrons show (autumn), the Water sheet's note ends with the run, so no hidden number decides.
+export const salmonNote = (note, run) => `${note.replace('this year’s ', '')} · salmon: ${run}`;
 // § wiring. sync() is called every frame and after layout; it touches the page only when the key or its spot changes.
-export function makeKey(game, hint) {
+// `run()` gives the salmon run to show on the Water sheet, or 0 for none.
+export function makeKey(game, hint, run = () => 0) {
   const el = document.getElementById('key');
   let shown = null;
   function build(k) {
@@ -42,8 +47,10 @@ export function makeKey(game, hint) {
   let note = null, noteUntil = 0;
   function sync() {
     if (note && !(game.clock.seasons < noteUntil)) note = null;
-    const k = note ? { name: note, steps: [], note: '' } : KEYS[game.sheet], spot = hint.spot, on = !!k && !!spot && !hint.showing;
-    const id = on ? `${note ? 'note' : game.sheet} ${spot.x} ${spot.y} ${spot.w}` : '';
+    const fish = !note && game.sheet === 'water' ? run() : 0;
+    const k = note ? { name: note, steps: [], note: '' } : fish ? { ...KEYS.water, note: salmonNote(KEYS.water.note, fish) } : KEYS[game.sheet];
+    const spot = hint.spot, on = !!k && !!spot && !hint.showing;
+    const id = on ? `${note ? 'note' : game.sheet} ${fish} ${spot.x} ${spot.y} ${spot.w}` : '';
     if (id === shown) return;
     shown = id; el.hidden = !on;
     if (!on) return;

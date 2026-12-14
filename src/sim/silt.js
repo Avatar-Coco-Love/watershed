@@ -59,6 +59,7 @@ export function staySilt(soil, height, water, extra, steps = 1, open = C.OPEN_ED
     if (s <= 0) continue;
     height[i] += s; soil.depth[i] += s; laid += s;
     if (soil.siltMap) soil.siltMap[i] += s; // where it settled (tests and measuring only)
+    if (soil.siltYear) soil.siltYear[i] += s; // this year's, for the salmon's gravel (sim/salmon.js)
   }
   soil.silted = (soil.silted || 0) + laid;
   return laid;

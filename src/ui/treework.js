@@ -17,8 +17,8 @@ export const marksOf = forest => { const m = new Uint8Array(forest.cover.length)
 // § tree work. `forest` holds the trees shown (`cover`, `age`, `dead`) and the wetlands (`wet`); `size` is the map's side in cells.
 // `onScreen(box)` says whether a box of cells shows; `relines(box)` redraws the lines and marks over a box.
 // `arrived(cell)` hears of each colony new since the last reply (sim/beaver.js), for the note (ui/key.js); `left(cell)` of
-// each that left (Beavers 2).
-export function makeTreeWork(forest, size, { onScreen, relines, arrived = null, left = null }) {
+// each that left (Beavers 2); `ran()` of a run of salmon in a valley that had none (Salmon 1).
+export function makeTreeWork(forest, size, { onScreen, relines, arrived = null, left = null, ran = null }) {
   const n = size;
   const tw = {
     drawn: marksOf(forest), // each cell's mark step as last drawn
@@ -29,6 +29,7 @@ export function makeTreeWork(forest, size, { onScreen, relines, arrived = null, 
       forest.cover = r.cover; forest.age = r.age; forest.dead = r.dead; if (r.wet) forest.wet = r.wet;
       if (r.beavers) tw.beavers(r.beavers);
       if (r.rings) tw.rings(r.rings, r.invite);
+      if (r.salmon) tw.salmon(r.salmon, r.gravel || [], r.share || 0);
       const now = marksOf(forest);
       tw.add(changedBoxes(tw.drawn, now, n, C.CONTOUR_CHUNK, 0.5)); tw.drawn = now;
       return true;
@@ -53,6 +54,28 @@ export function makeTreeWork(forest, size, { onScreen, relines, arrived = null, 
       const moved = [...old.filter(c => !on.has(c)), ...list.filter(c => !had.has(c))];
       if (was !== invite) moved.push(was, invite);
       tw.add(moved.filter(c => c >= 0).map(c => tw.box(c)));
+    },
+    // Salmon 1: the run as the Worker has it (sim/salmon.js). The blocks under the chevrons that came or went are
+    // relined (a chevron reaches SALMON_PX past its cell, ~4 cells at the widest view); a valley that had no run at all
+    // and now has one is told to `ran`.
+    salmon(list, gravel, share) {
+      const was = forest.salmon || [0, 0, 0, 0, 0], old = forest.gravel || [];
+      forest.salmon = list; forest.gravel = gravel; forest.share = share;
+      if (old.length || gravel.length) tw.add(tw.blocks([old, gravel], 4));
+      if (ran && list[4] > 0 && was.every(v => !v)) ran();
+    },
+    // The CONTOUR_CHUNK blocks within `pad` cells of the cells in lists of [cell, way, ...].
+    blocks(lists, pad) {
+      const CH = C.CONTOUR_CHUNK, seen = new Set(), out = [];
+      for (const l of lists) for (let q = 0; q < l.length; q += 2) {
+        const x = l[q] % n, y = Math.floor(l[q] / n);
+        for (let by = Math.floor(Math.max(0, y - pad) / CH); by <= Math.floor(Math.min(n - 1, y + pad) / CH); by++)
+          for (let bx = Math.floor(Math.max(0, x - pad) / CH); bx <= Math.floor(Math.min(n - 1, x + pad) / CH); bx++) {
+            const k = by * 4096 + bx;
+            if (!seen.has(k)) { seen.add(k); out.push({ x0: bx * CH, y0: by * CH, x1: Math.min(n - 1, bx * CH + CH - 1), y1: Math.min(n - 1, by * CH + CH - 1) }); }
+          }
+      }
+      return out;
     },
     // A box of cells round a dam or ring, wide enough for its marks at any zoom (BEAVER_HIT_PX at zoom 1 is ~16 cells).
     box(c) { const x = c % n, y = Math.floor(c / n), R = 16; return { x0: Math.max(0, x - R), y0: Math.max(0, y - R), x1: Math.min(n - 1, x + R), y1: Math.min(n - 1, y + R) }; },

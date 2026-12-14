@@ -14,7 +14,9 @@ Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localSt
   with no fires and no scars; scars that can't be read are dropped, the trees kept. Format 5 (before wetlands, PR 28
   to 61) upgrades to 6 with no wetlands (every cell at 0 soaked years); a count that can't be read starts at 0 too.
   Format 6 (before beavers, PR 62 to 65) upgrades to 7 with no colonies; a colony that can't be read is dropped (its
-  dam is land, kept).
+  dam is land, kept). Format 7 (PR 66) upgrades to 8 with no invite. Format 8 (before salmon, PR 67) upgrades to 9
+  with no run (`forest.salmon`: 4 years' spawners and this year's run); a number that can't be read is 0. The
+  gravel and the way are worked out each autumn, never saved: a valley reloaded in autumn shows its chevrons next year.
 - It saves `SAVE_MIN_GAP` (0.5 s) after a stroke is lifted or a button or key is pressed, every `AUTOSAVE_SECONDS` (5 s)
   while the clock runs, and when the page is hidden or closed. Never in the middle of a stroke, except on hide.
   The timed saves run in slices, one a frame (`saveSteps`, D-222: the largest ~10 ms at 4×, against ~80 ms at once),

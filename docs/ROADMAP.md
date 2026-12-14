@@ -51,8 +51,8 @@ come. The owner's run of 6 (D-010): PRs 62 to 67.
   planted) and keep a dam; marsh grows round most ponds; format 7. A dam that leaks: Q-038
 - [x] Beavers 2 (PR 67, D-243): they eat the wood, leave after 14 to 61 years, rings and Invite; format 8. Q-039
 - [ ] Meanders 2 (Build, ready, after Beavers): bends that keep travelling, toward D-122's cell in 25 years (D-240)
-- [ ] Salmon 1 (ready after Beavers): the run from the mouth to shaded clean gravel, 4-year return; format 9
-- [ ] Salmon 2: invite, salmon feed the banks; ⏳ Q-036, Q-037
+- [x] Salmon 1 (PR 68, D-244): the run from the mouth to shaded clean gravel, red chevrons in autumn; format 9. Q-040
+- [ ] Salmon 2 (Build 69, ready): ring and Invite, salmon feed the banks, a valley opened by hand; Q-036, Q-037 as Proposed
 
 ## Later (order to be decided in Design PRs)
 - Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 and 28)

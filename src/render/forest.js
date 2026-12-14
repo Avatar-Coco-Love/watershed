@@ -7,6 +7,7 @@ import * as C from '../config.js';
 import { hash32 } from '../sim/rng.js';
 import { isWet } from '../sim/wetland.js';
 import { damCells, belowDam } from '../sim/beaver.js';
+import { drawChevrons } from './salmon.js';
 
 const SALT_X = 701, SALT_Y = 702, SALT_KEEP = 703, SALT_TUFT = 704;
 const HEAD_PX = 2.3, STEM_PX = 2.6; // Claude-led look picks
@@ -95,6 +96,7 @@ export function drawTrees(ctx, forest, water, view, x0, y0, x1, y1) {
   if (m.length) drawMarks(ctx, m);
   drawDams(ctx, forest, view, x0, y0, x1, y1); // over the trees, so a lodge in a wood still shows
   drawRings(ctx, forest, view, x0, y0, x1, y1); // sites one could invite beavers to (Beavers 2)
+  drawChevrons(ctx, forest, view, x0, y0, x1, y1); // the salmon run on its gravel, in autumn (render/salmon.js)
   return m.length / 2;
 }
 function drawMarks(ctx, m) {
