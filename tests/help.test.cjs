@@ -44,6 +44,9 @@ async function run() {
       check(`${w}×${h}: the plate stays on screen, every line inside it, opening at its top, and Back can be reached`,
         f.inside && !f.wide && f.top === 0 && f.back, JSON.stringify(f));
       check(`${w}×${h}: a finger can scroll the plate`, /pan-y/.test(f.pan), f.pan);
+      const g = await page.evaluate(() => { const b = document.getElementById('help-hints'), r = b.getBoundingClientRect();
+        return { w: r.width, h: r.height, fits: b.scrollWidth <= b.clientWidth + 1 }; });
+      check(`${w}×${h}: Show the first hints again is at least 44 px and its words fit`, g.w >= 44 && g.h >= 44 && g.fits, JSON.stringify(g));
       await (touch ? page.tap('#help-back') : page.click('#help-back'));
       const s2 = await state(page);
       check(`${w}×${h}: Back returns to the menu with How to play focused`, s2.open && s2.step === 'main' && s2.focus === 'menu-help-btn', JSON.stringify(s2));
@@ -59,6 +62,9 @@ async function run() {
     check('time stands still while How to play shows', await page.evaluate(t => window.__ws.game.clock.seasons === t, t0));
     await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
     check('Tab stays on the page\'s Back button', (await state(page)).focus === 'help-back');
+    await page.keyboard.press('Shift+Tab');
+    check('Shift+Tab from Back reaches Show the first hints again', (await state(page)).focus === 'help-hints');
+    await page.keyboard.press('Tab');
     await page.keyboard.press('Escape');
     const k2 = await state(page);
     check('Esc steps back to the menu', k2.open && k2.step === 'main' && k2.focus === 'menu-help-btn', JSON.stringify(k2));

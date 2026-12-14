@@ -1,22 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`.
-
-## PR 54 · v0.2.54 · Build: § fire's marks moved out of `main.js` (2026-12-14)
-- **What:** ROADMAP Debt (D-235). New `ui/firework.js` `makeFireWork(forest, size, { clear, queue, setFire })` holds
-  `fireMark`, the marks as last drawn, `take` (one pass over a new burn map: trees cleared on cells just lit or burned,
-  changed blocks queued, the bar told whether anything burns) and `burning`. `main.js` keeps the tree queue and passes
-  `clear` (the drawn marks and the stroke's copy, Build 43); `__ws.burnt` and `__ws.drawnFire` read the same.
-  400 → 385 lines. No change in play.
-- **Tests:** new `firework.test.cjs` (9, headless: mark kinds; trees cleared and `clear` called only for cells lit or
-  burned; only changed blocks queued; a fire going out told; the same map queues nothing). It fails on 0.2.53 (no
-  `ui/firework.js`). `fire.test`, `fire2.test` and `scar.test` (browser) pass unchanged. 635 in all.
-- **Observed:** nothing to see: fires burn and scar as in 0.2.53.
-- **Bugs:** none new.
-- **Claude-led picks (change any with one line):** the file name `ui/firework.js`; the tree queue left in `main.js`
-  (grown trees share it); `take` returns its boxes for tests; D-235 in `drawing.md`; LOG PR 51 archived word for word;
-  next up Design 55 (the rotation).
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`; PR 54: `archive/log-pr54.md`.
 
 ## PR 55 · v0.2.55 · Design: Year 11 at 390×844; specs for a sheet key, How to play, the hints again (2026-12-14)
 - **What:** no gameplay code. Played 0.2.54 with Playwright at 390×844 (touch, 2× pixels), No. 21: one Raise stroke,
@@ -67,3 +52,19 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   main step also opens the page; Back returns focus to How to play; the wording table in `ui/help.js`, not `hud.js`
   (the test presses each named key instead); 815 tests in all; LOG PR 53 and CHANGELOG 0.2.37–0.2.38 archived word for word; next up
   Build 58 (Show the first hints again).
+
+## PR 58 · v0.2.58 · Build: Show the first hints again (2026-12-14)
+- **What:** `systems/help.md` § the hints again (D-117). How to play ends with a button, **Show the first hints
+  again**, above Back. It clears the hints' flag (`watershed.hints`, new `dropFlag` in `ui/store.js`), starts the steps
+  over from "shape" (`hint.again()`), and closes the menu; the clock resumes as before. The valley and its save are
+  untouched; with no storage it still works for this visit. No save change.
+- **Tests:** `hint.test.cjs` +15 (phone and PC: the button closes the menu and shows the shape hint clear of the map
+  and bar; the hint flag is the only storage key changed, the save byte for byte the same; a stroke steps on, then
+  Plant, a reload keeps it; no storage). `help.test.cjs` +6 (the button ≥ 44 px with its words inside at five sizes;
+  Shift+Tab from Back reaches it). The new hint checks fail on 0.2.57 (no `#help-hints`).
+- **Observed:** at 390×844 the whole page still fits; at 320×568 the button sits just above Back after a scroll.
+  Keyboard: H, Shift+Tab, Enter brings the shape hint back.
+- **Bugs:** none new.
+- **Claude-led picks (change any with one line):** the button above Back (Back stays last and focused); the menu
+  closes at once so the hint is seen; the button always shows (even while hints run); LOG PR 54 archived word for
+  word; next up Build 59 (the tree queue out of `main.js`).

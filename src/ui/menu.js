@@ -23,9 +23,10 @@ export function tidyAddress(query) {
 // New valley: load the page again on the new seed. Until it starts, the old save stays (a failed load keeps it).
 function startSeed(n) { try { location.replace(location.pathname + '?seed=' + n + '&new=1'); } catch (_) { /* nothing to do */ } }
 
-// § wiring. `game` holds the seed and clock; hooks: hud (sync), opened() (save, end a held brush), and optionally
-// start(seed) (default: load the page again on that seed, as a new valley) and kept() (a link was refused; default:
-// tidy the address).
+// § wiring. `game` holds the seed and clock; hooks: hud (sync), opened() (save, end a held brush), hintsAgain() (How
+// to play's last button, Build 58: the first hints start over, then the menu closes), and optionally start(seed)
+// (default: load the page again on that seed, as a new valley) and kept() (a link was refused; default: tidy the
+// address).
 export function makeMenu(game, hooks) {
   hooks = { start: startSeed, kept: () => tidyAddress(''), ...hooks };
   const $ = id => document.getElementById(id);
@@ -76,6 +77,7 @@ export function makeMenu(game, hooks) {
   $('menu-keep').addEventListener('click', back);
   $('menu-help-btn').addEventListener('click', () => show('help'));
   $('help-back').addEventListener('click', back);
+  $('help-hints').addEventListener('click', () => { if (hooks.hintsAgain) hooks.hintsAgain(); close(); });
   go.addEventListener('click', () => hooks.start(step === 'link' ? linkSeed : newSeed(game.seed)));
   root.addEventListener('click', e => { if (e.target === root) close(); });
   root.addEventListener('pointerdown', e => e.stopPropagation());

@@ -16,3 +16,6 @@ export function loadFlag(key) {
 export function saveFlag(key, value) {
   try { window.localStorage.setItem(key, value); return true; } catch (_) { return false; }
 }
+export function dropFlag(key) {
+  try { window.localStorage.removeItem(key); return true; } catch (_) { return false; }
+}
