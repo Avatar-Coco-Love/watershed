@@ -79,3 +79,10 @@ again. To keep that cheap, the two sweeps that were scripted by hand each audit 
 sizes, new and returning player). And a test seen failing at random gets its cause found, or a B-xxx and a failing
 check, in the PR that saw it: PR 39 left `menu.test`'s flake for this audit, and it was a real bug (B-012).
 Not chosen: a correctness sweep by tool (it needs reading); splitting the Audit over two PRs; leaving flakes to audits.
+
+### D-017 An Audit's perf sweep also runs the last audit's build, the same hour (Claude: process, Audit 50)
+Audit 50 measured 10× at 9.2 ms work p95 against Audit 40's 7.5 and looked like a regression; Audit 40's own merge,
+run in a git worktree beside it, measured 10.1 to 10.8. The container's speed drifts between sessions, so numbers
+from different days don't compare. Now the perf sweep runs `npm run perf` on the last audit's merge too (one run is
+enough) and judges the change against that. Not chosen: a fixed budget only (it can't tell the game from the machine);
+a CPU calibration step in the tool (more code for the same answer).

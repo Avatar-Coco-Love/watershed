@@ -137,10 +137,12 @@ export function makeFrame(o) {
   // reset to 1: the frame then drew at half size in a corner over stale pixels. Chrome fires `contextrestored`; an
   // older browser does not, so a frame also checks the scale. Either way main.js repaints every sheet (o.restored).
   // While lost, nothing draws; back with the wrong scale, every sheet is repainted and the next frame draws whole.
+  // The scale is compared loosely: Firefox keeps it as a 32-bit float, so 1.0909… (a 110% screen) comes back a hair
+  // off, and an exact test took every frame for a lost canvas and never drew (B-014, Audit 50).
   const lost = () => {
     if (ctx.isContextLost && ctx.isContextLost()) return true;
     const t = ctx.getTransform && ctx.getTransform();
-    if (!t || (t.a === dpr && t.d === dpr)) return false;
+    if (!t || (Math.abs(t.a - dpr) < 1e-3 && Math.abs(t.d - dpr) < 1e-3)) return false;
     o.restored();
     return true;
   };

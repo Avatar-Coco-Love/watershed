@@ -1,37 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`.
-
-## PR 46 · v0.2.46 · Build: a canvas the phone hands back blank is repainted (2026-12-13)
-- **What:** **B-013**, reported by the owner with three screenshots from a phone with 52 tabs (Year 104, 0.2.45): the map
-  drawn at half size in the top-left over smeared stale frames, white blocks in the sheet. Cause: Android Chrome took
-  the canvases away under graphics-memory pressure and gave them back blank, scale reset to 1; nothing listened.
-  Now `render/frame.js` § lost canvas listens for `contextrestored` on the screen and line layer, `main.js` on the
-  three sheets, and each frame checks the screen's scale (browsers without the event). Any of these: `restored()`
-  repaints the sheets from the images kept in memory (`showSheet`), then `layout()` resizes and restrokes.
-- **Tests:** new `lostcanvas.test.cjs` (8 checks: wipe all canvases, reset the scale, with and without the event).
-  6 of 8 fail on 0.2.45 (scale 2 → 1, sheet blank).
-- **Claude-led picks (change any with one line):** repaint everything rather than only the lost canvas (rare, one
-  repaint); the bug fix takes PR 46, the Change sheet moves to Build 47.
-
-## PR 47 · v0.2.47 · Build: the Change sheet (2026-12-13)
-- **What:** a fifth sheet, **Change** (`systems/sheets.md`, D-115, D-116): new `render/change.js` washes land lower than
-  at the start rust red and higher umber, three steps each (`CHANGE_STEPS`), water blue, nothing elsewhere. The start
-  land is `makeTerrain(seed)` made in the Worker on a new `base` message (`sim/worker.js`, `ui/waterlink.js`
-  `link.base`/`onBase`, asked again on the main thread if the Worker fails), the first time the sheet shows. Painted in
-  the water sweep; a stroke repaints its box at once, even paused. Bar: Change button, step order and key C.
-- **Measured (headless, Year 15, dry cells):** old steps 0.002 / 0.006 / 0.02 washed 51 to 56% of No. 3, 7, 21 and
-  the top step never showed. Tuned to 0.0045 / 0.008 / 0.012: No. 3 17.1%, No. 7 18.5%, No. 21 23.1% (target 10 to
-  25%); the darkest step 0.2 to 0.6%, on fans and cuts. Year 5: 1 to 2.5%. The 568×320 landscape bar (now 12 buttons)
-  wrapped, so it folds to the compact one row as D-113 allows; 844×390 and PC keep the full bar.
-- **Tests:** new `change.test.cjs` (14: baseline to the bit, steps, washes, plain paper before the baseline, button
-  cycle, C, an old format-4 save's dug pit deep red, a paused stroke). `bar`, `overlay`, `menu` follow the 5-step
-  cycle; `bar` checks 320×568 with "Change" showing. 576 in all. The new file fails on 0.2.46 (no `render/change.js`).
-- **Bugs:** none found.
-- **Claude-led picks (change any with one line):** the six washes' colours and alphas; `CHANGE_STEPS` 0.0045 / 0.008 /
-  0.012; Change after Forest in the cycle; the button's tooltip; the small landscape bar folds; LOG PR 42 to 43 and
-  CHANGELOG 0.2.27 to 0.2.28 archived word for word.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`.
 
 ## PR 48 · v0.2.48 · Build: this year's high water, dashed on the Water sheet (2026-12-13)
 - **What:** `systems/sheets.md` second slice (D-115, D-230). `render/shores.js` keeps each cell's highest shore step this
@@ -68,3 +38,26 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Bugs:** none. **Claude-led picks (change any with one line):** `RIVER_LINE.alone` 10, `join` 2 (cells from the
   line's end); "stronger" = a drawn cell with a higher flow level; one `REACH` of `alone + join + 3`; LOG PR 45 and
   CHANGELOG 0.2.32 to 0.2.34 archived word for word; next up Audit 50.
+
+## PR 50 · v0.2.50 · Audit: four sweeps of PRs 41 to 49; the map draws in Firefox at odd screen scales (2026-12-14)
+- **What:** the four sweeps inline (no subagent tool here). Fix: B-014 below (`render/frame.js` § lost canvas compares
+  the scale within 1e-3). New check in `lostcanvas.test` (3: a page whose `devicePixelRatio` is 60/55 and whose
+  `getTransform` rounds to 32 bits, as Firefox's does): on 0.2.49 the map stays blank (0 inked samples) and the sheets
+  are copied 61 times a second while paused. Tidy: a stray indent in `rivers.js` (Build 49). Docs: INDEX names D-231;
+  Debt's `main.js` count 420 → 434; LOG PR 46 to 47 and ROADMAP's M2 items for PRs 31 to 38 archived word for word.
+- **Sweeps:** correctness: PRs 41 to 49 read (bar fold, saver, shorework, lost canvas, Change base via the Worker and
+  its fallback, high water's tracing and joining, Shores 3's walks and memo); B-014 the one bug. Perf (3 runs, medians,
+  work / gap p95 ms): 10× 9.2 / 25.3, water sheet 9.9 / 26.5, fire front 13.4 / 35.2, pinch 8.1 / 57.0, autosave slice
+  15.3; Audit 40's merge the same hour: 10× 10.1–10.8 / 25.5–28.7, so no cost from PRs 41 to 49 (D-017). Profile, 10 s
+  at 10× (D-014): `drawImage` 996 ms, `renderWater` 167, `postMessage` 110 (then `bytes16` 75, `onmessage` 73). Touch
+  (`npm run touch`): every button ≥ 44 px, on screen, no overlaps, no errors, one row at all seven sizes, new and
+  returning. Docs: every `CONSTANT` named in the docs exists but the four in the unbuilt `meanders.md`, `wetlands.md`
+  options (as meant); no dead code (eleven exports used only in their own file, left).
+- **Bugs:** B-014 the lost-canvas check (B-013) asked the screen's scale to equal `devicePixelRatio` exactly. Firefox
+  keeps a canvas transform in 32-bit floats, so where the ratio isn't exact in 32 bits (110%: 60/55, 175%: 60/34) every
+  frame looked lost: every sheet repainted, nothing drawn. Not seen in Chromium (its ratio is already a 32-bit value).
+- **Claude-led picks (change any with one line):** 1e-3 as the tolerance; the 1× blind spot of the scale check put in
+  Debt, not fixed; D-017; next up Build 51, § water sweep out of `main.js`.
+- **Workflow review:** too much: comparing perf with numbers from another day (it read as a 20% regression). Too
+  little: a check of B-013's fix beyond Chromium, where the scale always round-trips. Change: D-017 (the perf sweep
+  runs the last audit's build beside the new one).

@@ -64,3 +64,15 @@ Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
 - A fire reply that lands mid-stroke leaves the trees on its new scar in the main thread's copy until the season's
   trees arrive (a save on hide in that window keeps them). Rare; Claude: code
   (Debt, fixed in Build 43)
+
+## M2 items, PRs 31 to 38 (moved word for word from `ROADMAP.md` in Audit 50)
+- [x] Fire 2 (PR 31): scars hatched on the Forest sheet, scars reseed ×2 for 20 years, `tools/fire-run.cjs` (numbers in `fire.md`)
+- [x] Seasons on the map 1 (PR 32, D-109, D-223, `systems/seasons.md`): autumn woods, winter frost and ice
+- [x] Seasons on the map 2 (PR 33, D-224): spring greens the damp ground, following the water
+- [x] Build 34 (PR 34, D-225): 10× back within its work budget: the water repaint in bands, only the changed box; worn land relined only on screen
+- [x] Design 35 (PR 35, D-110): played the year round at 390×844; specs for Shores 1 and 2 (`systems/shores.md`); M2's
+  Learn prepared (`playtests/m2.md`); fire balance put as Q-027, M3 as Q-028
+- [x] Fire balance (PR 36, D-111, owner's pick Q-027 a): `FIRE_STRIKES` 2 → 10 at spread 1.4, measured in `fire.md`;
+  Q-026 and Q-028 recorded (D-015, D-112)
+- [x] Build 37 (PR 37, D-226): Shores 1, lake shores inked as smooth lines (`systems/shores.md`)
+- [x] Build 38 (PR 38, D-227): Shores 2, rivers as smooth lines that widen with flow (`systems/shores.md`)

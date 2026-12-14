@@ -35,3 +35,7 @@ Moved word for word from `PROGRESS.md` in PR 48 (near the 4 KB cap):
 - Play 0.2.33 at 1× through a year with a wood: does the damp ground green in spring, the woods turn in autumn,
   and frost read in winter?
 - Play 0.2.34 at 10× for a minute: smoother than before? The map should look exactly as in 0.2.33.
+
+Moved word for word from `PROGRESS.md` in Audit 50:
+- Play 0.2.38 and pinch in on a river: is it a smooth inked line, a hairline brook up high and a firm stroke lower
+  down? (0.2.37: is a lake's edge a smooth line as it swells and shrinks?)
