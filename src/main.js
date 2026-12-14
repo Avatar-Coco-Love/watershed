@@ -10,6 +10,7 @@ import { makeCamera, viewOf, setFit, keepInView, fitIn, startView } from './ui/c
 import { makeInput } from './ui/input.js';
 import { makeHud } from './ui/hud.js';
 import { makeHint } from './ui/hint.js';
+import { makeKey } from './ui/key.js';
 import { readSave } from './sim/save.js';
 import { loadText } from './ui/store.js';
 import { makeSaver } from './ui/saver.js';
@@ -149,6 +150,7 @@ function compose(x, y, w, h) {
   sheetCtx.drawImage(waterSheet, x, y, w, h, x, y, w, h);
 }
 const hint = makeHint(game); // first-minute hints (ui/hint.js)
+const key = makeKey(game, hint); // the shown sheet's key, in the hint's place (ui/key.js)
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
 const cam = makeCamera();
@@ -183,14 +185,14 @@ function layout() {
   setFit(cam, box ? fitIn(box) : best.fit, box || undefined);
   if (!viewMoved) startView(cam); // first load, New valley (a fresh page), or a resize before any pinch or pan
   view = viewOf(cam); fr.dirty = true;
-  hint.place(view, barTop);
+  hint.place(view, barTop); key.sync();
 }
 // § start view (D-107): on a tall screen the map's box is the whole free space between the plates and the bar (less
-// room for the first-minute hint under it while one shows), so the game can open zoomed to fill it (ui/camera.js).
+// room under it for the first-minute hint or, once the hints end, the sheet key), so the game can open zoomed to fill it (ui/camera.js).
 function tallBox(fit, w, barTop) {
   const plates = ['title', 'clock'].map(id => document.getElementById(id).getBoundingClientRect().bottom);
   const m = menu.placed(); if (m) plates.push(m.bottom);
-  const top = Math.max(...plates) + 12, bottom = barTop - 12 - (hint.step !== 'done' ? C.HINT_MIN_HEIGHT + 8 : 0);
+  const top = Math.max(...plates) + 12, bottom = barTop - 12 - C.HINT_MIN_HEIGHT - 8;
   const box = { x: 12, y: top, w: w - 24, h: bottom - top };
   return box.h > box.w && box.w >= fit.side - 0.5 ? box : null;
 }
@@ -345,7 +347,7 @@ function frame(now) {
   const dt = Math.min(C.MAX_FRAME_SECONDS, Math.max(0, (now - last) / 1000));
   last = now;
   if (tickClock(game.clock, dt)) hud.updateClock();
-  hint.tick(dt, game);
+  hint.tick(dt, game); key.sync();
   if (game.sheet !== shownSheet) showSheet();
   link.tick(waterTarget());
   // Repaint the water once enough has changed: WATER_REDRAW_STEPS new steps, and not more often than WATER_REDRAW_SECONDS.
@@ -382,4 +384,4 @@ layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

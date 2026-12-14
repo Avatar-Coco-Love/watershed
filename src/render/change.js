@@ -5,8 +5,8 @@
 import * as C from '../config.js';
 
 // § palette. Claude-led look picks; change any with one line. [r, g, b, alpha] for steps 1, 2, 3.
-const LOST = [[204, 96, 72, 0.32], [190, 70, 46, 0.58], [158, 44, 26, 0.85]];
-const GAINED = [[176, 138, 92, 0.32], [146, 104, 58, 0.58], [104, 70, 34, 0.85]];
+export const LOST = [[204, 96, 72, 0.32], [190, 70, 46, 0.58], [158, 44, 26, 0.85]];
+export const GAINED = [[176, 138, 92, 0.32], [146, 104, 58, 0.58], [104, 70, 34, 0.85]];
 const WATER = [86, 132, 178, 0.85];
 
 // The step of a height change: 0 none, 1 to 3 (CHANGE_STEPS), negative when lost.

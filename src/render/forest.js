@@ -116,7 +116,7 @@ export function drawPlantRing(ctx, cx, cy, r, takes) {
 // anti-diagonal) across the greens, dark for FIRE_SCAR_YEARS, faint until FIRE_SCAR_FAINT, so a wood's history reads
 // at a glance. One pixel per cell; with a box (cells), only that part is painted.
 // Palette: Claude-led look picks; change any with one line. [r, g, b, alpha at full cover].
-const GREENS = [[150, 178, 104, 0.85], [84, 128, 70, 0.9], [44, 82, 52, 0.95]];
+export const GREENS = [[150, 178, 104, 0.85], [84, 128, 70, 0.9], [44, 82, 52, 0.95]];
 const SCAR = [36, 32, 30, 0.8], SCAR_FAINT = [36, 32, 30, 0.35];
 const SHEET_FIRE = [194, 73, 27, 0.95], DEADWOOD = [122, 84, 50, 0.85], ROCK = [136, 132, 124, 0.55], SHEET_WATER = [86, 132, 178, 0.85];
 export const ageStep = a => a < C.FOREST_YOUNG ? 0 : a < C.FOREST_OLD ? 1 : 2;

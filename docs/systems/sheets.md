@@ -45,7 +45,7 @@ and "where did the wet year's water go?". D-101 already names an erosion sheet a
 - **Tests:** a cell flooded then dried keeps the dashes until spring; the line is drawn on the Water sheet only;
   a new spring clears it; old saves load.
 
-## The sheet key (Build 56, spec Design 55; D-117)
+## The sheet key (Build 56, built in PR 56; spec Design 55; D-117, D-118)
 - **Why:** played 0.2.54 at 390×844 (Design 55, No. 21, 10× to Year 11): the Water, Soil, Forest and Change sheets
   each paint the valley in three or four washes, but nothing on screen says what a wash means. A new player sees
   "blue patches" and "pink pepper", not "damp ground" and "land lost". Pillar 2 (read the land) wants the answer on

@@ -47,3 +47,21 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   smoothing Change or the tree-queue move; key wording and swatches; H and ? for How to play; the hints-again button
   on the How to play plate, not a Settings page; ROADMAP PRs 39 to 49, four old asks and LOG PR 52 archived word for
   word; next up Build 56.
+
+## PR 56 · v0.2.56 · Build: the sheet key (2026-12-14)
+- **What:** `sheets.md` § the sheet key (D-117, D-118). New `ui/key.js` `makeKey(game, hint)`: while Water, Soil,
+  Forest or Change shows and no hint is up, one plate in the hint's spot (`hint.spot`) names the sheet and its steps,
+  each a 14 px swatch read from the render palettes (now exported: water and soil `STEPS`, forest `GREENS`, change
+  `LOST`/`GAINED`). `sync()` each frame and after layout; it touches the page only when the sheet or spot changes.
+  The start view now always keeps the hint's band under the map (it gave it up once the hints ended).
+- **Tests:** new `key.test.cjs` (139, browser: each sheet's key and step count at 390×844, 320×568, 568×320, 844×390
+  and 1280×800; swatches equal the palettes; clear of bar and map, words inside the plate, two lines under the map;
+  no taps; W, S, F, C and the sheet button; the hint wins, its end shows the key; the map opens the same with or
+  without hints). It fails on 0.2.55 (no `#key`). 774 in all.
+- **Observed:** at 390×844 the map opened 48 px from the bar once the hints were done: no room for a key, so the band
+  is now kept. At 568×320 the key sits left under the title, in three lines (a nowrap first try ran under the map:
+  caught by the new "inside" check). Screens at 390×844, 320×568, 568×320 and 844×390 read clearly.
+- **Bugs:** none new.
+- **Claude-led picks (change any with one line):** wording ("arrows: flow · dashes: this year's high water", shorter
+  than the spec's, to fit two lines at 320 px); 13 px italic, 14 px swatches with a faint ink edge; the sheet name
+  upright; the band always kept (D-118); CHANGELOG v0.2.35 to 0.2.36 archived word for word; next up Build 57.
