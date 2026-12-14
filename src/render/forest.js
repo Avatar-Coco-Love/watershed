@@ -5,8 +5,9 @@
 // under it: more marks the higher the cover, none below FOREST_MARK_MIN, none on open water.
 import * as C from '../config.js';
 import { hash32 } from '../sim/rng.js';
+import { isWet } from '../sim/wetland.js';
 
-const SALT_X = 701, SALT_Y = 702, SALT_KEEP = 703;
+const SALT_X = 701, SALT_Y = 702, SALT_KEEP = 703, SALT_TUFT = 704;
 const HEAD_PX = 2.3, STEM_PX = 2.6; // Claude-led look picks
 
 // Cells between candidate spots at this zoom (`k` CSS px a cell): a power of two, never under a quarter cell.
@@ -20,19 +21,21 @@ export const markDensity = c => c < C.FOREST_MARK_MIN ? 0 : 0.25 + 0.75 * (c - C
 export function findMarks(forest, water, view, x0, y0, x1, y1) { return findAllMarks(forest, water, view, x0, y0, x1, y1).trees; }
 // Trees, and fire's marks (systems/fire.md § on the map): embers where a fire burns now (a spot shows one if any cell of
 // its grid square is burning, so a one-cell front shows at every zoom), stumps on fresh scars that have no trees yet.
+// Marsh tufts (Wetlands 1) on wetland spots with no tree: set in rows (each spot on its grid row's middle, jittered only
+// along the row), MARSH_DENSITY of them, as the survey's marsh symbol.
 const scarred = b => b >= 2 && b < 2 + C.FIRE_SCAR_YEARS;
 export function findAllMarks(forest, water, view, x0, y0, x1, y1) {
   const { size, cover } = forest, burn = forest.burn, k = view.side / size, S = markSpacing(k), level = Math.round(Math.log2(S) * 4), pad = 6;
   const g0 = v => Math.floor(v / k / S) - 1, g1 = v => Math.ceil(v / k / S) + 1;
   const gx0 = Math.max(0, g0(Math.max(view.x, x0 - pad) - view.x)), gx1 = Math.min(Math.ceil(size / S) - 1, g1(Math.min(view.x + view.side, x1 + pad) - view.x));
   const gy0 = Math.max(0, g0(Math.max(view.y, y0 - pad) - view.y)), gy1 = Math.min(Math.ceil(size / S) - 1, g1(Math.min(view.y + view.side, y1 + pad) - view.y));
-  const out = { trees: [], embers: [], stumps: [] };
+  const wet = forest.wet, out = { trees: [], embers: [], stumps: [], tufts: [] };
   // Most of a valley (all of a new one) has no trees: a plain scan of the box's cells is far cheaper than its spots.
   const cx0 = Math.floor(gx0 * S), cx1 = Math.min(size - 1, Math.ceil((gx1 + 1) * S)), cy0 = Math.floor(gy0 * S), cy1 = Math.min(size - 1, Math.ceil((gy1 + 1) * S));
   let any = false, fire = false;
   for (let y = cy0; y <= cy1 && !any; y++) {
     for (let i = y * size + cx0, e = y * size + cx1; i <= e; i++) {
-      if (cover[i] >= C.FOREST_MARK_MIN) { any = true; break; }
+      if (cover[i] >= C.FOREST_MARK_MIN || wet && isWet(wet[i])) { any = true; break; }
       if (burn && (burn[i] === 1 || scarred(burn[i]))) fire = true;
     }
   }
@@ -46,7 +49,12 @@ export function findAllMarks(forest, water, view, x0, y0, x1, y1) {
       if (burn && burningIn(burn, size, gx, gy, S)) { out.embers.push(px, py); continue; }
       const p = markDensity(cover[i]);
       if (p) { if (keep < p && !(water && water[i] > C.WATER_SHOW)) out.trees.push(px, py); continue; }
-      if (burn && scarred(burn[i]) && keep < C.FIRE_STUMP_DENSITY) out.stumps.push(px, py);
+      if (burn && scarred(burn[i]) && keep < C.FIRE_STUMP_DENSITY) { out.stumps.push(px, py); continue; }
+      if (wet) {
+        const tx = (gx + 0.1 + 0.8 * hash32(SALT_TUFT, level, gx, gy) / 4294967296) * S, ty = (gy + 0.5) * S;
+        const j = Math.min(size - 1, Math.floor(ty)) * size + Math.min(size - 1, Math.floor(tx));
+        if (isWet(wet[j]) && keep < C.MARSH_DENSITY && cover[j] < C.FOREST_MARK_MIN) out.tufts.push(view.x + tx * k, view.y + ty * k);
+      }
     }
   }
   return out;
@@ -57,9 +65,19 @@ function burningIn(burn, size, gx, gy, S) {
   for (let y = y0; y < Math.min(size, y0 + s); y++) for (let i = y * size + x0, e = y * size + Math.min(size, x0 + s); i < e; i++) if (burn[i] === 1) return true;
   return false;
 }
-// § drawing: the marks in the screen box, all in a few paths (stems, heads; stumps; embers). Returns the trees drawn.
+// § drawing: the marks in the screen box, all in a few paths (tufts; stems, heads; stumps; embers). Returns the trees drawn.
+// A tuft: three short strokes rising from a short ground line, the middle upright, the outer two leaning out (Claude-led look).
 export function drawTrees(ctx, forest, water, view, x0, y0, x1, y1) {
-  const { trees: m, embers, stumps } = findAllMarks(forest, water, view, x0, y0, x1, y1);
+  const { trees: m, embers, stumps, tufts } = findAllMarks(forest, water, view, x0, y0, x1, y1);
+  if (tufts.length) {
+    ctx.strokeStyle = C.MARSH_INK; ctx.lineWidth = 0.9; ctx.beginPath();
+    for (let i = 0; i < tufts.length; i += 2) {
+      const x = tufts[i], y = tufts[i + 1] + 1.2;
+      ctx.moveTo(x - 1, y); ctx.lineTo(x - 2.6, y - 2.2); ctx.moveTo(x, y); ctx.lineTo(x, y - 3.2);
+      ctx.moveTo(x + 1, y); ctx.lineTo(x + 2.6, y - 2.2); ctx.moveTo(x - 3, y); ctx.lineTo(x + 3, y);
+    }
+    ctx.stroke();
+  }
   if (stumps.length) {
     ctx.strokeStyle = C.FIRE_STUMP; ctx.lineWidth = 1.2; ctx.beginPath();
     for (let i = 0; i < stumps.length; i += 2) { ctx.moveTo(stumps[i], stumps[i + 1] + STEM_PX); ctx.lineTo(stumps[i], stumps[i + 1] - 0.6); }

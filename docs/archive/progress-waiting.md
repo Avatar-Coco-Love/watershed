@@ -60,3 +60,10 @@ Moved word for word from `PROGRESS.md` in Audit 50:
 - Play 0.2.57: Menu, then **How to play** (or H). Is it clear and short enough? Anything missing?
 - Play 0.2.56: open Water, Soil, Forest or Change (or W, S, F, C). Does the small key under the map say what
   the colours mean? Is it easy to read on the phone?
+
+## Moved from PROGRESS.md in PR 62 (M3 began; word for word)
+Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years, Fire 1 and 2, fire
+balance (D-111), the four seasons on the map, lake shores and rivers as lines, a Plant hint and a one-row phone bar (320 px too), `main.js` split (Build 42), fire scars mid-stroke (Build 43), shore timing out of `main.js` (Build 44), a blank canvas repainted (Build 46, B-013), the Change sheet (Build 47) and the year's high water on the Water sheet (Build 48), lone brooks dropped (Build 49) built, Audit 50 (Firefox at odd screen scales drew nothing, B-014), § water sweep out of `main.js` (Build 51), the map repainted when the page is shown again (Build 52), § worn land (Build 53) and § fire's marks (Build 54) out of `main.js`, Design 55 (specs: a sheet key, How to play, the hints again), the sheet key (Build 56), How to play (Build 57), the hints again (Build 58), the tree queue out of `main.js` (Build 59), Audit 60 (How to play names the buttons shown), smoother pinch and pan (Build 61), Design 45 (specs: `sheets.md`, Shores 3, options for meanders and wetlands), Audit 40. M1 Water built (PRs 7 to
+12). Both Learn steps wait on the owner sharing `playtests/m2.md` (D-015). M3: wetlands, beavers, salmon (D-112)
+- **Three new choices (Design 45):** do rivers wander (Q-029, `QUESTIONS-SIM.md`)? What does a wetland do (Q-030)?
+  May M3 start before the share results (Q-031)? Options with recommendations in `QUESTIONS.md`.

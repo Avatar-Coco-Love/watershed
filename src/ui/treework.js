@@ -5,23 +5,27 @@
 // Fire's marks (ui/firework.js) and a Plant stroke feed the same queue. No DOM: tests run it headless.
 import * as C from '../config.js';
 import { changedBoxes } from '../sim/erosion.js';
+import { isWet } from '../sim/wetland.js';
 
 export const markStep = c => Math.floor(c / C.FOREST_MARK_STEP);
+// A cell's marks as drawn: its cover's step, and 128 if it is wetland (marsh tufts, Wetlands 1), so either change relines.
+const WET_BIT = 128;
+export const markOf = (forest, i) => markStep(forest.cover[i]) | (forest.wet && isWet(forest.wet[i]) ? WET_BIT : 0);
 // A plain loop: `Uint8Array.from(cover, markStep)` took ~23 ms on a 4× throttled phone, once a season (Audit 30).
-export const marksOf = cover => { const m = new Uint8Array(cover.length); for (let i = 0; i < m.length; i++) m[i] = markStep(cover[i]); return m; };
+export const marksOf = forest => { const m = new Uint8Array(forest.cover.length); for (let i = 0; i < m.length; i++) m[i] = markOf(forest, i); return m; };
 
-// § tree work. `forest` holds the trees shown (`cover`, `age`, `dead`); `size` is the map's side in cells.
+// § tree work. `forest` holds the trees shown (`cover`, `age`, `dead`) and the wetlands (`wet`); `size` is the map's side in cells.
 // `onScreen(box)` says whether a box of cells shows; `relines(box)` redraws the lines and marks over a box.
 export function makeTreeWork(forest, size, { onScreen, relines }) {
   const n = size;
   const tw = {
-    drawn: marksOf(forest.cover), // each cell's mark step as last drawn
+    drawn: marksOf(forest), // each cell's mark step as last drawn
     queue: [], // blocks of marks still to reline
     // A reply from the Worker with trees, `held` while a stroke or a key brush is in hand. Returns whether it was taken.
     take(r, seq, held) {
       if (r.seq !== seq || held) return false;
-      forest.cover = r.cover; forest.age = r.age; forest.dead = r.dead;
-      const now = marksOf(forest.cover);
+      forest.cover = r.cover; forest.age = r.age; forest.dead = r.dead; if (r.wet) forest.wet = r.wet;
+      const now = marksOf(forest);
       tw.add(changedBoxes(tw.drawn, now, n, C.CONTOUR_CHUNK, 0.5)); tw.drawn = now;
       return true;
     },
@@ -34,10 +38,10 @@ export function makeTreeWork(forest, size, { onScreen, relines }) {
     clear(i) { tw.drawn[i] = 0; },
     // A Plant dab changed a box of cells, relined at once by the caller: note its marks as drawn.
     planted(box) {
-      for (let y = box.y0; y <= box.y1; y++) for (let x = box.x0; x <= box.x1; x++) { const i = y * n + x; tw.drawn[i] = markStep(forest.cover[i]); }
+      for (let y = box.y0; y <= box.y1; y++) for (let x = box.x0; x <= box.x1; x++) { const i = y * n + x; tw.drawn[i] = markOf(forest, i); }
     },
     // The trees were put back (a stroke taken back): every mark is as drawn from them.
-    reset() { tw.drawn = marksOf(forest.cover); },
+    reset() { tw.drawn = marksOf(forest); },
     // Drop blocks off screen from the head of the queue (drawn whole when the view moves there).
     prune() { while (tw.queue.length && !onScreen(tw.queue[0])) tw.queue.shift(); },
     // One frame of tree marks: one block relined.

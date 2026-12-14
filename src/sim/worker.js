@@ -9,7 +9,8 @@
 //               'steps' (copies; fx, fy: the season-long flow east and south, for the overlay's arrows). The running water
 //               wears the land here (D-211), so once a season (LAND_SYNC_STEPS) the reply carries the land too, with the
 //               seq of the last stroke it includes: the main thread takes it only if no stroke has been sent since. The
-//               same replies carry the soil (soil, moist: depth and moisture, systems/soil.md), which no stroke changes.
+//               same replies carry the soil (soil, moist: depth and moisture, systems/soil.md), which no stroke changes,
+//               and the trees (cover, age, dead) with the wetlands (wet, sim/wetland.js).
 //               `burn` (sim/fire.js) comes with any reply whose steps changed a fire or a scar, so a front can be watched.
 // Message out:  { type: 'base', height }          the start land (sim/terrain.js makeTerrain(seed)), once per 'base'.
 // The same messages drive the main-thread stand-in (ui/waterlink.js) where a Worker can't start.
@@ -41,7 +42,8 @@ export function makeWaterHost() {
       return { type: 'water', steps: water.steps, ms: performance.now() - t, depth, flow, fx: water.fx.slice(), fy: water.fy.slice(),
         rainIn: water.rainIn, evaporated: water.evaporated, outflow: water.outflow, soilOut: water.soilOut || 0,
         height: sync ? height.slice() : null, soil: sync ? soil.depth.slice() : null, moist: sync ? soil.moist.slice() : null,
-        cover: sync ? forest.cover.slice() : null, age: sync ? forest.age.slice() : null, dead: sync ? forest.dead.slice() : null, burn, seq };
+        cover: sync ? forest.cover.slice() : null, age: sync ? forest.age.slice() : null, dead: sync ? forest.dead.slice() : null,
+        wet: sync ? forest.wet.slice() : null, burn, seq };
     }
     return null;
   };
@@ -53,6 +55,6 @@ if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScop
   self.onmessage = ({ data }) => {
     const r = handle(data);
     if (r && r.type === 'base') self.postMessage(r, [r.height.buffer]);
-    else if (r) self.postMessage(r, [r.depth.buffer, r.flow.buffer, r.fx.buffer, r.fy.buffer, ...(r.height ? [r.height.buffer, r.soil.buffer, r.moist.buffer, r.cover.buffer, r.age.buffer, r.dead.buffer] : []), ...(r.burn ? [r.burn.buffer] : [])]);
+    else if (r) self.postMessage(r, [r.depth.buffer, r.flow.buffer, r.fx.buffer, r.fy.buffer, ...(r.height ? [r.height.buffer, r.soil.buffer, r.moist.buffer, r.cover.buffer, r.age.buffer, r.dead.buffer, r.wet.buffer] : []), ...(r.burn ? [r.burn.buffer] : [])]);
   };
 }

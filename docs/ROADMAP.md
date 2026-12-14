@@ -39,13 +39,20 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
   sheet or speed step); PRs 51 to 59 cost no frame time (measured beside Audit 50's build)
 - [x] Build 61 (PR 61, D-237): smoother pinch and pan: the drawn frame moved by a CSS transform while two fingers are
   down, the bare sheet behind it, drawn sharp at rest or lift (pinch 39 → 60 fps, gap p95 53 → 19 ms); B-016 fixed
-- [ ] **Build 62 (next, ready, Claude):** How to play follows a turned phone (Debt below, Audit 60)
+- [ ] How to play follows a turned phone: was Build 62's plan; the owner started M3 first (D-120), so it waits in Debt
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)
-Wetlands, beavers and salmon, in that order, after M2's Learn step and Shores 1 and 2. Specs come in a Design PR.
-- [ ] Wetlands where water stands slow (options `systems/wetlands.md`) ⏳ Q-030; starting before M2's results ⏳ Q-031
-- [ ] Beavers (how they come ⏳ Q-002)
+Wetlands, beavers and salmon, in that order. Started before M2's share results (D-120); they are folded in when they
+come. The owner's run of 6 (D-010): PRs 62 to 67.
+- [x] Wetlands 1 (PR 62, D-121, D-238): wetlands form where water stands shallow and slow on soaked ground for 3 years
+  (1.9 to 4.4% of a valley, mostly by lakes and streams), drawn as marsh tufts over a faint wash; saved (format 6)
+- [ ] **Wetlands 2 (Build 63, next, ready):** a sponge and a firebreak (D-121): holds water, twice the flood silt, does
+  not burn, trees do not take; each measured on seeds 1 to 4 with the novice bot, `tools/fire-run.cjs` re-run
+- [ ] Meanders 1 (Build 64): a bend moves about a cell in 25 years (D-122, `systems/meanders.md`)
+- [ ] Design 65: specs for beavers and salmon: they come on their own when the land is ready, and can be invited
+  when it is close (D-123)
+- [ ] Beavers (Builds 66 and 67, from Design 65's spec)
 - [ ] Salmon
 
 ## Later (order to be decided in Design PRs)

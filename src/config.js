@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.2.61';
+export const VERSION = '0.3.62';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -43,7 +43,7 @@ export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
-export const SAVE_FORMAT = 5;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars
+export const SAVE_FORMAT = 6;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands
 export const SAVE_KEY = 'watershed.valley';
 
 // § first-minute hints (Learn 13). Claude-led picks; change any with one line.
@@ -169,6 +169,19 @@ export const FIRE_EMBER = '#c2491b';             // flame strokes, and "Fire" on
 export const FIRE_SMOKE = 'rgba(96, 92, 88, 0.28)'; // the wash over a burning cell, under the contours
 export const FIRE_STUMP = 'rgba(40, 36, 32, 0.85)'; // a stump: the tree mark's stem, no head
 export const FIRE_STUMP_DENSITY = 0.35;          // share of candidate spots on a fresh scar that carry a stump
+// § wetlands (systems/wetlands.md, Wetlands 1; owner's pick Q-030 a, D-121). A cell is soaked when its ground is wet
+// (moisture ≥ WETLAND_MOIST), its water shallow (under OVERLAY_DEEP) and slow (season-long flow under RIVER_FLOW); a year
+// counts as soaked when it was so at WETLAND_SHARE or more of the year's looks (one at every soil wash, 8 a year). After
+// WETLAND_YEARS soaked years in a row a cell is wetland; after as many years in a row without, dry land again.
+export const WETLAND_YEARS = 3;
+export const WETLAND_MOIST = 0.9;   // "moisture near 1" (Claude-led)
+export const WETLAND_DEEP = 0.01;   // "shallow": under the open-water step (WATER_SHOW); OVERLAY_DEEP gave 5–7.5% (measured, Claude-led)
+export const WETLAND_SHARE = 0.5;  // "most of the year" (Claude-led)
+// The marsh on the map (survey symbol: rows of three-stroke tufts in the water's ink over a faint blue-green wash).
+// Claude-led look picks; change any with one line.
+export const MARSH_INK = 'rgba(32, 66, 116, 0.8)';
+export const MARSH_WASH = [104, 156, 138, 0.3]; // r, g, b, alpha: under the tufts, over dry land
+export const MARSH_DENSITY = 0.55;  // share of tree-mark spots on a wetland that carry a tuft
 // § water drawing. Claude-led look picks; change any with one line.
 export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map
 export const WATER_DEEP = 0.04;  // this deep or more is drawn at the full lake wash

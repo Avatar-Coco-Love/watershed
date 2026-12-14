@@ -1,8 +1,7 @@
-# Meanders: rivers that swing sideways (options, Design 45)
+# Meanders: rivers that swing sideways (Design 45)
 
-Status: **Open** (Shared: mechanics and balance). The choice is Q-029 in `QUESTIONS-SIM.md`; nothing is built until
-the owner picks or says "build on the recommendation". Roadmap: "rivers swing sideways" (M1's after-Learn line, and
-D-112's option c). Code would sit in `src/sim/erosion.js` beside the stream-power rule (`erosion.md`).
+Status: **Confirmed: option (a), slow meanders: a bend moves about a cell in 25 years** (owner, D-122). Built as
+Meanders 1 (PR 64), after Wetlands 2. Code would sit in `src/sim/erosion.js` beside the stream-power rule (`erosion.md`).
 
 ## Why
 Today rivers only cut down and fill: a river keeps its course for centuries, so the valley floor never changes shape
@@ -22,7 +21,7 @@ on a bank can be undercut) and pillar 3 (decades later the river is somewhere el
   downhill) and the old loop holds water as a pond.
 - Cost: one pass over river cells (~5 to 8% of the valley), inside the wearing step. Nothing new to save.
 
-## The choice (Q-029)
+## The choice (Q-029, answered (a), D-122)
 - **(a, recommended) Slow wander:** a bend moves about one cell in 25 years on the plain; an oxbow in a few centuries
   on most seeds. The valley floor reshapes over a whole 500-year game; a single sitting sees banks creep.
 - **(b) Lively:** about one cell in 5 years; bends visibly move in a sitting at 10×, oxbows within a century, and

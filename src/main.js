@@ -102,7 +102,7 @@ const sweeper = makeSweep({ size: terrain.size, img: waterImg, ctx: waterCtx, co
     fr.damageScreen({ x0: view.x + (b.x0 - 1) * k - 2, y0: view.y + (b.y0 - 1) * k - 2, x1: view.x + (b.x1 + 2) * k + 2, y1: view.y + (b.y1 + 2) * k + 2 }); } });
 function paintWater(now = false, wt = water) {
   sweeper.start({ sheet: shownSheet, water: wt, soil: { ...soil }, forest, height: terrain.height, base: () => baseHeight,
-    look: shownSheet === 'map' && { ...seasonLook(wt.steps / C.WATER_STEPS_PER_SEASON), height: terrain.height, cover: forest.cover } }); // seasons: render/seasons.js
+    look: shownSheet === 'map' && { ...seasonLook(wt.steps / C.WATER_STEPS_PER_SEASON), height: terrain.height, cover: forest.cover, wet: forest.wet } }); // seasons: render/seasons.js; marsh: sim/wetland.js
   waterFresh = false; waterDrawnAt = performance.now(); waterDrawnSteps = wt.steps;
   if (now) { sweeper.finish(); shoreWork.setNow(wt); }
 }

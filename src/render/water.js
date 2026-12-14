@@ -1,6 +1,7 @@
 // Draws the valley's water on the survey sheet (systems/water.md § drawing): lakes as a flat blue wash (their shore is
 // inked as a line, render/shores.js), rivers as darker ink that deepens with flow. One pixel per cell, drawn over the map and scaled with it.
 import * as C from '../config.js';
+import { isWet } from '../sim/wetland.js';
 
 // § palette. Claude-led look picks; change any with one line.
 const LAKE = [86, 132, 178], RIVER = [36, 74, 128];
@@ -18,7 +19,7 @@ export const WASH_STEPS = 9;
 const LITTLE = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
 const word = (c, a) => LITTLE ? ((a << 24) | (c[2] << 16) | (c[1] << 8) | c[0]) >>> 0 : ((c[0] << 24) | (c[1] << 16) | (c[2] << 8) | a) >>> 0;
 const [AW, RW, FW, GW] = [AMBER, RUST, FROST, SPRING].map(c => Uint32Array.from({ length: 256 }, (_, a) => word(c, a)));
-let dapple = null, washCache = null;
+let dapple = null, washCache = null, marshWord = 0;
 // Which autumn tint each cell takes (1 rust, 0 amber): a fixed dapple, so a wood reads as many trees.
 function dappleOf(size) {
   if (dapple && dapple.length === size * size) return dapple;
@@ -52,14 +53,16 @@ function seasonWash(look, size, y0 = 0, y1 = size - 1) {
 // Fill `img` (ImageData, size²) from depth and flow. Transparent where the land is dry, unless `look` ({ spring, autumn,
 // frost } from render/seasons.js, with the land's `height` and the woods' `cover`) puts a season's wash there. Spring's
 // green follows the water shown, so it is worked out here each repaint (one test a dry cell), not cached with the wash.
-// Only rows y0..y1 are filled (all by default): main.js repaints the sheet in bands, one a frame.
+// Only rows y0..y1 are filled (all by default): main.js repaints the sheet in bands, one a frame. With `look.wet`
+// (sim/wetland.js), a wetland's dry ground takes the marsh's faint blue-green wash (MARSH_WASH) in every season.
 export function renderWater(img, size, depth, flow, look = null, y0 = 0, y1 = size - 1) {
   const px = img.data, show = C.WATER_SHOW, deep = C.WATER_DEEP, rf = C.RIVER_FLOW, full = C.RIVER_FULL;
   const frost = look ? look.frost : 0, ice = frost * C.ICE_MIX;
   const wash = look && look.height && (look.autumn > 0 || frost > 0) ? seasonWash(look, size, y0, y1) : null;
   const spring = look && look.spring > 0 ? look.spring : 0, damp = C.OVERLAY_DAMP, gk = 1 / (show - damp);
   const g0 = 255 * C.SPRING_LOW * spring, gs = 255 * (C.SPRING_HIGH - C.SPRING_LOW) * spring;
-  const out = (wash || spring) && new Uint32Array(px.buffer, px.byteOffset, size * size);
+  const wet = look && look.wet, mw = wet && (marshWord || (marshWord = word(C.MARSH_WASH, Math.round(C.MARSH_WASH[3] * 255))));
+  const out = (wash || spring || wet) && new Uint32Array(px.buffer, px.byteOffset, size * size);
   for (let y = y0; y <= y1; y++) {
     for (let x = 0; x < size; x++) {
       const i = y * size + x, o = i * 4, d = depth[i], f = flow[i];
@@ -73,7 +76,8 @@ export function renderWater(img, size, depth, flow, look = null, y0 = 0, y1 = si
         const k = Math.min(1, (f - rf) / (full - rf)), ra = RIVER_BED[0] + RIVER_BED[1] * k; // a soft bed under the river line (render/rivers.js)
         if (ra > a || d <= show) { c = RIVER; a = Math.max(a, ra); lake = false; }
       }
-      if (a === 0) { // dry land: spring green where it is damp, else the season's wash, if any
+      if (a === 0) { // dry land: the marsh's wash on a wetland, spring green where it is damp, else the season's wash, if any
+        if (wet && isWet(wet[i])) { out[i] = mw; continue; }
         if (spring && d > damp) { out[i] = GW[(g0 + gs * (d - damp) * gk + 0.5) | 0]; continue; }
         if (wash) { out[i] = wash[i]; continue; }
       }

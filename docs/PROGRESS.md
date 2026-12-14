@@ -1,10 +1,11 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 61
-Version: 0.2.61
-Milestone: M2 Soil and forest (0.2.x): soil, forests, rock, silt, the start view, dry years, Fire 1 and 2, fire
-balance (D-111), the four seasons on the map, lake shores and rivers as lines, a Plant hint and a one-row phone bar (320 px too), `main.js` split (Build 42), fire scars mid-stroke (Build 43), shore timing out of `main.js` (Build 44), a blank canvas repainted (Build 46, B-013), the Change sheet (Build 47) and the year's high water on the Water sheet (Build 48), lone brooks dropped (Build 49) built, Audit 50 (Firefox at odd screen scales drew nothing, B-014), § water sweep out of `main.js` (Build 51), the map repainted when the page is shown again (Build 52), § worn land (Build 53) and § fire's marks (Build 54) out of `main.js`, Design 55 (specs: a sheet key, How to play, the hints again), the sheet key (Build 56), How to play (Build 57), the hints again (Build 58), the tree queue out of `main.js` (Build 59), Audit 60 (How to play names the buttons shown), smoother pinch and pan (Build 61), Design 45 (specs: `sheets.md`, Shores 3, options for meanders and wetlands), Audit 40. M1 Water built (PRs 7 to
-12). Both Learn steps wait on the owner sharing `playtests/m2.md` (D-015). M3: wetlands, beavers, salmon (D-112)
+PR counter: 62
+Version: 0.3.62
+Milestone: M3 Life in the river (0.3.x): wetlands, then meanders, beavers and salmon (D-112, D-120 to D-123). Started
+before M2's share results (D-120). The owner's run of 6 (D-010): 62 Wetlands 1 (built), 63 Wetlands 2, 64 Meanders 1,
+65 Design (beavers, salmon), 66 and 67 Beavers. M1 and M2 are built (PRs 7 to 61, `ROADMAP.md`); both Learn steps
+wait on the owner sharing `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -19,16 +20,15 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 62: How to play follows a turned phone (ROADMAP Debt, Audit 60): its touch rows re-read the bar when the screen
-turns while it shows. Claude-led, ready. Then § sheets out of `main.js`, unless an owner answer readies a mechanic first.
+Build 63: Wetlands 2 (`systems/wetlands.md` slice 2, D-121): a wetland holds water, takes twice the flood silt, does
+not burn, and trees do not take on it; each measured on seeds 1 to 4 with the novice bot. Shared numbers, ready.
 
 ## Waiting on the owner
+- Play 0.3.62 at 10× for 10 to 15 years: do blue marsh tufts gather by the lakes and wet flats? Too many, too few?
 - Play 0.2.61 on a phone: pinch and drag the map with two fingers. Does it follow your fingers smoothly now? (Lines
   look soft while you move and go sharp when you stop or lift.)
 - Play 0.2.60 on a phone held sideways: Menu, How to play. Do the Touch lines name the buttons you see?
 - Play 0.2.58: Menu, How to play, then **Show the first hints again** at its foot. Do the hints come back as you expect?
-- **Three new choices (Design 45):** do rivers wander (Q-029, `QUESTIONS-SIM.md`)? What does a wetland do (Q-030)?
-  May M3 start before the share results (Q-031)? Options with recommendations in `QUESTIONS.md`.
 - **Share it.** Send the message in `playtests/m2.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/`. It closes both Learn steps, M1 and M2 (D-015).
 - Older asks (0.1.8 to 0.2.28, 0.2.31, 0.2.33, 0.2.34, 0.2.36 to 0.2.39, 0.2.46 to 0.2.49, 0.2.56, 0.2.57) and open questions Q-001 to Q-025: `archive/progress-waiting.md` and `QUESTIONS*.md`.

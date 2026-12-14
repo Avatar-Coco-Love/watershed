@@ -8,6 +8,7 @@ import { stepWash } from './soil.js';
 import { staySilt } from './silt.js';
 import { stepForest, yearForest } from './forest.js';
 import { stepFire, strike, quench, ageScars } from './fire.js';
+import { lookWet, yearWet } from './wetland.js';
 
 // § state: depth per cell, four outflows (right, down, left, up) and the season-long average flow across each cell
 // (east and south; water sloshing to and fro in a lake cancels out, a river's steady run does not), the same size and
@@ -36,6 +37,7 @@ export function weatherOfStep(k, seed = 0) {
 // With `soil` (sim/soil.js) too, rivers cut its soil first, and every SOIL_WASH_EVERY steps rain washes it down slopes.
 // With `forest` (sim/forest.js) and soil, roots hold the washing soil, at the end of every season the trees grow, and at
 // the end of every year woods spread, old stands thin and deadwood rots into soil; in dry summers fires burn (sim/fire.js).
+// At each wash every cell is looked at for soaked ground, and at each year's end wetlands form or fade (sim/wetland.js).
 export function advanceWater(water, height, n, erode = false, soil = null, forest = null) {
   for (let i = 0; i < n; i++) {
     const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed);
@@ -45,12 +47,14 @@ export function advanceWater(water, height, n, erode = false, soil = null, fores
       stepWash(soil, height, water.depth, rain / C.RAIN_SCALE, C.SOIL_WASH_EVERY, undefined, forest && forest.cover);
       // A wet year's floods lay silt where they stand slow beside a river (sim/silt.js); `rain` is that step's season's.
       staySilt(soil, height, water, rain / (C.RAIN[seasonOfStep(water.steps - 1)] * C.RAIN_SCALE) - 1, C.SOIL_WASH_EVERY);
+      if (forest) lookWet(forest, soil.moist, water.depth, water.fx, water.fy); // is each cell soaked now? (sim/wetland.js)
     }
     if (soil && forest) fireOfStep(water, height, soil, forest, water.steps - 1);
     if (soil && forest && water.steps % C.WATER_STEPS_PER_SEASON === 0) stepForest(forest, soil, water.depth);
     if (soil && forest && water.steps % (4 * C.WATER_STEPS_PER_SEASON) === 0) {
       yearForest(forest, soil, height, water.depth, water.seed, yearOfStep(water.steps) - 1);
       ageScars(forest);
+      yearWet(forest); // three soaked years make a wetland, three dry ones undo it
     }
   }
   return water;

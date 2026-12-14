@@ -77,6 +77,7 @@ burn: little loss); (c) keep 2 strikes at 1.4 (5–7% burns, fires rare and stil
 After M2's Learn step and Shores 1 and 2, M3 builds wetlands where water stands slow, then beavers, then salmon (the
 pitch's next promises, D-100). How beavers come stays Q-002; their specs come in a Design PR. Not chosen: (b) the
 first scenario first (Q-004, the owner's story); (c) the river itself first (meanders, snowmelt floods, an erosion sheet).
+Order superseded in part by D-120 (2026-12-14, `life.md`): M3 starts before M2's Learn step.
 
 ### D-113 A third hint for Plant; a compact one-row tool bar on portrait phones (Claude: UI wording and layout, PR 39; D-110)
 After the water hint, the plate says "Tap Plant, then hold … to grow a wood" until saplings take or 40 s pass (testers who

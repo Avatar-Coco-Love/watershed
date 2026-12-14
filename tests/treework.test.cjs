@@ -11,7 +11,9 @@ async function run() {
   const relined = []; let shown = () => true;
   const tw = makeTreeWork(forest, n, { onScreen: b => shown(b), relines: b => relined.push(b) });
   check('marks start as drawn from the trees, nothing queued', tw.queue.length === 0 && tw.drawn.every((m, i) => m === markStep(forest.cover[i])));
-  check('marksOf matches markStep per cell', marksOf(Float32Array.of(0, S * 0.99, S, S * 2.5)).join() === '0,0,1,2');
+  check('marksOf matches markStep per cell', marksOf({ cover: Float32Array.of(0, S * 0.99, S, S * 2.5) }).join() === '0,0,1,2');
+  check('a wetland cell adds 128 to its marks (marsh tufts), a cell soaked under WETLAND_YEARS does not',
+    marksOf({ cover: Float32Array.of(S, S, 0, 0), wet: Int8Array.of(C.WETLAND_YEARS, C.WETLAND_YEARS - 1, -1, 0) }).join() === '129,1,128,0');
   // Grown trees: three cells far apart crossed a step, one grew but stayed in its step.
   const cover = forest.cover.slice(), far = [0, N - 1, Math.floor(n / 2) * n + 3];
   for (const i of far) cover[i] = S * 1.5;
