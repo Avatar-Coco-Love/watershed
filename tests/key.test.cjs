@@ -1,6 +1,7 @@
 // Browser: the sheet key (Build 56, systems/sheets.md § the sheet key). Each sheet but Map shows its own key in the
 // hint's place, its swatches in the sheet's own colours; a first-minute hint showing hides it and its end shows it; it
 // covers neither the bar nor the map's edge and stays within two lines, at phone, small-phone, landscape and PC sizes.
+// The beavers' arrival note (Beavers 1) shows in the same plate for a season.
 const { serve } = require('./serve.cjs');
 const SIZES = [['phone portrait', 390, 844, true], ['small phone', 320, 568, true], ['short landscape', 568, 320, true], ['phone landscape', 844, 390, true], ['PC', 1280, 800, false]];
 const STEPS = { water: 3, soil: 3, forest: 3, change: 2 };
@@ -61,6 +62,13 @@ async function run() {
       }
       await page.keyboard.press('c'); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
       check(`${label}: back on the map the key goes`, (await key(page)).hidden);
+      // Beavers 1: the arrival note takes the key's place on any sheet for a season, in one plate within two lines.
+      await page.evaluate(() => window.__ws.key.tell('beavers')); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
+      const nt = await key(page);
+      check(`${label}: the beavers' note shows on the map, clear of the bar and the map, its words inside`, !nt.hidden && nt.text === 'Beavers have dammed a stream' && nt.clear && nt.inside, JSON.stringify(nt));
+      if (nt.below) check(`${label}: the note takes two lines at most`, nt.lines <= 2, `${nt.lines} lines`);
+      await page.evaluate(() => { window.__ws.game.clock.seasons += 1.01; }); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
+      check(`${label}: a season on the note goes`, (await key(page)).hidden);
       check(`${label}: no errors`, errors.length === 0, errors.join(' | '));
       await ctx.close();
     }

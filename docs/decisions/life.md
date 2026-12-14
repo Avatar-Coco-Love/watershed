@@ -2,6 +2,14 @@
 
 Wetlands, meanders, beavers and salmon (D-112). Split from `design.md` (near its cap) in PR 62; newest first.
 
+### D-242 Beavers 1: a dam to a bank as high as its crest, 0.02 over the bed below (Claude-led code, Proposed numbers; PR 66)
+`sim/beaver.js`, run at each year's end after the wetland count. The dam runs across the flow (4 ways, as the pipes)
+out to a bank as high as the crest, at most 3 cells a side; its crest is `BEAVER_DAM` 0.02 over the bed just below;
+a site's bed must fall gently as well as its surface. Colonies ride with the trees in the reply and the save (format
+7); the dam and lodge are drawn in the tree marks' pass; a one-season note shares the key's plate. Not chosen: the
+spec's 0.008 crest (ponds of 0 to 3 cells), ends at the first dry bank (water ran round), requiring both ends to meet
+a bank as high (almost no site qualifies on these floors), a site scan every year (0.5 to 0.9 ms; only on draw years).
+
 ### D-241 Beavers and salmon specs: a kept dam of land, colonies and the run with the trees (Claude-led, Design 65; D-123)
 `systems/beavers.md`, `systems/salmon.md`. A dam is soil laid on the stream's cells, topped up each year by its
 colony, so water, wetlands (D-238), meanders (D-240), silt and drowning act on it by their own rules; colonies

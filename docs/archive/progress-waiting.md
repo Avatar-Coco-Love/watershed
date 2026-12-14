@@ -67,3 +67,9 @@ balance (D-111), the four seasons on the map, lake shores and rivers as lines, a
 12). Both Learn steps wait on the owner sharing `playtests/m2.md` (D-015). M3: wetlands, beavers, salmon (D-112)
 - **Three new choices (Design 45):** do rivers wander (Q-029, `QUESTIONS-SIM.md`)? What does a wetland do (Q-030)?
   May M3 start before the share results (Q-031)? Options with recommendations in `QUESTIONS.md`.
+
+## Moved from PROGRESS.md in PR 66 (word for word)
+- Play 0.2.61 on a phone: pinch and drag the map with two fingers. Does it follow your fingers smoothly now? (Lines
+  look soft while you move and go sharp when you stop or lift.)
+- Play 0.2.60 on a phone held sideways: Menu, How to play. Do the Touch lines name the buttons you see?
+- Play 0.2.58: Menu, How to play, then **Show the first hints again** at its foot. Do the hints come back as you expect?

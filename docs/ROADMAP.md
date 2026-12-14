@@ -47,7 +47,8 @@ come. The owner's run of 6 (D-010): PRs 62 to 67.
 - [x] Meanders 1 (PR 64, D-240): on the plain a bend's outer bank wears and the river lays it by the inner bank;
   soil kept exactly. Bends shift about a cell off their old course and hold there (the stream's own wear refills the cut)
 - [x] Design 65 (D-241): specs `systems/beavers.md` and `salmon.md`; Shared picks Q-033 to Q-037
-- [ ] Beavers 1 (Build 66, ready): colonies come to wooded gentle streams and keep a dam; pond, marsh; format 7
+- [x] Beavers 1 (PR 66, D-242): up to 3 colonies come to wooded gentle streams (8 to 26 years after a wood is
+  planted) and keep a dam; marsh grows round most ponds; format 7. A dam that leaks: Q-038
 - [ ] Beavers 2 (Build 67, ready on the recommended options): eat the wood, leave (Q-033), invite (Q-035)
 - [ ] Meanders 2 (Build, ready, after Beavers): bends that keep travelling, toward D-122's cell in 25 years (D-240)
 - [ ] Salmon 1 (ready after Beavers): the run from the mouth to shaded clean gravel, 4-year return; format 8

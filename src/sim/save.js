@@ -1,13 +1,15 @@
 // Save and load one valley (D-205): pure, no DOM. A save is a JSON string; storage lives in src/ui/store.js.
 import * as C from '../config.js';
+import { readBeavers } from './beaver.js';
 
-// § shape (SAVE_FORMAT 6)
-// { format: 6, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
+// § shape (SAVE_FORMAT 7)
+// { format: 7, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
 //   water: { steps, depth: base64 of Uint16 little-endian (√depth × 65535) } or null,
 //   soil: base64 of Uint16 little-endian (√soil depth × 65535) or null,
 //   forest: { cover: base64 of Uint8 (cover × 255), age: base64 of Uint8 (nearest whole year, at most 255), dead: as soil,
 //             burn: base64 of Uint8 (sim/fire.js: 1 burning, 2+ years since a fire + 1),
-//             wet: base64 of Uint8 (sim/wetland.js: soaked years, signed, as its low byte) } or null }
+//             wet: base64 of Uint8 (sim/wetland.js: soaked years, signed, as its low byte),
+//             beavers: [dam cell, year come, flags, ...] (sim/beaver.js: 3 whole numbers a colony) } or null }
 // Depth is stored as its square root, so a thin film keeps fine steps and a deep lake still fits.
 
 // § upgrades: UPGRADES[n] turns a format-n save into format n+1.
@@ -23,6 +25,8 @@ export const UPGRADES = {
   4: s => ({ ...s, format: 5, forest: s.forest ? { ...s.forest, burn: null } : null }),
   // 5 → 6: wetlands arrive (systems/wetlands.md). An old valley has none yet: every cell starts at 0 soaked years.
   5: s => ({ ...s, format: 6, forest: s.forest ? { ...s.forest, wet: null } : null }),
+  // 6 → 7: beavers arrive (systems/beavers.md). An old valley has no colonies yet; they come when its streams are ready.
+  6: s => ({ ...s, format: 7, forest: s.forest ? { ...s.forest, beavers: [] } : null }),
 };
 
 // § heights ↔ base64 (Uint16: steps of 1/65535, far finer than any brush stroke)
@@ -59,14 +63,14 @@ function decodeBytes(b64, n, f) {
 const decodeDepth = (b64, n) => decodeHeights(b64, n, v => v * v);
 
 // § write. `water` is { steps, depth } (the water as last seen, and how many steps it has taken), or null; `soil` a soil
-// depth per cell (as last seen), or null; `forest` sim/forest.js's { cover, age, dead, burn }, or null.
+// depth per cell (as last seen), or null; `forest` sim/forest.js's { cover, age, dead, burn, wet, beavers }, or null.
 // `saveSteps` does it in slices (Audit 30): it copies the valley first, then pauses (yield) after each slice of work,
 // none over ~10 ms on a 4× throttled phone (the write is its own slice), and returns the save. The game runs one slice a frame for its autosave, so
 // a save no longer stalls a frame for ~85 ms; `makeSave` runs every slice at once (on hide, close, the menu).
 export function* saveSteps(terrain, clock, water = null, soil = null, forest = null) {
   const w = water && water.depth ? { steps: water.steps, depth: water.depth.slice() } : null;
   const f = forest ? { cover: forest.cover.slice(), age: forest.age.slice(), dead: forest.dead.slice(), burn: forest.burn ? forest.burn.slice() : new Uint8Array(forest.cover.length),
-    wet: forest.wet ? forest.wet.slice() : new Int8Array(forest.cover.length) } : null;
+    wet: forest.wet ? forest.wet.slice() : new Int8Array(forest.cover.length), beavers: forest.beavers ? forest.beavers.slice() : [] } : null;
   const head = { format: C.SAVE_FORMAT, version: C.VERSION, seed: terrain.seed, size: terrain.size }, height = terrain.height.slice();
   const cl = { seasons: clock.seasons, speed: clock.speed, paused: clock.paused }, so = soil ? soil.slice() : null;
   yield;
@@ -76,7 +80,7 @@ export function* saveSteps(terrain, clock, water = null, soil = null, forest = n
   const depth = w ? yield* b16(w.depth, Math.sqrt) : null;
   const soilText = so ? yield* b16(so, Math.sqrt) : null;
   let trees = null;
-  if (f) trees = { cover: yield* b8(f.cover, c => c * 255), age: yield* b8(f.age, Math.round), dead: yield* b16(f.dead, Math.sqrt), burn: yield* b8(f.burn, v => v), wet: yield* b8(f.wet, v => v & 255) };
+  if (f) trees = { cover: yield* b8(f.cover, c => c * 255), age: yield* b8(f.age, Math.round), dead: yield* b16(f.dead, Math.sqrt), burn: yield* b8(f.burn, v => v), wet: yield* b8(f.wet, v => v & 255), beavers: f.beavers };
   const text = JSON.stringify({ ...head, heights, clock: cl, water: w ? { steps: w.steps, depth } : null, soil: soilText, forest: trees });
   yield; // the caller writes it in a slice of its own
   return text;
@@ -132,7 +136,8 @@ export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
       // Wetlands that can't be read start again at 0 (none yet), never a reason to lose the trees.
       let wet = null;
       if (typeof f.wet === 'string') { try { const b = decodeBytes(f.wet, size * size, v => v > 127 ? v - 256 : v); wet = b && Int8Array.from(b); } catch (_) { wet = null; } }
-      if (cover && age && dead) forest = { cover, age, dead, burn: burn || new Uint8Array(size * size), wet: wet || new Int8Array(size * size) };
+      // Colonies that can't be read are dropped one by one (sim/beaver.js readBeavers); their dams are land, kept.
+      if (cover && age && dead) forest = { cover, age, dead, burn: burn || new Uint8Array(size * size), wet: wet || new Int8Array(size * size), beavers: readBeavers(f.beavers, size * size) };
     } catch (_) { forest = null; }
   }
   return { seed, size, height, clock, water, soil, forest };

@@ -2,6 +2,14 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.66 (2026-12-14)
+- **Beavers.** Plant a wood beside a gentle stream on the valley floor, and within about ten years (under a minute at
+  10×) beavers come and dam it: a short dark bar with three ticks across the stream, their lodge just above it, and a
+  note, "Beavers have dammed a stream". Water backs up behind the dam into a small pond, and marsh gathers round it.
+  They keep the dam mended every year, even if you lower it. Up to three colonies in a valley, well apart.
+- **Claude-led picks (change any with one line):** a dam 0.02 high over the stream bed, out to banks that high; the
+  lodge a little larger (6 px) and drawn over the trees; the note shares the sheet key's place for one season.
+
 ## v0.3.65 (2026-12-14)
 - Nothing changes in play. Plans for what comes next: **beavers** that come to a gentle stream once your woods grow
   beside it, and dam it into a pond ringed with marsh; then **salmon** that run up from the river's mouth to clean,
