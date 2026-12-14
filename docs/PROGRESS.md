@@ -1,10 +1,11 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 70
-Version: 0.3.70
-Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-125). The owner's
-second run of 6 (D-124): 68 Salmon 1, 69 Salmon 2 and 70 Audit (built), 71 Meanders 2, 72 Sound 1 (wind, rain and
-river that follow the map), 73 Sound 2 (event sounds, mute and volume). For 69 to 73 every Shared question takes its
+PR counter: 71
+Version: 0.3.71
+Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). The owner's
+second run of 6 (D-124): 68 Salmon 1, 69 Salmon 2, 70 Audit and 71 Meanders 2 (built), 72 Sound 1 (wind, rain and
+river that follow the map, and mute), 73 Sound 2 (event sounds and volume). Confirmed pillar: everything is deeply
+connected (D-126); Design 75 maps the links. For 69 to 73 every Shared question takes its
 recommended option (D-018). M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -20,11 +21,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 71: Meanders 2, bends that keep travelling toward D-122's cell in 25 years (`systems/meanders.md` § Built and
-§ Measured, `decisions/life-water.md` D-240). Needs nothing from the owner. Also ready: a dam leaks a little (Q-038 a,
-`systems/beavers.md`), small. Then Build 72: Sound 1.
+Build 72: Sound 1 (D-124, D-126). Ambient wind, rain and river made in code with Web Audio, driven by the living map:
+wind in the trees, rain with the weather, the river louder in flood. A mute control (44 px or more; touch, mouse and
+keyboard); audio starts only after a tap or key; silent when paused or the page is hidden. Needs nothing from the
+owner. Also ready: a dam leaks a little (Q-038 a). Then 73 Sound 2 (event sounds and volume), Design 75.
 
 ## Waiting on the owner
+- **Play 0.3.71 at 10× for 100 years**, then the Change sheet: river bends on the valley floor creep sideways (red
+  outer bank, brown inner); now and then a cut-off loop is left as a pond that grows marsh. Too fast, too slow?
 - **Play 0.3.70:** close the page mid-game at 10× and open it again: red rings and red dots stay, and the
   salmon run goes on as if you never left.
 - **Play 0.3.69 at 10×:** on No. 1, plant woods along the streams near the bottom edge. Within about ten years
@@ -32,8 +36,6 @@ Build 71: Meanders 2, bends that keep travelling toward D-122's cell in 25 years
   **red ring** may show where salmon nearly reach more gravel: pick Invite, tap it, and they come over next autumn.
 - **Play 0.3.67 at 10×:** plant two holds of Plant beside a gentle stream on the valley floor. A dotted brown ring
   shows: Invite, tap it, and beavers dam the stream next spring. Also 0.3.66: does the pond and its marsh read?
-- Play 0.3.64 at 10× for 50+ years, then the Change sheet: do river bends on the valley floor show red on the outer
-  bank and brown inside? Meanders 2 (Build 71) aims at D-122's speed.
 - Play 0.3.63 at 10×: does a fire stop at the marsh tufts? Try planting on a marsh (the ring goes dashed).
 - Play 0.3.62 at 10× for 10 to 15 years: do blue marsh tufts gather by the lakes and wet flats? Too many, too few?
 - **Share it.** Send the message in `playtests/m2.md` with the live-site link to 3+ people to play on their phones,

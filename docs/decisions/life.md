@@ -3,6 +3,14 @@
 Wetlands, meanders, beavers and salmon (D-112). Split from `design.md` (near its cap) in PR 62; newest first.
 D-238 to D-240 (wetlands and meanders code picks) moved to `life-water.md` in PR 68.
 
+### D-126 Everything is deeply connected: a Confirmed pillar, and Design 75 maps the links (owner, 2026-12-14)
+In the owner's words: "Everything in the game is deeply connected: an evolving, interactive ecosystem that responds to
+itself and to player input." Added to `VISION.md` as Confirmed. Design 75 maps every link between systems (trees,
+soil, water, floods, wetlands, fire, beavers, salmon, meanders, sound), finds the loops not yet closed, and specs them
+as the next builds. Meanders 2 serves it where the spec already allows (D-247). Set in the same conversation: Sound 1
+(72) carries the mute control too; Sound 2 (73) keeps event sounds and volume (was: mute and volume in 73, D-124).
+Not chosen: leaving it with pillar 1 (Proposed), or one more system before the links are mapped.
+
 ### D-125 Q-032 to Q-041 answered with the recommended option (owner, 2026-12-14; D-018)
 Confirmed: standing trees stay when a wetland forms (Q-032 a); beavers eat out their wood and leave, then may return
 (Q-033 a); at most 3 colonies, 12+ cells apart (Q-034 a); rings and an Invite tool (Q-035 a); salmon leap dams and

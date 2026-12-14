@@ -2,7 +2,7 @@
 
 Status: **Confirmed: option (a), slow meanders: a bend moves about a cell in 25 years** (owner, D-122). Meanders 1
 built in PR 64 (`src/sim/meander.js`, D-240; § built below): bends wear and shift, but not yet at that speed.
-Meanders 2 aims at it (roadmap).
+Meanders 2 built in PR 71 (D-247, § Meanders 2 at the end): near that speed for the first decades, then slower.
 
 ## Why
 Today rivers only cut down and fill: a river keeps its course for centuries, so the valley floor never changes shape
@@ -57,3 +57,25 @@ The rule above, with what the measuring showed it needs. Every `MEANDER_EVERY` (
 - Tried first: the bend from one cell to the next (8 ways): on wide sheet rivers it read noise, and moved no river.
   Without the pool (cut only to the bed), rates 0.02 to 1 held near a cell too; with it, 0.05 and 0.2 both hold at
   1.2 to 1.5 cells over 100 years, 0.2 shifting more cells. 0.05 is the gentler pick (Proposed).
+
+## Built: Meanders 2 (PR 71, D-247; Proposed, Claude-led code)
+Why Meanders 1 held: measured over 10 years (seed 1, from Year 20) the soil wash put back 1.08 of the 1.07 the bends
+cut, sliding the bank above and the bed beside into each cut. Two changes:
+- **The scour** (`MEANDER_SCOUR` 1): each pass also lowers the river's outer-edge cell to `MEANDER_POOL` below the
+  lowest bed across the river (soil first, rock at `ROCK_WEAR`), onto the same beach. What slumps in is carried over.
+- **Harder cuts:** `MEANDER_RATE` 0.05 → 1, `MEANDER_SHARE` 0.5 → 1, `MEANDER_POOL` 0.002 → 0.004.
+- Cost: unchanged (2.77 against 2.74 ms a pass at 256², side by side, busy machine). Nothing new to save.
+
+## Measured: Meanders 2 (`tools/meander-run.cjs`, 256², seeds 1 to 4, 300 years, novice and idle, against MEANDER_RATE 0)
+- Bend speed (new in the tool: cells the rivers moved onto since Year 20, the fewer of gained and left, beyond the
+  before's, over the banks cut in Year 21): 0.4 to 3.7 cells in 25 years by Year 50, −1 to 1 by Year 100 (wet and dry years swing
+  it), about 0 after. Bends travel near D-122's speed for the first decades, then settle. By Year 300 the moved river cells lie 2.6
+  to 3.5 cells off the before (Meanders 1: 1.2 to 1.7); 10 to 35% of the plain's river cells moved (3 to 12%).
+- Oxbows: 0 to 5 a valley (before 0 to 2). Wetland in old channels: more on 5 of 8 runs (up to +186 cells, seed 3
+  idle; 452 against 327 seed 1 novice), a little less on 3 (−19 to −24). The novice's bends took 900 to 2200 cells of
+  wood cover in 300 years (undercut trees fall in).
+- Soil kept: land made or lost under 3e-15 of 100 to 290 moved. Rivers never fill the plain: river cells 0.2 to 1.4
+  points fewer than the before (narrower, deeper bends), open water within 0.8 points.
+- Tried: pool 0.008 (seed 1 4.2 cells a century by Year 100, rivers 1.2 points fewer on seed 3); rate 2 (little
+  more); the scour alone at Meanders 1's rate (barely moved). A first scour measured its bed after the beach's
+  deposit and so did nothing on narrow rivers (caught by the ring test before the numbers above).
