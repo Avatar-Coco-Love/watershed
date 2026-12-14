@@ -15,6 +15,7 @@ import { loadText } from './ui/store.js';
 import { makeSaver } from './ui/saver.js';
 import { makeWaterLink } from './ui/waterlink.js';
 import { makeSweep } from './ui/sweep.js';
+import { makeWornWork } from './ui/wornwork.js';
 import { seasonLook } from './render/seasons.js';
 import { findArrows, drawArrows } from './render/arrows.js';
 import { changedBoxes } from './sim/erosion.js';
@@ -115,18 +116,10 @@ const relines = box => fr.relines(box);
 // § shores (ui/shorework.js, systems/shores.md): the water last swept on is taken a few rows a frame, then its moved
 // shores retraced a few blocks a frame and relined where they show.
 const shoreWork = makeShoreWork(shores, { onScreen, relines, full: () => { fr.full = fr.dirty = true; } });
-// § worn land (systems/water.md § erosion, D-211): once a season the Worker sends back the land its rivers have worn.
-// It is taken only when no stroke is in hand or still on its way to the Worker (seq); then only the blocks whose land
-// has moved LAND_REDRAW_DELTA since they were last drawn are queued, and LAND_REDRAW_BLOCKS of them redrawn a frame (all
-// at once restroked most of the screen's lines in one frame: measured, the water sheet at 10× fell from 52 to 40 fps;
-// two scattered blocks still joined into one wide box of lines).
-const drawnHeight = terrain.height.slice();
-let worn = 0, wornQueue = [];
-function wornLand(r) {
-  if (r.seq !== link.seq || stroke || brush.key) return;
-  terrain.height.set(r.height); worn++;
-  wornQueue = changedBoxes(drawnHeight, terrain.height, terrain.size, C.CONTOUR_CHUNK, C.LAND_REDRAW_DELTA);
-}
+// § worn land (ui/wornwork.js, systems/water.md § erosion, D-211): once a season the Worker sends back the land its
+// rivers have worn; it waits while a stroke is in hand, and only blocks that moved are redrawn, a few a frame.
+const wornWork = makeWornWork(terrain, { redraw });
+const wornLand = r => wornWork.take(r, link.seq, !!(stroke || brush.key));
 // § water sweep (ui/sweep.js, Build 34): a repaint of the water sheet is spread over WATER_SWEEP_BANDS frames, a band of
 // rows a frame, each from the same water; only the box a band changed is copied, composed and redrawn on screen.
 const sweeper = makeSweep({ size: terrain.size, img: waterImg, ctx: waterCtx, compose, done: wt => shoreWork.give(wt),
@@ -275,7 +268,7 @@ function sendStroke() {
 }
 // Redraw a changed box of cells: the tint and shading image, and the contour chunks over it.
 function redraw(box) {
-  for (let y = box.y0; y <= box.y1; y++) drawnHeight.set(terrain.height.subarray(y * terrain.size + box.x0, y * terrain.size + box.x1 + 1), y * terrain.size + box.x0);
+  wornWork.mark(box);
   const r = renderMapRegion(terrain, image, box.x0, box.y0, box.x1, box.y1, landFade());
   landCtx.putImageData(image, 0, 0, r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
   compose(r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
@@ -383,8 +376,8 @@ function frame(now) {
   // Shores take every other free frame when they have work (ui/shorework.js). Not while a pinch or pan moves the view:
   // a relined box would restroke every line each frame instead of scaling them.
   const shoreNow = !paint && !saveNow && !fr.moving && shoreWork.turn();
-  const landNow = !paint && !saveNow && !shoreNow && wornQueue.length > 0; // one kind of block a frame: two far apart join into one wide box
-  if (landNow) for (let k = 0; k < C.LAND_REDRAW_BLOCKS && wornQueue.length; k++) redraw(wornQueue.shift()); // not on top of a water repaint
+  const landNow = !paint && !saveNow && !shoreNow && wornWork.queue.length > 0; // one kind of block a frame: two far apart join into one wide box
+  if (landNow) wornWork.move(); // not on top of a water repaint
   while (treeQueue.length && !onScreen(treeQueue[0])) treeQueue.shift(); // off screen: drawn whole when the view moves there
   if (shoreNow) shoreWork.move(); // lake shores: a few blocks a frame
   else if (landNow) { /* marks and sharp lines wait a frame */ } else if (treeQueue.length && !saveNow) relines(treeQueue.shift()); // tree marks and fire: one block a frame
@@ -404,4 +397,4 @@ layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornQueue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return drawnFire; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return drawnFire; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
