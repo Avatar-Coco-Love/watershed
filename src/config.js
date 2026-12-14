@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.62';
+export const VERSION = '0.3.63';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -177,6 +177,11 @@ export const WETLAND_YEARS = 3;
 export const WETLAND_MOIST = 0.9;   // "moisture near 1" (Claude-led)
 export const WETLAND_DEEP = 0.01;   // "shallow": under the open-water step (WATER_SHOW); OVERLAY_DEEP gave 5–7.5% (measured, Claude-led)
 export const WETLAND_SHARE = 0.5;  // "most of the year" (Claude-led)
+// What a wetland does (Wetlands 2, D-121 a, D-239): a sponge (its water dries WETLAND_HOLD slower), a silt trap
+// (floods lay WETLAND_SILT times the silt), a firebreak (it never lights) and no place for trees to take (planting
+// and seeding skip it). Proposed numbers (Shared: balance), measured in systems/wetlands.md.
+export const WETLAND_HOLD = 0.5;
+export const WETLAND_SILT = 2;
 // The marsh on the map (survey symbol: rows of three-stroke tufts in the water's ink over a faint blue-green wash).
 // Claude-led look picks; change any with one line.
 export const MARSH_INK = 'rgba(32, 66, 116, 0.8)';

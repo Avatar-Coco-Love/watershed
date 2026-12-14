@@ -63,6 +63,8 @@ game over: some woods always survive (water and rock break every valley up).
   A burned cell loses ~2–3e-4 of soil in the next two years, while wooded cells gain. Q-025 (a)'s share is met from
   century 2 on; fires take a valley side, not a hillside (the owner's pick). PR 31's numbers (2 strikes):
   `archive/fire-measured.md`.
+- **Re-run with wetlands as firebreaks (PR 63, 4 seeds × 300 years, before → after):** novice burns 15 / 28 / 35%
+  → 13 / 27 / 32% of its woods a century, idle 19 / 25 / 36% → 19 / 25 / 32%; no wetland cell burns.
 - **Measured (Design 35, 256², 2 seeds × 200 years, century 2):** 10 strikes at spread 1.4 burn 25–28% of the woods,
   biggest ~900–970 cells; 10 at 1.2 burn 6–7%, biggest ~280–320. Less spread means less burned: Q-027.
 

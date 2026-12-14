@@ -1,7 +1,7 @@
-# Wetlands: where water stands slow (Design 45; Wetlands 1, PR 62)
+# Wetlands: where water stands slow (Design 45; Wetlands 1, PR 62; Wetlands 2, PR 63)
 
-Status: **Confirmed: option (a), a sponge and a firebreak** (owner, D-121; M3 starts now, D-120). Wetlands 1 is
-built (D-238); Wetlands 2 is next. The numbers below are Proposed (Shared: balance). No names or story here: a
+Status: **Confirmed: option (a), a sponge and a firebreak** (owner, D-121; M3 starts now, D-120). Wetlands 1 and 2
+are built (D-238, D-239). The numbers below are Proposed (Shared: balance). No names or story here: a
 wetland is the pitch's own word (D-100); anything named beyond that is the owner's.
 
 ## Why
@@ -22,6 +22,13 @@ slow water spread around the lake heads and where streams meet the flats, drawn 
   by a stream, the rest on wet flats. A dry year takes 0.13 to 0.20% of the valley off it; a wet year 0.02 to 0.17%
   (shallow marsh flooded to open water); an ordinary year adds 0.03 to 0.06%. With the novice bot, half the
   wetland carries trees (Wetlands 2: trees do not take on it).
+- **What it does (Wetlands 2, PR 63, D-239):** its water dries `WETLAND_HOLD` (0.5) slower and still runs on
+  downhill; floods lay `WETLAND_SILT` (2) times the silt on it; it never lights, trees on it or not; no sapling
+  takes on it, planted or seeded (the Plant ring is dashed). Trees standing when it forms stay (Q-032).
+- **Measured (PR 63, same run, novice, after Year 10, before → after):** at the end of dry summers the valley holds
+  11 to 14% more water and has 0.1 to 0.6 points more river cells; a wetland cell gets 2.1 to 2.7× the silt of a
+  cell beside it (1.1 to 1.4× before); wetland cells burned 26 to 61 → 0; wetland under trees at Year 100 50 to
+  63% → 27 to 43%; wetland 2.2 to 4.7% by decade. Fires: `fire-run.cjs` (4 seeds × 300 years) share of the woods burned a century, novice 15/28/35% → 13/27/32%, idle 19/25/36% → 19/25/32%; largest fire median, novice 721/1290/1032 → 612/1450/923 cells (a little less, as the spec expected).
 
 ## The choice (Q-030, answered (a), D-121): what a wetland does
 - **(a, recommended) A sponge and a firebreak:** it holds water and lets it go slowly (each wetland cell keeps
@@ -35,5 +42,5 @@ slow water spread around the lake heads and where streams meet the flats, drawn 
 
 ## Slices
 1. **Wetlands 1 (built, PR 62):** the soaked-years count in the Worker, the save step, the tufts on the map.
-2. **Wetlands 2 (a):** holding water, catching silt, stopping fire, no trees; each measured over seeds 1 to 4 with
-   the novice bot, and `tools/fire-run.cjs` re-run (fires should shrink a little near wet valley floors).
+2. **Wetlands 2 (built, PR 63):** holding water, catching silt, stopping fire, no trees; each measured over seeds 1
+   to 4 with the novice bot, and `tools/fire-run.cjs` re-run.

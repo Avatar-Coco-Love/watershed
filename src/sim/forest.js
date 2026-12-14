@@ -5,7 +5,7 @@
 // The Worker owns the forest with the soil; a Plant stroke reaches it as dabs (sim/worker.js).
 import * as C from '../config.js';
 import { hashStart, hashMore } from './rng.js';
-import { makeWet } from './wetland.js';
+import { makeWet, isWet } from './wetland.js';
 
 const SALT_SPREAD = 801, SALT_DIE = 802;
 
@@ -19,8 +19,8 @@ export function makeForest(size, saved = null) {
 }
 // Water this deep or more is open water: saplings won't take there and grown trees drown.
 export const drownDepth = () => C.SOIL_WET_DEPTH * 4;
-// Can a sapling take on this cell? Only on soil, and not under open water.
-export const canTake = (soil, water, i) => soil[i] >= C.SOIL_BARE && !(water && water[i] >= drownDepth());
+// Can a sapling take on this cell? Only on soil, not under open water, and not on a wetland (`wet`: forest.wet; D-121).
+export const canTake = (soil, water, i, wet = null) => soil[i] >= C.SOIL_BARE && !(water && water[i] >= drownDepth()) && !(wet && isWet(wet[i]));
 
 // § planting (Q-018 a placeholder): a soft round brush, like the land brush. Each dab raises cover by `amount` × a
 // sapling at the centre (fading to nothing at the edge), never past FOREST_SAPLING; the new growth is age 0,
@@ -35,7 +35,7 @@ export function plantDab(forest, soil, water, cx, cy, radius, amount) {
   for (let y = y0; y <= y1; y++) {
     for (let x = x0; x <= x1; x++) {
       const d = Math.hypot(x - cx, y - cy) / radius, i = y * size + x, c = cover[i];
-      if (d >= 1 || c >= C.FOREST_SAPLING || !canTake(soil, water, i)) continue;
+      if (d >= 1 || c >= C.FOREST_SAPLING || !canTake(soil, water, i, forest.wet)) continue;
       const add = Math.min(C.FOREST_SAPLING - c, C.FOREST_SAPLING * amount * (1 - smooth(d)));
       if (!(add > 0)) continue;
       cover[i] = c + add; age[i] = age[i] * c / cover[i];
@@ -78,19 +78,19 @@ let live = new Int32Array(0); // scratch: the cells with cover or deadwood this 
 // sapling took, else 0. A fire scar under FIRE_RESEED_YEARS years (burn 2 to 1 + that) takes seed FIRE_RESEED times as
 // readily (Fire 2, systems/fire.md § what a burn leaves: ash and light).
 const scarAt = (burn, j) => burn !== null && burn[j] >= 2 && burn[j] < 2 + C.FIRE_RESEED_YEARS;
-function sow(cover, age, depth, water, deep, j, hs, i, d, c, burn) {
-  if (!(depth[j] >= C.SOIL_BARE) || (water && water[j] >= deep)) return 0;
+function sow(cover, age, depth, water, deep, j, hs, i, d, c, burn, wet) {
+  if (!(depth[j] >= C.SOIL_BARE) || (water && water[j] >= deep) || (wet && isWet(wet[j]))) return 0;
   if ((hashMore(hashMore(hs, i), d) >>> 0) / 4294967296 >= C.FOREST_SPREAD * c * (scarAt(burn, j) ? C.FIRE_RESEED : 1)) return 0;
   const was = cover[j]; cover[j] = C.FOREST_SAPLING; age[j] = age[j] * was / C.FOREST_SAPLING;
   return 1;
 }
 export function yearForest(forest, soil, height, water, seed, year) {
-  const { size, cover, age, dead } = forest, depth = soil.depth, n = size * size, burn = forest.burn || null;
+  const { size, cover, age, dead } = forest, depth = soil.depth, n = size * size, burn = forest.burn || null, wet = forest.wet || null;
   const SAP = C.FOREST_SAPLING, SEED = C.FOREST_SEED_COVER, OLD = C.FOREST_OLD, DIE = C.FOREST_DIE;
   const FALL = C.FOREST_FALL, WOOD = C.FOREST_WOOD, ROT = C.FOREST_ROT, deep = drownDepth();
   if (live.length < n) live = new Int32Array(n);
   // § spread: a wood (cover ≥ FOREST_SEED_COVER) seeds each of its 4 neighbours with soil and no water, with chance
-  // FOREST_SPREAD × its cover; a seeded neighbour gets a sapling (age 0, mixed in) if it had less. A seeded cell is
+  // FOREST_SPREAD × its cover (never onto a wetland, D-121); a seeded neighbour gets a sapling (age 0, mixed in) if it had less. A seeded cell is
   // never a seeder the same year (a sapling is far below FOREST_SEED_COVER), so the order of cells never matters.
   // A neighbour newly seeded from bare ground needs no age, death or rot this year (age 0, no deadwood), so the list
   // of living cells made here is complete.
@@ -102,10 +102,10 @@ export function yearForest(forest, soil, height, water, seed, year) {
       if (!(c > 0) && !(dead[i] > 0)) continue;
       live[k++] = i;
       if (!(c >= SEED)) continue;
-      if (x < size - 1 && !(cover[i + 1] >= SAP)) seeded += sow(cover, age, depth, water, deep, i + 1, hs, i, 0, c, burn);
-      if (x > 0 && !(cover[i - 1] >= SAP)) seeded += sow(cover, age, depth, water, deep, i - 1, hs, i, 1, c, burn);
-      if (y < size - 1 && !(cover[i + size] >= SAP)) seeded += sow(cover, age, depth, water, deep, i + size, hs, i, 2, c, burn);
-      if (y > 0 && !(cover[i - size] >= SAP)) seeded += sow(cover, age, depth, water, deep, i - size, hs, i, 3, c, burn);
+      if (x < size - 1 && !(cover[i + 1] >= SAP)) seeded += sow(cover, age, depth, water, deep, i + 1, hs, i, 0, c, burn, wet);
+      if (x > 0 && !(cover[i - 1] >= SAP)) seeded += sow(cover, age, depth, water, deep, i - 1, hs, i, 1, c, burn, wet);
+      if (y < size - 1 && !(cover[i + size] >= SAP)) seeded += sow(cover, age, depth, water, deep, i + size, hs, i, 2, c, burn, wet);
+      if (y > 0 && !(cover[i - size] >= SAP)) seeded += sow(cover, age, depth, water, deep, i - size, hs, i, 3, c, burn, wet);
     }
   }
   // § age and death: past FOREST_OLD an old stand falls in gaps: each year, by a seeded draw per cell and year, it loses

@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.63 (2026-12-14)
+- Wetlands now work: a marsh soaks up a wet season's water and lets it go slowly, so the streams below it run longer
+  into a dry summer; a flood lays twice the silt on a marsh as on the land beside it; a fire stops at a marsh's edge,
+  even where trees stand on it; and no new trees take on a marsh, whether you plant or a wood seeds (the Plant ring
+  is dashed over one).
+
 ## v0.3.62 (2026-12-14)
 - Wetlands: where water stands shallow and slow on soaked ground for three years running, the land turns to marsh,
   drawn as rows of small blue tufts over a faint blue-green wash, as on a survey map. They gather by lakes and on wet
@@ -93,17 +99,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
   stray river squiggles on high flats. Two choices are waiting for you: how wetlands work, and whether rivers wander.
 - **Claude-led picks (change any with one line):** the sheet is called Change (key C); rust red for land lost,
   umber for land gained; the high-water line only on the Water sheet; D-115.
-
-## v0.2.44 (2026-12-12)
-- Behind the scenes: the code that decides when lake shores and rivers are redrawn moved into its own file, so the
-  game has room to grow. Nothing changes in play; saves from older versions load as before.
-
-## v0.2.43 (2026-12-12)
-- Fix: if a fire burned a wood while your finger was on the map, the burned trees could linger in the saved valley
-  until the next season. They now go at once, and a pinch that undoes your stroke no longer brings them back.
-- **Claude-led picks (change any with one line):** the fix clears the stroke's own copy of the trees too.
-
-## v0.2.42 (2026-12-11)
-- Behind the scenes: the code that decides when your valley is saved, and the menu's link handling, moved into their
-  own files so the game has room to grow. Nothing changes in play; saves from older versions load as before.
-- **Claude-led picks (change any with one line):** `ui/saver.js` for save timing; the address helpers into `ui/menu.js`; D-228.
