@@ -27,12 +27,7 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] PRs 14 to 30 (soil to Audit 30): moved word for word to `archive/roadmap-done.md` in Audit 40
 - [x] PRs 31 to 38 (Fire 2 to Shores 2): moved word for word to `archive/roadmap-done.md` in Audit 50
 - [x] PRs 39 to 49 (Build 39 to Shores 3): moved word for word to `archive/roadmap-done.md` in Design 55
-- [x] Audit 50 (PR 50, D-017): the map draws again in Firefox at a 110% or 175% screen scale (B-014); PRs 41 to 49
-  cost no frame time (measured beside Audit 40's build)
-- [x] Build 51 (PR 51, D-232): § water sweep moved out of `main.js` into `ui/sweep.js` (434 → 405 lines)
-- [x] Build 52 (PR 52, D-233): every sheet repainted when the page is shown again (a 1× canvas wiped without the event)
-- [x] Build 53 (PR 53, D-234): § worn land moved out of `main.js` into `ui/wornwork.js` (407 → 400 lines)
-- [x] Build 54 (PR 54, D-235): § fire's marks moved out of `main.js` into `ui/firework.js` (400 → 385 lines)
+- [x] PRs 50 to 54 (Audit 50 to Build 54): moved word for word to `archive/roadmap-done.md` in Audit 60
 - [x] Design 55 (PR 55, D-117): played 0.2.54 to Year 11 at 390×844 (and 844×390, 1280×800, 320×568); specs: the
   sheet key (`sheets.md`), How to play and the hints again (`help.md`). No answers in: no question became a decision
 - [x] Build 56 (PR 56, D-118): a key for the shown sheet in the hint's place, swatches in the sheet's own colours,
@@ -40,7 +35,10 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Build 57 (PR 57, D-117): **How to play** in the menu, key H or ?: touch, mouse and keys, the device's own first
 - [x] Build 58 (PR 58, D-117): **Show the first hints again** at the foot of How to play; the save untouched
 - [x] Build 59 (PR 59, D-236): § the tree queue moved out of `main.js` into `ui/treework.js` (388 → 377 lines)
-- [ ] **Audit 60 (next, ready, Claude):** the rotation (`ORCHESTRATION.md`), unless an answer readies a mechanic first
+- [x] Audit 60 (PR 60, D-119): How to play names the buttons the screen shows (a landscape phone's full bar has no
+  sheet or speed step); PRs 51 to 59 cost no frame time (measured beside Audit 50's build)
+- [ ] **Build 61 (next, ready, Claude):** smoother pinch and pan: the map's layers moved by a CSS transform while two
+  fingers are down, drawn sharp when they lift (Debt below; pinch measured 35 to 40 fps in Audits 50 and 60)
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)
@@ -62,7 +60,8 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   Check on a real phone before more work. Audit 40 (3 runs, medians, work / gap p95 ms): 10× 7.5 / 20.6, water sheet
   8.1 / 19.5, fire front 9.9 / 23.7, pinch 6.2 / 50.4. Audit 50 (3 runs): 10× 9.2 / 25.3, water sheet 9.9 / 26.5, fire
   front 13.4 / 35.2, pinch 8.1 / 57.0; Audit 40's build the same hour (2 runs): 10× 10.1–10.8 / 25.5–28.7, water sheet
-  10.5–13.6, fire front 12.5–14.4: the container is slower, not the game (D-017). Claude: code
+  10.5–13.6, fire front 12.5–14.4: the container is slower, not the game (D-017). Audit 60 (3 runs): 10× 9.2 / 22.3,
+  water sheet 9.3 / 20.7, fire front 10.3 / 26.3, pinch 6.7 / 57.3; Audit 50's build: 10× 7.7–8.9 / 22.2–23.0. Claude: code
 - ~~A fire step with a 300-cell front: ~0.5 ms unthrottled (spec target 0.3; PR 28).~~ Audit 30: 0.04 ms warm (Node,
   256²); the perf tool was rebuilding the burning list each run. Claude: performance
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
@@ -74,6 +73,11 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   the cap: the Plant dab or § sheets into `src/ui/`. Claude: code
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
+  Audit 60: 37 fps, gap p95 57 ms, the worst measured miss two audits running: Build 61 takes it.
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code
+- How to play reads the bar once per opening: a phone turned while the page shows keeps the other bar's two touch
+  rows until it is opened again (Audit 60, D-119). Claude: wording
+- `npm run touch` opens no menu plate; How to play's sizes are checked in `help.test`, the confirm plate by hand
+  (Audit 60). Add the menu's three plates to the tool if a plate ever changes size. Claude: tools

@@ -95,3 +95,11 @@ Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
 - [x] Build 47 (PR 47, D-116): the Change sheet, land lost and gained since Year 1, key C; steps tuned to 17 to 23% at Year 15
 - [x] Build 48 (PR 48, D-230): this year's high water as a dashed line on the Water sheet (`systems/sheets.md`)
 - [x] Build 49 (PR 49, D-231): Shores 3, lone river squiggles under 10 cells dropped (`systems/shores.md`)
+
+## M2, PRs 50 to 54 (moved word for word from ROADMAP.md in Audit 60)
+- [x] Audit 50 (PR 50, D-017): the map draws again in Firefox at a 110% or 175% screen scale (B-014); PRs 41 to 49
+  cost no frame time (measured beside Audit 40's build)
+- [x] Build 51 (PR 51, D-232): § water sweep moved out of `main.js` into `ui/sweep.js` (434 → 405 lines)
+- [x] Build 52 (PR 52, D-233): every sheet repainted when the page is shown again (a 1× canvas wiped without the event)
+- [x] Build 53 (PR 53, D-234): § worn land moved out of `main.js` into `ui/wornwork.js` (407 → 400 lines)
+- [x] Build 54 (PR 54, D-235): § fire's marks moved out of `main.js` into `ui/firework.js` (400 → 385 lines)

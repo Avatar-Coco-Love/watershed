@@ -9,8 +9,16 @@ export const HELP = {
     ['Hold a finger', 'to shape the land'],
     ['Raise, Lower or Plant', 'picks what it does'],
     ['Two fingers', 'pinch to zoom, drag to move'],
+  ],
+  // The bar's own buttons, as this screen shows them (Audit 60): the compact bar (D-113) folds the sheets and the
+  // speeds into one button each; the full bar (a landscape phone, a tablet) shows every one.
+  compact: [
     ['The sheet button', 'steps Map, Water, Soil, Forest, Change'],
     ['The speed button', 'steps 1×, 3×, 10×'],
+  ],
+  full: [
+    ['Water, Soil, Forest, Change', 'show a sheet; tap it again for the map'],
+    ['1×, 3×, 10×', 'set the speed'],
   ] },
   mouse: { name: 'Mouse', rows: [
     ['Hold the left button', 'to shape (the right button lowers)'],
@@ -34,16 +42,22 @@ export const HELP = {
 // § order: the input this device has comes first.
 export function helpOrder(coarse) { return coarse ? ['touch', 'mouse', 'keys'] : ['mouse', 'keys', 'touch']; }
 export function coarsePointer() { try { return matchMedia('(pointer: coarse)').matches; } catch (_) { return false; } }
+export function barCompact() { const b = document.getElementById('bar'); return !!b && b.classList.contains('compact'); }
+// The rows of one part; the touch part names the bar's buttons as this screen shows them.
+export function helpRows(id, compact) {
+  const part = HELP[id];
+  return id === 'touch' ? [...part.rows, ...(compact ? part.compact : part.full)] : part.rows;
+}
 
 // § fill: writes the sections into `box` (once per open, so a phone turned or a mouse plugged in is followed).
-export function fillHelp(box, coarse = coarsePointer()) {
+export function fillHelp(box, coarse = coarsePointer(), compact = barCompact()) {
   box.textContent = '';
   for (const id of helpOrder(coarse)) {
     const part = HELP[id], sec = document.createElement('section');
     sec.className = 'help-part'; sec.dataset.part = id;
     const h = document.createElement('h3'); h.textContent = part.name; sec.appendChild(h);
     const ul = document.createElement('ul');
-    for (const [what, does] of part.rows) {
+    for (const [what, does] of helpRows(id, compact)) {
       const li = document.createElement('li'), b = document.createElement('b');
       b.textContent = what; li.append(b, ' ' + does); ul.appendChild(li);
     }

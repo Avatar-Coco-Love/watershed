@@ -32,6 +32,22 @@ async function run() {
       const s = await state(page);
       check(`${w}×${h}: the button opens How to play with Back focused`, s.step === 'help' && s.focus === 'help-back', JSON.stringify(s));
       check(`${w}×${h}: ${touch ? 'touch' : 'mouse'} comes first`, s.first === (touch ? 'touch' : 'mouse'), s.first);
+      // Audit 60: the touch part names only bar buttons this screen shows (the full bar has no sheet or speed step)
+      const named = await page.evaluate(() => {
+        const shown = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none';
+        const labels = [...document.querySelectorAll('#bar button')].filter(shown).map(b => b.textContent.trim());
+        const all = ['Map', 'Water', 'Soil', 'Forest', 'Change', '1×', '3×', '10×'];
+        const missing = [];
+        for (const b of document.querySelectorAll('#help-list [data-part="touch"] li b')) {
+          const t = b.textContent;
+          if (/sheet button/.test(t) && !shown(document.getElementById('sheet-step'))) missing.push(t);
+          else if (/speed button/.test(t) && !shown(document.getElementById('speed-step'))) missing.push(t);
+          else for (const w of t.split(/,\s*/)) if (all.includes(w) && !labels.includes(w)) missing.push(w);
+        }
+        return { compact: document.getElementById('bar').classList.contains('compact'), missing };
+      });
+      check(`${w}×${h}: the touch rows name only buttons the bar shows (${named.compact ? 'compact' : 'full'} bar)`,
+        named.missing.length === 0, JSON.stringify(named));
       const f = await page.evaluate(() => {
         const p = document.querySelector('.menu-plate'), r = p.getBoundingClientRect();
         const inside = r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
