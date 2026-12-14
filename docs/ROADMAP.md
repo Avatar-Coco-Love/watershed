@@ -39,8 +39,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
   yielding to the hints; the start view keeps its band for every player
 - [x] Build 57 (PR 57, D-117): **How to play** in the menu, key H or ?: touch, mouse and keys, the device's own first
 - [x] Build 58 (PR 58, D-117): **Show the first hints again** at the foot of How to play; the save untouched
-- [ ] **Build 59 (next, ready, Claude):** the tree queue (§ forest) out of `main.js` into `src/ui/` (Debt), unless an answer
-  readies a mechanic first
+- [x] Build 59 (PR 59, D-236): § the tree queue moved out of `main.js` into `ui/treework.js` (388 → 377 lines)
+- [ ] **Audit 60 (next, ready, Claude):** the rotation (`ORCHESTRATION.md`), unless an answer readies a mechanic first
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)
@@ -69,9 +69,9 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
   Claude: code
-- `src/main.js` is at 385 of 500 lines (Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
-  timing, Build 51 § water sweep, Build 53 § worn land, Build 54 § fire's marks). Next near the cap: the tree queue
-  (§ forest) into `src/ui/`. Claude: code
+- `src/main.js` is at 377 of 500 lines (Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
+  timing, Build 51 § water sweep, Build 53 § worn land, Build 54 § fire's marks, Build 59 § the tree queue). Next near
+  the cap: the Plant dab or § sheets into `src/ui/`. Claude: code
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
