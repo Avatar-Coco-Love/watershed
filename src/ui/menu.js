@@ -1,7 +1,9 @@
 // The main menu (systems/menu.md, D-106): a Menu button (or Esc / M) opens a plate with Continue and New valley; New
 // valley asks once, then starts over on a fresh seed. A `?seed=` link for another valley asks the same way first.
 // While open the menu is modal: the clock is paused, the map and the bar take nothing, Tab stays inside the plate.
+// How to play (Build 57, systems/help.md) is a third step of the same plate: its button, or H or ? from the map.
 import * as C from '../config.js';
+import { fillHelp } from './help.js';
 import { clockLabel } from '../sim/clock.js';
 
 // § seed: a random whole number from 1 to NEW_SEED_MAX, never the current one. Not part of the simulation (no salt).
@@ -28,16 +30,18 @@ export function makeMenu(game, hooks) {
   hooks = { start: startSeed, kept: () => tidyAddress(''), ...hooks };
   const $ = id => document.getElementById(id);
   const btn = $('menu-btn'), root = $('menu'), main = $('menu-main'), confirm = $('menu-confirm');
-  const ask = $('menu-ask'), go = $('menu-go');
+  const ask = $('menu-ask'), go = $('menu-go'), help = $('menu-help'), plate = root.querySelector('.menu-plate');
   let open = false, step = 'main', wasPaused = false, linkSeed = 0;
   $('menu-version').textContent = 'v' + C.VERSION;
 
   const sheet = () => { const { year } = clockLabel(game.clock); return { name: 'Survey sheet No. ' + game.seed, year }; };
-  function show(to) {
+  function show(to, focus = 'menu-continue') {
     step = to;
-    main.hidden = to !== 'main'; confirm.hidden = to === 'main';
+    main.hidden = to !== 'main'; confirm.hidden = to !== 'confirm' && to !== 'link'; help.hidden = to !== 'help';
+    plate.scrollTop = 0;
     const s = sheet();
-    if (to === 'main') { $('menu-line').textContent = `${s.name} · Year ${s.year}`; $('menu-continue').focus(); return; }
+    if (to === 'main') { $('menu-line').textContent = `${s.name} · Year ${s.year}`; $(focus).focus(); return; }
+    if (to === 'help') { fillHelp($('help-list')); $('help-back').focus({ preventScroll: true }); return; }
     ask.textContent = to === 'link'
       ? `Start survey sheet No. ${linkSeed}? ${s.name} (Year ${s.year}) will be gone.`
       : `Start a new valley? ${s.name} (Year ${s.year}) will be gone.`;
@@ -59,26 +63,38 @@ export function makeMenu(game, hooks) {
     if (step === 'link') hooks.kept();
     step = 'main'; btn.focus({ preventScroll: true });
   }
-  // Esc, M, Keep this one and a tap outside: one step back (the confirm step goes back to the menu; a link's confirm
-  // and the menu itself close).
-  function back() { if (step === 'confirm') show('main'); else close(); }
+  // Esc, M, Keep this one, Back and a tap outside: one step back (the confirm and help steps go back to the menu; a
+  // link's confirm and the menu itself close).
+  function back() {
+    if (step === 'confirm') show('main'); else if (step === 'help') show('main', 'menu-help-btn'); else close();
+  }
 
   // § buttons (touch, mouse, and Enter or Space on a focused button)
   btn.addEventListener('click', () => open ? close() : openMenu());
   $('menu-continue').addEventListener('click', close);
   $('menu-new').addEventListener('click', () => show('confirm'));
   $('menu-keep').addEventListener('click', back);
+  $('menu-help-btn').addEventListener('click', () => show('help'));
+  $('help-back').addEventListener('click', back);
   go.addEventListener('click', () => hooks.start(step === 'link' ? linkSeed : newSeed(game.seed)));
   root.addEventListener('click', e => { if (e.target === root) close(); });
   root.addEventListener('pointerdown', e => e.stopPropagation());
   btn.addEventListener('pointerdown', e => e.stopPropagation());
 
   // § keys. A capture listener runs before the bar's and the map's, so while open none of theirs see a key.
+  // H or ? opens it straight onto How to play (from the menu's main step too). Arrow and page keys scroll that page.
+  const SCROLL = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'];
   window.addEventListener('keydown', e => {
-    const k = e.key, toggle = !e.ctrlKey && !e.metaKey && !e.altKey && (k === 'Escape' || k === 'm' || k === 'M');
-    if (!open) { if (toggle) { e.preventDefault(); e.stopImmediatePropagation(); openMenu(); } return; }
+    const k = e.key, plain = !e.ctrlKey && !e.metaKey && !e.altKey;
+    const toggle = plain && (k === 'Escape' || k === 'm' || k === 'M'), helpKey = plain && (k === 'h' || k === 'H' || k === '?');
+    if (!open) {
+      if (toggle || helpKey) { e.preventDefault(); e.stopImmediatePropagation(); openMenu(helpKey ? 'help' : 'main'); }
+      return;
+    }
     e.stopImmediatePropagation();
     if (toggle) { e.preventDefault(); back(); }
+    else if (helpKey) { e.preventDefault(); if (step === 'main') show('help'); }
+    else if (step === 'help' && SCROLL.includes(k)) { /* the page scrolls itself */ }
     else if (k === 'Tab') { // keep Tab inside the plate's buttons
       const list = [...root.querySelectorAll('button')].filter(b => !b.closest('[hidden]'));
       const i = list.indexOf(document.activeElement), n = list.length;

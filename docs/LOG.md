@@ -1,21 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`.
-
-## PR 53 · v0.2.53 · Build: § worn land moved out of `main.js` (2026-12-14)
-- **What:** ROADMAP Debt (D-234). New `ui/wornwork.js` `makeWornWork(terrain, { redraw })` holds the land as last
-  drawn, the worn count, the block queue, `take` (a reply is taken only with the last stroke's seq and no stroke or
-  key brush in hand), `mark` (a redrawn box noted as drawn) and `move` (LAND_REDRAW_BLOCKS a frame). `main.js` keeps
-  `redraw` and the loop's turn; `__ws.worn` and `__ws.wornQueue` read the same. 407 → 400 lines. No change in play.
-- **Tests:** new `wornwork.test.cjs` (9, headless: an older seq or a held stroke sets the land aside; only blocks past
-  LAND_REDRAW_DELTA are queued; a block a frame; redrawn blocks noted; the same land queues nothing). It fails on
-  0.2.52 (no `ui/wornwork.js`). `erosion.test` (browser: a held stroke wins over worn land) passes unchanged. 626 in all.
-- **Observed:** nothing to see: the map wears as in 0.2.52.
-- **Bugs:** none new.
-- **Claude-led picks (change any with one line):** the file name `ui/wornwork.js`; `redraw` left in `main.js` (it reads
-  the sheets and the view); D-234 in `drawing.md`; LOG PR 50 archived word for word; next up Build 54, § fire's marks
-  out of `main.js` into `src/ui/`.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`.
 
 ## PR 54 · v0.2.54 · Build: § fire's marks moved out of `main.js` (2026-12-14)
 - **What:** ROADMAP Debt (D-235). New `ui/firework.js` `makeFireWork(forest, size, { clear, queue, setFire })` holds
@@ -65,3 +51,19 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Claude-led picks (change any with one line):** wording ("arrows: flow · dashes: this year's high water", shorter
   than the spec's, to fit two lines at 320 px); 13 px italic, 14 px swatches with a faint ink edge; the sheet name
   upright; the band always kept (D-118); CHANGELOG v0.2.35 to 0.2.36 archived word for word; next up Build 57.
+
+## PR 57 · v0.2.57 · Build: How to play (2026-12-14)
+- **What:** `systems/help.md` § How to play (D-117). The menu's main plate has a third button, **How to play**, between
+  Continue and New valley; H or ? opens the menu straight onto it. New `ui/help.js` holds the wording (`HELP`: Touch,
+  Mouse, Keys, the goal line) and fills the plate, touch first on a coarse pointer, mouse first otherwise. Back (focused)
+  or Esc returns to the menu, a second Esc closes it; the clock stays paused and resumes as before. The plate scrolls
+  inside itself when taller than the screen (a finger can scroll it; arrow and page keys too).
+- **Tests:** new `help.test.cjs` (41, browser: the button ≥ 44 px, the plate on screen with every line inside and Back
+  reachable at 390×844, 320×568, 844×390, 568×320, 1280×800; touch or mouse first; H, ?, Esc, Back and Tab; pause kept;
+  all 24 keys it names change something). It fails on 0.2.56 (no `#menu-help-btn`).
+- **Observed:** at 390×844 the whole page fits (675 px); at 320×568 and 844×390 it scrolls, opening at its top.
+- **Bugs:** none new.
+- **Claude-led picks (change any with one line):** every line of the wording; small-caps section rules; H on the menu's
+  main step also opens the page; Back returns focus to How to play; the wording table in `ui/help.js`, not `hud.js`
+  (the test presses each named key instead); 815 tests in all; LOG PR 53 and CHANGELOG 0.2.37–0.2.38 archived word for word; next up
+  Build 58 (Show the first hints again).

@@ -86,10 +86,19 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
 #menu { position: fixed; inset: 0; background: rgba(233, 226, 207, 0.25); display: flex; align-items: center;
   justify-content: center; padding: 12px; z-index: 10; }
 #menu[hidden] { display: none; }
-.menu-plate { width: 100%; max-width: 320px; background: var(--paper); border: 1px solid var(--ink); padding: 14px 16px;
+.menu-plate { width: 100%; max-width: 320px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  touch-action: pan-y; background: var(--paper); border: 1px solid var(--ink); padding: 14px 16px;
   box-shadow: 0 2px 10px rgba(59, 52, 40, 0.25); }
-#menu-main, #menu-confirm { display: flex; flex-direction: column; gap: 8px; }
-#menu-main[hidden], #menu-confirm[hidden] { display: none; }
+#menu-main, #menu-confirm, #menu-help { display: flex; flex-direction: column; gap: 8px; }
+#menu-main[hidden], #menu-confirm[hidden], #menu-help[hidden] { display: none; }
+/* § How to play (systems/help.md): short lists in the plate, the device's own input first */
+#menu-help h2 { font-weight: normal; font-size: 18px; }
+.help-part h3 { margin: 8px 0 2px; font-size: 13px; font-weight: normal; letter-spacing: 0.14em; text-transform: uppercase;
+  border-bottom: 1px solid var(--ink); }
+.help-part ul { margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.35; }
+.help-part li { margin: 3px 0; }
+.help-part b { font-weight: bold; }
+.help-goal { margin: 8px 0 0; font-size: 15px; font-style: italic; text-align: center; text-wrap: balance; }
 .menu-text { margin: 0 0 4px; font-size: 16px; font-style: italic; text-align: center; text-wrap: balance; }
 #menu button { min-height: 48px; width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: transparent;
   border: 1px solid var(--ink); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }

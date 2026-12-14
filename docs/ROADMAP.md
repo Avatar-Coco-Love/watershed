@@ -37,8 +37,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
   sheet key (`sheets.md`), How to play and the hints again (`help.md`). No answers in: no question became a decision
 - [x] Build 56 (PR 56, D-118): a key for the shown sheet in the hint's place, swatches in the sheet's own colours,
   yielding to the hints; the start view keeps its band for every player
-- [ ] **Build 57 (next, ready, Claude):** **How to play** in the menu, key H or ?: touch, mouse and keys (`systems/help.md`)
-- [ ] Build 58 (ready, Claude): **Show the first hints again** at the foot of How to play (`systems/help.md`)
+- [x] Build 57 (PR 57, D-117): **How to play** in the menu, key H or ?: touch, mouse and keys, the device's own first
+- [ ] **Build 58 (next, ready, Claude):** **Show the first hints again** at the foot of How to play (`systems/help.md`)
 - [ ] Build 59 (ready, Claude): the tree queue (§ forest) out of `main.js` into `src/ui/` (Debt), unless an answer
   readies a mechanic first
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
