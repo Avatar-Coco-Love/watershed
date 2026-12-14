@@ -16,6 +16,7 @@ import { makeSaver } from './ui/saver.js';
 import { makeWaterLink } from './ui/waterlink.js';
 import { makeSweep } from './ui/sweep.js';
 import { makeWornWork } from './ui/wornwork.js';
+import { makeFireWork } from './ui/firework.js';
 import { seasonLook } from './render/seasons.js';
 import { findArrows, drawArrows } from './render/arrows.js';
 import { changedBoxes } from './sim/erosion.js';
@@ -88,27 +89,11 @@ function queueTrees(boxes) {
   const have = new Set(treeQueue.map(b => b.x0 + ',' + b.y0));
   for (const b of boxes) if (!have.has(b.x0 + ',' + b.y0)) treeQueue.push(b);
 }
-// § fire (systems/fire.md): a reply whose steps changed a fire or a scar brings `burn`. Embers and stumps are redrawn by
-// block; a cell just lit or burned loses its tree marks at once (its cover comes back with the season's trees). Mid-stroke
-// too, and in the stroke's copy of the trees, so a pinch that takes the stroke back can't bring them back (Build 43).
-const fireMark = b => b === 1 ? 1 : b >= 2 && b < 2 + C.FIRE_SCAR_YEARS ? 2 : 0;
-let drawnFire = Uint8Array.from(forest.burn, fireMark);
-function burnt(now) {
-  const was = forest.burn, n = terrain.size, ch = C.CONTOUR_CHUNK, per = Math.ceil(n / ch), hit = new Uint8Array(per * per);
-  let fire = false;
-  for (let i = 0; i < now.length; i++) { // one pass: only changed cells are looked at again (a 256² scan, no copies)
-    const b = now[i];
-    if (b === 1) fire = true;
-    if (b === was[i]) continue;
-    if (b > 0 && b <= 2) { forest.cover[i] = 0; drawnMarks[i] = 0; if (stroke) stroke.cover[i] = 0; }
-    const m = fireMark(b);
-    if (m !== drawnFire[i]) { drawnFire[i] = m; hit[Math.floor(i / n / ch) * per + Math.floor((i % n) / ch)] = 1; }
-  }
-  forest.burn = now;
-  const boxes = [];
-  for (let k = 0; k < hit.length; k++) if (hit[k]) { const x0 = (k % per) * ch, y0 = Math.floor(k / per) * ch; boxes.push({ x0, y0, x1: Math.min(n - 1, x0 + ch - 1), y1: Math.min(n - 1, y0 + ch - 1) }); }
-  queueTrees(boxes); hud.setFire(fire);
-}
+// § fire (ui/firework.js, systems/fire.md): a reply whose steps changed a fire or a scar brings `burn`; embers and
+// stumps are redrawn by block, and a cell just lit or burned loses its tree marks at once, mid-stroke too (Build 43).
+const fireWork = makeFireWork(forest, terrain.size, { clear: i => { drawnMarks[i] = 0; if (stroke) stroke.cover[i] = 0; },
+  queue: queueTrees, setFire: on => hud.setFire(on) });
+const burnt = now => { fireWork.take(now); };
 // Does a box of cells show on screen? (A view change redraws every line and mark it brings on screen.)
 const onScreen = b => { const k = view.side / terrain.size; return view.x + (b.x1 + 2) * k >= 0 && view.y + (b.y1 + 2) * k >= 0 && view.x + (b.x0 - 1) * k <= window.innerWidth && view.y + (b.y0 - 1) * k <= window.innerHeight; };
 // Redraw only the lines and marks over a box of cells (the land under it is unchanged).
@@ -332,7 +317,7 @@ const hud = makeHud(game, (dx, dy, held) => {
   if (held === false && brush.key) endKeyHold(); // a key-up with no hold (Enter on a button) is not a stroke (B-004)
   fr.dirty = true;
 });
-hud.setFire(drawnFire.includes(1)); // a valley saved mid-fire says so at once
+hud.setFire(fireWork.burning()); // a valley saved mid-fire says so at once
 // A held Enter or E ends when its key lifts, or when the page loses focus or is hidden, since that key-up never comes (B-002).
 function endKeyHold() { hint.shaped(); brush.key = false; saver.changed = true; sendStroke(); fr.dirty = true; }
 window.addEventListener('blur', () => { if (brush.key) endKeyHold(); });
@@ -397,4 +382,4 @@ layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return drawnFire; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeQueue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

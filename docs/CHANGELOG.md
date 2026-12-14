@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.54 (2026-12-14)
+- Behind the scenes: the code that draws fire's embers and burned stumps moved to its own file, to keep the main file
+  small. Nothing changes in play.
+
 ## v0.2.53 (2026-12-14)
 - Behind the scenes: the code that redraws the land your rivers wear away moved to its own file, to keep the main
   file small. Nothing changes in play.

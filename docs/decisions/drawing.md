@@ -65,3 +65,10 @@ of worn lands taken, the queue of blocks to redraw, `take` (the seq and stroke-i
 frame's LAND_REDRAW_BLOCKS). `main.js` keeps `redraw` (it reads the map, the sheets and the view) and the loop's turn.
 407 → 400 lines; no change in play (`wornwork.test`, headless, 9 checks). Not chosen: moving `redraw` too (it would
 need half of `main.js` passed in); folding it into `ui/shorework.js` (one topic a file).
+
+### D-235 Fire's marks live in `ui/firework.js` (Claude-led, PR 54; D-234, Build 43)
+`src/main.js` was at 400 of 500 lines. `makeFireWork(forest, size, { clear, queue, setFire })` now holds `fireMark`,
+the marks as last drawn and `take`, the one pass over a new burn map. `main.js` passes `clear(i)` (the drawn tree marks
+and a stroke's copy, so a pinch can't bring burned trees back) and the tree queue it shares with grown trees.
+400 → 385 lines; no change in play (`firework.test`, headless, 9 checks). Not chosen: moving the tree queue too (grown
+trees and a Plant stroke feed it; one topic a file); folding fire into `ui/wornwork.js`.

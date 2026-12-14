@@ -1,21 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`.
-
-## PR 51 · v0.2.51 · Build: § water sweep moved out of `main.js` (2026-12-14)
-- **What:** ROADMAP Debt (D-232). New `ui/sweep.js` `makeSweep({ size, img, ctx, compose, damage, done })` holds the
-  sweep under way, the band painter (all five sheets), the drawn-pixel words and `put` (a stroke's copy). `main.js`
-  keeps `paintWater` (what a sheet is painted from, when) and the loop's turn. 434 → 405 lines. No change in play.
-- **Tests:** new `sweepwork.test.cjs` (10, headless with a fake canvas: WATER_SWEEP_BANDS bands equal one whole paint;
-  the end heard once; the same water copies nothing; the Water sheet's full-width bands; `finish`; `put`). It fails on
-  0.2.50 (no `ui/sweep.js`). `sweep.test` (browser, pixel for pixel against a whole repaint) passes unchanged. 613 in all.
-- **Observed:** nothing to see: the map, Water, Soil, Forest and Change sheets as in 0.2.50.
-- **Bugs:** B-015 (test only): `sweep.test`'s frame count began on any sweep row, so a sweep caught at its last band
-  under a loaded full run read as "1 frame" (seen once here). It now counts from a sweep's first band.
-- **Claude-led picks (change any with one line):** the file name `ui/sweep.js`; screen damage left in
-  `main.js` (it needs the view); the Change sheet's base read when each band paints, as before; LOG PR 48 archived
-  word for word; next up Build 52, a 1× canvas handed back blank noticed when the page is shown again (Debt, Audit 50).
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`.
 
 ## PR 52 · v0.2.52 · Build: the map repainted when the page is shown again (2026-12-14)
 - **What:** ROADMAP Debt (Audit 50, D-233). `visibilitychange` to shown now calls `restored()` (the same repaint as
@@ -43,3 +29,18 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Claude-led picks (change any with one line):** the file name `ui/wornwork.js`; `redraw` left in `main.js` (it reads
   the sheets and the view); D-234 in `drawing.md`; LOG PR 50 archived word for word; next up Build 54, § fire's marks
   out of `main.js` into `src/ui/`.
+
+## PR 54 · v0.2.54 · Build: § fire's marks moved out of `main.js` (2026-12-14)
+- **What:** ROADMAP Debt (D-235). New `ui/firework.js` `makeFireWork(forest, size, { clear, queue, setFire })` holds
+  `fireMark`, the marks as last drawn, `take` (one pass over a new burn map: trees cleared on cells just lit or burned,
+  changed blocks queued, the bar told whether anything burns) and `burning`. `main.js` keeps the tree queue and passes
+  `clear` (the drawn marks and the stroke's copy, Build 43); `__ws.burnt` and `__ws.drawnFire` read the same.
+  400 → 385 lines. No change in play.
+- **Tests:** new `firework.test.cjs` (9, headless: mark kinds; trees cleared and `clear` called only for cells lit or
+  burned; only changed blocks queued; a fire going out told; the same map queues nothing). It fails on 0.2.53 (no
+  `ui/firework.js`). `fire.test`, `fire2.test` and `scar.test` (browser) pass unchanged. 635 in all.
+- **Observed:** nothing to see: fires burn and scar as in 0.2.53.
+- **Bugs:** none new.
+- **Claude-led picks (change any with one line):** the file name `ui/firework.js`; the tree queue left in `main.js`
+  (grown trees share it); `take` returns its boxes for tests; D-235 in `drawing.md`; LOG PR 51 archived word for word;
+  next up Design 55 (the rotation).
