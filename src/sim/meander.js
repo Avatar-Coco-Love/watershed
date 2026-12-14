@@ -1,4 +1,4 @@
-// Meanders 1 (spec: docs/systems/meanders.md, D-122 slow wander). Pure: no DOM, deterministic, no randomness.
+// Meanders 1 and 2 (spec: docs/systems/meanders.md, D-122 slow wander, D-240, D-247). Pure: no DOM, deterministic, no randomness.
 // On gentle ground a river eats the outside of each bend and builds a beach on the inside, so over decades its bends
 // creep sideways; a loop whose neck is cut through is left behind as a pond (nothing extra: the water takes the short
 // way downhill). Soil is kept exactly: what the outer bank loses settles by the inner bank. Nothing new to save.
@@ -23,7 +23,9 @@ export function way8(vx, vy) {
 // - the bank on the far side from the centre loses MEANDER_RATE × flow × bend of land, at most MEANDER_SHARE of its step
 //   above the river: its soil first, the rock beneath at ROCK_WEAR; roots slow it (FOREST_HOLD × cover).
 // - the same amount settles on the river cell nearest the inner bank, across the river toward the centre (the beach).
-export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, cover = null, slope = C.MEANDER_SLOPE) {
+// - Meanders 2: the river cell at the outer edge is scoured to MEANDER_POOL below the lowest bed across the river, onto
+//   the same beach, so the soil wash cannot fill the cut back in: the bend keeps travelling (D-247).
+export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, cover = null, slope = C.MEANDER_SLOPE, scour = C.MEANDER_SCOUR) {
   if (!(rate > 0)) return 0;
   const { size, fx, fy } = water, n = size * size, last = size - 1, min2 = C.RIVER_FLOW * C.RIVER_FLOW, reach = C.MEANDER_REACH;
   const dh = water.mh || (water.mh = new Float64Array(n));
@@ -49,7 +51,7 @@ export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, c
     }
     return y * size + x;
   };
-  let moved = 0, net = 0, banks = 0;
+  let moved = 0, net = 0, banks = 0, scoured = 0;
   const mc = water.meanderCut;
   for (let y = 2; y < last - 1; y++) {
     for (let x = 2; x < last - 1; x++) {
@@ -75,7 +77,10 @@ export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, c
       let r = loose >= s ? s : loose + (s - loose) * C.ROCK_WEAR;
       r = Math.min(r, height[o] + dh[o]); // never below 0
       if (!(r > 0)) continue;
-      if (cover && soil && cover[o] > 0 && loose > 0) cover[o] *= Math.max(0, 1 - Math.min(s, loose) / loose); // undercut trees fall in
+      if (cover && soil && cover[o] > 0 && loose > 0) { // undercut trees fall in
+        const c0 = cover[o]; cover[o] *= Math.max(0, 1 - Math.min(s, loose) / loose);
+        if (mc) water.meanderWood = (water.meanderWood || 0) + c0 - cover[o]; // measuring only
+      }
       // Across the river toward the centre: the last river cell before the inner bank (at most 4 × reach cells).
       let px = x, py = y;
       for (let k = 0; k < 4 * reach; k++) {
@@ -85,6 +90,17 @@ export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, c
       }
       const p = py * size + px;
       if (height[p] + dh[p] + r > 1) continue;
+      // Meanders 2, the scour (D-247): the river's outer edge is kept down to MEANDER_POOL below the lowest bed across
+      // the river (what the soil wash and the bank slump bring in, the flow round the bend carries to the beach).
+      if (scour > 0 && p !== j) {
+        let bed = Infinity, qx = x, qy = y;
+        for (let k = 0; k < 4 * reach; k++) { qx += DX[wi]; qy += DY[wi]; const q = qy * size + qx; bed = Math.min(bed, height[q] + dh[q]); if (q === p) break; }
+        const e = (height[j] + dh[j] - (bed - C.MEANDER_POOL)) * scour * C.MEANDER_SHARE;
+        if (e > 0) {
+          const bedSoil = soil ? Math.max(0, soil.depth[j] + Math.min(0, dh[j])) : Infinity, t = bedSoil >= e ? e : bedSoil + (e - bedSoil) * C.ROCK_WEAR;
+          if (height[p] + dh[p] + r + t <= 1) { dh[j] -= t; dh[p] += t; moved += t; scoured += t; }
+        }
+      }
       dh[o] -= r; dh[p] += r; moved += r;
       if (mc) { if (!mc[o]) water.meanderStep[o] = step; mc[o] += r; banks++; } // measuring only (tools/meander-run.cjs)
     }
@@ -97,6 +113,7 @@ export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, c
     net += h - height[k]; height[k] = h;
   }
   water.meandered = (water.meandered || 0) + moved;
+  water.meanderScoured = scoured; // this pass's share from the river's outer edge (the rest: banks)
   water.meanderNet = (water.meanderNet || 0) + net; // the land the bends made or lost: 0 but for rounding
   return moved;
 }

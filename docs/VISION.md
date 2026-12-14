@@ -16,6 +16,10 @@ floods. A healthy valley is the "city" you grow.
 - **Sandbox plus scenarios** (D-104). A free valley, plus scenarios with goals ("heal a ruined valley", "survive the megadrought").
 - **Phone first, PC fully supported** (D-001).
 
+## Confirmed pillar (owner, 2026-12-14, D-126)
+- **"Everything in the game is deeply connected: an evolving, interactive ecosystem that responds to itself and to
+  player input."** Every new system closes loops with the ones already there; Design 75 maps them (`ROADMAP.md`).
+
 ## Pillars (Proposed, for the owner to confirm)
 1. **The valley is the character.** Every system talks to the others through shared ground: water, soil, shade.
    A tool that changes only one thing is too shallow.

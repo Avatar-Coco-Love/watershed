@@ -1,6 +1,15 @@
-# Decisions: M3 wetlands and meanders, Claude's code picks (D-238 to D-240, D-245, D-246)
+# Decisions: M3 wetlands and meanders, Claude's code picks (D-238 to D-240, D-245 to D-247)
 
 Moved word for word from `life.md` (near its cap) in PR 68; newest first. The owner's M3 decisions stay in `life.md`.
+
+### D-247 Meanders 2: the outer edge is scoured as well as the bank, and cut harder (Claude-led code, PR 71; D-122, D-126)
+The soil wash refilled each cut (1.08 back of 1.07 cut, seed 1). Each pass now also scours the river's outer-edge cell
+to `MEANDER_POOL` below the lowest bed across the river, onto the beach (`MEANDER_SCOUR` 1), and cuts harder
+(`MEANDER_RATE` 1, `MEANDER_SHARE` 1, `MEANDER_POOL` 0.004). Measured (`meanders.md`): 0.4 to 3.7 cells in 25 years
+by Year 50, then slowing to about 0 after Year 100; moved river cells 2.6 to 3.5 cells off by Year 300 (was 1.2 to
+1.7); oxbows 0 to 5 (before 0 to 2), and more marsh in old channels on 5 of 8 runs (D-126: links within the spec).
+Not chosen: turning the wash off under rivers (touches soil, silt and lakes valley-wide); pool 0.008 (rivers 1.2
+points narrower); rate 2 (little gain, more wood lost); a memory of fresh cuts (one more layer to save).
 
 ### D-246 A save keeps the season-long flow, the red rings and the fed banks (Claude-led code, Audit 70; B-018)
 The flow (`fx`, `fy`: what tells a river from a trickle) was never saved, so a reload started each river at no flow

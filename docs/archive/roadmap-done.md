@@ -125,3 +125,23 @@ Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
   down, the bare sheet behind it, drawn sharp at rest or lift (pinch 39 → 60 fps, gap p95 53 → 19 ms); B-016 fixed
 - ~~A fire step with a 300-cell front: ~0.5 ms unthrottled (spec target 0.3; PR 28).~~ Audit 30: 0.04 ms warm (Node,
   256²); the perf tool was rebuilding the burning list each run. Claude: performance
+
+## M3, PRs 62 to 65 (moved from ROADMAP.md in Build 71)
+- [x] Wetlands 1 (PR 62, D-121, D-238): wetlands form where water stands shallow and slow on soaked ground for 3 years
+  (1.9 to 4.4% of a valley, mostly by lakes and streams), drawn as marsh tufts over a faint wash; saved (format 6)
+- [x] Wetlands 2 (PR 63, D-239): a sponge (dries half as fast; dry summers keep 11 to 14% more water), twice the
+  flood silt, a firebreak (no wetland burns), no new trees; trees already there: Q-032
+- [x] Meanders 1 (PR 64, D-240): on the plain a bend's outer bank wears and the river lays it by the inner bank;
+  soil kept exactly. Bends shift about a cell off their old course and hold there (the stream's own wear refills the cut)
+- [x] Design 65 (D-241): specs `systems/beavers.md` and `salmon.md`; Shared picks Q-033 to Q-037
+
+## M3, PRs 66 to 69 (moved from ROADMAP.md in Build 71)
+- [x] Beavers 1 (PR 66, D-242): up to 3 colonies come to wooded gentle streams (8 to 26 years after a wood is
+  planted) and keep a dam; marsh grows round most ponds; format 7. A dam that leaks: Q-038
+- [x] Beavers 2 (PR 67, D-243): they eat the wood, leave after 14 to 61 years, rings and Invite; format 8. Q-039
+- [x] Salmon 1 (PR 68, D-244): the run from the mouth to shaded clean gravel, red chevrons in autumn; format 9. Q-040
+- [x] Salmon 2 (PR 69, D-245): red rings where salmon nearly reach gravel, Invite brings them over; spawned fish feed
+  the banks (soil, faster woods), shown as red dots; format 10
+
+## From Later, replaced by the Scenarios item in M3 (moved from ROADMAP.md in Build 71, D-126)
+- The first scenario ("heal a ruined valley") with a goal and a share card ⏳ Q-004

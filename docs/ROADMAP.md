@@ -37,28 +37,25 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 Wetlands, beavers and salmon, in that order. Started before M2's share results (D-120); they are folded in when they
 come. The owner's runs of 6 (D-010): PRs 62 to 67, then 68 to 73 (D-124); for 69 to 73 every Shared question takes
 its recommended option (D-018).
-- [x] Wetlands 1 (PR 62, D-121, D-238): wetlands form where water stands shallow and slow on soaked ground for 3 years
-  (1.9 to 4.4% of a valley, mostly by lakes and streams), drawn as marsh tufts over a faint wash; saved (format 6)
-- [x] Wetlands 2 (PR 63, D-239): a sponge (dries half as fast; dry summers keep 11 to 14% more water), twice the
-  flood silt, a firebreak (no wetland burns), no new trees; trees already there: Q-032
-- [x] Meanders 1 (PR 64, D-240): on the plain a bend's outer bank wears and the river lays it by the inner bank;
-  soil kept exactly. Bends shift about a cell off their old course and hold there (the stream's own wear refills the cut)
-- [x] Design 65 (D-241): specs `systems/beavers.md` and `salmon.md`; Shared picks Q-033 to Q-037
-- [x] Beavers 1 (PR 66, D-242): up to 3 colonies come to wooded gentle streams (8 to 26 years after a wood is
-  planted) and keep a dam; marsh grows round most ponds; format 7. A dam that leaks: Q-038
-- [x] Beavers 2 (PR 67, D-243): they eat the wood, leave after 14 to 61 years, rings and Invite; format 8. Q-039
-- [ ] Meanders 2 (Build 71, next): bends that keep travelling, toward D-122's cell in 25 years (D-240)
-- [x] Salmon 1 (PR 68, D-244): the run from the mouth to shaded clean gravel, red chevrons in autumn; format 9. Q-040
-- [x] Salmon 2 (PR 69, D-245): red rings where salmon nearly reach gravel, Invite brings them over; spawned fish feed
-  the banks (soil, faster woods), shown as red dots; format 10
+- [x] PRs 62 to 65 (Wetlands 1 to Design 65): moved word for word to `archive/roadmap-done.md` in Build 71
+- [x] PRs 66 to 69 (Beavers 1 to Salmon 2): moved word for word to `archive/roadmap-done.md` in Build 71
 - [x] Audit 70 (D-246): a reload keeps the flow, the red rings and fed banks (format 11); rings and dots read at 320 px
+- [x] Meanders 2 (PR 71, D-247): the outer edge is scoured as well as the bank: bends travel near D-122's speed for
+  the first decades, then settle (2.6 to 3.5 cells off by Year 300, was 1.2 to 1.7); more oxbows and marsh in them
 - [ ] A dam leaks a little (Q-038 a, D-125; Build, ready): a share of the pond seeps to the stream below each step
-- [ ] Sound 1 (Build 72, D-124): ambient wind, rain and river that follow the map (Web Audio, made in code, no files)
-- [ ] Sound 2 (Build 73, D-124): event sounds (fire, flood, beavers, salmon) and a mute and volume control
+- [ ] Sound 1 (Build 72, next, D-124): ambient wind, rain and river that follow the map (Web Audio, made in code, no files), and mute (D-126)
+- [ ] Sound 2 (Build 73, D-124): event sounds (fire, flood, beavers, salmon) and volume
+- [ ] Scenarios (after Sound; owner, 2026-12-14, D-126): each starts from a different valley with goals that tick
+  themselves as the land changes. Three goal kinds, Proposed: Reach (ticks the moment it's true, stamped with the
+  year), Hold (must stay true for a span; a bar fills, then it ticks), Keep (breaks if it ever fails; the rest can
+  still be finished). A goal card on the map, a scenario list, and a completed screen with a before/after share
+  picture. Mock-up: https://claude.ai/artifact/FGEvyF2UijEjMrCathbKK8. Names, story and goals are the owner's
+  (Q-004); Design 75 specs it in `systems/scenarios.md` with options. (Later's first-scenario line: archived)
+- [ ] Design 75 (D-126, owner): map every link between systems (trees, soil, water, floods, wetlands, fire, beavers,
+  salmon, meanders, sound), find the loops not yet closed, and spec them as the next builds
 
 ## Later (order to be decided in Design PRs)
 - Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 and 28)
-- The first scenario ("heal a ruined valley") with a goal and a share card ⏳ Q-004
 - Year-500 time-lapse and share image · Daily seeded scenario
 
 ## Debt
@@ -72,6 +69,8 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   only blocks whose marks changed by a step. Claude: code
 - The Worker's autumn step reaches 64 ms unthrottled (Audit 70, 256²: `fishRings` tries up to `SALMON_RING_TRY` ways),
   ~250 ms on a 4× phone: the water lags a beat, the frames don't. The main-thread stand-in would hitch. Claude: code
+- Bends settle after about Year 100 (Meanders 2, D-247): later travel is near 0 on 8 of 8 runs. A cause to look for
+  in Design 75's loops (the plain's beds reach rock, or the beaches outgrow the cuts). Claude: code
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms); 28 ms at 1.41 MB once the flow is saved (Audit 70, D-246). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.

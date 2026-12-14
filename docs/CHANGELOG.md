@@ -2,6 +2,14 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.71 (2026-12-14)
+- **Rivers wander.** On the valley floor a river now keeps eating the outside of each bend and laying a beach on the
+  inside, so its bends creep sideways over the decades, about a cell every 25 years at first, then more slowly. After
+  a few centuries a river can lie three cells from where it ran.
+- **Everything follows the river.** Woods on an eaten bank fall in. A loop cut off by its own river is left as a pond,
+  and its shallows turn to marsh. Salmon find their gravel, and beavers their streams, where the water runs now.
+- Watch it on the Change sheet: red on the outer bank, brown on the inner. Older saves load as before.
+
 ## v0.3.70 (2026-12-14)
 - **A reloaded valley carries on as it was.** Coming back to a saved valley used to start every river from still
   water for a season: salmon arriving soon after found almost no gravel and that year's spawners were lost, and
@@ -79,16 +87,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
   stream flats, a few hundredths of the valley, and fade again after three dry years. They do nothing else yet: next
   they will hold water, catch flood silt and stop fires.
 - Life in the river begins (version 0.3). Your saved valley keeps going; its wetlands appear over the next years.
-
-## v0.2.61 (2026-12-14)
-- Pinching and dragging the map with two fingers is smooth now: the map follows your fingers at full speed on a slow
-  phone (about 60 frames a second, from about 40). The lines look soft while you move and go sharp the moment you stop
-  or lift; land that slides into view shows its colours at once and gets its lines then too.
-- Fixed: after a pinch, a few contour lines could stay missing near the edge the map had moved in from until the
-  next redraw.
-
-## v0.2.60 (2026-12-14)
-- How to play names the buttons your screen shows: on a phone held sideways or a tablet, where every sheet and speed
-  has its own button, it says "Water, Soil, Forest, Change show a sheet; tap it again for the map" and "1×, 3×, 10× set
-  the speed", not the one sheet button and one speed button a phone held upright has.
-

@@ -1,6 +1,7 @@
 // Meanders 1 (Build 64, systems/meanders.md; owner's pick Q-029 a, D-122): on gentle ground a river bend's outer bank is
 // worn and the same land settles by its inner bank; soil kept exactly; steep streams and straight reaches stay put; roots
 // slow the loss and undercut trees fall in; a real valley's bends move it a little and keep its land. Each fails on Build 63.
+// Meanders 2 (Build 71, D-247): the river's outer edge is scoured to a pool the soil wash cannot fill (fails on Build 70).
 async function run() {
   const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
   const C = await import('../src/config.js');
@@ -23,9 +24,9 @@ async function run() {
     return { height, water: { size: n, fx, fy } };
   };
   const band = (a, lo, hi) => { let s = 0; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const r = Math.hypot(x - 16, y - 16); if (r > lo && r <= hi) s += a[y * n + x]; } return s; };
-  const flat = ring(), h0 = flat.height.slice(), moved = M.stepMeander(flat.water, flat.height, 0.05);
+  const flat = ring(), h0 = flat.height.slice(), moved = M.stepMeander(flat.water, flat.height, 0.05), bank = moved - flat.water.meanderScoured;
   const d = flat.height.map((h, i) => h - h0[i]);
-  check('a bend wears its outer bank (outside the ring)', band(d, 10, 12) < -0.5 * moved && moved > 0, `outer ${band(d, 10, 12).toExponential(2)}, moved ${moved.toExponential(2)}`);
+  check('a bend wears its outer bank (outside the ring)', band(d, 10, 12) < -0.5 * bank && bank > 0, `outer ${band(d, 10, 12).toExponential(2)}, bank ${bank.toExponential(2)}`);
   check('... and the land settles on the river by its inner bank (the ring\'s inside edge)', band(d, 7.5, 9) > 0.9 * moved, `inner ${band(d, 7.5, 9).toExponential(2)}`);
   check('... and the inner bank and the land beyond stay as they were', band(d, 0, 7.5) === 0 && band(d, 12, 99) === 0);
   check('soil is kept exactly: the bends make and lose no land', Math.abs(sum(flat.height) - sum(h0)) < 1e-12 && Math.abs(flat.water.meanderNet) < 1e-12);
@@ -48,12 +49,22 @@ async function run() {
   const bare = ring(), wood = ring(), cover = new Float32Array(n * n).fill(1);
   const soilOf = r => S.makeSoil(Float32Array.from(r.height), n);
   const sb = soilOf(bare), sw = soilOf(wood);
-  const mb = M.stepMeander(bare.water, bare.height, 0.05, sb), mw = M.stepMeander(wood.water, wood.height, 0.05, sw, cover);
+  const mb = M.stepMeander(bare.water, bare.height, 0.05, sb, null, C.MEANDER_SLOPE, 0), mw = M.stepMeander(wood.water, wood.height, 0.05, sw, cover, C.MEANDER_SLOPE, 0);
   check('a closed wood on the bank loses about a tenth as much (FOREST_HOLD)', mw > 0 && Math.abs(mw / mb - (1 - C.FOREST_HOLD)) < 0.02, `${(mw / mb).toFixed(3)}`);
   check('... and loses cover as its soil goes', cover.some(c => c < 1) && cover.every(c => c >= 0 && c <= 1));
-  const thin = ring(), st = soilOf(thin); st.depth.fill(0); const mt = M.stepMeander(thin.water, thin.height, 0.05, st);
+  const thin = ring(), st = soilOf(thin); st.depth.fill(0); const mt = M.stepMeander(thin.water, thin.height, 0.05, st, null, C.MEANDER_SLOPE, 0);
   check('bare rock on the bank wears at ROCK_WEAR of soil\'s pace', Math.abs(mt / mb - C.ROCK_WEAR) < 0.02, `${(mt / mb).toFixed(3)}`);
   check('the land the bank loses arrives as soil by the inner bank', Math.abs(sum(st.depth) - mt) < 1e-9, `${sum(st.depth).toExponential(3)} of ${mt.toExponential(3)}`);
+
+  // § Meanders 2 (D-247): the river's outer edge is scoured to a pool, and the soil wash cannot fill it back in
+  const pool = ring(); M.stepMeander(pool.water, pool.height, 0.05);
+  check('Meanders 2: the river\'s outer edge is scoured below its bed (the pool at a bend), at most MEANDER_POOL', Math.min(...pool.height) < 0.495 - 0.5 * C.MEANDER_POOL, `deepest ${(0.495 - Math.min(...pool.height)).toExponential(2)} below`);
+  const edge = (x, y) => { const r = Math.hypot(x - 16, y - 16); return r > 9.3 && r <= 10; };
+  const slumped = sc => { const r = ring(); for (let i = 0; i < n * n; i++) if (edge(i % n, Math.floor(i / n))) r.height[i] += 0.003; // the bank slumped in
+    M.stepMeander(r.water, r.height, 0.05, null, null, C.MEANDER_SLOPE, sc); let s = 0, k = 0;
+    for (let i = 0; i < n * n; i++) if (edge(i % n, Math.floor(i / n))) { s += r.height[i]; k++; } return s / k; };
+  const kept = slumped(1), filled = slumped(0);
+  check('... so what slumps into the river there goes to the beach in the next pass (the wash can\'t fill the bend back in)', kept < filled - 0.001 && filled >= 0.497, `outer edge ${kept.toFixed(4)} with the scour, ${filled.toFixed(4)} without`);
 
   // § a real valley: rivers run, bends move soil, the land is kept and stays in 0..1; batches never change it
   const SS = C.WATER_STEPS_PER_SEASON, t = makeTerrain(2, 64), w = W.makeWater(64, 2), so = S.makeSoil(t.height, 64);
