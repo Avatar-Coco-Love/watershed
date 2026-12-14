@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.57 (2026-12-14)
+- The menu has a **How to play** page (or press H or ?): how to shape, zoom, move the map and switch sheets with touch,
+  mouse and keys, with the way you are playing listed first. Back, or Esc, returns to the menu.
+
 ## v0.2.56 (2026-12-14)
 - The Water, Soil, Forest and Change sheets now have a key: once the first hints are done, a small plate under the map
   (or beside it on a wide screen) names the sheet and shows a swatch of each colour it uses, such as Damp, Pooled and
@@ -93,13 +97,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
   your first saplings take (or after 40 seconds). If you saw the earlier hints before, you get this one once.
 - On a portrait phone the tool bar fits in one row: one sheet button steps Map → Water → Soil → Forest, and one speed
   button steps 1× → 3× → 10×. Landscape phones and PC keep every button; W, S, F and 1, 2, 3 work as before.
-
-## v0.2.38 (2026-12-11)
-- Rivers and brooks are now drawn as smooth, inked lines along their course, sharp at every zoom: a hairline for a
-  brook high on the slopes, a firm stroke where the main river runs, joining where streams meet and ending at the lakes
-  they fill. The blue of the riverbed stays underneath, softer than before. Shows on every sheet.
-
-## v0.2.37 (2026-12-11)
-- Lakes and ponds now have a smooth, inked shoreline in deep survey blue, drawn as sharp as the contour lines at
-  every zoom, instead of a blocky edge of darker squares. It follows the water as lakes swell and shrink through the
-  year, and shows on every sheet. Narrow streams stay as they were (smooth rivers come next).

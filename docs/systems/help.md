@@ -9,7 +9,7 @@ Played 0.2.54 at 390×844 (Design 55): the three first-minute hints go after 25 
 A player who missed one (or a second person handed the phone) has no way to learn that two fingers pan, that
 Lower exists on touch, or what the keys are. On a PC the keys are named only in the hints.
 
-## How to play (Build 57)
+## How to play (Build 57, built in 0.2.57)
 - **Where:** a third button on the menu's main plate, between Continue and New valley: **How to play**. Key **H**
   (and **?**) opens the menu straight onto it; on the map H and ? do nothing today.
 - **What it holds:** a plate in the menu's style (paper, ink border, serif, ≤ 320 px wide, scrolls inside itself
