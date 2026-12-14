@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.71';
+export const VERSION = '0.3.72';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -320,3 +320,31 @@ export const CHANGE_STEPS = [0.0045, 0.008, 0.012];
 export const FRAME_BUDGET_MS = 20;     // p95 gap between frames: 60 fps with the odd late frame
 export const FRAME_WORK_BUDGET_MS = 8; // p95 of the game's own JavaScript per frame: half a frame, the rest is the browser's
 export const WATER_STEP_BUDGET_MS = 16; // one 256² water step, run in the Worker: 30 a second at 10× then fills half its core
+
+// § sound (Sound 1, docs/systems/sound.md, D-127): ambient wind, rain and river made in code (src/audio/), read from the
+// valley. Claude-led picks; change any with one line. Quiet on purpose: a calm game on phone speakers.
+export const SOUND_KEY = 'watershed.sound';  // 'off' when muted (its own storage key: the save shape is unchanged)
+export const SOUND_MASTER = 0.2;      // the whole mix at its loudest (Web Audio gain; 1 would be full scale)
+export const SOUND_GAIN = { trees: 0.55, ridge: 0.3, rain: 0.35, river: 0.5, flood: 0.4 }; // each voice at level 1
+export const SOUND_SAMPLE = 4;        // the survey reads every 4th cell each way
+export const SOUND_SURVEY_SECONDS = 1; // ... at most once a real second
+export const SOUND_FADE = 1.2;        // seconds for a level to drift most of the way to a new one
+export const SOUND_STOP_FADE = 0.12;  // ... and to fall silent on pause, menu or a hidden page
+export const SOUND_YOUNG_WOOD = 0.3;  // a sapling wood's share of an old wood's sound (full at FOREST_OLD years)
+export const SOUND_WOOD_FULL = 0.3;   // age-weighted wood over this share of the valley: wind in the trees at full
+export const SOUND_RIDGE_HIGH = 0.75; // land above this share of the valley's height range is a height ...
+export const SOUND_RIDGE_OPEN = 0.3;  // ... and open under this cover
+export const SOUND_RIDGE_FULL = 0.2;  // open heights over this share of the valley: ridge wind at full
+export const SOUND_BREEZE = 0.25;     // ridge wind with no open height at all: always a little breeze
+export const SOUND_WIND_SEASON = [0.9, 0.7, 1, 1]; // spring, summer, autumn, winter
+export const SOUND_WINTER_TREES = 0.6; // bare winter branches: the trees' share of their summer sound
+export const SOUND_RAIN_FULL = 2.5;   // a season's rain (RAIN × the year's share) at which rain is at full: a wet spring
+export const SOUND_SNOW = 0.4;        // winter's rain falls partly as snow, hushed
+export const SOUND_SHOWERS = 8;       // stretches a season, each raining or not ...
+export const SOUND_SHOWER_CHANCE = 0.5; // ... with this chance
+export const SOUND_DRIZZLE = 0.25;    // a stretch between showers keeps this share of the rain
+export const SOUND_RIVER_SCALE = 0.03; // river cells (a full river counting 1) as a share of the valley: about 63% loud here
+export const SOUND_FLOOD_MEMORY = 8;  // seasons the usual river remembers
+export const SOUND_FLOOD_FROM = 1.3;  // a river this many times its usual starts the flood's rush ...
+export const SOUND_FLOOD_FULL = 2.5;  // ... full here
+export const SOUND_GUST_LOW = 0.45;   // the wind's lull between gusts, as a share of a gust

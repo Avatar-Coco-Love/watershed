@@ -1,10 +1,10 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 71
-Version: 0.3.71
+PR counter: 72
+Version: 0.3.72
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). The owner's
-second run of 6 (D-124): 68 Salmon 1, 69 Salmon 2, 70 Audit and 71 Meanders 2 (built), 72 Sound 1 (wind, rain and
-river that follow the map, and mute), 73 Sound 2 (event sounds and volume). Confirmed pillar: everything is deeply
+second run of 6 (D-124): 68 Salmon 1, 69 Salmon 2, 70 Audit, 71 Meanders 2 and 72 Sound 1 (built), 73 Sound 2
+(event sounds and volume). Confirmed pillar: everything is deeply
 connected (D-126); Design 75 maps the links. Scenarios follow Sound (D-126, Q-004). For 69 to 73 every Shared question takes its
 recommended option (D-018). M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
@@ -21,12 +21,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 72: Sound 1 (D-124, D-126). Ambient wind, rain and river made in code with Web Audio, driven by the living map:
-wind in the trees, rain with the weather, the river louder in flood. A mute control (44 px or more; touch, mouse and
-keyboard); audio starts only after a tap or key; silent when paused or the page is hidden. Needs nothing from the
-owner. Also ready: a dam leaks a little (Q-038 a). Then 73 Sound 2 (event sounds and volume), Design 75.
+Build 73: Sound 2 (D-124, D-127). Event sounds made in code, from the map: fire crackle while a fire burns, a flood's
+surge when one starts, beavers (a dam's splash or a gnaw) and the salmon run in autumn, each quiet and rare; and a
+volume control beside Sound in the menu (44 px or more; touch, mouse and keys; remembered). Rules: `systems/sound.md`.
+Needs nothing from the owner. Also ready: a dam leaks a little (Q-038 a). Then Design 75.
 
 ## Waiting on the owner
+- **Listen to 0.3.72** (phone speaker, then headphones): tap once and the valley sounds. Plant woods and watch a wet
+  year at 10×: wind in the trees, rain, the river swelling. Too loud, too dull, tiring? Mute: Menu, Sound, or N.
 - **Play 0.3.71 at 10× for 100 years**, then the Change sheet: river bends on the valley floor creep sideways (red
   outer bank, brown inner); now and then a cut-off loop is left as a pond that grows marsh. Too fast, too slow?
 - **Play 0.3.70:** close the page mid-game at 10× and open it again: red rings and red dots stay, and the
@@ -37,8 +39,7 @@ owner. Also ready: a dam leaks a little (Q-038 a). Then 73 Sound 2 (event sounds
 - **Play 0.3.67 at 10×:** plant two holds of Plant beside a gentle stream on the valley floor. A dotted brown ring
   shows: Invite, tap it, and beavers dam the stream next spring. Also 0.3.66: does the pond and its marsh read?
 - Play 0.3.63 at 10×: does a fire stop at the marsh tufts? Try planting on a marsh (the ring goes dashed).
-- Play 0.3.62 at 10× for 10 to 15 years: do blue marsh tufts gather by the lakes and wet flats? Too many, too few?
 - **Share it.** Send the message in `playtests/m2.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/`. It closes both Learn steps, M1 and M2 (D-015).
-- Older asks (0.1.8 to 0.2.28, 0.2.31, 0.2.33, 0.2.34, 0.2.36 to 0.2.39, 0.2.46 to 0.2.49, 0.2.56 to 0.2.58, 0.2.60, 0.2.61) and open questions Q-001 to Q-025: `archive/progress-waiting.md` and `QUESTIONS*.md`.
+- Older asks (0.1.8 to 0.2.28, 0.2.31, 0.2.33, 0.2.34, 0.2.36 to 0.2.39, 0.2.46 to 0.2.49, 0.2.56 to 0.2.58, 0.2.60, 0.2.61, 0.3.62) and open questions Q-001 to Q-025: `archive/progress-waiting.md` and `QUESTIONS*.md`.
   Q-032 to Q-041 are answered (D-125). None blocks the next PRs.

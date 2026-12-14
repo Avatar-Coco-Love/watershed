@@ -35,6 +35,7 @@ export const HELP = {
     ['Arrows', 'move the brush', ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']],
     ['Enter or E', 'hold the brush down', ['Enter', 'e']],
     ['+ and −', 'zoom; 0 fits the valley', ['+', '-', '0']],
+    ['N', 'sound on or off', ['n']],
     ['M or Esc', 'the menu', ['m', 'Escape']],
     ['H or ?', 'this page', ['h', '?']],
   ] },

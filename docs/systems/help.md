@@ -19,7 +19,7 @@ Lower exists on touch, or what the keys are. On a PC the keys are named only in 
     bar instead, Audit 60, D-119: Water, Soil, Forest, Change show a sheet, tap again for the map · 1×, 3×, 10× set the speed).
   - Mouse: hold the left button to shape (right button lowers) · the wheel zooms · middle button or Alt + drag moves.
   - Keys: R, L, P tools · I Invite (steps between rings) · W, S, F, C sheets · Space pause · 1, 2, 3 speeds · arrows move the brush, Enter or E
-    holds it down · + and − zoom, 0 fits · M or Esc the menu · H this page.
+    holds it down · + and − zoom, 0 fits · N sound on or off (Build 72) · M or Esc the menu · H this page.
   - One closing line on the goal, in today's words only (no new story, `VISION.md` pitch): "Plant woods to hold the
     soil; watch the water, the floods, the dry years and the fires shape the valley."
   - A **Back** button (focus lands on it), Esc goes back to the main plate, a second Esc closes the menu.

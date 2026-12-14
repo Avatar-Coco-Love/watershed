@@ -28,6 +28,7 @@ import { makeForest, plantDab, canTake } from './sim/forest.js';
 import { renderForestSheet, findAllMarks } from './render/forest.js';
 import { renderChangeSheet } from './render/change.js';
 import { makeFrame, union } from './render/frame.js';
+import { makeSound } from './audio/sound.js';
 
 // § setup
 const params = new URLSearchParams(location.search);
@@ -331,6 +332,18 @@ window.addEventListener('blur', () => { if (brush.key) endKeyHold(); });
 document.getElementById('bar').addEventListener('click', e => { if (e.target.closest('#menu-btn')) return; fr.dirty = true; saver.changed = true; });
 window.addEventListener('keydown', () => { fr.dirty = true; saver.changed = true; });
 
+// § sound (audio/, systems/sound.md, Sound 1): wind, rain and river read from the valley; it starts on the first tap,
+// click or key (capture: before the menu's or the bar's own), silent while paused, in the menu or hidden. N or the
+// menu's Sound button mutes it, remembered (ui/store.js).
+const sound = makeSound(() => ({ size: terrain.size, height: terrain.height, cover: forest.cover, age: forest.age, flow: water && water.flow,
+  seed, seasons: game.clock.seasons, paused: game.clock.paused }));
+for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) window.addEventListener(ev, sound.wake, true);
+const soundBtn = document.getElementById('menu-sound');
+const syncSound = () => { soundBtn.textContent = sound.muted ? 'Sound: off' : 'Sound: on'; soundBtn.setAttribute('aria-pressed', String(!sound.muted)); };
+soundBtn.addEventListener('click', () => { sound.toggle(); syncSound(); });
+window.addEventListener('keydown', e => { if ((e.key === 'n' || e.key === 'N') && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { sound.toggle(); syncSound(); e.preventDefault(); } });
+syncSound();
+
 // § menu (systems/menu.md): opening it pauses (ui/menu.js) and saves; a held brush or stroke ends first.
 const menu = makeMenu(game, {
   hud,
@@ -375,17 +388,18 @@ function frame(now) {
   else if (!paint && !saveNow && !fr.moving && shoreWork.due) shoreWork.move();
   else if (sharpQueue.length) relines(sharpQueue.shift());
   if (saveNow) saver.slice();
+  sound.tick(now); // the voices follow the valley (audio/sound.js): a light read once a second
   fr.settle(now); // the view rested: sharpen the lines
   if (fr.dirty) fr.draw();
   requestAnimationFrame(frame);
 }
 // Shown again: every sheet is repainted once. A 1× canvas handed back blank without `contextrestored` keeps scale 1, so
 // the frame's scale check can't see it (Audit 50); a phone most often takes canvases away while the page is hidden.
-document.addEventListener('visibilitychange', () => { last = performance.now(); if (document.hidden) { if (brush.key) endKeyHold(); saver.save(); } else restored(); });
+document.addEventListener('visibilitychange', () => { last = performance.now(); sound.setHidden(document.hidden); if (document.hidden) { if (brush.key) endKeyHold(); saver.save(); } else restored(); });
 window.addEventListener('pagehide', saver.save);
 window.addEventListener('resize', layout);
 layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, invite, treeWork, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, sound, terrain, game, brush, brushRadius, hud, invite, treeWork, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

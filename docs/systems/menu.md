@@ -30,6 +30,7 @@ behind it dimmed by a 25% paper wash. Top to bottom:
 2. **Continue**: closes the menu.
 3. **New valley**: swaps the plate to the confirm step (below).
 4. The version, small, at the foot.
+(Since built: **How to play** after Continue (`help.md`), then **Sound: on / off** (Build 72, `sound.md`, D-127).)
 Every button full plate width, at least 48 px tall, 8 px apart.
 
 ## § the confirm step
