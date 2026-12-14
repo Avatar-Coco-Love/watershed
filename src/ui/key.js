@@ -17,7 +17,10 @@ export const KEYS = {
   change: { name: 'Change since Year 1', steps: [['Lost', LOST[1]], ['Gained', GAINED[1]]], note: 'darker: more' },
 };
 // A note (Beavers 1, systems/beavers.md § look): one line in the key's place for one season, on any sheet, then the key.
-export const NOTES = { beavers: 'Beavers have dammed a stream' };
+export const NOTES = { beavers: 'Beavers have dammed a stream',
+  // Beavers 2: leaving, and the Invite tool (ui/invite.js).
+  left: 'Beavers have left their pond', invited: 'Invited: beavers come next spring',
+  inviteMiss: 'Tap a dotted ring by a stream to invite beavers', inviteNone: 'No stream is close yet: plant woods by a gentle stream' };
 export const swatchColour = c => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${c[3]})`;
 
 // § wiring. sync() is called every frame and after layout; it touches the page only when the key or its spot changes.

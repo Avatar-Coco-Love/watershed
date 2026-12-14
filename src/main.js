@@ -19,6 +19,7 @@ import { makeSweep } from './ui/sweep.js';
 import { makeWornWork } from './ui/wornwork.js';
 import { makeFireWork } from './ui/firework.js';
 import { makeTreeWork } from './ui/treework.js';
+import { makeInvite } from './ui/invite.js';
 import { seasonLook } from './render/seasons.js';
 import { findArrows, drawArrows } from './render/arrows.js';
 import { makeSoil } from './sim/soil.js';
@@ -77,7 +78,9 @@ let dabs = [];
 const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
   r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 // The tree marks (ui/treework.js, Build 59): taken on the worn land's terms, redrawn a block a frame.
-const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), arrived: () => key.tell('beavers') });
+const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), arrived: () => key.tell('beavers'), left: () => key.tell('left') });
+// § invite (ui/invite.js, Beavers 2): a tap on a site's ring brings beavers the next spring.
+const invite = makeInvite(forest, terrain.size, { link, tell: w => key.tell(w), relines: b => relines(b), box: treeWork.box });
 const grownTrees = r => treeWork.take(r, link.seq, !!(stroke || brush.key));
 // § fire (ui/firework.js, systems/fire.md): a reply whose steps changed a fire or a scar brings `burn`; embers and
 // stumps are redrawn by block, and a cell just lit or burned loses its tree marks at once, mid-stroke too (Build 43).
@@ -210,6 +213,7 @@ function brushRadius() {
 // `dt`: real seconds the brush was held, or null for a single tap. The Plant tool plants saplings instead (sim/forest.js).
 function shape(dt) {
   if (game.tool === 'plant') return plant(dt === null ? C.PLANT_TAP : C.PLANT_RATE * dt);
+  if (game.tool === 'invite') { const k = view.side / terrain.size; if (dt === null && invite.tap(view, view.x + brush.x * k, view.y + brush.y * k) >= 0) saver.changed = true; return; }
   const sign = (game.tool === 'lower') !== brush.invert ? -1 : 1;
   const box = applyBrush(terrain, brush.x, brush.y, brushRadius(), sign * (dt === null ? C.BRUSH_TAP : C.BRUSH_RATE * dt));
   if (!box) return;
@@ -310,6 +314,13 @@ const hud = makeHud(game, (dx, dy, held) => {
   fr.dirty = true;
 });
 hud.setFire(fireWork.burning()); // a valley saved mid-fire says so at once
+// I (after the bar's own key listener has chosen Invite) steps the keyboard brush to the next ring (ui/invite.js).
+window.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || (e.key !== 'i' && e.key !== 'I')) return;
+  const at = invite.next(); if (!at) return;
+  brush.x = at.x; brush.y = at.y; brush.visible = true;
+  keepInView(cam, at.x / terrain.size, at.y / terrain.size, C.BEAVER_HIT_PX + 8); view = viewOf(cam); fr.dirty = true;
+});
 // A held Enter or E ends when its key lifts, or when the page loses focus or is hidden, since that key-up never comes (B-002).
 function endKeyHold() { hint.shaped(); brush.key = false; saver.changed = true; sendStroke(); fr.dirty = true; }
 window.addEventListener('blur', () => { if (brush.key) endKeyHold(); });
@@ -375,4 +386,4 @@ layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, terrain, game, brush, brushRadius, hud, invite, treeWork, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

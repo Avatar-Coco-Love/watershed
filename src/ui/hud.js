@@ -6,6 +6,7 @@ import * as C from '../config.js';
 // § compact bar (D-113): where the full bar would wrap (a portrait phone), the three sheet buttons fold into one that
 // steps through the sheets, and the three speeds into one that steps through the speeds. Labels: Claude-led picks.
 const SHEETS = ['map', 'water', 'soil', 'forest', 'change'];
+const LAND = { raise: 'lower', lower: 'raise' }; // the tight bar's one land button turns between these
 const SHEET_LABEL = { map: 'Map', water: 'Water', soil: 'Soil', forest: 'Forest', change: 'Change' };
 
 // § wiring. `game` holds { seed, clock, tool, sheet }; `onKeyBrush(dx, dy, held)` moves the keyboard brush.
@@ -30,6 +31,7 @@ export function makeHud(game, onKeyBrush) {
   // § sync: buttons and the clock plate always reflect the state
   function sync() {
     for (const b of bar.querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', String(b.dataset.tool === game.tool));
+    bar.classList.toggle('lowering', game.tool === 'lower'); // the tight bar shows Lower in Raise's place
     for (const b of bar.querySelectorAll('[data-sheet]')) b.setAttribute('aria-pressed', String(b.dataset.sheet === game.sheet));
     for (const b of bar.querySelectorAll('[data-speed]')) b.setAttribute('aria-pressed', String(+b.dataset.speed === game.clock.speed));
     sheetBtn.textContent = SHEET_LABEL[game.sheet] || 'Map';
@@ -51,7 +53,8 @@ export function makeHud(game, onKeyBrush) {
   // § buttons (touch and mouse)
   bar.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.tool) actions.tool(b.dataset.tool);
+    if (b.dataset.tool && bar.classList.contains('tight') && b.dataset.tool === game.tool && LAND[game.tool]) actions.tool(LAND[game.tool]);
+    else if (b.dataset.tool) actions.tool(b.dataset.tool);
     else if (b.dataset.speed) actions.speed(+b.dataset.speed);
     else if (b.dataset.sheet) actions.sheet(b.dataset.sheet);
     else if (b === pauseBtn) actions.togglePause();
@@ -60,17 +63,20 @@ export function makeHud(game, onKeyBrush) {
   });
   // One row or compact: called by layout() in main.js once the Menu button is placed. True if compact.
   // Still two rows (the narrowest phones, 320 px): the groups join into one plate, inked rules between them (Build 41).
+  // Still two rows (the Invite tool, Build 67): Raise and Lower show as one button, the land tool in use; a tap on it
+  // while it is chosen turns it to the other (keys R and L, and the right button or Shift, still work).
   function fitBar() {
-    bar.classList.remove('compact', 'joined');
+    bar.classList.remove('compact', 'joined', 'tight');
     const rows = () => new Set([...bar.children].map(c => Math.round(c.getBoundingClientRect().top))).size;
     if (rows() > 1) bar.classList.add('compact');
     if (rows() > 1) bar.classList.add('joined');
+    if (rows() > 1) bar.classList.add('tight'); // Beavers 2: eight targets at 320 px; Raise and Lower share one (D-243)
     return bar.classList.contains('compact');
   }
   // Keep a button press from also painting the map underneath.
   bar.addEventListener('pointerdown', e => e.stopPropagation());
 
-  // § keyboard: R raise, L lower, P plant, W the water sheet, S the soil sheet, F the forest sheet, C the change sheet, Space pause, 1/2/3 speeds, arrows move the brush, Enter or E holds it down
+  // § keyboard: R raise, L lower, P plant, I invite, W the water sheet, S the soil sheet, F the forest sheet, C the change sheet, Space pause, 1/2/3 speeds, arrows move the brush, Enter or E holds it down
   const SPEED_KEYS = { 1: 1, 2: 3, 3: 10 };
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -78,6 +84,7 @@ export function makeHud(game, onKeyBrush) {
     if (k === 'r' || k === 'R') actions.tool('raise');
     else if (k === 'l' || k === 'L') actions.tool('lower');
     else if (k === 'p' || k === 'P') actions.tool('plant');
+    else if (k === 'i' || k === 'I') actions.tool('invite'); // Beavers 2 (main.js steps the brush to a ring)
     else if (k === 'w' || k === 'W') actions.sheet('water');
     else if (k === 's' || k === 'S') actions.sheet('soil');
     else if (k === 'f' || k === 'F') actions.sheet('forest');

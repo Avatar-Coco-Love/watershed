@@ -8,6 +8,7 @@ export const HELP = {
   touch: { name: 'Touch', rows: [
     ['Hold a finger', 'to shape the land'],
     ['Raise, Lower or Plant', 'picks what it does'],
+    ['Invite, then a dotted ring', 'beavers come next spring'],
     ['Two fingers', 'pinch to zoom, drag to move'],
   ],
   // The bar's own buttons, as this screen shows them (Audit 60): the compact bar (D-113) folds the sheets and the
@@ -27,6 +28,7 @@ export const HELP = {
   ] },
   keys: { name: 'Keys', rows: [
     ['R, L, P', 'Raise, Lower, Plant', ['r', 'l', 'p']],
+    ['I', 'Invite: steps between rings; Enter invites', ['i']],
     ['W, S, F, C', 'Water, Soil, Forest, Change sheets', ['w', 's', 'f', 'c']],
     ['Space', 'pause or play', [' ']],
     ['1, 2, 3', 'speeds 1×, 3×, 10×', ['1', '2', '3']],

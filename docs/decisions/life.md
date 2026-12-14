@@ -2,6 +2,15 @@
 
 Wetlands, meanders, beavers and salmon (D-112). Split from `design.md` (near its cap) in PR 62; newest first.
 
+### D-243 Beavers 2: they eat 3 a year, leave at half, rings and an Invite tool (Claude-led code, Proposed numbers; PR 67)
+On Q-033 a and Q-035 a. Each year a colony fells `BEAVER_EAT` 3 of cover nearest its dam (whole cells, as deadwood)
+and leaves under half of `BEAVER_WOOD`; its dam is then just land the stream wears. Rings: fit streams with half of
+`BEAVER_WOOD` or more, most wooded first, apart, up to the cap, sent by the Worker each season (not saved). An invite
+(`forest.invite`, format 8) is taken at the year's end if the site still can. At 320 px Raise and Lower share a button.
+Not chosen: the spec's 0.5 (no colony left in 100 years), 2 (novice never left), 4 (stays 9 to 31); `BEAVER_LEAVE`
+0.25 (invited stays as short); a decay for left dams (the stream wears them in 1 to 7 years); rings computed on the
+main thread (it lacks the season's flow); invites unsaved; folding the tools into one step button at 320 px.
+
 ### D-242 Beavers 1: a dam to a bank as high as its crest, 0.02 over the bed below (Claude-led code, Proposed numbers; PR 66)
 `sim/beaver.js`, run at each year's end after the wetland count. The dam runs across the flow (4 ways, as the pipes)
 out to a bank as high as the crest, at most 3 cells a side; its crest is `BEAVER_DAM` 0.02 over the bed just below;

@@ -2,6 +2,16 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.67 (2026-12-14)
+- **Beavers eat and move on.** A colony fells the trees nearest its pond, year by year. When the wood runs low they
+  leave ("Beavers have left their pond"); the dam is no longer mended, the stream wears it down in a few years and the
+  pond drains. When the wood grows back, beavers can come again.
+- **Invite beavers.** A stream that is close to ready shows a dotted ring. Pick the new **Invite** tool (key I steps
+  between rings), tap a ring, and a colony comes the next spring. Plant more wood first and they stay longer.
+- On the smallest phones Raise and Lower share one button: tap it again to switch.
+- **Claude-led picks (change any with one line):** beavers fell 3 tree-cells' worth a year; ring and Invite look; the
+  notes' wording; the shared Raise/Lower button at 320 px.
+
 ## v0.3.66 (2026-12-14)
 - **Beavers.** Plant a wood beside a gentle stream on the valley floor, and within about ten years (under a minute at
   10×) beavers come and dam it: a short dark bar with three ticks across the stream, their lodge just above it, and a
