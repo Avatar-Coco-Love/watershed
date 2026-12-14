@@ -55,3 +55,8 @@ Moved word for word from `PROGRESS.md` in Audit 50:
 - Play 0.2.47: tap the sheet button to **Change** (or C) after 15 years at 10×. Do the red cuts and brown fans
   read as "where the land went"? Too much colour, or too little?
 - Play 0.2.46 on the phone that showed the smeared map (B-013): does it stay whole after many tabs or a long pause?
+
+## Build 61 (2026-12-14): moved from Waiting on the owner
+- Play 0.2.57: Menu, then **How to play** (or H). Is it clear and short enough? Anything missing?
+- Play 0.2.56: open Water, Soil, Forest or Change (or W, S, F, C). Does the small key under the map say what
+  the colours mean? Is it easy to read on the phone?

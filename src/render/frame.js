@@ -24,20 +24,23 @@ export function makeFrame(o) {
   let layerView = null, layerBox = null, viewMovedAt = -1e9, fullStrokes = 0, linesAt = -1e9, drafted = null, drafts = 0;
   // § draw. The whole screen when the view moved; otherwise only the damaged box (land that changed, the brush ring
   // before and after), since filling every pixel twice over at 2× is most of a slow phone's frame (D-207).
-  let damage = null, lastRing = null, drawnView = null, dpr = 1;
+  let damage = null, lastRing = null, drawnView = null, dpr = 1, drawn = 0;
   // Getters stay getters here (Object.assign below would copy their values once).
-  const f = { full: true, dirty: true, get moving() { return performance.now() - viewMovedAt < C.CONTOUR_SETTLE_MS; }, get drafting() { return !!drafted; }, get fullStrokes() { return fullStrokes; }, get drafts() { return drafts; } };
+  const f = { full: true, dirty: true, get moving() { return performance.now() - viewMovedAt < C.CONTOUR_SETTLE_MS; }, get drafting() { return !!drafted; }, get fullStrokes() { return fullStrokes; }, get drafts() { return drafts; }, get drawn() { return drawn; } };
   function ringBox() {
     if (!brush.visible) return null;
     const view = o.view(), k = view.side / terrain.size, cx = view.x + brush.x * k, cy = view.y + brush.y * k, r = o.brushRadius() * k + 3;
     return { x0: cx - r, y0: cy - r, x1: cx + r, y1: cy + r };
   }
   function draw() {
-    if (lost()) return;
+    if (lost() || glide()) return;
     const w = window.innerWidth, h = window.innerHeight, view = o.view(), { x, y, side } = view;
+    drawn++;
     const moved = !drawnView || drawnView.x !== x || drawnView.y !== y || drawnView.side !== side, ring = ringBox();
     // Lines stroked this frame (a held brush's catch-up) cover land changed in earlier frames too: copy all of them (B-006).
-    const box = f.full || moved ? null : join(join(join(damage, lastRing), ring), linesDue() ? screenBox(layerBox) : null);
+    // A layer last drawn scaled (a pinch or pan, then a frame at rest) is stroked whole on its next frame, so that
+    // frame copies it whole too: a damaged box alone left the scaled lines, gaps and all, everywhere else (B-016).
+    const box = f.full || moved || layerStale() ? null : join(join(join(damage, lastRing), ring), linesDue() ? screenBox(layerBox) : null);
     f.full = false; damage = null; lastRing = ring; drawnView = { ...view }; f.dirty = false;
     ctx.save();
     if (box) {
@@ -45,7 +48,7 @@ export function makeFrame(o) {
       const d = canvas.width / w, lo = v => Math.floor(v * d) / d, hi = v => Math.ceil(v * d) / d;
       ctx.beginPath(); ctx.rect(lo(box.x0), lo(box.y0), hi(box.x1) - lo(box.x0), hi(box.y1) - lo(box.y0)); ctx.clip();
     }
-    ctx.fillStyle = '#e9e2cf'; ctx.fillRect(0, 0, w, h);
+    ctx.clearRect(0, 0, w, h); // the page's paper shows round the map, and § glide's `under` sheet through a moved frame
     ctx.imageSmoothingEnabled = true;
     drawSheet(box);
     drawLayer(w, h, box);
@@ -133,6 +136,33 @@ export function makeFrame(o) {
     return { x0: view.x + (b.x0 - 1) * k - pad, y0: view.y + (b.y0 - 1) * k - pad, x1: view.x + (b.x1 + 2) * k + pad, y1: view.y + (b.y1 + 2) * k + pad };
   }
 
+  // § glide (Build 61). While two fingers are down, the frame already drawn is moved and scaled by a CSS transform on
+  // the canvas: the browser's compositor does that without repainting a pixel, where a redraw of the sheet and the
+  // lines at 2× pixels cost a slow phone most of a frame (37 fps in Audit 60). A real draw comes when the fingers lift,
+  // when they rest CONTOUR_SETTLE_MS, or when the canvas was emptied (a resize); it clears the transform. Damage
+  // from the running valley waits for that draw. Returns true when the transform stood in for a draw.
+  // Land the moved frame uncovers (panning, or zooming out) shows the map sheet without lines from `under`, a copy of
+  // the sheet at one pixel a cell behind the screen canvas, scaled by the compositor too, so no paper slides in.
+  let gliding = false, glidden = false, under = null;
+  function glide() {
+    const view = o.view();
+    if (gliding && drawnView && !f.full && performance.now() - viewMovedAt < C.CONTOUR_SETTLE_MS) {
+      const s = view.side / drawnView.side, tx = view.x - drawnView.x * s, ty = view.y - drawnView.y * s;
+      canvas.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+      under.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.side / under.width})`;
+      under.hidden = false; glidden = true; f.dirty = false;
+      return true;
+    }
+    if (glidden) { canvas.style.transform = ''; under.hidden = true; glidden = false; }
+    return false;
+  }
+  function makeUnder() {
+    under = document.createElement('canvas'); under.width = sheet.width; under.height = sheet.height; under.hidden = true;
+    under.setAttribute('aria-hidden', 'true');
+    Object.assign(under.style, { position: 'fixed', left: '0', top: '0', transformOrigin: '0 0', willChange: 'transform', pointerEvents: 'none' });
+    canvas.parentNode.insertBefore(under, canvas); // behind the screen canvas
+  }
+
   // § lost canvas (B-013). A phone short of graphics memory may take a canvas away and hand it back blank, its scale
   // reset to 1: the frame then drew at half size in a corner over stale pixels. Chrome fires `contextrestored`; an
   // older browser does not, so a frame also checks the scale. Either way main.js repaints every sheet (o.restored).
@@ -162,6 +192,13 @@ export function makeFrame(o) {
       layerView = null; f.full = true;
     },
     viewMoved() { viewMovedAt = performance.now(); f.dirty = true; },
+    // Two fingers came down (true) or all lifted (false): § glide. The lift draws the frame at the view it left.
+    glide(on) {
+      gliding = on;
+      if (on) { if (!under) makeUnder(); under.getContext('2d').drawImage(sheet, 0, 0); }
+      canvas.style.transformOrigin = '0 0'; canvas.style.willChange = on ? 'transform' : '';
+      f.dirty = true;
+    },
     // The view has rested CONTOUR_SETTLE_MS since a pinch or pan: stroke the lines sharp again.
     settle(now) { if (!f.dirty && layerStale() && now - viewMovedAt >= C.CONTOUR_SETTLE_MS) f.dirty = f.full = true; },
     // The cells drafted under a held brush, in blocks to stroke sharp one a frame; then none until the next hold.

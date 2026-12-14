@@ -3,7 +3,7 @@
 import * as C from '../config.js';
 import { mapPoint, place, zoomAt, panBy } from './camera.js';
 
-// § wiring. hooks: onMap(e), press(e, invert), move(e), release(), cancel(), hover(e | null), view()
+// § wiring. hooks: onMap(e), press(e, invert), move(e), release(), cancel(), hover(e | null), view(), pinch(on)
 export function makeInput(canvas, cam, hooks) {
   const pts = new Map(); // every pointer that is down: id → { x, y }
   let mode = 'none', shaper = null, strokeAt = 0, pinch = null, panner = null;
@@ -25,6 +25,7 @@ export function makeInput(canvas, cam, hooks) {
         if (performance.now() - strokeAt < C.PINCH_GRACE_MS) hooks.cancel(); else hooks.release();
         shaper = null;
       }
+      if (mode !== 'pinch') hooks.pinch(true); // two fingers down: the frame glides (render/frame.js § glide)
       mode = 'pinch'; startPinch(); return;
     }
     if (mode !== 'none') return;
@@ -52,7 +53,7 @@ export function makeInput(canvas, cam, hooks) {
     if (mode === 'shape' && e.pointerId === shaper) { shaper = null; mode = 'none'; hooks.release(e); }
     else if (mode === 'pan' && e.pointerId === panner) mode = 'none';
     // A pinch ends only when every finger has lifted, so the last finger never paints.
-    else if (mode === 'pinch' && pts.size === 0) mode = 'none';
+    else if (mode === 'pinch' && pts.size === 0) { mode = 'none'; hooks.pinch(false); }
     else if (mode === 'pinch' && pts.size >= 2) startPinch();
   };
   canvas.addEventListener('pointerup', up);

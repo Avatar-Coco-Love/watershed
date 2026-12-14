@@ -37,8 +37,9 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Build 59 (PR 59, D-236): § the tree queue moved out of `main.js` into `ui/treework.js` (388 → 377 lines)
 - [x] Audit 60 (PR 60, D-119): How to play names the buttons the screen shows (a landscape phone's full bar has no
   sheet or speed step); PRs 51 to 59 cost no frame time (measured beside Audit 50's build)
-- [ ] **Build 61 (next, ready, Claude):** smoother pinch and pan: the map's layers moved by a CSS transform while two
-  fingers are down, drawn sharp when they lift (Debt below; pinch measured 35 to 40 fps in Audits 50 and 60)
+- [x] Build 61 (PR 61, D-237): smoother pinch and pan: the drawn frame moved by a CSS transform while two fingers are
+  down, the bare sheet behind it, drawn sharp at rest or lift (pinch 39 → 60 fps, gap p95 53 → 19 ms); B-016 fixed
+- [ ] **Build 62 (next, ready, Claude):** How to play follows a turned phone (Debt below, Audit 60)
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)
@@ -61,7 +62,7 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   8.1 / 19.5, fire front 9.9 / 23.7, pinch 6.2 / 50.4. Audit 50 (3 runs): 10× 9.2 / 25.3, water sheet 9.9 / 26.5, fire
   front 13.4 / 35.2, pinch 8.1 / 57.0; Audit 40's build the same hour (2 runs): 10× 10.1–10.8 / 25.5–28.7, water sheet
   10.5–13.6, fire front 12.5–14.4: the container is slower, not the game (D-017). Audit 60 (3 runs): 10× 9.2 / 22.3,
-  water sheet 9.3 / 20.7, fire front 10.3 / 26.3, pinch 6.7 / 57.3; Audit 50's build: 10× 7.7–8.9 / 22.2–23.0. Claude: code
+  water sheet 9.3 / 20.7, fire front 10.3 / 26.3, pinch 6.7 / 57.3; Audit 50's build: 10× 7.7–8.9 / 22.2–23.0. Build 61 (3 runs): pinch 7.2 / 53.2 → 5.6 / 19.3. Claude: code
 - ~~A fire step with a 300-cell front: ~0.5 ms unthrottled (spec target 0.3; PR 28).~~ Audit 30: 0.04 ms warm (Node,
   256²); the perf tool was rebuilding the burning list each run. Claude: performance
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
@@ -71,9 +72,8 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - `src/main.js` is at 377 of 500 lines (Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
   timing, Build 51 § water sweep, Build 53 § worn land, Build 54 § fire's marks, Build 59 § the tree queue). Next near
   the cap: the Plant dab or § sheets into `src/ui/`. Claude: code
-- Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
-  real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
-  Audit 60: 37 fps, gap p95 57 ms, the worst measured miss two audits running: Build 61 takes it.
+- The wheel and a mouse pan still redraw each frame (lines scaled, D-207); the pinch glides (D-237). If a PC trackpad
+  shows a hitch, give them the same glide. Claude: code
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code
