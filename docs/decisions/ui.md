@@ -21,3 +21,12 @@ washed, the darkest step on fans and cuts only. The spec's start (0.002 / 0.006 
 and never showed its top step. With a sixth sheet button the full bar wraps at 568×320, so a short landscape phone
 gets the compact bar (D-113's rule: compact wherever the full bar would wrap). Not chosen: dropping a full-bar sheet
 button (the cycle stays one tap per sheet); smaller labels (under the 44 px targets at 568 px).
+
+### D-117 Next after Design 55: a key for each sheet, How to play, the hints again (Claude: UI and wording, Design 55)
+Build 56 shows a key for the shown sheet in the hint's place (`sheets.md` § the sheet key): the steps as swatches in
+the sheet's own colours, yielding to the hints. Build 57 adds **How to play** to the menu (key H or ?): touch, mouse
+and keys, the device's own input first (`help.md`). Build 58 adds **Show the first hints again** at its foot. All three
+help a player read what is already there (pillar 2) and need nothing from the owner. Not chosen: smoothing the
+Change sheet's pepper of small patches (measured on No. 3 at Year 15: only 5% of changed cells stand alone; a 3×3 mean cuts the sheet
+from 18% to 12% of the valley, under D-116's range); the tree queue out of `main.js` (385 of 500 lines, not urgent);
+a "?" button in the bar (no room at 320 px); a tutorial valley (Q-004 is the owner's).

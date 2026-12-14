@@ -80,3 +80,18 @@ Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
   scale check in `render/frame.js` (B-013) can't see it, and only the next whole redraw paints it (Audit 50). Rare: a
   1× phone short of graphics memory on a browser without the event. Claude: code
   (Fixed in Build 52, PR 52, D-233: every sheet repainted when the page is shown again.)
+
+## M2, PRs 39 to 49 (moved word for word from ROADMAP.md in Design 55)
+- [x] Build 39 (PR 39, D-113): a first-minute hint for Plant; the tool bar in one row on portrait phones (360 px and up)
+- [x] Audit 40 (PR 40, D-016): the Menu button in the bar no longer starts a second save (B-012, the flaky menu test);
+  `npm run profile` and `npm run touch` for the audits' sweeps
+- [x] Build 41 (PR 41, D-114): the compact tool bar in one row at 320 px wide (its groups join into one plate)
+- [x] Build 42 (PR 42, D-228): § save and the menu's address helpers moved out of `main.js` (462 → 440 lines)
+- [x] Build 43 (PR 43): a fire reply that lands mid-stroke clears its scar's trees in the main thread's copy too (Debt)
+- [x] Build 44 (PR 44, D-229): § shores' timing moved out of `main.js` into `ui/shorework.js` (441 → 420 lines)
+- [x] Design 45 (PR 45, D-115): played 0.2.44 to Year 15 at 390×844; specs `sheets.md`, Shores 3 in `shores.md`,
+  `meanders.md` (Q-029), `wetlands.md` (Q-030); M3's start put as Q-031
+- [x] Build 46 (PR 46, B-013): a canvas the phone hands back blank (low graphics memory) is repainted whole
+- [x] Build 47 (PR 47, D-116): the Change sheet, land lost and gained since Year 1, key C; steps tuned to 17 to 23% at Year 15
+- [x] Build 48 (PR 48, D-230): this year's high water as a dashed line on the Water sheet (`systems/sheets.md`)
+- [x] Build 49 (PR 49, D-231): Shores 3, lone river squiggles under 10 cells dropped (`systems/shores.md`)

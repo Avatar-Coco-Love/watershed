@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.55 (2026-12-14)
+- Behind the scenes: a play-through to Year 11 on a phone-sized screen, and plans for the next three updates: a key
+  that says what each sheet's colours mean, a How to play page in the menu, and a way to see the first hints again.
+  Nothing changes in play.
+
 ## v0.2.54 (2026-12-14)
 - Behind the scenes: the code that draws fire's embers and burned stumps moved to its own file, to keep the main file
   small. Nothing changes in play.

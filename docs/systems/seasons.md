@@ -42,5 +42,6 @@ looked the same. Each season now has its own face, so time passing reads at a gl
 
 ## Slices
 1. **Build 32 (done):** autumn woods, winter frost and ice, on the map sheet.
-2. **Next:** spring high water: a look that makes the spring flood read (options: rivers drawn wider in spring; a
+2. **Built (PR 33, D-224):** spring greens the damp ground (§ what shows). The other options for a
+   spring look: the high-water line came as Build 48 (`sheets.md`). Was: spring high water: a look that makes the spring flood read (options: rivers drawn wider in spring; a
    dotted high-water line kept through summer where spring water stood; a fresh-green wash on wet meadows).
