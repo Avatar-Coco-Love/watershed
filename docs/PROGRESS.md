@@ -1,10 +1,10 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 66
-Version: 0.3.66
+PR counter: 67
+Version: 0.3.67
 Milestone: M3 Life in the river (0.3.x): wetlands, then meanders, beavers and salmon (D-112, D-120 to D-123). Started
 before M2's share results (D-120). The owner's run of 6 (D-010): 62 Wetlands 1, 63 Wetlands 2, 64 Meanders 1 (built),
-65 Design (beavers, salmon; specced), 66 Beavers 1 (built), 67 Beavers 2. M1 and M2 are built (PRs 7 to 61, `ROADMAP.md`); both Learn steps
+65 Design (beavers, salmon; specced), 66 Beavers 1, 67 Beavers 2 (all built). M1 and M2 are built (PRs 7 to 61, `ROADMAP.md`); both Learn steps
 wait on the owner sharing `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -20,16 +20,15 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 67: Beavers 2 (`systems/beavers.md` § Beavers 2): colonies eat the wood near their pond and leave when it runs
-low; the dam wears away and the pond drains (Q-033 a); a close site shows a dotted ring and an Invite tool brings
-them (Q-035 a). Built on the recommended options as Proposed; needs nothing from the owner. Q-038 (a leaky dam) can
-ride along if answered.
+Build 68: Salmon 1 (`systems/salmon.md` § Salmon 1): the run from the river mouth to shaded clean gravel, a 4-year
+return, measured first with `tools/salmon-run.cjs`; saved as format 9. Built on the recommended options of Q-036 and
+Q-037 as Proposed; needs nothing from the owner. Meanders 2 is the other ready item.
 
 ## Waiting on the owner
-- **Play 0.3.66 at 10×:** plant a wood (two or three holds of Plant) beside a gentle stream on the valley floor.
-  Within about ten years (under a minute) beavers come: a dark bar with ticks across the stream, a lodge, a note.
-  Does the pond and its marsh read on the map? Q-038 (Shared): should a dam leak so the stream below runs in dry
-  summers? (a, recommended) yes, a little.
+- **Play 0.3.67 at 10×:** plant two holds of Plant beside a gentle stream on the valley floor. A dotted ring shows:
+  pick Invite, tap it, and beavers dam the stream next spring. Watch them eat the wood and leave. Q-039 (Shared):
+  invited to a young wood they leave in 2 to 15 years: (a, recommended) keep it, plant more first; (b) rings only
+  where ready. Also 0.3.66: does the pond and its marsh read? Q-038: should a dam leak a little? (a) yes.
 - Q-033 to Q-037 (Shared, Design 65): how beavers leave, how many, how you invite them, do dams stop salmon, salmon
   where rivers end in lakes. Read `systems/beavers.md` and `salmon.md`; Beavers 1 and 2 build on the recommended options.
 - Play 0.3.64 at 10× for 50+ years, then the Change sheet: do river bends on the valley floor show red on the outer

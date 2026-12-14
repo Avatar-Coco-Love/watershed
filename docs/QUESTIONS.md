@@ -71,3 +71,9 @@ stream below runs thin too (the pond keeps the water; the spec hoped the stream 
 a dam leaks a little: a small share of the pond seeps to the stream below every step, so the stream keeps running
 through a dry summer, as real dams do; (b) as built: the pond and its marsh hold the water, the stream below waits;
 (c) a leak only once the pond is full.
+
+## Q-039 Beavers invited to a young wood leave within a few years (Shared: balance, Build 67, `systems/beavers.md`)
+A ring shows once a streamside wood is half of what a colony needs; invited then, they eat it out in 2 to 15 years
+(left alone or invited to an older wood, 20 to 60). (a, recommended) as built: an early invite gives a short pond, and
+planting more first makes it last; (b) rings only where a site is ready (fewer rings, longer stays); (c) invited
+colonies eat half as fast.

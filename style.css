@@ -63,6 +63,10 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
 #bar.joined > * + * { border-left-width: 0; }
 #bar.joined button, #bar.joined #menu-btn.in-bar { min-width: 44px; padding: 0 3px; font-size: 13px; }
 #bar.joined #sheet-step, #bar.joined #speed-step { min-width: 44px; }
+/* tight (Build 67): where even the joined bar wraps (320 px with the Invite tool), Raise and Lower share one place, the
+   land tool in use showing; tapping it while chosen turns it to the other (ui/hud.js) */
+#bar.tight [data-tool="lower"], #bar.tight.lowering [data-tool="raise"] { display: none; }
+#bar.tight.lowering [data-tool="lower"] { display: block; }
 
 /* § narrow screens: a tighter bar, so a short landscape phone (568 px) keeps all eleven buttons and Menu on one row */
 @media (max-width: 600px) {

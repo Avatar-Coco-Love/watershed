@@ -8,11 +8,14 @@
 //   season-long flow at the end of a wet year's spring (the flood), against the before;
 // - land the dams added (`forest.built`); rivers and open water at the end against the before; the cost of a year's
 //   beaver work at 256².
-// Three bots (CLAUDE.md: bots are evidence, not players): `novice` plants at random in the first 30 years as in
+// Beavers 2 (eat, leave): how long each colony stayed (ended by the run's end: "+"), years from a colony's coming to
+// the next at a site within BEAVER_APART of it after it left (the cycle), years until a left dam's crest is under half
+// of BEAVER_DAM over the bed below, and cells burned (fresh scars) within 8 cells of any dam, against the before.
+// Four bots (CLAUDE.md: bots are evidence, not players); `inviter` (Beavers 2) is below, by the code: `novice` plants at random in the first 30 years as in
 // tools/fire-run.cjs; `idle` plants nothing; `streamside` plants one wood by the gentle stream nearest the map's
 // centre in Year 2 (four holds of the Plant brush along it), as a player who reads the spec's hint would.
 // Run: `node tools/beaver-run.cjs` (4 seeds × 100 years at 256², 3 bots, ~10 min on 4 cores);
-// `node tools/beaver-run.cjs --seeds 2 --years 40 --bots streamside` for a quick look. `--dam d` tries BEAVER_DAM = d.
+// `node tools/beaver-run.cjs --seeds 2 --years 40 --bots streamside` for a quick look. `--dam d` tries BEAVER_DAM = d; `--set NAME=v` any config number.
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const os = require('os'), fs = require('fs'), path = require('path');
 
@@ -39,7 +42,11 @@ async function runValley({ seed, years, size, bot, root, before }) {
   const open = (v, j) => v.w.depth[j] > C.WATER_SHOW, marsh = (v, j) => a.isWet(v.fo.wet[j]);
   let firstReady = -1, firstColony = -1, plantedAt = -1, readyAfterPlant = -1, site = -1;
   const byDecade = [], ponds = [], marshes = [], dry = [], wet = [], seen = new Map();
+  let live = new Map(); const invited = new Set(), byInvite = [], stays = [], cycles = [], worn = [], left = [], sites = []; let burnA = 0, burnB = 0;
   for (let y = 0; y < years; y++) {
+    // `inviter` (Beavers 2): the novice's planting, and each spring it invites the first ring, if any.
+    if (bot === 'inviter' && y < 30) for (let s = 0; s < 5; s++) { a.plantRandom(y * 5 + s); b.plantRandom(y * 5 + s); }
+    if (bot === 'inviter') { const r = B.ringSites(a.fo, a.w, a.t.height); if (r.length) { a.fo.invite = r[0]; invited.add(r[0]); } }
     if (bot === 'novice' && y < 30) for (let s = 0; s < 5; s++) { a.plantRandom(y * 5 + s); b.plantRandom(y * 5 + s); }
     if (bot === 'streamside' && y === 1) { // the gentle stream nearest the centre; four holds along it
       let best = -1, bd = Infinity;
@@ -56,6 +63,19 @@ async function runValley({ seed, years, size, bot, root, before }) {
     const col = a.fo.beavers;
     for (let q = 0; q < col.length; q += 3) if (!seen.has(col[q])) seen.set(col[q], { year: y, below: B.belowDam(size, col[q], col[q + 2]) });
     if (firstColony < 0 && col.length) firstColony = y + 1;
+    { // Beavers 2: comings and leavings, the left dams' crests, fire near dams
+      const now = new Map(); for (let q = 0; q < col.length; q += 3) now.set(col[q] + ':' + col[q + 1], { cell: col[q], come: col[q + 1], flags: col[q + 2] });
+      for (const [k, c] of now) if (!live.has(k)) {
+        const cx = c.cell % size, cy = Math.floor(c.cell / size);
+        const back = left.find(l => !l.back && (l.cell % size - cx) ** 2 + (Math.floor(l.cell / size) - cy) ** 2 < C.BEAVER_APART ** 2);
+        if (back) { back.back = true; cycles.push(c.come - back.come); }
+        if (!sites.includes(c.cell)) sites.push(c.cell);
+      }
+      for (const [k, c] of live) if (!now.has(k)) { stays.push(y - c.come); if (invited.has(c.cell)) byInvite.push(y - c.come); left.push({ ...c, at: y, below: B.belowDam(size, c.cell, c.flags), wornAt: -1 }); }
+      live = now;
+      for (const l of left) if (l.wornAt < 0 && a.t.height[l.cell] - a.t.height[l.below] < C.BEAVER_DAM / 2) { l.wornAt = y; worn.push(y - l.at); }
+      for (const s of sites) { burnA += near(a, s, 8, (v, j) => v.fo.burn[j] === 2); burnB += near(b, s, 8, (v, j) => v.fo.burn[j] === 2); }
+    }
     if (firstReady < 0 || (bot === 'streamside' && readyAfterPlant < 0)) {
       const { ready } = B.findSites(a.w, a.t.height, a.fo.cover);
       if (firstReady < 0 && ready.length) firstReady = y + 1;
@@ -78,7 +98,9 @@ async function runValley({ seed, years, size, bot, root, before }) {
   }
   const t1 = process.hrtime.bigint(); for (let k = 0; k < 10; k++) B.findSites(a.w, a.t.height, a.fo.cover);
   const ms = Number(ns) / 1e6 / 100, scan = Number(process.hrtime.bigint() - t1) / 1e6 / 10;
-  return { firstReady, firstColony, plantedAt, readyAfterPlant, byDecade, ponds, marshes, dry, wet, built, sa: shares(a), sb: shares(b), ms, scan, colonies: [...seen.keys()].length };
+  for (const [, c] of live) { stays.push((years - 1 - c.come) + '+'); if (invited.has(c.cell)) byInvite.push((years - 1 - c.come) + '+'); }
+  const unworn = left.filter(l => l.wornAt < 0).map(l => (years - 1 - l.at) + '+');
+  return { byInvite, stays, cycles, worn: [...worn, ...unworn], burnA, burnB, firstReady, firstColony, plantedAt, readyAfterPlant, byDecade, ponds, marshes, dry, wet, built, sa: shares(a), sb: shares(b), ms, scan, colonies: [...seen.keys()].length };
 }
 
 if (!isMainThread) { runValley(workerData).then(r => parentPort.postMessage(r)); return; }
@@ -87,10 +109,14 @@ const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ?
 const seeds = +arg('seeds', 4), years = +arg('years', 100), size = +arg('size', 256), dam = arg('dam', null);
 const bots = arg('bots', 'novice,idle,streamside').split(','), threads = Math.max(1, os.cpus().length);
 const here = path.join(__dirname, '..');
-const copy = (re, v) => { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'beaver-'));
-  fs.cpSync(path.join(here, 'src'), path.join(tmp, 'src'), { recursive: true });
+const copy = (re, v, from = here) => { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'beaver-'));
+  fs.cpSync(path.join(from, 'src'), path.join(tmp, 'src'), { recursive: true });
   const cf = path.join(tmp, 'src', 'config.js'); fs.writeFileSync(cf, fs.readFileSync(cf, 'utf8').replace(re, v)); return tmp; };
-const root = dam === null ? here : copy(/export const BEAVER_DAM = [^;]+;/, `export const BEAVER_DAM = ${+dam};`);
+// `--set NAME=v` tries another config number (e.g. `--set BEAVER_EAT=2`); `--dam d` is `--set BEAVER_DAM=d`.
+// Several: `--set BEAVER_EAT=3,BEAVER_LEAVE=0.25`.
+const set = arg('set', dam === null ? null : 'BEAVER_DAM=' + dam), sets = set ? set.split(',').map(p => p.split('=')) : [];
+let root = here;
+for (const [k, v] of sets) { const prev = root; root = copy(new RegExp(`export const ${k} = [^;]+;`), `export const ${k} = ${+v};`, prev); }
 const before = copy(/export const BEAVER_MAX = [^;]+;/, 'export const BEAVER_MAX = 0;');
 (async () => {
   const jobs = [];
@@ -106,7 +132,7 @@ const before = copy(/export const BEAVER_MAX = [^;]+;/, 'export const BEAVER_MAX
   await Promise.all(Array.from({ length: Math.min(threads, jobs.length) }, one));
   const pct = v => (100 * v).toFixed(1) + '%', mean = l => l.length ? l.reduce((s, v) => s + v, 0) / l.length : NaN;
   const pair = l => l.length ? `${mean(l.map(p => p[0])).toExponential(2)} vs ${mean(l.map(p => p[1])).toExponential(2)} (${l.length})` : 'none';
-  console.log(`BEAVER_DAM ${dam === null ? '(config)' : dam}, ${size}², ${years} years; each against the same valley with no beavers`);
+  console.log(`${set || '(config)'}, ${size}², ${years} years; each against the same valley with no beavers`);
   jobs.forEach((j, q) => {
     const r = results[q]; if (!r) return;
     console.log(`${j.bot} seed ${j.seed}: first ready Y${r.firstReady}, first colony Y${r.firstColony}` +
@@ -114,5 +140,6 @@ const before = copy(/export const BEAVER_MAX = [^;]+;/, 'export const BEAVER_MAX
       `; colonies by decade ${r.byDecade.join(' ')} (${r.colonies} ever); ponds (open cells within 8 over the before / cells deeper by half a WATER_SHOW) ${r.ponds.join(', ')}; ` +
       `wetland within 6 at +10y ${r.marshes.map(m => m[0] + ' vs ' + m[1]).join(', ') || 'none'}; below dams, dry summer ${pair(r.dry)}, wet year ${pair(r.wet)}; ` +
       `dams built ${r.built.toExponential(2)}; rivers ${pct(r.sa[0])} (before ${pct(r.sb[0])}), open ${pct(r.sa[1])} (${pct(r.sb[1])}); ${r.ms.toFixed(2)} ms a year (a scan ${r.scan.toFixed(2)} ms)`);
+    console.log(`  Beavers 2: stays ${r.stays.join(' ') || 'none'}; cycles ${r.cycles.join(' ') || 'none'}; left dams worn under half after ${r.worn.join(' ') || 'none'}; fresh scars near dams ${r.burnA} vs ${r.burnB}` + (j.bot === 'inviter' ? `; invited colonies stayed ${r.byInvite.join(' ') || 'none'}` : ''));
   });
 })();

@@ -44,7 +44,7 @@ Salmon come after beavers (D-112), so the ponds are there to help them.
   anything (pillar 2). A Life sheet can come later.
 
 ## Saved
-`salmon`: the last `SALMON_RETURN` years' spawners (4 numbers) with the trees (D-238's path). `SAVE_FORMAT` 7 → 8,
+`salmon`: the last `SALMON_RETURN` years' spawners (4 numbers) with the trees (D-238's path). `SAVE_FORMAT` 8 → 9 (8 is Beavers 2's invite),
 upgrade to no run, plus a test. Nothing per cell: the way and the gravel are worked out each autumn.
 
 ## Before building Salmon 1 (`tools/salmon-run.cjs`, 256², seeds 1 to 8, 200 years, novice, idle and a bot that

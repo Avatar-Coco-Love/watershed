@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.66';
+export const VERSION = '0.3.67';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -43,7 +43,7 @@ export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
-export const SAVE_FORMAT = 7;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers
+export const SAVE_FORMAT = 8;   // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers; 8: and an invite
 export const SAVE_KEY = 'watershed.valley';
 
 // § first-minute hints (Learn 13). Claude-led picks; change any with one line.
@@ -211,6 +211,12 @@ export const BEAVER_APART = 12;     // cells between colonies, at least
 export const BEAVER_ARRIVE = 0.1;   // a year's chance that the best ready site gets a colony (about a decade)
 export const BEAVER_DAM_WIDE = 7;   // a dam's cells at most, bank to bank (odd: as many each side of the site)
 export const BEAVER_DAM = 0.02;     // a dam's crest over the stream bed below it, topped up every year
+// Beavers 2 (Q-033 a, Q-035 a as Proposed): a colony fells BEAVER_EAT of cover a year near its dam and leaves when the
+// wood within reach falls under BEAVER_LEAVE of BEAVER_WOOD; a site with half of BEAVER_WOOD or more shows a ring.
+export const BEAVER_EAT = 3;         // cover a year (spec started 0.5: no colony ever left in 100 years; 3 stays 14 to 61, D-243)
+export const BEAVER_LEAVE = 0.5;
+export const BEAVER_RING_PX = 12;  // a site's dotted ring, radius in CSS px (Claude-led look)
+export const BEAVER_HIT_PX = 22;   // a tap this near a ring's centre invites (a 44 px target)
 export const BEAVER_INK = 'rgba(70, 52, 30, 0.95)'; // dam and lodge: the land's dark brown ink (Claude-led look)
 // § water drawing. Claude-led look picks; change any with one line.
 export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map

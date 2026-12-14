@@ -43,10 +43,15 @@ async function run() {
   // § spacing, the cap, the same seed
   {
     const many = () => { const v = valley({ N: 64, M: 64, cx: 32 }); for (const cx of [10, 54]) for (let y = 0; y < 64; y++) { v.water.fy[y * 64 + cx] = C.RIVER_FLOW * 2; v.water.depth[y * 64 + cx] = 0.005; } wood(v); return v; };
-    const a = many(); years(a, 7, 0, 300);
-    const b = a.forest.beavers, n = B.colonies(a.forest);
-    let apart = true; for (let p = 0; p < b.length; p += 3) for (let q = p + 3; q < b.length; q += 3) { const dx = b[p] % 64 - b[q] % 64, dy = Math.floor(b[p] / 64) - Math.floor(b[q] / 64); if (dx * dx + dy * dy < C.BEAVER_APART ** 2) apart = false; }
-    check(`at most BEAVER_MAX (${C.BEAVER_MAX}) colonies, each ${C.BEAVER_APART}+ cells from the others`, n === C.BEAVER_MAX && apart, `${n} colonies: ${b.join(' ')}`);
+    // Every year (Beavers 2: they eat and leave, so the cap is checked as the years go, not only at the end).
+    const a = many(); let most = 0, over = false, apart = true;
+    for (let y = 0; y < 300; y++) {
+      B.yearBeavers(a.forest, a.soil, a.height, a.water, 7, y);
+      const b = a.forest.beavers, n = B.colonies(a.forest); most = Math.max(most, n); if (n > C.BEAVER_MAX) over = true;
+      for (let p = 0; p < b.length; p += 3) for (let q = p + 3; q < b.length; q += 3) { const dx = b[p] % 64 - b[q] % 64, dy = Math.floor(b[p] / 64) - Math.floor(b[q] / 64); if (dx * dx + dy * dy < C.BEAVER_APART ** 2) apart = false; }
+    }
+    const b = a.forest.beavers;
+    check(`at most BEAVER_MAX (${C.BEAVER_MAX}) colonies, each ${C.BEAVER_APART}+ cells from the others, every year`, most === C.BEAVER_MAX && !over && apart, `${most} at most: ${b.join(' ')}`);
     const c = many(); years(c, 7, 0, 300);
     check('the same seed gives the same colonies', c.forest.beavers.join() === b.join(), c.forest.beavers.join());
   }
@@ -91,7 +96,7 @@ async function run() {
     const fo = Fo.makeForest(N); fo.beavers = [10, 4, 37, 50, 9, 2];
     const back = Sv.readSave(Sv.makeSave(terrain, clock, null, null, fo));
     check('the colonies come back from a save', back.forest && back.forest.beavers.join() === '10,4,37,50,9,2', back.forest && back.forest.beavers.join());
-    check(`the save format is 7 (SAVE_FORMAT ${C.SAVE_FORMAT})`, C.SAVE_FORMAT === 7 && JSON.parse(Sv.makeSave(terrain, clock, null, null, fo)).format === 7);
+    check(`the save format is 7 or later (SAVE_FORMAT ${C.SAVE_FORMAT})`, C.SAVE_FORMAT >= 7 && JSON.parse(Sv.makeSave(terrain, clock, null, null, fo)).format === C.SAVE_FORMAT);
     const old = JSON.parse(Sv.makeSave(terrain, clock, null, null, fo)); old.format = 6; delete old.forest.beavers;
     const up = Sv.readSave(JSON.stringify(old));
     check('a format-6 save loads with no colonies and its trees kept', !up.error && up.forest.beavers.length === 0 && up.forest.cover.length === N * N, up.error || '');

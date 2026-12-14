@@ -3,6 +3,7 @@
 //                                                   saved depth, step count, soil depth and trees; the seed picks the wet and dry years)
 //               { type: 'land', height, seq }       the land changed (after a brush stroke); seq counts the strokes sent
 //               { type: 'plant', dabs, seq }        a Plant stroke: dabs [x, y, radius, amount], planted as on the main thread
+//               { type: 'invite', cell, seq }      the player invited beavers to a ring (sim/beaver.js; the next spring)
 //               { type: 'steps', n }                advance n fixed water steps (each with its own season's weather)
 //               { type: 'base' }                    the valley's start land, made again from its seed (the Change sheet)
 // Message out:  { type: 'water', steps, ms, depth, flow, fx, fy, rainIn, evaporated, outflow, height?, seq }  after each
@@ -10,7 +11,8 @@
 //               wears the land here (D-211), so once a season (LAND_SYNC_STEPS) the reply carries the land too, with the
 //               seq of the last stroke it includes: the main thread takes it only if no stroke has been sent since. The
 //               same replies carry the soil (soil, moist: depth and moisture, systems/soil.md), which no stroke changes,
-//               and the trees (cover, age, dead) with the wetlands (wet, sim/wetland.js) and the beavers (a plain list, sim/beaver.js).
+//               and the trees (cover, age, dead) with the wetlands (wet, sim/wetland.js) and the beavers (a plain list, sim/beaver.js),
+//               with `rings` (the sites one could invite them to) and `invite` (the site invited, or −1).
 //               `burn` (sim/fire.js) comes with any reply whose steps changed a fire or a scar, so a front can be watched.
 // Message out:  { type: 'base', height }          the start land (sim/terrain.js makeTerrain(seed)), once per 'base'.
 // The same messages drive the main-thread stand-in (ui/waterlink.js) where a Worker can't start.
@@ -19,6 +21,7 @@ import { makeWater, advanceWater, flowAt } from './water.js';
 import { makeSoil, fitSoil } from './soil.js';
 import { makeForest, plantDab } from './forest.js';
 import { makeTerrain } from './terrain.js';
+import { ringSites } from './beaver.js';
 
 export function makeWaterHost() {
   let height = null, water = null, soil = null, forest = null, seq = 0, burnSent = 0, size = 0, seed = 0;
@@ -31,6 +34,7 @@ export function makeWaterHost() {
       forest = makeForest(m.size, m.forest || null); burnSent = forest.burnTick = 0;
     } else if (m.type === 'land' && height) { height.set(m.height); fitSoil(soil, height); seq = m.seq | 0; }
     else if (m.type === 'plant' && forest) { for (const d of m.dabs) plantDab(forest, soil.depth, water.depth, d[0], d[1], d[2], d[3]); seq = m.seq | 0; }
+    else if (m.type === 'invite' && forest) { forest.invite = m.cell; seq = m.seq | 0; } // Beavers 2: a colony comes next spring if it still can
     else if (m.type === 'base' && size) return { type: 'base', height: makeTerrain(seed, size).height };
     else if (m.type === 'steps' && water) {
       const t = performance.now(), from = water.steps;
@@ -43,7 +47,8 @@ export function makeWaterHost() {
         rainIn: water.rainIn, evaporated: water.evaporated, outflow: water.outflow, soilOut: water.soilOut || 0,
         height: sync ? height.slice() : null, soil: sync ? soil.depth.slice() : null, moist: sync ? soil.moist.slice() : null,
         cover: sync ? forest.cover.slice() : null, age: sync ? forest.age.slice() : null, dead: sync ? forest.dead.slice() : null,
-        wet: sync ? forest.wet.slice() : null, beavers: sync ? forest.beavers.slice() : null, burn, seq };
+        wet: sync ? forest.wet.slice() : null, beavers: sync ? forest.beavers.slice() : null, burn, seq,
+        invite: forest.invite, rings: sync ? ringSites(forest, water, height) : null };
     }
     return null;
   };

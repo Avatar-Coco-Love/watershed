@@ -4,7 +4,7 @@
 import * as C from '../config.js';
 import { drawContours } from './contours.js';
 import { drawShores } from './shores.js';
-import { drawTrees, drawPlantRing, drawSmoke } from './forest.js';
+import { drawTrees, drawPlantRing, drawInviteRing, drawSmoke } from './forest.js';
 
 export const union = (a, b) => a ? { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } : { ...b };
 export const join = (a, b) => !a ? b : !b ? a : union(a, b);
@@ -29,7 +29,7 @@ export function makeFrame(o) {
   const f = { full: true, dirty: true, get moving() { return performance.now() - viewMovedAt < C.CONTOUR_SETTLE_MS; }, get drafting() { return !!drafted; }, get fullStrokes() { return fullStrokes; }, get drafts() { return drafts; }, get drawn() { return drawn; } };
   function ringBox() {
     if (!brush.visible) return null;
-    const view = o.view(), k = view.side / terrain.size, cx = view.x + brush.x * k, cy = view.y + brush.y * k, r = o.brushRadius() * k + 3;
+    const view = o.view(), k = view.side / terrain.size, cx = view.x + brush.x * k, cy = view.y + brush.y * k, r = Math.max(o.brushRadius() * k, C.BEAVER_HIT_PX) + 3;
     return { x0: cx - r, y0: cy - r, x1: cx + r, y1: cy + r };
   }
   function draw() {
@@ -61,6 +61,7 @@ export function makeFrame(o) {
       ctx.beginPath(); ctx.rect(x, y, side, side); ctx.clip();
       ctx.strokeStyle = 'rgba(59, 52, 40, 0.8)'; ctx.lineWidth = 1.5;
       if (game.tool === 'plant') drawPlantRing(ctx, cx, cy, r, o.takesAt);
+      else if (game.tool === 'invite') drawInviteRing(ctx, cx, cy); // Beavers 2: the reach of a tap, a lodge at its centre
       else {
         ctx.setLineDash(lowering ? [4, 4] : []);
         ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();

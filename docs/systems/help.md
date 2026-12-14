@@ -14,11 +14,11 @@ Lower exists on touch, or what the keys are. On a PC the keys are named only in 
   (and **?**) opens the menu straight onto it; on the map H and ? do nothing today.
 - **What it holds:** a plate in the menu's style (paper, ink border, serif, ≤ 320 px wide, scrolls inside itself
   if taller than the screen), a short list; the input the device has comes first (`pointer: coarse` → touch first):
-  - Touch: hold a finger to shape · Raise, Lower or Plant picks what it does · two fingers pinch to zoom and drag to
+  - Touch: hold a finger to shape · Raise, Lower or Plant picks what it does · Invite, then a dotted ring, brings beavers · two fingers pinch to zoom and drag to
     move · the sheet button steps Map, Water, Soil, Forest, Change · the speed button steps 1×, 3×, 10× (on the full
     bar instead, Audit 60, D-119: Water, Soil, Forest, Change show a sheet, tap again for the map · 1×, 3×, 10× set the speed).
   - Mouse: hold the left button to shape (right button lowers) · the wheel zooms · middle button or Alt + drag moves.
-  - Keys: R, L, P tools · W, S, F, C sheets · Space pause · 1, 2, 3 speeds · arrows move the brush, Enter or E
+  - Keys: R, L, P tools · I Invite (steps between rings) · W, S, F, C sheets · Space pause · 1, 2, 3 speeds · arrows move the brush, Enter or E
     holds it down · + and − zoom, 0 fits · M or Esc the menu · H this page.
   - One closing line on the goal, in today's words only (no new story, `VISION.md` pitch): "Plant woods to hold the
     soil; watch the water, the floods, the dry years and the fires shape the valley."
