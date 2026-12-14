@@ -75,3 +75,9 @@ to be taken, the take in rows, the turn that gives shores every other free frame
 (`shorework.test`, headless with a fake clock, 9 checks). Not chosen: moving § water sweep first (it shares the water
 canvas, sheet and frame with half of `main.js`, more wiring); folding the timing into `render/shores.js` (that file
 traces lines; when to do so is the game loop's business, as with `ui/saver.js`).
+
+### D-232 The water sweep lives in `ui/sweep.js` (Claude-led, PR 51; D-229)
+`src/main.js` was at 434 of 500 lines. `makeSweep` now holds the sweep under way, the painting of a band on each sheet,
+the pixels last copied to the water canvas and `put`; `main.js` says what a sheet is painted from (`paintWater`) and
+turns the damaged cells into a screen box. 434 → 405 lines; no change in play (`sweepwork.test`, headless, 10 checks).
+Not chosen: moving the screen box in too (it would need the view); moving `paintWater` (it reads half of `main.js`).

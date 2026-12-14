@@ -1,24 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`.
-
-## PR 48 · v0.2.48 · Build: this year's high water, dashed on the Water sheet (2026-12-13)
-- **What:** `systems/sheets.md` second slice (D-115, D-230). `render/shores.js` keeps each cell's highest shore step this
-  year (`high`), raised in the shore take, cleared when a water of a new year is taken; traced with the shore tracer in
-  the shore blocks, retraced only where it rose and only while the Water sheet shows (`showHigh`, set in `showSheet`).
-  New `render/highwater.js` joins the traced pieces into lines (unjoined, every sub-cell piece started on a dash: solid)
-  and strokes them dashed under the shore line. `ui/shorework.js` asks for a whole redraw when a new spring clears it.
-- **Tests:** new `highwater.test.cjs` (19: one closed line from a pond; spreads with the water; a flooded cell gone
-  dry keeps its dashes until spring; spring clears; a fall retraces nothing, a rise does; not shown, dropped to trace
-  later; drawn dashed on the Water sheet only, under the shore; in the game at 390×844). It fails on 0.2.47 (no
-  `render/highwater.js`). 595 in all.
-- **Observed:** No. 14, Year 7, a dry year: the dashes sit just outside the lakes' summer shores, faint as meant. Perf
-  4×, 10× on the Water sheet, 3 runs each: work p95 7.8 / 9.1 / 9.2 ms before, 9.0 / 8.7 / 8.3 after: noise, so
-  the trace stays every turn. That scenario was already over the 8 ms budget before this PR (not new).
-- **Bugs:** none. **Claude-led picks (change any with one line):** `HIGH_WATER_LINE` dashes 3/3 px, 1 px, alpha 0.51;
-  drawn under the shore line; cleared on the water's year, not the clock; lines joined per block; LOG PR 44 and
-  CHANGELOG 0.2.29 to 0.2.31 archived word for word; next up Build 49 (Shores 3).
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`.
 
 ## PR 49 · v0.2.49 · Build: lone river squiggles dropped (2026-12-13)
 - **What:** `systems/shores.md` § Shores 3 (D-115, D-231). `render/rivers.js` traces a line's end (`downTo` walks up to
@@ -61,3 +44,17 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Workflow review:** too much: comparing perf with numbers from another day (it read as a 20% regression). Too
   little: a check of B-013's fix beyond Chromium, where the scale always round-trips. Change: D-017 (the perf sweep
   runs the last audit's build beside the new one).
+
+## PR 51 · v0.2.51 · Build: § water sweep moved out of `main.js` (2026-12-14)
+- **What:** ROADMAP Debt (D-232). New `ui/sweep.js` `makeSweep({ size, img, ctx, compose, damage, done })` holds the
+  sweep under way, the band painter (all five sheets), the drawn-pixel words and `put` (a stroke's copy). `main.js`
+  keeps `paintWater` (what a sheet is painted from, when) and the loop's turn. 434 → 405 lines. No change in play.
+- **Tests:** new `sweepwork.test.cjs` (10, headless with a fake canvas: WATER_SWEEP_BANDS bands equal one whole paint;
+  the end heard once; the same water copies nothing; the Water sheet's full-width bands; `finish`; `put`). It fails on
+  0.2.50 (no `ui/sweep.js`). `sweep.test` (browser, pixel for pixel against a whole repaint) passes unchanged. 613 in all.
+- **Observed:** nothing to see: the map, Water, Soil, Forest and Change sheets as in 0.2.50.
+- **Bugs:** B-015 (test only): `sweep.test`'s frame count began on any sweep row, so a sweep caught at its last band
+  under a loaded full run read as "1 frame" (seen once here). It now counts from a sweep's first band.
+- **Claude-led picks (change any with one line):** the file name `ui/sweep.js`; screen damage left in
+  `main.js` (it needs the view); the Change sheet's base read when each band paints, as before; LOG PR 48 archived
+  word for word; next up Build 52, a 1× canvas handed back blank noticed when the page is shown again (Debt, Audit 50).
