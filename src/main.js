@@ -334,13 +334,20 @@ window.addEventListener('keydown', () => { fr.dirty = true; saver.changed = true
 
 // § sound (audio/, systems/sound.md, Sound 1): wind, rain and river read from the valley; it starts on the first tap,
 // click or key (capture: before the menu's or the bar's own), silent while paused, in the menu or hidden. N or the
-// menu's Sound button mutes it, remembered (ui/store.js).
+// menu's Sound button mutes it, remembered (ui/store.js). Sound 2: event sounds from fire, floods, beavers and salmon,
+// and the menu's Quieter and Louder (a volume in five steps, remembered).
 const sound = makeSound(() => ({ size: terrain.size, height: terrain.height, cover: forest.cover, age: forest.age, flow: water && water.flow,
-  seed, seasons: game.clock.seasons, paused: game.clock.paused }));
+  seed, seasons: game.clock.seasons, paused: game.clock.paused,
+  fire: fireWork.burning(), burn: forest.burn, beavers: forest.beavers, salmon: forest.salmon, gravel: forest.gravel }));
 for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) window.addEventListener(ev, sound.wake, true);
 const soundBtn = document.getElementById('menu-sound');
 const syncSound = () => { soundBtn.textContent = sound.muted ? 'Sound: off' : 'Sound: on'; soundBtn.setAttribute('aria-pressed', String(!sound.muted)); };
 soundBtn.addEventListener('click', () => { sound.toggle(); syncSound(); });
+const volumeLine = document.getElementById('menu-volume');
+const syncVolume = () => { volumeLine.textContent = `Volume ${sound.volume} of ${C.SOUND_VOLUMES.length}`; };
+document.getElementById('menu-quieter').addEventListener('click', () => { sound.setVolume(sound.volume - 1); syncVolume(); });
+document.getElementById('menu-louder').addEventListener('click', () => { sound.setVolume(sound.volume + 1); syncVolume(); });
+syncVolume();
 window.addEventListener('keydown', e => { if ((e.key === 'n' || e.key === 'N') && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { sound.toggle(); syncSound(); e.preventDefault(); } });
 syncSound();
 

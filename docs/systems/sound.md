@@ -1,6 +1,6 @@
 # Sound: the valley's ambient sound (Sound 1)
 
-Status: **Proposed**, Claude-led (visual and sound details, D-127). Built in Build 72 (`src/audio/levels.js`, the
+Status: **Proposed**, Claude-led (visual and sound details, D-127, D-128). Built in Build 72 (`src/audio/levels.js`, the
 mapping; `src/audio/sound.js`, Web Audio; `tests/sound.test.cjs`; `tools/sound-run.cjs`, the measuring run).
 Serves the Confirmed pillar (D-126): everything is deeply connected, so every sound is read from the living map.
 
@@ -37,6 +37,26 @@ The mix is quiet: `SOUND_MASTER` 0.2 of full scale at the loudest.
 - Bare-valley heights by seed (1, 2, 3, 7, 11): open-height share 0.16, 0.08, 0.14, 0.18, 0.11.
 - Frame cost: see LOG PR 72.
 
+## Event sounds (Sound 2, Build 73, D-128)
+`src/audio/events.js` (pure: look, notice, limits, each sound) and `src/audio/shots.js` (Web Audio); `tests/sound2.test.cjs`.
+| Happening | Sound | Read from |
+| --- | --- | --- |
+| A fire burns | a dry crackle of uneven pops, high-passed; louder for a bigger fire (full at `SOUND_FIRE_FULL`) | the bar's fire flag; `burn` sampled every 4th cell for the fire's size and middle |
+| A flood rises | a slow low swell (brown noise, 3.5 s) | the river voice's flood level rising past `SOUND_SURGE_FROM`; once until under `SOUND_SURGE_RESET` |
+| A new colony dams a stream | a tail slap, then water falling back | a dam cell not in the last look |
+| Beavers at work | a few soft scrapes, far off; not in winter | any colony, chance `SOUND_GNAW_CHANCE` a look |
+| The salmon run | a small splash and drops | autumn, a run on its gravel, chance `SOUND_SALMON_CHANCE` a look |
+- Once a real second (the survey's own beat), whatever the speed. The first look only learns the valley: a loaded
+  valley's dams are not news, nor a flood already high.
+- Limits, real seconds: each kind its own gap (`SOUND_SHOT_GAP`), at most `SOUND_SHOT_MAX` (3) in `SOUND_SHOT_WINDOW`
+  (6 s), and a pool of `SOUND_SHOT_POOL` (3) players; a sound refused is dropped. While sound is off, news is
+  taken in and dropped, never queued.
+- Each pans by the happening's column (west left, east right, at most `SOUND_PAN`); a flood is in the middle. All under
+  one bus (`SOUND_SHOT_BUS` 0.6) into the master, so mute, pause, menu, hidden and volume hold for them too.
+- **Volume:** − and + (Quieter, Louder; 56 × 48 px) beside the volume line under Sound in the menu; five steps
+  (`SOUND_VOLUMES` 0.1 to 1 × `SOUND_MASTER`), first visit step 4; kept under `watershed.volume` (try/catch).
+- Measured (`node tools/sound-run.cjs --speed 10`, seed 3, novice, 60 years): 9.5 event sounds a real minute at 10×
+  (salmon and gnaws most), 2.3 at 1×. Frame cost: LOG PR 73.
+
 ## Later
-Sound 2 (Build 73): event sounds (fire, flood, beavers, salmon) and a volume control. Sound weighted toward what is on
-screen when zoomed in is not built (one valley-wide mix today).
+Sound weighted toward what is on screen when zoomed in is not built (one valley-wide mix today; events pan by column).
