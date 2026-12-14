@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.50 (2026-12-14)
+- Fixed: in Firefox on a screen scaled to 110% or 175% (some laptops and desktops), the map never appeared; the game
+  took the screen's scale for a sign the phone had wiped it, and repainted forever instead of drawing.
+- Behind the scenes: a check-up of the last nine updates (speed, phones, docs). Nothing else changes in play.
+
 ## v0.2.49 (2026-12-13)
 - Better: the short stray squiggles of brook on the high flats, joined to no river or lake, are gone. A brook is
   drawn alone only once it runs 10 cells; one that reaches a lake, a river or the map's edge still shows from 4.

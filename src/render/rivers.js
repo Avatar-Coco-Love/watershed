@@ -51,7 +51,7 @@ export function takeRivers(sh, depth, flow, fx, fy, y0, y1, markAround) {
       const c = depth[i] > show && lake(x, y) ? 0 : widthCode(f, wid[i]), w = c ? wayOf(fx[i], fy[i]) : 0;
       if (c) wet[cy * n + Math.min(n - 1, Math.floor(x / chunk))] = 1;
       if (c === wid[i] && w === way[i]) continue;
-            wid[i] = c; way[i] = w; lev[i] = c ? Math.max(1, levelOf(f)) : 0;
+      wid[i] = c; way[i] = w; lev[i] = c ? Math.max(1, levelOf(f)) : 0;
       markAround(x, y, REACH);
     }
   }

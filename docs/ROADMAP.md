@@ -25,16 +25,7 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
 ## M2 Soil and forest (0.2.x)
 Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the Learn step.
 - [x] PRs 14 to 30 (soil to Audit 30): moved word for word to `archive/roadmap-done.md` in Audit 40
-- [x] Fire 2 (PR 31): scars hatched on the Forest sheet, scars reseed ×2 for 20 years, `tools/fire-run.cjs` (numbers in `fire.md`)
-- [x] Seasons on the map 1 (PR 32, D-109, D-223, `systems/seasons.md`): autumn woods, winter frost and ice
-- [x] Seasons on the map 2 (PR 33, D-224): spring greens the damp ground, following the water
-- [x] Build 34 (PR 34, D-225): 10× back within its work budget: the water repaint in bands, only the changed box; worn land relined only on screen
-- [x] Design 35 (PR 35, D-110): played the year round at 390×844; specs for Shores 1 and 2 (`systems/shores.md`); M2's
-  Learn prepared (`playtests/m2.md`); fire balance put as Q-027, M3 as Q-028
-- [x] Fire balance (PR 36, D-111, owner's pick Q-027 a): `FIRE_STRIKES` 2 → 10 at spread 1.4, measured in `fire.md`;
-  Q-026 and Q-028 recorded (D-015, D-112)
-- [x] Build 37 (PR 37, D-226): Shores 1, lake shores inked as smooth lines (`systems/shores.md`)
-- [x] Build 38 (PR 38, D-227): Shores 2, rivers as smooth lines that widen with flow (`systems/shores.md`)
+- [x] PRs 31 to 38 (Fire 2 to Shores 2): moved word for word to `archive/roadmap-done.md` in Audit 50
 - [x] Build 39 (PR 39, D-113): a first-minute hint for Plant; the tool bar in one row on portrait phones (360 px and up)
 - [x] Audit 40 (PR 40, D-016): the Menu button in the bar no longer starts a second save (B-012, the flaky menu test);
   `npm run profile` and `npm run touch` for the audits' sweeps
@@ -48,7 +39,9 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] Build 47 (PR 47, D-116): the Change sheet, land lost and gained since Year 1, key C; steps tuned to 17 to 23% at Year 15
 - [x] Build 48 (PR 48, D-230): this year's high water as a dashed line on the Water sheet (`systems/sheets.md`)
 - [x] Build 49 (PR 49, D-231): Shores 3, lone river squiggles under 10 cells dropped (`systems/shores.md`)
-- [ ] **Audit 50 (next):** PRs 41 to 49 (`ORCHESTRATION.md` § Audit). Claude-led, ready
+- [x] Audit 50 (PR 50, D-017): the map draws again in Firefox at a 110% or 175% screen scale (B-014); PRs 41 to 49
+  cost no frame time (measured beside Audit 40's build)
+- [ ] **Build 51 (next):** § water sweep moved out of `main.js` into `src/ui/` (Debt; nothing changes in play). Claude-led, ready
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)
@@ -68,17 +61,22 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - At 10× (4×, this container, 3 runs, medians) our work p95 is 7.3 ms (ok) but the frame gap p95 is 24 ms (budget 20;
   idle is 18 here); "10× with a fire front" work p95 11.3 ms. Next costs: autosave slices (5–10 ms), tree-mark blocks.
   Check on a real phone before more work. Audit 40 (3 runs, medians, work / gap p95 ms): 10× 7.5 / 20.6, water sheet
-  8.1 / 19.5, fire front 9.9 / 23.7, pinch 6.2 / 50.4. Claude: code
+  8.1 / 19.5, fire front 9.9 / 23.7, pinch 6.2 / 50.4. Audit 50 (3 runs): 10× 9.2 / 25.3, water sheet 9.9 / 26.5, fire
+  front 13.4 / 35.2, pinch 8.1 / 57.0; Audit 40's build the same hour (2 runs): 10× 10.1–10.8 / 25.5–28.7, water sheet
+  10.5–13.6, fire front 12.5–14.4: the container is slower, not the game (D-017). Claude: code
 - ~~A fire step with a 300-cell front: ~0.5 ms unthrottled (spec target 0.3; PR 28).~~ Audit 30: 0.04 ms warm (Node,
   256²); the perf tool was rebuilding the burning list each run. Claude: performance
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
   Claude: code
-- `src/main.js` is at 420 of 500 lines (Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
-  timing). Next near the cap: § water sweep into `src/ui/`. Claude: code
+- `src/main.js` is at 434 of 500 lines (Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
+  timing; 14 lines added since). Next near the cap: § water sweep into `src/ui/` (Build 51). Claude: code
 - Pinch and pan run ~40 fps at 2× pixels on a 4× throttled CPU in headless software drawing (60 at 1× pixels). Check on a
   real phone first; if it shows, stack the contour layer as its own canvas and move it with a CSS transform. Claude: code
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code
+- A canvas handed back blank at 1× pixels without `contextrestored` is not noticed: its scale is 1 either way, so the
+  scale check in `render/frame.js` (B-013) can't see it, and only the next whole redraw paints it (Audit 50). Rare: a
+  1× phone short of graphics memory on a browser without the event. Claude: code

@@ -47,6 +47,33 @@ async function run() {
       check(`${how}: no errors`, errors.length === 0, errors.join(' | '));
       await page.close();
     }
+    // B-014: a browser that keeps the canvas scale as a 32-bit float (Firefox) gives back 1.0909… for a screen at 110%
+    // or 175%, not the exact number set. The scale check must not take that for a lost canvas (it then repainted every
+    // sheet every frame and never drew the map).
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.1 });
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.addInitScript(() => {
+      try { localStorage.setItem('watershed.hints', 'all'); } catch (_) { /* none */ }
+      Object.defineProperty(window, 'devicePixelRatio', { get: () => 60 / 55 }); // Firefox at 110%: 60 / 55 app units
+      const P = CanvasRenderingContext2D.prototype, get = P.getTransform, put = P.putImageData;
+      P.getTransform = function () { const t = get.call(this); t.a = Math.fround(t.a); t.d = Math.fround(t.d); return t; };
+      window.__puts = 0; P.putImageData = function (...a) { window.__puts++; return put.apply(this, a); };
+    });
+    await page.goto(srv.url + '?seed=3');
+    await page.waitForFunction(() => window.__ws && window.__ws.cam, null, { timeout: 10000 });
+    await page.evaluate(() => { window.__ws.game.clock.paused = true; });
+    await page.waitForTimeout(1500);
+    const puts0 = await page.evaluate(() => window.__puts);
+    await page.waitForTimeout(1000);
+    const { puts, ink } = await page.evaluate(() => {
+      const c = document.getElementById('map'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      let a = 0; for (let i = 3; i < d.length; i += 4 * 97) a += d[i] > 0;
+      return { puts: window.__puts, ink: a };
+    });
+    check('a float scale (110%): the map is drawn', ink > 100, ink + ' inked samples');
+    check('a float scale (110%): the sheets are not repainted while paused', puts - puts0 < 5, (puts - puts0) + ' image copies in 1 s');
+    check('a float scale (110%): no errors', errors.length === 0, errors.join(' | '));
+    await page.close();
   } finally { await browser.close(); srv.close(); }
   return out;
 }
