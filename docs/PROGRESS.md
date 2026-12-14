@@ -5,7 +5,7 @@ Version: 0.3.71
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). The owner's
 second run of 6 (D-124): 68 Salmon 1, 69 Salmon 2, 70 Audit and 71 Meanders 2 (built), 72 Sound 1 (wind, rain and
 river that follow the map, and mute), 73 Sound 2 (event sounds and volume). Confirmed pillar: everything is deeply
-connected (D-126); Design 75 maps the links. For 69 to 73 every Shared question takes its
+connected (D-126); Design 75 maps the links. Scenarios follow Sound (D-126, Q-004). For 69 to 73 every Shared question takes its
 recommended option (D-018). M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)

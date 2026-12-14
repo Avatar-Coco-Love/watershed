@@ -38,24 +38,24 @@ Wetlands, beavers and salmon, in that order. Started before M2's share results (
 come. The owner's runs of 6 (D-010): PRs 62 to 67, then 68 to 73 (D-124); for 69 to 73 every Shared question takes
 its recommended option (D-018).
 - [x] PRs 62 to 65 (Wetlands 1 to Design 65): moved word for word to `archive/roadmap-done.md` in Build 71
-- [x] Beavers 1 (PR 66, D-242): up to 3 colonies come to wooded gentle streams (8 to 26 years after a wood is
-  planted) and keep a dam; marsh grows round most ponds; format 7. A dam that leaks: Q-038
-- [x] Beavers 2 (PR 67, D-243): they eat the wood, leave after 14 to 61 years, rings and Invite; format 8. Q-039
-- [x] Salmon 1 (PR 68, D-244): the run from the mouth to shaded clean gravel, red chevrons in autumn; format 9. Q-040
-- [x] Salmon 2 (PR 69, D-245): red rings where salmon nearly reach gravel, Invite brings them over; spawned fish feed
-  the banks (soil, faster woods), shown as red dots; format 10
+- [x] PRs 66 to 69 (Beavers 1 to Salmon 2): moved word for word to `archive/roadmap-done.md` in Build 71
 - [x] Audit 70 (D-246): a reload keeps the flow, the red rings and fed banks (format 11); rings and dots read at 320 px
 - [x] Meanders 2 (PR 71, D-247): the outer edge is scoured as well as the bank: bends travel near D-122's speed for
   the first decades, then settle (2.6 to 3.5 cells off by Year 300, was 1.2 to 1.7); more oxbows and marsh in them
 - [ ] A dam leaks a little (Q-038 a, D-125; Build, ready): a share of the pond seeps to the stream below each step
 - [ ] Sound 1 (Build 72, next, D-124): ambient wind, rain and river that follow the map (Web Audio, made in code, no files), and mute (D-126)
 - [ ] Sound 2 (Build 73, D-124): event sounds (fire, flood, beavers, salmon) and volume
+- [ ] Scenarios (after Sound; owner, 2026-12-14, D-126): each starts from a different valley with goals that tick
+  themselves as the land changes. Three goal kinds, Proposed: Reach (ticks the moment it's true, stamped with the
+  year), Hold (must stay true for a span; a bar fills, then it ticks), Keep (breaks if it ever fails; the rest can
+  still be finished). A goal card on the map, a scenario list, and a completed screen with a before/after share
+  picture. Mock-up: https://claude.ai/artifact/FGEvyF2UijEjMrCathbKK8. Names, story and goals are the owner's
+  (Q-004); Design 75 specs it in `systems/scenarios.md` with options. (Later's first-scenario line: archived)
 - [ ] Design 75 (D-126, owner): map every link between systems (trees, soil, water, floods, wetlands, fire, beavers,
   salmon, meanders, sound), find the loops not yet closed, and spec them as the next builds
 
 ## Later (order to be decided in Design PRs)
 - Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 and 28)
-- The first scenario ("heal a ruined valley") with a goal and a share card ⏳ Q-004
 - Year-500 time-lapse and share image · Daily seeded scenario
 
 ## Debt

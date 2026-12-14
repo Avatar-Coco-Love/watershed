@@ -39,7 +39,8 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   river, onto the beach (soil first, rock at `ROCK_WEAR`), and cuts harder: `MEANDER_RATE` 0.05 → 1, `MEANDER_SHARE`
   0.5 → 1, `MEANDER_POOL` 0.002 → 0.004, new `MEANDER_SCOUR` 1 (D-247). `tools/meander-run.cjs` gains `--set`, a bend
   speed from Year 20, wetland in old channels and wood taken. Owner: the connected-ecosystem pillar is Confirmed in
-  `VISION.md`, Design 75 on the roadmap, mute moves to Sound 1 (D-126).
+  `VISION.md`, Design 75 and Scenarios (after Sound, with Reach, Hold and Keep goals) on the roadmap, mute moves to
+  Sound 1 (D-126). ROADMAP PRs 66 to 69 and Later's first-scenario line archived word for word.
 - **Observed:** Meanders 1 held because the soil wash refilled each cut (seed 1, 10 years: 1.08 back of 1.07 cut).
   Full run (`meanders.md` § Measured: Meanders 2): 0.4 to 3.7 cells in 25 years by Year 50, then settling to about 0
   after Year 100; moved cells 2.6 to 3.5 off by Year 300 (was 1.2 to 1.7); oxbows 0 to 5 (before 0 to 2); more marsh in

@@ -9,6 +9,9 @@ itself and to player input." Added to `VISION.md` as Confirmed. Design 75 maps e
 soil, water, floods, wetlands, fire, beavers, salmon, meanders, sound), finds the loops not yet closed, and specs them
 as the next builds. Meanders 2 serves it where the spec already allows (D-247). Set in the same conversation: Sound 1
 (72) carries the mute control too; Sound 2 (73) keeps event sounds and volume (was: mute and volume in 73, D-124).
+Also (owner, same day): **Scenarios** come after Sound, each from a different valley with goals that tick themselves
+(Reach, Hold, Keep: Proposed), a goal card, a scenario list and a completed screen with a before/after share picture
+(`ROADMAP.md`; names, story and goals stay the owner's, Q-004); Design 75 specs it in `systems/scenarios.md`.
 Not chosen: leaving it with pillar 1 (Proposed), or one more system before the links are mapped.
 
 ### D-125 Q-032 to Q-041 answered with the recommended option (owner, 2026-12-14; D-018)
