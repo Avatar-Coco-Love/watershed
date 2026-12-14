@@ -72,3 +72,10 @@ the marks as last drawn and `take`, the one pass over a new burn map. `main.js` 
 and a stroke's copy, so a pinch can't bring burned trees back) and the tree queue it shares with grown trees.
 400 → 385 lines; no change in play (`firework.test`, headless, 9 checks). Not chosen: moving the tree queue too (grown
 trees and a Plant stroke feed it; one topic a file); folding fire into `ui/wornwork.js`.
+
+### D-236 The tree marks live in `ui/treework.js` (Claude-led, PR 59; D-234, D-235)
+`src/main.js` was at 388 of 500 lines. `makeTreeWork(forest, size, { onScreen, relines })` now holds `markStep`,
+`marksOf`, the marks as last drawn and the queue of blocks: `take` (grown trees, on the worn land's terms), `add`
+(fire's marks feed it), `clear`, `planted`, `reset`, `prune` and `move`. `main.js` keeps the loop's turn order.
+388 → 377 lines; no change in play (`treework.test`, headless, 14 checks). Not chosen: moving the Plant dab itself
+(it repaints the Forest sheet, which `main.js` owns); folding trees into `ui/firework.js` (one topic a file).

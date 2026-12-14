@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.2.59 (2026-12-14)
+- Behind the scenes: the code that redraws the tree marks as woods grow, burn or are planted moved to its own file,
+  to keep the main file small. Nothing changes in play.
+
 ## v0.2.58 (2026-12-14)
 - How to play ends with **Show the first hints again**: the three first-minute hints start over from "hold a finger
   on the map". Your valley is kept as it is.

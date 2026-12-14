@@ -1,23 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`; PR 54: `archive/log-pr54.md`.
-
-## PR 55 · v0.2.55 · Design: Year 11 at 390×844; specs for a sheet key, How to play, the hints again (2026-12-14)
-- **What:** no gameplay code. Played 0.2.54 with Playwright at 390×844 (touch, 2× pixels), No. 21: one Raise stroke,
-  five Plant taps, 10× to Year 11 (a wet spring), then Water, Soil, Forest, Change and the menu; the start view at
-  844×390, 1280×800 and 320×568. New specs: § the sheet key in `sheets.md` (Build 56), `systems/help.md` (How to
-  play, Build 57; the hints again, Build 58). D-117. Inbox empty, no owner answers since PR 36: no new decisions.
-- **Observed:** no console errors. The hints step on as planned (the time hint left after 25 s without a Water tap).
-  Each sheet paints three or four washes with nothing saying what they mean; after the hints a ~100 px band sits
-  empty between the map and the bar (390×844), and the hint's spot exists at all four sizes. Five Plant taps make five
-  groves of ~10 trees by Year 11. The Change sheet at Year 11 reads as a pepper of small pink patches: on No. 3 at
-  Year 15, 18.3% of dry cells changed, only 4.7% of those stand alone, a 3×3 mean would cut the sheet to 12.2%.
-- **Bugs:** none new.
-- **Claude-led picks (change any with one line):** the next three Builds (sheet key, How to play, hints again) over
-  smoothing Change or the tree-queue move; key wording and swatches; H and ? for How to play; the hints-again button
-  on the How to play plate, not a Settings page; ROADMAP PRs 39 to 49, four old asks and LOG PR 52 archived word for
-  word; next up Build 56.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`; PR 54: `archive/log-pr54.md`; PR 55: `archive/log-pr55.md`.
 
 ## PR 56 · v0.2.56 · Build: the sheet key (2026-12-14)
 - **What:** `sheets.md` § the sheet key (D-117, D-118). New `ui/key.js` `makeKey(game, hint)`: while Water, Soil,
@@ -68,3 +52,17 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Claude-led picks (change any with one line):** the button above Back (Back stays last and focused); the menu
   closes at once so the hint is seen; the button always shows (even while hints run); LOG PR 54 archived word for
   word; next up Build 59 (the tree queue out of `main.js`).
+
+## PR 59 · v0.2.59 · Build: § the tree queue moved out of `main.js` (2026-12-14)
+- **What:** ROADMAP Debt (D-236). New `ui/treework.js` `makeTreeWork(forest, size, { onScreen, relines })` holds
+  `markStep`, `marksOf`, the marks as last drawn and the queue of blocks, with `take` (the seq and stroke-in-hand
+  guard, cover, age and dead taken, changed blocks queued), `add` (each block once; fire's marks feed it), `clear`
+  (a burned cell), `planted` (a Plant dab's box), `reset` (a stroke taken back), `prune` (off-screen heads dropped)
+  and `move` (one block relined a frame). `main.js` keeps the loop's turn order. 388 → 377 lines; no change in play.
+- **Tests:** new `treework.test.cjs` (14, headless; 850 in all). It fails on 0.2.58 (no `ui/treework.js`). The browser forest,
+  Plant and fire tests pass unchanged.
+- **Observed:** at 390×844, a Plant stroke at 10× to Year 4: the same marks, no page errors, the queue empties.
+- **Bugs:** none new.
+- **Claude-led picks (change any with one line):** the file name and its seven calls; `prune` kept apart from
+  `move` (the loop drops off-screen blocks every frame, relines only on a free turn); LOG PR 55 archived word for
+  word; next up Audit 60.
