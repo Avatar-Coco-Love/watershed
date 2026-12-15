@@ -4,7 +4,10 @@
 // once, and plays; play goes on after. Share makes one picture (render/lapse.js) to post or save.
 // Opening pauses the clock; closing restores the pause from before (as the menu does). Every storage access is wrapped.
 import * as C from '../config.js';
-import { takeFrame, frameDue, thinYears, stripYears } from '../sim/lapse.js';
+import { takeFrame, frameDue, thinYears } from '../sim/lapse.js';
+import { allMarks, frameAt, groupMarks, groupAt, spanEvents, stripMarked, markLine, bigFire, WORDS, FIRE, DAM, RUN } from '../sim/lapsemarks.js';
+import { colonies } from '../sim/beaver.js';
+import { runOf } from '../sim/salmon.js';
 import { makeSoil } from '../sim/soil.js';
 import { clockLabel } from '../sim/clock.js';
 import { frameCanvas, drawFrame, drawCard } from '../render/lapse.js';
@@ -23,18 +26,22 @@ function dropAll() {
     keys.forEach(k => ls.removeItem(k)); ls.removeItem(C.LAPSE_KEY);
   } catch (_) { /* nothing kept */ }
 }
-const blank = seed => ({ format: 1, seed, years: [], every: C.LAPSE_EVERY, shown500: false });
+// Format 2 (Build 88) adds `marks` ([year, kind] pairs: fires, the first dam, the first run) and `seen` ({ dam, run },
+// set on the first look, so a valley that had beavers before its marks were kept never marks them late).
+const blank = seed => ({ format: 2, seed, years: [], every: C.LAPSE_EVERY, shown500: false, marks: [] });
 export function loadStore(seed, fresh = false) {
   let meta = null;
   try { meta = JSON.parse(get(C.LAPSE_KEY) || 'null'); } catch (_) { meta = null; }
   const frames = new Map();
-  if (fresh || !meta || meta.format !== 1 || meta.seed !== seed || !Array.isArray(meta.years)) { dropAll(); return { meta: blank(seed), frames }; }
+  if (fresh || !meta || (meta.format !== 1 && meta.format !== 2) || meta.seed !== seed || !Array.isArray(meta.years)) { dropAll(); return { meta: blank(seed), frames }; }
   for (const y of meta.years) {
     const t = get(frameKey(y));
     try { const b = t && fromB64(t); if (b && b.length === 2 * C.LAPSE_SIZE * C.LAPSE_SIZE) frames.set(y, b); } catch (_) { /* a broken frame is skipped */ }
   }
   meta.years = meta.years.filter(y => frames.has(y));
   meta.every = meta.every || C.LAPSE_EVERY;
+  if (meta.format === 1) { meta.format = 2; delete meta.seen; } // a format-1 store reads with no marks
+  meta.marks = Array.isArray(meta.marks) ? meta.marks.filter(m => Array.isArray(m) && Number.isInteger(m[0]) && WORDS[m[1]]) : [];
   return { meta, frames };
 }
 
@@ -44,7 +51,7 @@ export function makeLapse(game, hooks, fresh = false) {
   const $ = id => document.getElementById(id);
   const root = $('lapse'), plate = root.querySelector('.lapse-plate'), view = $('lapse-view'), vctx = view.getContext('2d');
   const yearLine = $('lapse-year'), scrub = $('lapse-scrub'), knob = scrub.querySelector('.knob'), play = $('lapse-play');
-  const shareBtn = $('lapse-share'), pic = $('lapse-card'), note = $('lapse-note');
+  const ticks = scrub.querySelector('.ticks'), shareBtn = $('lapse-share'), pic = $('lapse-card'), note = $('lapse-note');
   const { meta, frames } = loadStore(game.seed, fresh);
   let unsaved = [], open = false, wasPaused = false, playing = false, t = 0, last = 0, seenYear = 0, pending = false, side = 0, showingCard = false;
   const canvases = new Map(); // year → its frame drawn small, kept while the plate is open
@@ -65,6 +72,7 @@ export function makeLapse(game, hooks, fresh = false) {
   function tick(free) {
     const s = game.clock.seasons, y = frameDue(s, meta.every), now = clockLabel(game.clock).year;
     if (y && !frames.has(y)) { const l = hooks.layers(); if (l) note1(y, takeFrame(l.land, l.water, l.forest, l.soil)); }
+    noteEvents(s, now);
     if (!seenYear) seenYear = now;
     if (seenYear < C.LAPSE_OPEN_YEAR && now >= C.LAPSE_OPEN_YEAR && !meta.shown500) { pending = true; meta.shown500 = true; unsaved.push(0); }
     seenYear = now;
@@ -75,12 +83,26 @@ export function makeLapse(game, hooks, fresh = false) {
       writeMeta();
     }
   }
+  // § the years that mattered (Build 88): a big fire as each Winter begins (the fire is out by then), the first dam and
+  // the first run as soon as they show. Kept in the store's index, written with it.
+  let fireYear = 0;
+  function noteEvents(s, now) {
+    const l = hooks.layers();
+    if (!l) return; // the valley's layers not here yet: nothing to look at
+    const f = l.forest, dam = colonies(f) > 0, run = runOf(f) > 0;
+    if (!meta.seen) { meta.seen = { dam, run }; return; } // the first look: what is already there is not news
+    const mark = k => { meta.marks.push([now, k]); unsaved.push(0); };
+    if (dam && !meta.seen.dam) { meta.seen.dam = true; mark(DAM); }
+    if (run && !meta.seen.run) { meta.seen.run = true; mark(RUN); }
+    const whole = Math.floor(s + 1e-9);
+    if (whole % 4 === 3 && fireYear !== now) { fireYear = now; if (f.burn && bigFire(f.burn) && !meta.marks.some(m => m[0] === now && m[1] === FIRE)) mark(FIRE); }
+  }
   // An older save has no Year 1: it is made again from the seed's start land, with no water or woods yet.
   function gotBase(h) {
     if (frames.has(1) || !h) return;
     const size = Math.round(Math.sqrt(h.length));
     frames.set(1, takeFrame({ size, height: h }, null, null, makeSoil(h, size).depth));
-    if (open) { t = Math.min(t + 1, years().length - 1); show(); }
+    if (open) { t = Math.min(t + 1, years().length - 1); drawTicks(); show(); }
   }
 
   // § the plate
@@ -92,7 +114,7 @@ export function makeLapse(game, hooks, fresh = false) {
     view.style.width = view.style.height = pic.style.maxWidth = side + 'px';
     pic.style.maxHeight = side + 'px';
     view.width = view.height = Math.round(side * dpr);
-    show();
+    drawTicks(); show();
   }
   const canvasOf = y => { if (!canvases.has(y)) canvases.set(y, frameCanvas(frames.get(y))); return canvases.get(y); };
   function show() {
@@ -104,17 +126,38 @@ export function makeLapse(game, hooks, fresh = false) {
     const i = Math.floor(t), f = t - i;
     drawFrame(vctx, canvasOf(ys[i]), 0, 0, view.width);
     if (f > 0 && i + 1 < n) drawFrame(vctx, canvasOf(ys[i + 1]), 0, 0, view.width, f);
-    const at = ys[Math.round(t)];
-    yearLine.textContent = 'Year ' + at;
+    const at = ys[Math.round(t)], ev = spanEvents(ys, Math.round(t), meta.marks);
+    yearLine.textContent = said && said.t === t ? said.text : ev.length ? `Year ${at} · ${WORDS[ev[0][1]]}` : 'Year ' + at;
     const k = n > 1 ? t / (n - 1) : 1;
     knob.style.left = `calc(${(k * 100).toFixed(2)}% - ${(k * 22).toFixed(1)}px)`;
     scrub.setAttribute('aria-valuenow', String(at)); scrub.setAttribute('aria-valuetext', 'Year ' + at);
   }
-  function scrubTo(v) { t = v; show(); }
+  function scrubTo(v) { t = v; said = null; show(); }
+  // § ticks: drawn on the scrub bar's own canvas; ticks closer than a finger share one target (sim/lapsemarks.js).
+  let groups = [], said = null;
+  const TICK = { 1: ['#a8432c', 22], 2: ['#6b4a2b', 22], 3: ['#7d8791', 22], 4: ['#b8862e', 12], 5: ['#4f7fb0', 12] };
+  function drawTicks() {
+    const w = scrub.clientWidth, dpr = Math.min(window.devicePixelRatio || 1, 2), ys = years();
+    ticks.width = Math.round(w * dpr); ticks.height = Math.round(44 * dpr); ticks.style.width = w + 'px';
+    const c = ticks.getContext('2d'), marks = allMarks(game.seed, ys, meta.marks);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, 44);
+    groups = groupMarks(marks, ys, w);
+    const n = ys.length, span = Math.max(1, w - 22);
+    for (const k of [5, 4, 3, 2, 1]) for (const [y, kind] of marks) { // the most telling drawn last, on top
+      if (kind !== k) continue;
+      const [col, h] = TICK[k], x = Math.round(11 + (n > 1 ? frameAt(ys, y) / (n - 1) : 1) * span) + 0.5;
+      c.strokeStyle = col; c.lineWidth = k <= 3 ? 2.5 : 1.5; c.beginPath(); c.moveTo(x, 22 - h / 2); c.lineTo(x, 22 + h / 2); c.stroke();
+    }
+  }
+  function jumpTo(g) { setPlaying(false); cardOff(); t = g.at; said = { t, text: markLine(g.year, g.kind) }; show(); }
+  const jumpMark = d => { // Shift+← → : the mark before or after
+    const r = Math.round(t), g = d > 0 ? groups.find(q => q.at > r) : [...groups].reverse().find(q => q.at < r);
+    if (g) jumpTo(g);
+  };
   function setPlaying(on) {
     const n = years().length;
     if (on && t >= n - 1) t = 0; // Play at the end starts again from Year 1
-    playing = on && n > 1; play.textContent = playing ? 'Pause' : 'Play'; play.setAttribute('aria-pressed', String(playing));
+    playing = on && n > 1; if (playing) said = null; play.textContent = playing ? 'Pause' : 'Play'; play.setAttribute('aria-pressed', String(playing));
     last = performance.now();
     if (playing) requestAnimationFrame(step);
   }
@@ -150,7 +193,7 @@ export function makeLapse(game, hooks, fresh = false) {
   // playtest Artifact), the picture opens in the plate to press and hold.
   function card(canvas = document.createElement('canvas')) {
     const ys = years(), now = clockLabel(game.clock).year;
-    return hooks.card(canvas, stripYears(ys).map(y => ({ year: y, bytes: frames.get(y) })), now);
+    return hooks.card(canvas, stripMarked(ys, meta.marks).map(y => ({ year: y, bytes: frames.get(y) })), now);
   }
   function cardOn(url) {
     showingCard = true; pic.src = url; pic.hidden = false; note.hidden = false; view.hidden = true; scrub.hidden = true; yearLine.hidden = true;
@@ -185,9 +228,15 @@ export function makeLapse(game, hooks, fresh = false) {
   root.addEventListener('pointerdown', e => e.stopPropagation());
   let dragging = null;
   const scrubAt = e => { const r = scrub.getBoundingClientRect(), n = years().length; setPlaying(false); scrubTo(Math.max(0, Math.min(1, (e.clientX - r.left - 11) / Math.max(1, r.width - 22))) * (n - 1)); };
-  scrub.addEventListener('pointerdown', e => { dragging = e.pointerId; try { scrub.setPointerCapture(e.pointerId); } catch (_) { /* fine */ } scrubAt(e); });
+  let downX = 0;
+  scrub.addEventListener('pointerdown', e => { dragging = e.pointerId; downX = e.clientX; try { scrub.setPointerCapture(e.pointerId); } catch (_) { /* fine */ } scrubAt(e); });
   scrub.addEventListener('pointermove', e => { if (dragging === e.pointerId) scrubAt(e); });
-  const lift = e => { if (dragging === e.pointerId) { dragging = null; t = Math.round(t); show(); } };
+  const lift = e => {
+    if (dragging !== e.pointerId) return;
+    dragging = null;
+    const x = e.clientX - scrub.getBoundingClientRect().left, near = Math.abs(e.clientX - downX) < 8 && groupAt(groups, x);
+    if (near) jumpTo(near); else { t = Math.round(t); show(); } // a tap on a tick jumps to its frame and says what happened
+  };
   scrub.addEventListener('pointerup', lift); scrub.addEventListener('pointercancel', lift);
   const stepBy = d => { setPlaying(false); cardOff(); scrubTo(Math.round(t) + d); };
   // A capture listener made before the menu's, so while open no other sees a key.
@@ -198,6 +247,7 @@ export function makeLapse(game, hooks, fresh = false) {
     if (!plain) return;
     if (k === 'Escape') { e.preventDefault(); close(); }
     else if (k === ' ') { e.preventDefault(); if (!e.repeat) { cardOff(); setPlaying(!playing); } }
+    else if ((k === 'ArrowLeft' || k === 'ArrowRight') && e.shiftKey) { e.preventDefault(); jumpMark(k === 'ArrowLeft' ? -1 : 1); }
     else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); stepBy(k === 'ArrowLeft' ? -1 : 1); }
     else if (k === 's' || k === 'S') { e.preventDefault(); if (!e.repeat) share(); }
     else if (k === 'Tab') { // Tab stays inside the plate
@@ -214,6 +264,6 @@ export function makeLapse(game, hooks, fresh = false) {
     tick, gotBase, sync, close, card, share,
     open: () => openPlate(false),
     get isOpen() { return open; }, get playing() { return playing; }, get at() { return t; },
-    get frames() { return frames; }, get years() { return years(); }, get meta() { return meta; },
+    get frames() { return frames; }, get groups() { return groups; }, get line() { return yearLine.textContent; }, get years() { return years(); }, get meta() { return meta; },
   };
 }

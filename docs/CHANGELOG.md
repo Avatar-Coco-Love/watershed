@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.88 (2026-12-15)
+- **The years that mattered.** The time-lapse's bar now has marks: blue for each wet year, ochre where a dry spell
+  began, and taller ones for a big fire (red), your valley's first beaver dam (brown) and its first salmon run
+  (grey). Tap a mark to jump there: the line under the picture says what happened ("Year 212 · a wet year"). On a
+  keyboard, Shift+← → go mark to mark. The share picture's strip now prefers years with a fire, a dam or a run.
+
 ## v0.3.87 (2026-12-15)
 - **Time-lapse.** Every 10 years your valley is quietly noted. Menu → **Time-lapse** plays it from Year 1 to now in a
   few seconds: lakes fill, woods creep and burn back, rivers wander. Drag the bar to any year. At Year 500 it opens by
