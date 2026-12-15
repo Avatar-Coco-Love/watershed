@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.86';
+export const VERSION = '0.3.87';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -362,6 +362,16 @@ export const ARROW_SPACING_PX = 30;  // flow arrows: at most one in each square 
 // § the Change sheet (systems/sheets.md, D-115): height lost or gained since Year 1 in three steps. Claude-led; tuned so a
 // Year-15 valley shows change on 10 to 25% of its cells, the darkest step on river cuts, fans and strokes (LOG PR 47).
 export const CHANGE_STEPS = [0.0045, 0.008, 0.012];
+
+// § lapse (systems/timelapse.md, Build 87, D-264): the valley noted as a small frame every LAPSE_EVERY years, in its own
+// storage keys beside the save. Claude-led picks; change any with one line.
+export const LAPSE_SIZE = 64;     // a frame is this many blocks a side (4×4 cells each): ~11 KB of storage
+export const LAPSE_EVERY = 10;    // a frame as Autumn begins of Year 1 and of every year divisible by this
+export const LAPSE_KEEP = 60;     // past this many, every other frame between the first and the last is dropped
+export const LAPSE_FPS = 5;       // frames a second when the time-lapse plays, cross-faded
+export const LAPSE_KEY = 'watershed.lapse'; // { format, seed, years, every, shown500 }; each frame at LAPSE_KEY + '.' + year
+export const LAPSE_OPEN_YEAR = 500; // the time-lapse opens by itself, once, as the clock first reaches this year
+export const LAPSE_CARD = [1080, 1350]; // the share picture, px (a phone post)
 
 // § performance budget (D-207), checked by `npm run perf` at 390×844 on a 4× throttled CPU. Claude-led; change any with one line.
 export const FRAME_BUDGET_MS = 20;     // p95 gap between frames: 60 fps with the odd late frame

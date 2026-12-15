@@ -29,6 +29,11 @@ import { renderForestSheet, findAllMarks, marksKey } from './render/forest.js';
 import { renderChangeSheet } from './render/change.js';
 import { makeFrame, union } from './render/frame.js';
 import { makeSound } from './audio/sound.js';
+import { makeLapse } from './ui/lapse.js';
+import { drawCard } from './render/lapse.js';
+import { forestShares } from './sim/forest.js';
+import { countWet } from './sim/wetland.js';
+import { runOf } from './sim/salmon.js';
 
 // § setup
 const params = new URLSearchParams(location.search);
@@ -118,7 +123,7 @@ const putWater = sweeper.put; // copy a box of the water sheet to its canvas (a 
 // (systems/forest.md § drawing) or the Change sheet (systems/sheets.md: land lost and gained since Year 1, against the
 // start land the Worker makes again from the seed, asked for when first shown). The brush works on each.
 let shownSheet = 'map', arrows = [], arrowsKey = '', baseHeight = null;
-link.onBase = h => { baseHeight = h; if (shownSheet === 'change' && water) paintWater(); };
+link.onBase = h => { baseHeight = h; lapse.gotBase(h); if (shownSheet === 'change' && water) paintWater(); };
 const landFade = () => shownSheet === 'map' ? 0 : C.OVERLAY_FADE;
 function showSheet() {
   shownSheet = game.sheet;
@@ -351,16 +356,27 @@ syncVolume();
 window.addEventListener('keydown', e => { if ((e.key === 'n' || e.key === 'N') && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { sound.toggle(); syncSound(); e.preventDefault(); } });
 syncSound();
 
+// A plate opens (the menu, the time-lapse): a held brush or stroke ends first, and the valley is saved.
+function handsOff() {
+  if (brush.key) endKeyHold();
+  if (brush.pointer !== null) { if (stroke && stroke.box) { sendStroke(); hint.shaped(); } brush.pointer = null; stroke = null; }
+  brush.visible = false; fr.dirty = true; saver.save();
+}
+// § time-lapse (ui/lapse.js, systems/timelapse.md, Build 87): a small frame every 10 years, played from the Menu, and
+// by itself once at Year 500; Share draws the picture. Made before the menu, so its keys come first while it is open.
+const pct = v => Math.round(v * 100) + '%';
+const lapse = makeLapse(game, { hud, opened: handsOff, busy: () => menu.open,
+  layers: () => water && { land: terrain, water, forest, soil: soil.depth },
+  base: () => { if (!baseHeight) link.base(); return baseHeight; },
+  card: (canvas, strip, year) => drawCard(canvas, { terrain, contours, shores, forest, water, strip, seed, year,
+    facts: `Woods ${pct(forestShares(forest).wooded)} · Wetlands ${pct(countWet(forest.wet) / forest.wet.length)} · Salmon run ${runOf(forest) || 'none yet'}` }) }, !resume);
 // § menu (systems/menu.md): opening it pauses (ui/menu.js) and saves; a held brush or stroke ends first.
 const menu = makeMenu(game, {
   hud,
-  opened() {
-    if (brush.key) endKeyHold();
-    if (brush.pointer !== null) { if (stroke && stroke.box) { sendStroke(); hint.shaped(); } brush.pointer = null; stroke = null; }
-    brush.visible = false; fr.dirty = true; saver.save();
-  },
+  opened() { handsOff(); lapse.sync(); },
   hintsAgain() { hint.again(); key.sync(); fr.dirty = true; },
 });
+document.getElementById('menu-lapse').addEventListener('click', () => { menu.close(); lapse.open(); });
 if (linkSeed) menu.askLink(linkSeed);
 else if (asked) tidyAddress(resume || saver.save() ? '' : '?seed=' + seed); // a valley started from a link is kept at once
 
@@ -395,6 +411,7 @@ function frame(now) {
   else if (!paint && !saveNow && !fr.moving && shoreWork.due) shoreWork.move();
   else if (sharpQueue.length) relines(sharpQueue.shift());
   if (saveNow) saver.slice();
+  lapse.tick(!paint && !saveNow); // a frame noted as Autumn begins, its write never with a save slice (ui/lapse.js)
   sound.tick(now); // the voices follow the valley (audio/sound.js): a light read once a second
   fr.settle(now); // the view rested: sharpen the lines
   if (fr.dirty) fr.draw();
@@ -409,4 +426,4 @@ layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, sound, terrain, game, brush, brushRadius, hud, invite, treeWork, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, lapse, sound, terrain, game, brush, brushRadius, hud, invite, treeWork, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

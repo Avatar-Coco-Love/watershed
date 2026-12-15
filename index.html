@@ -45,6 +45,7 @@
     <div id="menu-main">
       <p id="menu-line" class="menu-text"></p>
       <button type="button" id="menu-continue">Continue</button>
+      <button type="button" id="menu-lapse" title="Time-lapse: the valley's years" hidden>Time-lapse</button>
       <button type="button" id="menu-help-btn" title="How to play (H or ?)">How to play</button>
       <button type="button" id="menu-sound" aria-pressed="true" title="Sound on or off (N)">Sound: on</button>
       <div class="menu-row" role="group" aria-label="Volume">
@@ -65,6 +66,24 @@
       <div id="help-list"></div>
       <button type="button" id="help-hints">Show the first hints again</button>
       <button type="button" id="help-back">Back</button>
+    </div>
+  </div>
+</div>
+<div id="lapse" hidden>
+  <div class="lapse-plate" role="dialog" aria-modal="true" aria-label="Time-lapse">
+    <div class="lapse-see">
+      <canvas id="lapse-view" aria-label="The valley over the years"></canvas>
+      <img id="lapse-card" alt="The share picture: the valley now and its years" hidden>
+    </div>
+    <div class="lapse-side">
+      <p id="lapse-year" aria-live="polite">Year 1</p>
+      <p id="lapse-note" hidden>Press and hold the picture to save it.</p>
+      <div id="lapse-scrub" role="slider" tabindex="0" aria-label="Year" aria-valuemin="1"><span class="track"></span><span class="knob"></span></div>
+      <div class="lapse-row">
+        <button type="button" id="lapse-play" aria-pressed="false" title="Play or pause (Space)">Play</button>
+        <button type="button" id="lapse-share" title="Share a picture (S)">Share</button>
+        <button type="button" id="lapse-close" title="Close (Esc)">Close</button>
+      </div>
     </div>
   </div>
 </div>

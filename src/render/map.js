@@ -6,7 +6,7 @@ import * as C from '../config.js';
 const STOPS = [[0, [126, 156, 112]], [0.35, [173, 182, 128]], [0.6, [201, 180, 132]], [0.85, [222, 210, 182]], [1, [246, 242, 230]]];
 // The tint at height h, written into `out` (no new arrays: this runs for every cell under a held brush, each frame).
 const TINT = [0, 0, 0];
-function tint(h, out = TINT) {
+export function tint(h, out = TINT) {
   let i = 1;
   while (i < STOPS.length - 1 && h > STOPS[i][0]) i++;
   const [h0, c0] = STOPS[i - 1], [h1, c1] = STOPS[i], f = h <= h1 ? (h - h0) / (h1 - h0) : 1;
