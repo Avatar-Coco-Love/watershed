@@ -3,6 +3,7 @@
 Status: **Confirmed: option (a), slow meanders: a bend moves about a cell in 25 years** (owner, D-122). Meanders 1
 built in PR 64 (`src/sim/meander.js`, D-240; § built below): bends wear and shift, but not yet at that speed.
 Meanders 2 built in PR 71 (D-247, § Meanders 2 at the end): near that speed for the first decades, then slower.
+Build 76 (D-250) tried two fixes for the slowing; neither kept bends travelling, both stay off (§ Build 76 at the end).
 
 ## Why
 Today rivers only cut down and fill: a river keeps its course for centuries, so the valley floor never changes shape
@@ -22,18 +23,7 @@ on a bank can be undercut) and pillar 3 (decades later the river is somewhere el
   downhill) and the old loop holds water as a pond.
 - Cost: one pass over river cells (~5 to 8% of the valley), inside the wearing step. Nothing new to save.
 
-## The choice (Q-029, answered (a), D-122)
-- **(a, recommended) Slow wander:** a bend moves about one cell in 25 years on the plain; an oxbow in a few centuries
-  on most seeds. The valley floor reshapes over a whole 500-year game; a single sitting sees banks creep.
-- **(b) Lively:** about one cell in 5 years; bends visibly move in a sitting at 10×, oxbows within a century, and
-  bank woods fall in often. More to watch, more loss; plains churn and may never settle.
-- **(c) Not yet:** keep rivers as they are until M3's wetlands and beavers are in, since both need a stable channel
-  to build on; revisit with the owner after M3.
-
-## Before building (whichever is picked)
-- Measure on seeds 1 to 4, 256², 300 years: bend speed (cells moved per century), oxbows formed, share of river
-  cells that changed place, land and soil kept exactly, and that rivers never fill the plain (a novice bot too).
-- The Change sheet (Build 46, `sheets.md`) is how a player would see it: red on the outer bank, brown on the inner.
+The choice (Q-029, answered (a), D-122) and "Before building": `archive/meanders-design45.md` (Build 76).
 
 ## Built: Meanders 1 (PR 64, D-240; Proposed, Claude-led code)
 The rule above, with what the measuring showed it needs. Every `MEANDER_EVERY` (9) water steps, after the wear:
@@ -47,16 +37,7 @@ The rule above, with what the measuring showed it needs. Every `MEANDER_EVERY` (
 - The same land settles on the river cell nearest the inner bank (across the river toward the centre): the beach.
 - Cost: 1.2 ms a pass at 256² on this machine (the stream wear 1.1, a water step 1.7), every 9th step: ~5%.
 
-## Measured (PR 64, `tools/meander-run.cjs`: 256², seeds 1 to 4, 300 years, novice and idle, against the same valley with MEANDER_RATE 0)
-- Bends do move: by Year 300, 3.4 to 11.6% of the river cells on gentle ground lie off the before-river, by 1.2 to
-  1.7 cells on average; 370 to 1000 banks cut right through. But the shift holds at about a cell rather than growing
-  (0.4 to 0.6 cells a century): the stream's own wear and the soil wash fill an undercut bank back in (seed 1, 40 years,
-  before the pool: cut-through banks lost 1.5 of land to the bends and gained 1.9 back). No new oxbows (equal to the before).
-- Soil kept exactly: the bends made or lost 1e-15 of 8 to 23 units moved. Rivers never fill the plain: river cells
-  and open water within 0.2 points of the before on every seed and bot.
-- Tried first: the bend from one cell to the next (8 ways): on wide sheet rivers it read noise, and moved no river.
-  Without the pool (cut only to the bed), rates 0.02 to 1 held near a cell too; with it, 0.05 and 0.2 both hold at
-  1.2 to 1.5 cells over 100 years, 0.2 shifting more cells. 0.05 is the gentler pick (Proposed).
+Measured, Meanders 1 (PR 64): `archive/meanders-design45.md` (moved in Build 76).
 
 ## Built: Meanders 2 (PR 71, D-247; Proposed, Claude-led code)
 Why Meanders 1 held: measured over 10 years (seed 1, from Year 20) the soil wash put back 1.08 of the 1.07 the bends
@@ -87,3 +68,13 @@ cut, sliding the bank above and the bed beside into each cut. Two changes:
 - The beds fill: mean river-bed soil doubles (0.013 to 0.025) on all 4 seeds, so the river rides level with its
   banks: gentle bend edges with no higher outer bank to cut rise from 0.91 to 0.96. Nothing ever takes bed soil out.
 - Build 76 fixes it (D-249); a flood that scours the beds is the other way, `links.md` Links 2 (Q-042).
+
+## Build 76: two tries, both off (D-250; `tools/meander-run.cjs`, 256², seeds 1 to 4, 300 years, novice and idle)
+New in the tool: bend speed after Year 100 (moved since Year 100, over the Year-21 banks), river-bed soil, gravel cells.
+- As built: 0.5+ cells in 25 years over Years 100 to 300 on 2 of 8 runs (−0.36 to 0.89).
+- `MEANDER_BEACH` 1 (a beach stops `MEANDER_POOL` under its inner bank, the rest carried `MEANDER_REACH` cells down):
+  0 of 8 (−0.11 to 0.44; better at Year 200 on 5 of 8); beds unchanged; rivers within 1.5 points.
+- Plus `MEANDER_ALONG` 1 (the scour reads the bed up and down the river too): 2 of 8, rivers 2.8 points narrower
+  (seed 4 novice), 300 to 1000 fewer gravel cells on 3 of 4 novice runs.
+- Why: the before-valley's beds (no bends at all) fill as much (0.024 to 0.036 at Year 300 against 0.025 to 0.039):
+  the wash fills every bed, and bends cannot carry it away. A flood that scours the beds (Q-042 b) is the way left.

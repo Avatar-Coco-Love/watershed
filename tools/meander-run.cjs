@@ -18,6 +18,8 @@
 // - bend speed (cells in 25 years): gentle cells the rivers moved onto since Year 20 (the fewer of the cells gained and
 //   the cells left: a river that only widens or shrinks has not moved), beyond the before's, over the banks the
 //   bends cut in Year 21 (each bank one cell of bend), over the years since; D-122 aims at about 1.
+// - Build 76 (D-250): bend speed after Year 100 (river cells moved onto since Year 100, as above), the mean soil under
+//   the rivers (the beds) and the cells that would be salmon gravel, at the end; in both valleys.
 // Run: `node tools/meander-run.cjs` (4 seeds × 300 years at 256², novice and idle, ~12 min on 4 cores);
 // `node tools/meander-run.cjs --seeds 2 --years 60 --bots idle` for a quick look.
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
@@ -49,7 +51,7 @@ async function runValley({ seed, years, size, bot, root, before, every }) {
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X > last || Y > last) continue;
         const k = Y * size + X; if (d[k] > d[i] + 1) { d[k] = d[i] + 1; q.push(k); } } }
     return d; };
-  const looks = []; let a20 = null, b20 = null, m20 = null, c20 = null, banks20 = 0;
+  const looks = []; let a20 = null, b20 = null, m20 = null, c20 = null, banks20 = 0, m100 = null;
   const gain = (v, m) => { let g = 0, l = 0; for (let i = 0; i < n; i++) if (gentle(v, i)) { if (v.river(i) && !m[i]) g++; else if (!v.river(i) && m[i]) l++; } return Math.min(g, l); };
   const mask = v => { const m = new Uint8Array(n); for (let i = 0; i < n; i++) if (v.river(i)) m[i] = 1; return m; };
   const away = (v, d) => { let cnt = 0, two = 0; for (let i = 0; i < n; i++) if (v.river(i) && gentle(v, i)) { cnt++; if (d[i] >= 2) two++; } return two / (cnt || 1); };
@@ -57,6 +59,7 @@ async function runValley({ seed, years, size, bot, root, before, every }) {
     if (bot === 'novice' && y < 30) for (let s = 0; s < 5; s++) { a.plant(y * 5 + s); b.plant(y * 5 + s); }
     a.year(); b.year();
     if (y + 1 === 20) { a20 = dist(mask(a)); b20 = dist(mask(b)); m20 = [mask(a), mask(b)]; c20 = a.w.meanderCut.slice(); }
+    if (y + 1 === 100) m100 = [mask(a), mask(b)];
     if (y + 1 === 21) for (let i = 0; i < n; i++) if (a.w.meanderCut[i] > c20[i]) banks20++;
     if ((y + 1) % every && y + 1 !== years) continue;
     for (const v of [a, b]) for (let i = 0; i < n; i++) if (v.river(i)) v.ever[i] = 1;
@@ -64,7 +67,8 @@ async function runValley({ seed, years, size, bot, root, before, every }) {
     const d = dist(mb); let cnt = 0, s = 0, off = 0, far = 0;
     for (let i = 0; i < n; i++) if (a.river(i) && gentle(a, i)) { cnt++; s += d[i]; if (d[i] >= 1) { off++; far += d[i]; } }
     looks.push({ year: y + 1, shift: s / (cnt || 1), off: off / (cnt || 1), far: far / (off || 1), travel: a20 ? [away(a, a20), away(b, b20)] : [0, 0],
-      speed: m20 && banks20 && y + 1 > 20 ? (gain(a, m20[0]) - gain(b, m20[1])) / banks20 / (y + 1 - 20) * 25 : 0 });
+      speed: m20 && banks20 && y + 1 > 20 ? (gain(a, m20[0]) - gain(b, m20[1])) / banks20 / (y + 1 - 20) * 25 : 0,
+      late: m100 && banks20 && y + 1 > 100 ? (gain(a, m100[0]) - gain(b, m100[1])) / banks20 / (y + 1 - 100) * 25 : 0 });
   }
   const oxbows = v => { const { w, river } = v, still = i => w.depth[i] > C.WATER_SHOW && !river(i), seen = new Uint8Array(n); let k = 0;
     for (let i = 0; i < n; i++) { if (seen[i] || !still(i)) continue;
@@ -77,7 +81,10 @@ async function runValley({ seed, years, size, bot, root, before, every }) {
   let cut = 0; for (let i = 0; i < n; i++) if (a.w.meanderCut[i] && a.w.meanderCut[i] >= a.w.meanderStep[i]) cut++;
   // Wetlands (forest.wet 3+) in old channels: cells that were river at some look and are not now (oxbows, backwaters).
   const oldWet = v => { let k = 0; for (let i = 0; i < n; i++) if (v.fo.wet[i] >= 3 && v.ever[i] && !v.river(i)) k++; return k; };
-  return { wet: [oldWet(a), oldWet(b)], wood: a.w.meanderWood || 0, looks, cut, ox: [oxbows(a), oxbows(b)], sa: shares(a), sb: shares(b), moved: a.w.meandered || 0, net: a.w.meanderNet || 0 };
+  // Build 76 (D-249): the mean soil under the rivers (the beds) and the cells that would be salmon gravel (sim/salmon.js).
+  const { gravelBed } = await import(require('url').pathToFileURL(path.join(root, 'src', 'sim', 'salmon.js')).href);
+  const beds = v => { let s = 0, k = 0, g = 0; for (let i = 0; i < n; i++) if (v.river(i)) { s += v.soil.depth[i]; k++; if (gravelBed(v.w, v.soil, v.fo, i)) g++; } return [s / (k || 1), g]; };
+  return { bed: [beds(a), beds(b)], wet: [oldWet(a), oldWet(b)], wood: a.w.meanderWood || 0, looks, cut, ox: [oxbows(a), oxbows(b)], sa: shares(a), sb: shares(b), moved: a.w.meandered || 0, net: a.w.meanderNet || 0 };
 }
 
 if (!isMainThread) { runValley(workerData).then(r => parentPort.postMessage(r)); return; }
@@ -117,6 +124,9 @@ const root = rate === null && !sets ? here : copy(rate, sets), before = copy(0);
     const L = r.looks[r.looks.length - 1];
     const T = r.looks.filter(l => l.year > 20);
     console.log(`${j.bot} seed ${j.seed}: travel (share of river 2+ cells off its own Year-20 course): ${T.map(l => `Y${l.year} ${pct(l.travel[0])} (before ${pct(l.travel[1])}, bend speed ${l.speed.toFixed(2)} cells in 25 years)`).join(', ')}`);
+    const late = r.looks.filter(l => l.year > 100);
+    if (late.length) console.log(`${j.bot} seed ${j.seed}: bend speed after Year 100 (cells in 25 years): ${late.map(l => `Y${l.year} ${l.late.toFixed(2)}`).join(', ')}; ` +
+      `river-bed soil ${r.bed[0][0].toFixed(4)} (before ${r.bed[1][0].toFixed(4)}), gravel cells ${r.bed[0][1]} (before ${r.bed[1][1]})`);
     console.log(`${j.bot} seed ${j.seed}: shift from the before by look ${r.looks.map(l => `Y${l.year} ${l.shift.toFixed(2)} (${pct(l.off)} moved, by ${l.far.toFixed(1)})`).join(', ')}; ` +
       `bend speed ${(L.far / ((L.year - 20) / 100)).toFixed(1)} cells a century; banks cut through ${r.cut}; oxbows ${r.ox[0]} (before ${r.ox[1]}); ` +
       `wetland in old channels ${r.wet[0]} cells (before ${r.wet[1]}); wood the bends took ${r.wood.toFixed(1)} cells of cover; ` +

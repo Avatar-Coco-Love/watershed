@@ -2,6 +2,7 @@
 // worn and the same land settles by its inner bank; soil kept exactly; steep streams and straight reaches stay put; roots
 // slow the loss and undercut trees fall in; a real valley's bends move it a little and keep its land. Each fails on Build 63.
 // Meanders 2 (Build 71, D-247): the river's outer edge is scoured to a pool the soil wash cannot fill (fails on Build 70).
+// Build 76 (D-250): the beach cap is a trial, off by default: on, it carries soil downstream and keeps it (fails on Build 75).
 async function run() {
   const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
   const C = await import('../src/config.js');
@@ -65,6 +66,13 @@ async function run() {
     for (let i = 0; i < n * n; i++) if (edge(i % n, Math.floor(i / n))) { s += r.height[i]; k++; } return s / k; };
   const kept = slumped(1), filled = slumped(0);
   check('... so what slumps into the river there goes to the beach in the next pass (the wash can\'t fill the bend back in)', kept < filled - 0.001 && filled >= 0.497, `outer edge ${kept.toFixed(4)} with the scour, ${filled.toFixed(4)} without`);
+
+  // § Build 76 (D-250): with MEANDER_BEACH on, a beach over its cap (inner bank 0.0015 above the river) sends soil on
+  const low = (b) => { const r = ring(); for (let i = 0; i < n * n; i++) { const x = i % n, y = (i - x) / n; if (Math.hypot(x - 16, y - 16) < 8) r.height[i] = 0.4965; }
+    const h = r.height.slice(); M.stepMeander(r.water, r.height, 0.05, null, null, C.MEANDER_SLOPE, 1, b); return [r, sum(r.height) - sum(h)]; };
+  const [on, dOn] = low(1), [off] = low(0);
+  check('Build 76: the beach cap (on) carries surplus soil down the river, and keeps it exactly', on.water.meanderCarried > 0 && Math.abs(dOn) < 1e-12, `carried ${(on.water.meanderCarried || 0).toExponential(2)}`);
+  check('... and it ships off (D-250): no soil carried, the bends as in Build 75', C.MEANDER_BEACH === 0 && C.MEANDER_ALONG === 0 && !off.water.meanderCarried);
 
   // § a real valley: rivers run, bends move soil, the land is kept and stays in 0..1; batches never change it
   const SS = C.WATER_STEPS_PER_SEASON, t = makeTerrain(2, 64), w = W.makeWater(64, 2), so = S.makeSoil(t.height, 64);
