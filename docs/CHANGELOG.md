@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.80 (2026-12-15)
+- **A check-up, nothing new to play.** The audit looked over the last three builds (tree marks at 10×, woods soaking
+  the rain, floods scouring the beds) for bugs, speed on a slow phone, touch sizes and out-of-date notes. No bugs
+  found; pause, speed changes, hiding the page and reloading all behave. The speed test now measures the plain game
+  apart from a fully wooded one, and the touch check opens the menu too. Older saves load as before.
+
 ## v0.3.79 (2026-12-15)
 - **Floods scour the river beds.** In a wet year the swollen rivers now pick up the loose soil of their beds and
   carry it down to the next lake, a slack reach or out at the mouth. Beds stay stony instead of slowly silting up, so

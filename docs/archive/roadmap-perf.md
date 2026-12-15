@@ -7,3 +7,7 @@
   front 13.4 / 35.2, pinch 8.1 / 57.0; Audit 40's build the same hour (2 runs): 10× 10.1–10.8 / 25.5–28.7, water sheet
   10.5–13.6, fire front 12.5–14.4: the container is slower, not the game (D-017). Audit 60 (3 runs): 10× 9.2 / 22.3,
   water sheet 9.3 / 20.7, fire front 10.3 / 26.3, pinch 6.7 / 57.3; Audit 50's build: 10× 7.7–8.9 / 22.2–23.0. Build 61 (3 runs): pinch 7.2 / 53.2 → 5.6 / 19.3. Claude: code
+
+Audit 70's line, moved word for word in Audit 80:
+Audit 70 (one run each, work / gap):
+  10× 12.2 / 24.2, fire front 14.4 / 32.2, pinch 7.1 / 18.8; Audit 60's build 11.7 / 25.2, 14.9 / 43.9, 9.3 / 68.2.

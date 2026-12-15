@@ -160,3 +160,14 @@ Moved from `ROADMAP.md` in Build 76:
 - At 10× on a grown, planted valley the tree-mark queue holds ~150 blocks (one a frame, so marks lag ~2.5 s) while
   seasons pass each second (Audit 70, No. 1 Year 20). Reline more than one block a frame when the queue is long, or
   only blocks whose marks changed by a step. Claude: code
+
+## M3, PRs 75 to 77 (moved word for word in Audit 80)
+- [x] Design 75 (D-126): the links mapped (`systems/links.md`): 7 loops close, 5 open; Links 1 to 3 specced (order:
+  Q-042); Scenarios specced (`systems/scenarios.md`; frame Q-043, story Q-004); why bends settle (D-249)
+- [x] Build 76 (D-250): two tries (a capped beach; the scour reading the bed along the river) kept bends no faster;
+  both off. The wash fills every bed: Links 2 (floods scour the beds, Q-042 b) is the way left
+- [x] Build 77 (D-253): tree marks keep up at 10× (Debt): unchanged blocks passed over, a long queue relines 2×2
+
+## Debt partly fixed in Audit 80 (moved word for word; the main plate is now in `npm run touch`)
+- `npm run touch` opens no menu plate; How to play's sizes are checked in `help.test`, the confirm plate by hand
+  (Audit 60). Add the menu's three plates to the tool if a plate ever changes size. Claude: tools

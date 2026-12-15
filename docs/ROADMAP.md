@@ -48,11 +48,7 @@ Snowmelt 1; Shared questions in 77 to 82 take the recommended option.
   still be finished). A goal card on the map, a scenario list, and a completed screen with a before/after share
   picture. Mock-up: https://claude.ai/artifact/FGEvyF2UijEjMrCathbKK8. Names, story and goals are the owner's
   (Q-004); Spec: `systems/scenarios.md` (Design 75). (Later's first-scenario line: archived)
-- [x] Design 75 (D-126): the links mapped (`systems/links.md`): 7 loops close, 5 open; Links 1 to 3 specced (order:
-  Q-042); Scenarios specced (`systems/scenarios.md`; frame Q-043, story Q-004); why bends settle (D-249)
-- [x] Build 76 (D-250): two tries (a capped beach; the scour reading the bed along the river) kept bends no faster;
-  both off. The wash fills every bed: Links 2 (floods scour the beds, Q-042 b) is the way left
-- [x] Build 77 (D-253): tree marks keep up at 10× (Debt): unchanged blocks passed over, a long queue relines 2×2
+- [x] PRs 75 to 77 (Design 75 to Build 77): moved word for word to `archive/roadmap-done.md` in Audit 80
 - [ ] Links 1 to 3 (`links.md`, order Confirmed D-252): 78 woods soak the rain (built); 79 floods scour the beds (built); 81 a long
   drought thins young woods (Q-023 a)
 - [ ] Snowmelt 1 (PR 82, D-251): a short Proposed spec in `systems/`, then the first playable slice
@@ -64,8 +60,9 @@ Snowmelt 1; Shared questions in 77 to 82 take the recommended option.
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
 - Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
-  has not grown its cost since (each audit against the last one's build, D-017). Audit 70 (one run each, work / gap):
-  10× 12.2 / 24.2, fire front 14.4 / 32.2, pinch 7.1 / 18.8; Audit 60's build 11.7 / 25.2, 14.9 / 43.9, 9.3 / 68.2.
+  has not grown its cost since (each audit against the last one's build, D-017). Audit 80 (3 runs, medians, work / gap):
+  10× 11.4 / 23.1, fire front 12.9 / 25.9, pinch 8.6 / 18.5, growing wood 17.4 / 29.8; Audit 70's build (2 runs):
+  10× 12.4–13.3 / 23.4–27.7, fire front 11.5–12.2 / 25.6–27.1, pinch 6.3–7.9 / 18.5–19.8.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
 - The Worker's autumn step reaches 64 ms unthrottled (Audit 70, 256²: `fishRings` tries up to `SALMON_RING_TRY` ways),
   ~250 ms on a 4× phone: the water lags a beat, the frames don't. The main-thread stand-in would hitch. Claude: code
@@ -75,7 +72,7 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms); 28 ms at 1.41 MB once the flow is saved (Audit 70, D-246). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
   Claude: code
-- `src/main.js` is at 377 of 500 lines (Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
+- `src/main.js` is at 412 of 500 lines (Audit 80; Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
   timing, Build 51 § water sweep, Build 53 § worn land, Build 54 § fire's marks, Build 59 § the tree queue). Next near
   the cap: the Plant dab or § sheets into `src/ui/`. Claude: code
 - The wheel and a mouse pan still redraw each frame (lines scaled, D-207); the pinch glides (D-237). If a PC trackpad
@@ -85,5 +82,5 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code
 - How to play reads the bar once per opening: a phone turned while the page shows keeps the other bar's two touch
   rows until it is opened again (Audit 60, D-119). Claude: wording
-- `npm run touch` opens no menu plate; How to play's sizes are checked in `help.test`, the confirm plate by hand
-  (Audit 60). Add the menu's three plates to the tool if a plate ever changes size. Claude: tools
+- `npm run touch` opens the menu's main plate (Audit 80); How to play's sizes are checked in `help.test`, the confirm
+  plate by hand. Add those two to the tool if a plate ever changes size. Claude: tools

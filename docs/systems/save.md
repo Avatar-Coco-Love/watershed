@@ -2,11 +2,11 @@
 
 Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localStorage), `src/ui/saver.js` (when). Decision: D-205.
 
-- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 10: seed, size, every height, the clock
+- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 11: seed, size, every height, the clock
   (seasons, speed, paused), the water (its step count and every depth, stored as √depth in 16 bits), the soil depth
   (the same way; `systems/soil.md`), the trees (cover and age, to the nearest year, in 8 bits, deadwood as soil;
   `systems/forest.md`) fires and scars (`burn`, 8 bits; `systems/fire.md`) and wetlands (`wet`, soaked years signed, 8 bits;
-  `systems/wetlands.md`), and beaver colonies (`beavers`, 3 whole numbers each; `systems/beavers.md`). A 256² save is ~1 MB. The camera, the tool and the brush are not kept.
+  `systems/wetlands.md`), and beaver colonies (`beavers`, 3 whole numbers each; `systems/beavers.md`). A 256² save is ~1.4 MB (with the flow, Audit 70). The camera, the tool and the brush are not kept.
 - Format 1 (before water, PR 4 to 6) upgrades to 2 with no water: the valley starts dry from the current season.
   Water that can't be read is dropped; the land still loads. Format 2 (before soil, PR 7 to 13) upgrades to 3 with no
   soil: it is laid on the land as on a new valley (so is soil that can't be read). Format 3 (before trees, PR 14 to 16)
@@ -17,7 +17,9 @@ Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localSt
   dam is land, kept). Format 7 (PR 66) upgrades to 8 with no invite. Format 8 (before salmon, PR 67) upgrades to 9
   with no run (`forest.salmon`: 4 years' spawners and this year's run); a number that can't be read is 0. The
   gravel and the way are worked out each autumn, never saved: a valley reloaded in autumn shows its chevrons next year. Format 9 (PR 68) upgrades to 10 with no salmon invite
-  (`forest.fishInvite`, a cell or −1); red rings and fed banks are worked out at the next run, never saved.
+  (`forest.fishInvite`, a cell or −1); red rings and fed banks were then worked out at the next run. Format 10
+  (PR 69) upgrades to 11 with no flow, no red rings and no fed banks; since 11 all three are kept (Audit 70, D-246). Not saved: the water the woods hold in the ground (`water.soak`,
+  Links 1, D-254; a loaded valley's ground starts empty and fills within a season).
 - It saves `SAVE_MIN_GAP` (0.5 s) after a stroke is lifted or a button or key is pressed, every `AUTOSAVE_SECONDS` (5 s)
   while the clock runs, and when the page is hidden or closed. Never in the middle of a stroke, except on hide.
   The timed saves run in slices, one a frame (`saveSteps`, D-222: the largest ~10 ms at 4×, against ~80 ms at once),

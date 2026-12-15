@@ -69,7 +69,7 @@ No system calls another. Each reads and writes a few shared layers, and the link
 
 ## Proposed next builds (each one Build PR, each a slice to see; order Confirmed: 1, 2, 3, D-252)
 - **Links 1, woods soak the rain (A):** under cover, a share `FOREST_SOAK` of each step's rain goes into the soil's
-  moisture and comes out over a season as a trickle to the lowest neighbour. Seen: a wooded catchment's stream runs
+  moisture and comes out over a season as a trickle to the lowest neighbour (built: back onto the cell itself, D-254). Seen: a wooded catchment's stream runs
   steadier (smaller spring flood, longer summer flow) on the Water sheet. Measure first: the spring peak and the
   late-summer flow of one stream, wooded against bare, seeds 1 to 4. Save shape unchanged. **Built 78; measured**
   (`tools/soak-run.cjs`, 128², 60 years, one headwater stream, valley wooded end to end against bare): wet-spring peak

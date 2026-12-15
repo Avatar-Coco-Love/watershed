@@ -16,6 +16,8 @@ behind it. Nothing is placed by hand: rivers and lakes appear on their own (pill
 - Per valley: running totals `rainIn`, `evaporated` and `outflow` (water that left by the mouth), for the mass-balance tests.
 - Saved with the valley (since `SAVE_FORMAT` 2, upgrade step: an old save starts dry and fills over its first year);
   the season-long flow too since format 11 (D-246: a save without it averages the steps since the load).
+- Woods hold some rain in the ground (`water.soak`, Links 1, D-254, `systems/links.md` A): counted in the mass
+  balance (`waterTotal`), not saved.
 
 ## § time: fixed steps per season
 - Water moves in `WATER_STEPS_PER_SEASON` fixed steps per season (start at 30), driven by the season clock, not by
