@@ -2,6 +2,8 @@
 // Once a season the Worker sends back its trees. They are taken on the worn land's terms: only with the last stroke's
 // seq and no stroke in hand. Marks are redrawn by block where some cell's cover crossed a FOREST_MARK_STEP; each block
 // is queued once, and one is relined a frame. A block off screen is dropped: the view moving there draws it whole.
+// Build 77: a block whose cover crossed a step but whose marks at this view came out as they show is not relined; a
+// frame checks blocks for TREE_CHECK_MS until one needs it (a grown valley at 10× queues most blocks every season).
 // Fire's marks (ui/firework.js) and a Plant stroke feed the same queue. No DOM: tests run it headless.
 import * as C from '../config.js';
 import { changedBoxes } from '../sim/erosion.js';
@@ -21,23 +23,29 @@ const same = (a, b) => a.length === b.length && a.every((v, k) => v === b[k]);
 // § tree work. `forest` holds the trees shown (`cover`, `age`, `dead`) and the wetlands (`wet`); `size` is the map's side in cells.
 // `onScreen(box)` says whether a box of cells shows; `relines(box)` redraws the lines and marks over a box.
 // `arrived(cell)` hears of each colony new since the last reply (sim/beaver.js), for the note (ui/key.js); `left(cell)` of
-// each that left (Beavers 2); `ran()` of a run of salmon in a valley that had none (Salmon 1); `fedBanks()` of a run
+// each that left (Beavers 2); `marks(box)` gives one number for the marks a block shows now (render/forest.js marksKey; null:
+// every block is relined); `ran()` of a run of salmon in a valley that had none (Salmon 1); `fedBanks()` of a run
 // that fed the banks (once, and not in the first run's season), `ringed()` of salmon rings where there were none (Salmon 2).
-export function makeTreeWork(forest, size, { onScreen, relines, arrived = null, left = null, ran = null, fedBanks = null, ringed = null }) {
-  const n = size;
+export function makeTreeWork(forest, size, { onScreen, relines, marks = null, arrived = null, left = null, ran = null, fedBanks = null, ringed = null }) {
+  const n = size, CH = C.CONTOUR_CHUNK, per = Math.ceil(n / CH);
+  // The marks key each block was last stroked with (by block index), and those relined but not yet stroked.
+  let shown = new Map(), pend = new Map();
   const tw = {
     drawn: marksOf(forest), // each cell's mark step as last drawn
     queue: [], // blocks of marks still to reline
+    passed: 0, // blocks passed over since the start, their marks as shown (Build 77; for tests and tools)
+    get known() { return shown.size; }, // blocks whose stroked marks are known (for tests and tools)
     // A reply from the Worker with trees, `held` while a stroke or a key brush is in hand. Returns whether it was taken.
     take(r, seq, held) {
       if (r.seq !== seq || held) return false;
+      pend.clear(); // new trees: keys taken before them are not what will be stroked
       forest.cover = r.cover; forest.age = r.age; forest.dead = r.dead; if (r.wet) forest.wet = r.wet;
       if (r.beavers) tw.beavers(r.beavers);
       if (r.rings) tw.rings(r.rings, r.invite);
       if (r.salmon) tw.salmon(r.salmon, r.gravel || [], r.share || 0, r.fed || []);
       if (r.fishRings) tw.fishRings(r.fishRings, r.fishInvite);
       const now = marksOf(forest);
-      tw.add(changedBoxes(tw.drawn, now, n, C.CONTOUR_CHUNK, 0.5)); tw.drawn = now;
+      tw.add(changedBoxes(tw.drawn, now, n, CH, 0.5).map(b => ({ ...b, trees: true }))); tw.drawn = now;
       return true;
     },
     // The colonies as the Worker has them: a dam that came or went is relined (a box round it, wide enough for the
@@ -99,23 +107,60 @@ export function makeTreeWork(forest, size, { onScreen, relines, arrived = null, 
     },
     // A box of cells round a dam or ring, wide enough for its marks at any zoom (BEAVER_HIT_PX at zoom 1 is ~16 cells).
     box(c) { const x = c % n, y = Math.floor(c / n), R = 16; return { x0: Math.max(0, x - R), y0: Math.max(0, y - R), x1: Math.min(n - 1, x + R), y1: Math.min(n - 1, y + R) }; },
-    // Blocks of marks to redraw, each block queued once; `first` puts them at the head of the queue.
+    // Blocks of marks to redraw, each block queued once; `first` puts them at the head of the queue. Only blocks queued
+    // for the trees alone (`trees`) may be passed over: anything else queued on the same block makes it a must.
     add(boxes, first = false) {
-      const have = new Set(tw.queue.map(b => b.x0 + ',' + b.y0)), fresh = boxes.filter(b => !have.has(b.x0 + ',' + b.y0));
+      const have = new Map(tw.queue.map(b => [b.x0 + ',' + b.y0, b])), fresh = [];
+      for (const b of boxes) { const q = have.get(b.x0 + ',' + b.y0); if (!q) fresh.push(b); else if (!b.trees) q.trees = false; }
       if (first) tw.queue.unshift(...fresh); else tw.queue.push(...fresh);
+      if (boxes.length) pend.clear(); // the valley changed: keys taken before it are not what will be stroked
+    },
+    // The layer was stroked over a box of cells (null: all of it, render/frame.js): blocks it touched show what was
+    // relined in them since, or nothing known.
+    stroked(box) {
+      if (!box) shown = new Map();
+      else for (let by = Math.floor(box.y0 / CH); by <= Math.floor(box.y1 / CH); by++) for (let bx = Math.floor(box.x0 / CH); bx <= Math.floor(box.x1 / CH); bx++) shown.delete(by * per + bx);
+      for (const [k, m] of pend) shown.set(k, m);
+      pend.clear();
     },
     // A cell lost its trees (fire): its marks count as gone.
-    clear(i) { tw.drawn[i] = 0; },
+    clear(i) { tw.drawn[i] = 0; pend.clear(); },
     // A Plant dab changed a box of cells, relined at once by the caller: note its marks as drawn.
     planted(box) {
+      pend.clear();
       for (let y = box.y0; y <= box.y1; y++) for (let x = box.x0; x <= box.x1; x++) { const i = y * n + x; tw.drawn[i] = markOf(forest, i); }
     },
     // The trees were put back (a stroke taken back): every mark is as drawn from them.
-    reset() { tw.drawn = marksOf(forest); },
+    reset() { tw.drawn = marksOf(forest); pend.clear(); },
     // Drop blocks off screen from the head of the queue (drawn whole when the view moves there).
     prune() { while (tw.queue.length && !onScreen(tw.queue[0])) tw.queue.shift(); },
-    // One frame of tree marks: one block relined.
-    move() { if (tw.queue.length) relines(tw.queue.shift()); },
+    // One frame of tree marks (Build 77): a block queued for the trees whose marks show as they are now is passed over,
+    // for up to TREE_CHECK_MS, until one needs relining. With a long queue, queued blocks beside it that need it too
+    // join it, within TREE_JOIN blocks a side (never two far apart: they would reline one wide box between them).
+    move() {
+      const until = performance.now() + C.TREE_CHECK_MS;
+      for (let k = 0; tw.queue.length && (k === 0 || performance.now() < until); k++) {
+        const b = tw.queue.shift();
+        if (!onScreen(b) || tw.same(b)) continue; // off screen: drawn whole when the view moves there
+        let box = b;
+        const side = C.TREE_JOIN * CH, long = tw.queue.length >= C.TREE_JOIN_QUEUE;
+        for (let j = 0; long && j < tw.queue.length;) {
+          const q = tw.queue[j], x0 = Math.min(box.x0, q.x0), y0 = Math.min(box.y0, q.y0), x1 = Math.max(box.x1, q.x1), y1 = Math.max(box.y1, q.y1);
+          if (x1 - x0 >= side || y1 - y0 >= side || !onScreen(q)) { j++; continue; }
+          tw.queue.splice(j, 1);
+          if (!tw.same(q)) box = { x0, y0, x1, y1 };
+        }
+        return relines(box);
+      }
+    },
+    // A block queued for the trees alone whose marks show as they are now (counted in `passed`); else its marks are
+    // noted as relined.
+    same(b) {
+      if (!b.trees || !marks) return false;
+      const key = Math.floor(b.y0 / CH) * per + Math.floor(b.x0 / CH), m = marks(b);
+      if (shown.get(key) === m) { tw.passed++; return true; }
+      pend.set(key, m); return false;
+    },
   };
   return tw;
 }

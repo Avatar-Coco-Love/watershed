@@ -130,3 +130,19 @@ streams lie 16+ cells away, and a step just over the leap was never found. (a, r
 off the way (a cut-off stream or a lake) is within 6 cells of it and an invite would win 6+ gravel cells; an invite
 brings the fish over that strip for good and starts a run at once; (b) the ring only marks where to dig with Lower,
 and an invite just brings strays sooner; (c) rings at any lake's lowest rim, however far, for a long dig.
+
+<!-- Answered 2026-12-15 by the owner: option (a), in the order a, b, c. Decision D-252 (decisions/links.md). -->
+## Q-042 Which open loop do we close first? (Shared: mechanics, Design 75, `systems/links.md`)
+The map of links found three loops the valley does not close yet. (a, recommended) **woods soak the rain**: a wooded
+valley has smaller floods and streams that run longer into summer, so planting tames floods (Links 1); (b) **floods
+scour the beds**: a big flood clears the river beds, so bends move again and spawning gravel comes back (Links 2);
+(c) **a long drought thins young woods**: grey patches after a dry spell that fires then find (Links 3, with Q-023).
+Each is one Build; the others follow in the order you give. Build 76 found (b) is also the only way left to keep bends
+wandering after Year 100 (D-250).
+
+<!-- Answered 2026-12-15 by the owner: option (a). Decision D-252 (decisions/links.md). -->
+## Q-043 How does a scenario run? (Shared: mechanics, Design 75, `systems/scenarios.md`)
+(a, recommended) no clock against you: goals tick as the valley changes, a broken Keep is marked but play goes on,
+and when every goal is done a completed screen offers Share or Keep playing; (b) a year limit: what is not done by
+then is missed, and the screen shows the score; (c) both: most scenarios free, a few with a deadline in their story.
+The story, names and goals of each scenario stay yours (Q-004).

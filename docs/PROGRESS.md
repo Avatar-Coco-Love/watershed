@@ -1,12 +1,13 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 76
-Version: 0.3.76
+PR counter: 77
+Version: 0.3.77
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). The owner's
 second run of 6 (D-124) is built: 68 Salmon 1, 69 Salmon 2, 70 Audit, 71 Meanders 2, 72 Sound 1, 73 Sound 2; 74 a dam leaks (Q-038 a);
-76 tried two bend fixes, both off: the wash fills every bed (D-250). Confirmed pillar: everything is deeply
-connected (D-126); Design 75 mapped the links (`systems/links.md`) and specced Scenarios (`systems/scenarios.md`). For 69 to 73 every Shared question takes its
-recommended option (D-018). M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
+76 tried two bend fixes, both off (D-250). Pillar: everything is deeply connected (D-126; `systems/links.md`,
+`systems/scenarios.md`). Third run of 6 (D-251): 77 tree marks at 10×, 78 Links 1, 79 Links 2, 80 Audit, 81 Links 3,
+82 Snowmelt 1; Shared questions in 77 to 82 take the recommended option. Q-042 and Q-043 answered (a) (D-252).
+M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
 
@@ -21,17 +22,15 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 77: tree marks keep up at 10× (ROADMAP Debt, Audit 70: the mark queue lags ~2.5 s on a grown valley). Read the
-Debt line, `src/ui/treework.js` and `src/render/forest.js` by range; measure with `npm run perf` before and after.
+Build 78: Links 1, woods soak the rain (`systems/links.md` § Proposed next builds, A). Measure first: one stream's
+spring peak and late-summer flow, wooded against bare, seeds 1 to 4.
 
 ## Waiting on the owner
-- **Play 0.3.74 to 0.3.76** (75 and 76 change nothing you can see). Headphones, tap once, then plant woods along the
+- **Play 0.3.74 to 0.3.77** (75 to 77 change nothing you can see; 77 keeps tree marks up at 10×). Headphones, tap once, then plant woods along the
   streams near the bottom edge at 10×. Salmon come in autumn (a splash), beavers dam a gentle stream (a slap), red and
   brown rings say where you can Invite more, bends creep on the Change sheet, a dam now trickles in a dry summer.
   Fun? Sounds too busy? Menu: Sound, − and +.
-- **Two picks (Design 75), open:** which loop to close first (Q-042: woods soak the rain, recommended; floods scour
-  the beds, now also the only fix found for bends that stop wandering, D-250; drought thins young woods); and how a
-  scenario runs (Q-043: no clock against you, recommended). Story and goals: Q-004. Map: `systems/links.md`.
+- **Scenarios' story and goals** (Q-004) stay yours; the frame is set (no clock, D-252). Map: `systems/links.md`.
 - Play 0.3.63 at 10×: does a fire stop at the marsh tufts? Try planting on a marsh (the ring goes dashed).
 - **Share it.** Send the message in `playtests/m2.md` with the live-site link to 3+ people to play on their phones,
   then drop what they did in `docs/inbox/`. It closes both Learn steps, M1 and M2 (D-015).

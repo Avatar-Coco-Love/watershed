@@ -36,7 +36,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 ## M3 Life in the river (0.3.x; D-112, owner)
 Wetlands, beavers and salmon, in that order. Started before M2's share results (D-120); they are folded in when they
 come. The owner's runs of 6 (D-010): PRs 62 to 67, then 68 to 73 (D-124); for 69 to 73 every Shared question takes
-its recommended option (D-018).
+its recommended option (D-018). Third run (D-251): 77 Build, 78 Links 1, 79 Links 2, 80 Audit, 81 Links 3, 82
+Snowmelt 1; Shared questions in 77 to 82 take the recommended option.
 - [x] PRs 62 to 65 (Wetlands 1 to Design 65): moved word for word to `archive/roadmap-done.md` in Build 71
 - [x] PRs 66 to 69 (Beavers 1 to Salmon 2): moved word for word to `archive/roadmap-done.md` in Build 71
 - [x] Audit 70: moved word for word to `archive/roadmap-done.md` in Design 75
@@ -51,10 +52,13 @@ its recommended option (D-018).
   Q-042); Scenarios specced (`systems/scenarios.md`; frame Q-043, story Q-004); why bends settle (D-249)
 - [x] Build 76 (D-250): two tries (a capped beach; the scour reading the bed along the river) kept bends no faster;
   both off. The wash fills every bed: Links 2 (floods scour the beds, Q-042 b) is the way left
-- [ ] Links 1 to 3 (`links.md`, Q-042): woods soak the rain; floods scour the beds; a long drought thins young woods
+- [x] Build 77 (D-253): tree marks keep up at 10× (Debt): unchanged blocks passed over, a long queue relines 2×2
+- [ ] Links 1 to 3 (`links.md`, order Confirmed D-252): 78 woods soak the rain; 79 floods scour the beds; 81 a long
+  drought thins young woods (Q-023 a)
+- [ ] Snowmelt 1 (PR 82, D-251): a short Proposed spec in `systems/`, then the first playable slice
 
 ## Later (order to be decided in Design PRs)
-- Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 and 28)
+- Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 and 28): its first slice is PR 82 (D-251)
 - Year-500 time-lapse and share image · Daily seeded scenario
 
 ## Debt
@@ -63,9 +67,6 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   has not grown its cost since (each audit against the last one's build, D-017). Audit 70 (one run each, work / gap):
   10× 12.2 / 24.2, fire front 14.4 / 32.2, pinch 7.1 / 18.8; Audit 60's build 11.7 / 25.2, 14.9 / 43.9, 9.3 / 68.2.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
-- At 10× on a grown, planted valley the tree-mark queue holds ~150 blocks (one a frame, so marks lag ~2.5 s) while
-  seasons pass each second (Audit 70, No. 1 Year 20). Reline more than one block a frame when the queue is long, or
-  only blocks whose marks changed by a step. Claude: code
 - The Worker's autumn step reaches 64 ms unthrottled (Audit 70, 256²: `fishRings` tries up to `SALMON_RING_TRY` ways),
   ~250 ms on a 4× phone: the water lags a beat, the frames don't. The main-thread stand-in would hitch. Claude: code
 - Bends settle after about Year 100 (Meanders 2, D-247): later travel is near 0 on 8 of 8 runs. Cause (Design 75):

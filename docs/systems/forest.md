@@ -52,7 +52,8 @@ feed the soil. Pillar 3 (slow cause, visible effect) in one tool.
 - **Map:** woodland as on a survey sheet: small tree marks (a short stem and a round head, ink green-grey) scattered
   on a fixed pattern (spots on a grid ~7 px apart on screen, a power-of-two number of cells, each kept by its own
   fixed draw against the cover), more marks the higher the cover; none below 0.1. Drawn above the contour bands, under
-  the water; marks are vector at screen size like the contours, redrawn by block when cover changes a step.
+  the water; marks are vector at screen size like the contours, redrawn by block when cover changes a step
+  (a block whose marks come out the same is passed over; a long queue relines 2×2 blocks at once, D-253).
 - **Forest sheet** (Forest 2; button "Forest", key F; one sheet at a time with Water and Soil): the land fades to pale
   paper; cover in three greens (young < `FOREST_YOUNG` 30 years, grown, old ≥ `FOREST_OLD`), deadwood as brown
   hatching (every third diagonal, from `FOREST_DEAD_SHOW`), bare rock grey, water blue; tree marks stay on top.
