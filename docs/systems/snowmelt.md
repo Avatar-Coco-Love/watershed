@@ -1,6 +1,6 @@
 # Snowmelt: snow on the heights, melting into the streams in spring
 
-Status: **Proposed** (Build 82, Snowmelt 1, D-258). Snowmelt is a mechanic (Shared); in the owner's run of 6 every
+Status: **Proposed** (Build 82, Snowmelt 1, D-258; Build 84, Snowmelt 2, woods shade the snow, D-262). Snowmelt is a mechanic (Shared); in the owner's run of 6 every
 Shared question takes the recommended option (D-251), so Snowmelt 1 builds (a) below. Look stays within the living
 topographic map (D-101, Confirmed). Code: `src/sim/snow.js` (melt, share), `stepWater`'s `snowing` (snowfall) and
 `advanceWater` in `src/sim/water.js`; drawn by `snowWord` in `src/render/water.js`. Numbers: `config.js` § snow.
@@ -26,7 +26,11 @@ below run fuller into summer. A valley shaped higher (Raise) holds more snow; on
 
 ## Rules (built, Snowmelt 1)
 - Only a valley with a seed snows (the game always has one; bare tests do not), only in winter.
-- Snow neither runs, dries nor soaks; trees, fire, soil wash and wetlands ignore it (later slices may not).
+- Snow neither runs, dries nor soaks; fire, soil wash and wetlands ignore it (later slices may not).
+- **Woods shade it (Snowmelt 2, D-262):** a cell's gone-by step moves `SNOW_SHADE` (0.6) × its cover (to 1, a closed
+  wood) of the way on to spring's end, never past it: a closed wood at the line's foot keeps its snow to 0.68 of
+  spring instead of 0.2, on the peaks to 0.88 instead of 0.7. The cover is read each step, so a wood burnt in spring
+  lets its snow go at once. Woods do not change how much snow falls.
 - The melt goes onto its own cell before that step's rain; the pipes carry it downhill.
 - Wet and dry years change winter's rain, so a dry winter lays 0.8 of the usual snow; wet winters are as usual (1×).
 - Drawn only on dry land on the Map sheet; lakes keep their winter ice. Over the frost wash, which still shows below.
@@ -42,7 +46,12 @@ below run fuller into summer. A valley shaped higher (Raise) holds more snow; on
 - Frame cost (`npm run perf`, 4×, against 0.3.81 on the same machine): every scenario within run noise; the Worker's
   step 11.2 ms both. A save with snow lying is one more 16-bit layer (on hide: 117 → 133 ms all at once).
 
+## Measured, Snowmelt 2 (`snow-run.cjs --wood 1`: a closed wood on all ground above 0.6, against 0.3.83 with the same wood)
+- Snow lying at mid-spring: 24 → 42%, 29 → 37%, 6 → 24%, 6 → 19% of the valley (seeds 1 to 4); winter's end unchanged.
+- Headwater stream: spring −3 to −4%, summer +0.2 to +1.5%; the mouth's spring top step and summer outflow within 2%.
+  The melt moves later, but most of it still reaches the streams in spring: the visible part is the white lingering.
+
 ## Later slices (Proposed)
-- **Snowmelt 2 (PR 84):** woods shade the snow (it melts later under cover; Q-044 a, D-260). **Snowmelt 3 (PR 86):**
+- **Snowmelt 2 (PR 84, built):** woods shade the snow (Q-044 a, D-260, D-262). **Snowmelt 3 (PR 86):**
   rain on snow in a wet spring brings the big melt flood at once (Q-044's b, D-259).
 - A late-autumn first snow on the peaks; snow by warmth (option b); avalanches clearing a slope (needs the owner).

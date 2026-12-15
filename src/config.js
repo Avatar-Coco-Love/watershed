@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.83';
+export const VERSION = '0.3.84';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -161,6 +161,10 @@ export const SOAK_SEASONS = 1;
 // top. Shared balance, taken as recommended (D-251): line 0.6 to 0.75, melt over spring. Claude-led: the gone-by pair.
 export const SNOW_LINE = [0.6, 0.75];
 export const SNOW_GONE = [0.2, 0.7];
+// Snowmelt 2 (D-260, D-262): woods shade the snow. A cell's gone-by moves SNOW_SHADE × cover (cover up to 1, a closed
+// wood) of the way from its open-ground step to spring's end, so snow under a closed wood melts later and the streams
+// below run longer into summer. Shared balance, taken as recommended (D-259).
+export const SNOW_SHADE = 0.6;
 export const FOREST_DROWN = 0.25;   // a season under open water (≥ SOIL_WET_DEPTH × 4) kills this share of the cover
 export const FOREST_WOOD = 0.004;   // deadwood (soil-depth units) left by a full cover of dead trees (Claude-led)
 export const FOREST_GONE = 0.01;    // cover below this is gone (its last trees become deadwood) (Claude-led)
