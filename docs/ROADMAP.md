@@ -39,7 +39,7 @@ come. The owner's runs of 6 (D-010): PRs 62 to 67, then 68 to 73 (D-124); for 69
 its recommended option (D-018).
 - [x] PRs 62 to 65 (Wetlands 1 to Design 65): moved word for word to `archive/roadmap-done.md` in Build 71
 - [x] PRs 66 to 69 (Beavers 1 to Salmon 2): moved word for word to `archive/roadmap-done.md` in Build 71
-- [x] Audit 70 (D-246): a reload keeps the flow, the red rings and fed banks (format 11); rings and dots read at 320 px
+- [x] Audit 70: moved word for word to `archive/roadmap-done.md` in Design 75
 - [x] Meanders 2 (PR 71, D-247): the outer edge is scoured as well as the bank: bends travel near D-122's speed for
   the first decades, then settle (2.6 to 3.5 cells off by Year 300, was 1.2 to 1.7); more oxbows and marsh in them
 - [x] A dam leaks a little (PR 74, D-248): 0.05 of the water above each dam cell seeps below each step
@@ -50,9 +50,11 @@ its recommended option (D-018).
   year), Hold (must stay true for a span; a bar fills, then it ticks), Keep (breaks if it ever fails; the rest can
   still be finished). A goal card on the map, a scenario list, and a completed screen with a before/after share
   picture. Mock-up: https://claude.ai/artifact/FGEvyF2UijEjMrCathbKK8. Names, story and goals are the owner's
-  (Q-004); Design 75 specs it in `systems/scenarios.md` with options. (Later's first-scenario line: archived)
-- [ ] Design 75 (D-126, owner): map every link between systems (trees, soil, water, floods, wetlands, fire, beavers,
-  salmon, meanders, sound), find the loops not yet closed, and spec them as the next builds
+  (Q-004); Spec: `systems/scenarios.md` (Design 75). (Later's first-scenario line: archived)
+- [x] Design 75 (D-126): the links mapped (`systems/links.md`): 7 loops close, 5 open; Links 1 to 3 specced (order:
+  Q-042); Scenarios specced (`systems/scenarios.md`; frame Q-043, story Q-004); why bends settle (D-249)
+- [ ] Build 76 (D-249): bends keep travelling after Year 100: beaches stop filling the beds
+- [ ] Links 1 to 3 (`links.md`, Q-042): woods soak the rain; floods scour the beds; a long drought thins young woods
 
 ## Later (order to be decided in Design PRs)
 - Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 and 28)
@@ -69,8 +71,8 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   only blocks whose marks changed by a step. Claude: code
 - The Worker's autumn step reaches 64 ms unthrottled (Audit 70, 256²: `fishRings` tries up to `SALMON_RING_TRY` ways),
   ~250 ms on a 4× phone: the water lags a beat, the frames don't. The main-thread stand-in would hitch. Claude: code
-- Bends settle after about Year 100 (Meanders 2, D-247): later travel is near 0 on 8 of 8 runs. A cause to look for
-  in Design 75's loops (the plain's beds reach rock, or the beaches outgrow the cuts). Claude: code
+- Bends settle after about Year 100 (Meanders 2, D-247): later travel is near 0 on 8 of 8 runs. Cause (Design 75):
+  the beds fill (soil doubles by Year 150), not rock. Build 76 (D-249). Claude: code
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms); 28 ms at 1.41 MB once the flow is saved (Audit 70, D-246). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
