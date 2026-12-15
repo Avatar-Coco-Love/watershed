@@ -23,9 +23,29 @@ export function makeWater(size, seed = 0) {
 // How much water runs across a cell, averaged over a season (what tells a river from a trickle).
 export function flowAt(water, i) { return Math.hypot(water.fx[i], water.fy[i]); }
 
-// Total water in the valley (summed in double precision, for the mass-balance check).
+// Total water in the valley (summed in double precision, for the mass-balance check), with what woods hold in the ground.
 export function waterTotal(water) {
-  let s = 0; for (const d of water.depth) s += d; return s;
+  let s = 0; for (const d of water.depth) s += d;
+  if (water.soak) for (const d of water.soak) s += d;
+  return s;
+}
+
+// § woods soak the rain (Links 1, systems/links.md A, D-254): after each step, a wooded cell takes FOREST_SOAK × cover of
+// that step's rain off its surface into the ground (`water.soak`, never more than stands there), and the ground lets a
+// share 1 / (SOAK_SEASONS × steps a season) of what it holds seep back out each step onto the same cell, where the pipes
+// carry it downhill next step (the spec's "to the lowest neighbour"; half the cost of looking for it). So a forest's rain
+// reaches the stream over about a season: a smaller spring flood, a longer summer flow. Kept exactly: the water only
+// waits. Not saved (the save shape is unchanged): a loaded valley's ground starts empty and fills within a season.
+export function soakRain(water, rain, cover) {
+  const { depth } = water, n = depth.length;
+  const soak = water.soak || (water.soak = new Float32Array(n));
+  const take = rain * C.FOREST_SOAK, let_ = 1 / (C.SOAK_SEASONS * C.WATER_STEPS_PER_SEASON);
+  for (let i = 0; i < n; i++) {
+    const c = cover[i];
+    let s = soak[i], d = depth[i];
+    if (c > 0) { const t = Math.min(d, take * c); d -= t; s += t; }
+    if (s > 0) { const o = s * let_; s -= o; d += o; soak[i] = s; depth[i] = d; }
+  }
 }
 
 // § seasons: step k of the valley's life falls in season floor(k / WATER_STEPS_PER_SEASON) % 4 (0 = spring).
@@ -49,6 +69,7 @@ export function advanceWater(water, height, n, erode = false, soil = null, fores
   for (let i = 0; i < n; i++) {
     const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed);
     stepWater(water, height, rain, evaporation, film, C.OPEN_EDGES, forest && forest.wet); // a wetland holds its water (D-121)
+    if (forest && forest.cover) soakRain(water, rain, forest.cover); // woods soak the rain, let it go slowly (Links 1)
     if (forest && forest.beavers && forest.beavers.length) leakDams(water, forest.beavers); // a dam seeps a little (Q-038 a)
     if (erode && water.steps % C.EROSION_EVERY === 0) stepErosion(water, height, C.EROSION_RATE * C.EROSION_EVERY, undefined, undefined, soil);
     if (erode && water.steps % C.MEANDER_EVERY === 0) stepMeander(water, height, C.MEANDER_RATE * C.MEANDER_EVERY, soil, forest && forest.cover); // bends wander (D-122)

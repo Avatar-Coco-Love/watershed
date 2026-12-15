@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.77';
+export const VERSION = '0.3.78';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -146,6 +146,10 @@ export const FOREST_SAPLING = 0.15; // the Plant brush raises cover toward this 
 export const FOREST_GROW = 0.055;   // logistic growth a season: cover += GROW × cover × (1 − cover) × fit (fit ≤ 1)
 export const FOREST_HOLD = 0.9;     // roots: a closed canopy lets the rain wash out a tenth of a bare slope's soil
 export const FOREST_SHADE = 0.4;    // shade: a forest floor's moisture never eases below SHADE × cover
+// Links 1 (systems/links.md A, D-254): a closed canopy soaks FOREST_SOAK of each step's rain into the ground, which lets
+// it seep to the lowest neighbour over about SOAK_SEASONS seasons (a share 1 / (SOAK_SEASONS × steps a season) a step).
+export const FOREST_SOAK = 0.9;
+export const SOAK_SEASONS = 1;
 export const FOREST_DROWN = 0.25;   // a season under open water (≥ SOIL_WET_DEPTH × 4) kills this share of the cover
 export const FOREST_WOOD = 0.004;   // deadwood (soil-depth units) left by a full cover of dead trees (Claude-led)
 export const FOREST_GONE = 0.01;    // cover below this is gone (its last trees become deadwood) (Claude-led)

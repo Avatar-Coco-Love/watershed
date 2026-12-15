@@ -17,7 +17,7 @@
 | `decisions/water-drawing.md` | Drawing the water, shores and rivers within budget (D-225, D-226, D-227, D-230, D-231) | Touching water drawing or perf |
 | `decisions/life.md` | M3, life in the river: wetlands, meanders, beavers, salmon; the connected-ecosystem pillar (D-120 to D-126, D-241 to D-244) | Touching M3 |
 | `decisions/life-water.md` | M3 code picks for wetlands, meanders 1 and 2, Salmon 2, the saved flow, the leaking dam and why bends settle (D-238 to D-240, D-245 to D-249) | Touching wetlands, meanders, salmon or the save |
-| `decisions/links.md` | The links run: the run of 6 from PR 77 (D-251), Q-042 and Q-043 answered (D-252) | Touching Links 1 to 3, Snowmelt or Scenarios |
+| `decisions/links.md` | The links run: the run of 6 from PR 77 (D-251), Q-042 and Q-043 answered (D-252); Links 1, woods soak the rain (D-254) | Touching Links 1 to 3, Snowmelt or Scenarios |
 | `decisions/sim.md` | Simulation decisions: water, erosion, weather (D-206, D-208, D-211+), soil, forest, rock, silt (D-213 to D-217) | Touching a sim system |
 | `systems/<name>.md` | One page of current rules per system (`terrain`, `time`, `save`, `water`, `erosion`, `floods`, `soil`, `forest`, `menu`, `drought`, `fire`, `seasons`, `shores`, `sheets`, `help`, `wetlands`, `meanders`, `beavers`, `salmon`, `sound`, `links`: how they all connect, `scenarios`) | Working on that system |
 | `playtests/<milestone>.md` | A Learn step: the share message, what to watch for, results | Sharing a build, or results arrive |
