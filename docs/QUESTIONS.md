@@ -31,3 +31,16 @@ to "up to 3 PRs, or the count you name (D-004, D-010)"; (b) leave CLAUDE.md as i
 ## Q-020 A title screen on first launch? (Shared: UI and mechanics, Design 15, `systems/menu.md`)
 (a, recommended) no: the valley opens straight away, with the hints, and the Menu holds the rest (play in one tap);
 (b) a title plate over the map on the very first visit only, with one "Begin" button; (c) the menu opens on every launch.
+
+## Q-042 Which open loop do we close first? (Shared: mechanics, Design 75, `systems/links.md`)
+The map of links found three loops the valley does not close yet. (a, recommended) **woods soak the rain**: a wooded
+valley has smaller floods and streams that run longer into summer, so planting tames floods (Links 1); (b) **floods
+scour the beds**: a big flood clears the river beds, so bends move again and spawning gravel comes back (Links 2);
+(c) **a long drought thins young woods**: grey patches after a dry spell that fires then find (Links 3, with Q-023).
+Each is one Build; the others follow in the order you give.
+
+## Q-043 How does a scenario run? (Shared: mechanics, Design 75, `systems/scenarios.md`)
+(a, recommended) no clock against you: goals tick as the valley changes, a broken Keep is marked but play goes on,
+and when every goal is done a completed screen offers Share or Keep playing; (b) a year limit: what is not done by
+then is missed, and the screen shows the score; (c) both: most scenarios free, a few with a deadline in their story.
+The story, names and goals of each scenario stay yours (Q-004).

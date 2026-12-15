@@ -79,3 +79,11 @@ cut, sliding the bank above and the bed beside into each cut. Two changes:
 - Tried: pool 0.008 (seed 1 4.2 cells a century by Year 100, rivers 1.2 points fewer on seed 3); rate 2 (little
   more); the scour alone at Meanders 1's rate (barely moved). A first scour measured its bed after the beach's
   deposit and so did nothing on narrow rivers (caught by the ring test before the numbers above).
+
+## Why bends settle (Design 75, scratch probe, 256², seeds 1 to 4, no planting, 150 years)
+- Not rock: banks cut down to rock stay 0.2 to 0.4 of cuts every decade. The bends keep cutting as hard (3 to 12
+  units a decade on seed 1, swinging with wet years), but 70 to 95% of each decade's cut is back on those cells by
+  its end (wash, beaches, other bends), and 11 to 37% of cut cells are cut again the next decade.
+- The beds fill: mean river-bed soil doubles (0.013 to 0.025) on all 4 seeds, so the river rides level with its
+  banks: gentle bend edges with no higher outer bank to cut rise from 0.91 to 0.96. Nothing ever takes bed soil out.
+- Build 76 fixes it (D-249); a flood that scours the beds is the other way, `links.md` Links 2 (Q-042).

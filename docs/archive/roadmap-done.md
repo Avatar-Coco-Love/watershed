@@ -145,3 +145,6 @@ Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
 
 ## From Later, replaced by the Scenarios item in M3 (moved from ROADMAP.md in Build 71, D-126)
 - The first scenario ("heal a ruined valley") with a goal and a share card ⏳ Q-004
+
+Moved from `ROADMAP.md` in Design 75:
+- [x] Audit 70 (D-246): a reload keeps the flow, the red rings and fed banks (format 11); rings and dots read at 320 px
