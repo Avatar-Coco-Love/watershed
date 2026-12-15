@@ -53,7 +53,7 @@ Snowmelt 1; Shared questions in 77 to 82 take the recommended option. Fourth run
 - [x] PRs 78 to 82 (Links 1 to Snowmelt 1): moved word for word to `archive/roadmap-done.md` in Build 83
 - [x] PRs 83 and 84 (bends retry, Snowmelt 2): moved word for word to `archive/roadmap-done.md` in Design 85
 - [x] Design 85: specs for 86 to 88; 88 is Time-lapse 2 (D-263 to D-265)
-- [ ] Snowmelt 3 (PR 86, Q-044's b, D-263): a wet spring pulls the thaw forward, the melt floods at once (`systems/snowmelt.md` § Snowmelt 3)
+- [x] Snowmelt 3 (PR 86, D-266, Q-044's b, D-263): a wet spring pulls the thaw forward, the melt floods at once (`systems/snowmelt.md` § Snowmelt 3)
 - [ ] Time-lapse 1 and the share picture (PR 87, D-264): frames every 10 years, the lapse at Year 500 (`systems/timelapse.md`)
 - [ ] Time-lapse 2 (PR 88, D-265): the years that mattered on the scrub bar, sheets in the lapse (`systems/timelapse.md`)
 

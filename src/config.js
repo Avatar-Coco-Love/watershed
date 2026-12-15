@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.85';
+export const VERSION = '0.3.86';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -165,6 +165,10 @@ export const SNOW_GONE = [0.2, 0.7];
 // wood) of the way from its open-ground step to spring's end, so snow under a closed wood melts later and the streams
 // below run longer into summer. Shared balance, taken as recommended (D-259).
 export const SNOW_SHADE = 0.6;
+// Snowmelt 3 (D-263): rain on snow. In a wet year's spring every cell's gone-by step is SNOW_RAIN_EARLY × its usual one
+// (shade included), so the pack goes in the first fifth of spring on top of the wet spring's rain. Shared balance range
+// 0.2 / 0.3 / 0.5, taken as recommended (D-259); kept at 0.3, a wet spring's open water +0.1 points at most (D-266).
+export const SNOW_RAIN_EARLY = 0.3;
 export const FOREST_DROWN = 0.25;   // a season under open water (≥ SOIL_WET_DEPTH × 4) kills this share of the cover
 export const FOREST_WOOD = 0.004;   // deadwood (soil-depth units) left by a full cover of dead trees (Claude-led)
 export const FOREST_GONE = 0.01;    // cover below this is gone (its last trees become deadwood) (Claude-led)

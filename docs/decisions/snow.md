@@ -3,6 +3,13 @@
 Snowmelt's code and balance picks from Snowmelt 2 on, and Snowmelt 3's spec (D-263); newest first. Snowmelt 1 (D-258) and the owner's answers
 (D-259, D-260) are in `links.md`. Spec: `systems/snowmelt.md`.
 
+### D-266 Snowmelt 3 built: `SNOW_RAIN_EARLY` stays 0.3 (Shared balance, taken as recommended, D-259; Build 86)
+Measured (`snow-run.cjs --wet 1`): a wet spring's most open water +0 to +0.1 points over 0.3.85, far inside D-263's
+5-point guard, so 0.3 is kept. Not chosen: 0.2 (the pack goes in 1 to 5 steps, a little harsher, no reason found);
+0.5 (the guard's fallback, not needed). Claude-led code: `early` multiplies the whole gone-by step, shade included, as
+the spec says; the wet year is read from the seed each spring step, nothing saved; `snow-run.cjs --wet 1` counts wet
+springs only.
+
 ### D-263 Snowmelt 3 spec: a wet spring pulls the thaw forward to 0.3 of its usual step (Shared, taken as recommended; Design 85, D-259)
 Q-044's b, rain on snow, built in PR 86 as option (a): in the spring of a wet year every cell's gone-by step (woods'
 shade included) is `SNOW_RAIN_EARLY` 0.3 × its usual one, so the pack goes in the first fifth of spring on top of the

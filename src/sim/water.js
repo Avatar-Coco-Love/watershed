@@ -4,7 +4,7 @@
 import * as C from '../config.js';
 import { stepErosion } from './erosion.js';
 import { stepMeander } from './meander.js';
-import { rainShare, evapShare, isDryYear } from './weather.js';
+import { rainShare, evapShare, isDryYear, isWetYear } from './weather.js';
 import { stepWash } from './soil.js';
 import { staySilt } from './silt.js';
 import { scourBeds } from './scour.js';
@@ -70,12 +70,12 @@ export function weatherOfStep(k, seed = 0) {
 // every step each kept dam leaks a little of its pond to the stream below.
 // At the start of each autumn the salmon run (sim/salmon.js); its chevrons go at the start of winter.
 // With a seed (a real valley, not a bare test), winter's rain on high ground lies as snow and melts through spring
-// into the streams, low ground first, later under woods (sim/snow.js, Snowmelt 1 and 2).
+// into the streams, low ground first, later under woods, all at once in a wet spring (sim/snow.js, Snowmelt 1 to 3).
 export function advanceWater(water, height, n, erode = false, soil = null, forest = null) {
   if (soil && forest && !soil.siltYear) soil.siltYear = new Float32Array(water.size * water.size); // silt laid this year (sim/silt.js)
   for (let i = 0; i < n; i++) {
     const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed), season = seasonOfStep(water.steps);
-    if (water.seed && season === 0 && water.snow) meltSnow(water, height, water.steps % C.WATER_STEPS_PER_SEASON, forest && forest.cover); // the thaw (Snowmelt 1), later under woods (2)
+    if (water.seed && season === 0 && water.snow) meltSnow(water, height, water.steps % C.WATER_STEPS_PER_SEASON, forest && forest.cover, isWetYear(water.seed, yearOfStep(water.steps)) ? C.SNOW_RAIN_EARLY : 1); // the thaw (Snowmelt 1), later under woods (2), early in a wet spring (3)
     stepWater(water, height, rain, evaporation, film, C.OPEN_EDGES, forest && forest.wet, !!water.seed && season === 3); // a wetland holds its water (D-121); winter snows
     if (forest && forest.cover) soakRain(water, rain, forest.cover); // woods soak the rain, let it go slowly (Links 1)
     if (forest && forest.beavers && forest.beavers.length) leakDams(water, forest.beavers); // a dam seeps a little (Q-038 a)
