@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.74 (2026-12-15)
+- **A beaver dam leaks a little**, as real dams do: a trickle seeps through it every moment, so the stream below a
+  pond keeps running into a dry summer, while the pond and its marsh stay. Dams that beavers have left do not leak:
+  the stream wears them down as before.
+
 ## v0.3.73 (2026-12-14)
 - **The valley's happenings have sounds**, each made by the game (no recordings), each short, quiet and rare, and
   each from something on the map, heard from its side of the valley (west on the left, east on the right):

@@ -2,7 +2,7 @@
 // deterministic and seeded (the arrival draw has its own salt). A colony comes to a gentle stream with woods near and
 // keeps a dam of land across it; the pond behind and its marsh follow by the valley's own rules (water, wetlands,
 // drowning, silt). It eats the wood near the water and leaves when it runs low; its dam is kept no more and the stream
-// wears it. A site close to ready shows a ring; the player can invite a colony there (`forest.invite`).
+// wears it; while kept it leaks a little to the stream below (Build 74). A site close to ready shows a ring; the player can invite a colony there (`forest.invite`).
 import * as C from '../config.js';
 import { hash32 } from './rng.js';
 
@@ -114,6 +114,26 @@ export function eatWood(forest, size, cell, amount = C.BEAVER_EAT) {
     cover[j] = c - take; dead[j] += take * C.FOREST_WOOD; need -= take;
   }
   return amount - Math.max(0, need);
+}
+
+// § a leaking dam (Build 74, Q-038 a, D-125): every water step a colony's dam lets BEAVER_LEAK of the water standing
+// just upstream of each of its cells seep through to the cell just below, so the stream below keeps running through a
+// dry summer while the pond stays. Water only moves: the valley's total is unchanged. Returns the depth moved.
+export function leakDams(water, b, share = C.BEAVER_LEAK) {
+  if (!b || !b.length || !(share > 0)) return 0;
+  const { size, depth } = water, n = size * size;
+  let moved = 0;
+  for (let q = 0; q < b.length; q += 3) {
+    const way = b[q + 2] & 3, step = DX[way] + DY[way] * size;
+    for (const c of damCells(size, b[q], b[q + 2])) {
+      const up = c - step, down = c + step, x = c % size, ux = up % size, dx = down % size;
+      if (up < 0 || down < 0 || up >= n || down >= n || Math.abs(ux - x) > 1 || Math.abs(dx - x) > 1) continue; // off the map
+      const m = depth[up] * share;
+      if (!(m > 0)) continue;
+      depth[up] -= m; depth[down] += m; moved += m;
+    }
+  }
+  return moved;
 }
 
 // § spacing and inviting. Is a cell BEAVER_APART cells or more from every colony in `b`?

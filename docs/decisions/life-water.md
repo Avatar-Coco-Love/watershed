@@ -1,6 +1,13 @@
-# Decisions: M3 wetlands and meanders, Claude's code picks (D-238 to D-240, D-245 to D-247)
+# Decisions: M3 wetlands and meanders, Claude's code picks (D-238 to D-240, D-245 to D-248)
 
 Moved word for word from `life.md` (near its cap) in PR 68; newest first. The owner's M3 decisions stay in `life.md`.
+
+### D-248 A kept dam leaks 0.05 a step from just above each of its cells to just below (Claude-led code, PR 74; Q-038 a)
+The owner chose a leaking dam (D-125). Each water step, each cell of a kept dam passes `BEAVER_LEAK` of the water in
+the cell just upstream to the cell just downstream; water only moves. Measured (`beavers.md` § a leaking dam): 0.05
+raises dry-summer flow below dams 2 to 4× on half the valleys and keeps the ponds; 0.02 hardly showed; 0.1 drained most
+ponds. Not chosen: leaking only once the pond is full (Q-038 c, not picked); a share of the whole pond (a flood fill
+each step, cost); leaking into the dam cell itself (water would run back into the pond as much as on); left dams leaking.
 
 ### D-247 Meanders 2: the outer edge is scoured as well as the bank, and cut harder (Claude-led code, PR 71; D-122, D-126)
 The soil wash refilled each cut (1.08 back of 1.07 cut, seed 1). Each pass now also scours the river's outer-edge cell

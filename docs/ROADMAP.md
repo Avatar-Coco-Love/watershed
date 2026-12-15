@@ -42,7 +42,7 @@ its recommended option (D-018).
 - [x] Audit 70 (D-246): a reload keeps the flow, the red rings and fed banks (format 11); rings and dots read at 320 px
 - [x] Meanders 2 (PR 71, D-247): the outer edge is scoured as well as the bank: bends travel near D-122's speed for
   the first decades, then settle (2.6 to 3.5 cells off by Year 300, was 1.2 to 1.7); more oxbows and marsh in them
-- [ ] A dam leaks a little (Q-038 a, D-125; Build 74, next): a share of the pond seeps to the stream below each step
+- [x] A dam leaks a little (PR 74, D-248): 0.05 of the water above each dam cell seeps below each step
 - [x] Sound 1 (PR 72, D-127): wind in the trees and over the heights, rain and river read from the map; mute (menu, N)
 - [x] Sound 2 (PR 73, D-128): fire, flood, beaver and salmon sounds, rate-limited and pooled; volume in the menu
 - [ ] Scenarios (after Sound; owner, 2026-12-14, D-126): each starts from a different valley with goals that tick

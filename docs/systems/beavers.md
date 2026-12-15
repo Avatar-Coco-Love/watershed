@@ -2,7 +2,7 @@
 
 Status: **Confirmed:** beavers come on their own when the land is ready, and the player can invite them when it is
 close (owner, D-123). **Beavers 1 and 2 are built** (PRs 66, 67; D-242, D-243). The rule (Q-033 to Q-035, Q-038, Q-039 a) is **Confirmed** (owner,
-D-125); numbers not named there stay **Proposed**; look and code are Claude-led (D-241). A leaking dam (Q-038 a) is not built yet. No names or
+D-125); numbers not named there stay **Proposed**; look and code are Claude-led (D-241). A leaking dam (Q-038 a) is built (PR 74, D-248). No names or
 story: "beaver", "dam", "pond" and "wetland" are the pitch's own words (D-100).
 
 ## Why
@@ -66,6 +66,13 @@ Beavers 1 (PR 66, D-242): measured and tested as in `archive/beavers1-built.md` 
   small streamside wood; back within 12 cells 7 to 70 years after (aim 50 to 150); a left dam's crest under half in 1
   to 7 years by the stream alone (no decay added). Invited to a young wood: 2 to 15 years (Q-039). Tests:
   `tests/beaver2.test.cjs`.
+
+## A leaking dam (built, PR 74, D-248; Q-038 a, Confirmed by D-125)
+- Every water step each cell of a kept dam lets `BEAVER_LEAK` (0.05, Proposed) of the water just upstream of it seep
+  to the cell just below. Water only moves. A left dam does not leak; it wears.
+- **Measured** (256², seeds 1 to 4, 60 years, novice and streamside): flow below dams at the end of a dry summer 2 to
+  4× what a tight dam let by on half the valleys (1 to 1.6× on most others), still under a valley with no beavers (the pond fills first); ponds and
+  their marsh kept (0.1 drained most ponds). Tests: `tests/beaver3.test.cjs`.
 
 ## Not chosen (D-241)
 A dam as a separate layer over the land (every water step would read one more array; the hot loop measured 15% for
