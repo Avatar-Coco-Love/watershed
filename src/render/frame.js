@@ -16,7 +16,8 @@ export function blocksOf(b, c = C.CONTOUR_CHUNK) {
 }
 
 // `o`: canvas, ctx, sheet (the one-pixel-per-cell map image), terrain, contours, shores, forest, brush, game, and callbacks:
-// view() and water() (both change), brushRadius(), takesAt(px, py) for the Plant ring, overlay() for the flow arrows.
+// view() and water() (both change), brushRadius(), takesAt(px, py) for the Plant ring, overlay() for the flow arrows,
+// stroked(box) once lines and marks are stroked over a box of cells (null: all of them).
 export function makeFrame(o) {
   const { canvas, ctx, sheet, terrain, contours, shores, forest, brush, game } = o;
   // Contours are stroked once into a screen-sized layer, then only where the land changes or when the view moves.
@@ -120,6 +121,7 @@ export function makeFrame(o) {
     const water = o.water();
     drawTrees(layerCtx, forest, water && water.depth, view, r.x0, r.y0, r.x1, r.y1);
     layerCtx.restore();
+    if (o.stroked) o.stroked(same ? layerBox : null); // the marks now show over this box of cells, or all (ui/treework.js)
     layerView = { ...view }; layerBox = null;
     blitLayer(w, h, box);
   }

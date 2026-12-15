@@ -155,3 +155,8 @@ Moved from `ROADMAP.md` in Build 76:
 - [x] A dam leaks a little (PR 74, D-248): 0.05 of the water above each dam cell seeps below each step
 - [x] Sound 1 (PR 72, D-127): wind in the trees and over the heights, rain and river read from the map; mute (menu, N)
 - [x] Sound 2 (PR 73, D-128): fire, flood, beaver and salmon sounds, rate-limited and pooled; volume in the menu
+
+## Debt fixed in Build 77 (PR 77, D-253; moved word for word)
+- At 10× on a grown, planted valley the tree-mark queue holds ~150 blocks (one a frame, so marks lag ~2.5 s) while
+  seasons pass each second (Audit 70, No. 1 Year 20). Reline more than one block a frame when the queue is long, or
+  only blocks whose marks changed by a step. Claude: code

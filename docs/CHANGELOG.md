@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.77 (2026-12-15)
+- **Tree marks keep up at 10×.** On a big, growing wood the map's little trees used to trail the seasons by several
+  seconds; now they redraw about three times as fast, without slowing the frame. The trees look the same.
+
 ## v0.3.76 (2026-12-15)
 - **No change to play: a test that didn't pan out.** Two ways to keep river bends wandering after the first century
   were tried over hundreds of simulated years; neither helped enough, so both stay off. The reason: every river bed

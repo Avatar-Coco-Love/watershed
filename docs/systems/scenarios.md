@@ -1,7 +1,9 @@
 # Scenarios: valleys with goals (spec, Design 75; D-104, D-126)
 
 Status: **Proposed** machinery. Each scenario's name, story, start and goals are the **owner's** (Q-004); the frame
-(how a scenario starts, ends and is checked) is **Shared** (Q-043). Nothing here names or writes a scenario.
+(how a scenario starts, ends and is checked) is **Shared**. Nothing here names or writes a scenario.
+**Confirmed** (D-252, Q-043 a): no clock against you. Goals tick as the valley changes, a broken Keep is marked but
+play goes on, and when every goal is done a completed screen offers Share or Keep playing.
 Mock-up of the goal card, list and completed screen: https://claude.ai/artifact/FGEvyF2UijEjMrCathbKK8.
 
 ## Why
@@ -15,7 +17,7 @@ connected valley, never by one tool.
 - `start`: a valley `seed` and a **start recipe** built from what the sim already has: soil depth scaled (a worn
   valley), trees cleared or planted in given places, a dam or a colony placed, the year to start on;
 - `goals`: a list of { `kind`, `reading`, `op` (≥ or ≤), `value`, `span` (Hold only), `by` (optional year) };
-- optional `years`: when the scenario ends (Q-043 decides what happens then).
+- optional `years`: a span the story names; no clock runs against the player (D-252).
 
 ## Goal kinds (Proposed, D-126)
 - **Reach:** ticks the moment the reading meets the value; stamped with the year. Stays ticked.
@@ -52,7 +54,7 @@ broken year. Saved with the valley: `SAVE_FORMAT` 12 adds `scenario: { id, state
 - **Completed screen:** the year, each goal's stamp, and a before/after picture drawn in code (the start sheet
   beside the sheet now, both from the saved start recipe and the live map), with Share and Keep playing.
 
-## Slices (each one Build; all wait on Q-004 for content and Q-043 for the frame)
+## Slices (each one Build; all wait on Q-004 for content; the frame is Confirmed, D-252)
 1. **Scenarios 1:** `scenarios.js` with the owner's first scenario, start recipes, `goals.js`, the goal card, the save
    (format 12). Playable: start it from the Menu, watch goals tick.
 2. **Scenarios 2:** the scenario list, done marks, the completed screen with the before/after picture.

@@ -25,7 +25,7 @@ import { findArrows, drawArrows } from './render/arrows.js';
 import { makeSoil } from './sim/soil.js';
 import { makeMenu, tidyAddress } from './ui/menu.js';
 import { makeForest, plantDab, canTake } from './sim/forest.js';
-import { renderForestSheet, findAllMarks } from './render/forest.js';
+import { renderForestSheet, findAllMarks, marksKey } from './render/forest.js';
 import { renderChangeSheet } from './render/change.js';
 import { makeFrame, union } from './render/frame.js';
 import { makeSound } from './audio/sound.js';
@@ -79,7 +79,7 @@ let dabs = [];
 const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, fx: water && water.fx, fy: water && water.fy, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
   r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 // The tree marks (ui/treework.js, Build 59): taken on the worn land's terms, redrawn a block a frame.
-const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), arrived: () => key.tell('beavers'), left: () => key.tell('left'),
+const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), marks: b => marksKey(forest, water && water.depth, view, b), arrived: () => key.tell('beavers'), left: () => key.tell('left'),
   ran: () => key.tell('salmon'), // Salmon 1: a valley's first run
   fedBanks: () => key.tell('fed'), ringed: () => key.tell('fishRing') }); // Salmon 2: the banks fed; red rings
 // § invite (ui/invite.js, Beavers 2): a tap on a site's ring brings beavers the next spring.
@@ -154,7 +154,7 @@ let viewMoved = false; // the player has pinched, panned or zoomed: a resize the
 let view = viewOf(cam);
 // § draw (render/frame.js): the frame on screen, redrawn only where something changed (D-207).
 const fr = makeFrame({ canvas, ctx, sheet, terrain, contours, shores, forest, brush, game, view: () => view, water: () => water,
-  brushRadius, takesAt, overlay: drawFlowArrows, restored });
+  brushRadius, takesAt, overlay: drawFlowArrows, restored, stroked: box => treeWork.stroked(box) });
 // A canvas handed back blank by the phone (B-013): the sheets are painted again from the images kept in memory, the
 // screen canvases sized and scaled again, and the lines restroked whole.
 function restored() { showSheet(); layout(); }

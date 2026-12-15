@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.76';
+export const VERSION = '0.3.77';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -162,6 +162,9 @@ export const PLANT_RATE = 2;        // ... and holding plants this many saplings
 export const FOREST_MARK_MIN = 0.1; // no tree marks below this cover
 export const FOREST_MARK_PX = 7;    // tree marks: about one spot in each square this many CSS px wide (5 to 10 px), at any zoom
 export const FOREST_MARK_STEP = 0.05; // a block's marks are redrawn once some cell's cover crosses a step this size
+export const TREE_CHECK_MS = 1;     // ... unless its marks come out the same: a frame checks blocks this long for one that changed (Build 77)
+export const TREE_JOIN = 2;         // ... and with TREE_JOIN_QUEUE blocks or more queued, those beside it within this many blocks a side join it (Build 77)
+export const TREE_JOIN_QUEUE = 32;
 export const FOREST_INK = 'rgba(62, 78, 58, 0.85)'; // ink green-grey
 // The Forest sheet's steps (Claude-led look picks): young below FOREST_YOUNG years (a canopy closes in ~30), old from
 // FOREST_OLD; deadwood hatched from FOREST_DEAD_SHOW (a fallen half-canopy leaves 0.002: hatched for ~28 years).

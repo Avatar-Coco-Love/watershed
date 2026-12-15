@@ -1,7 +1,19 @@
 # Decisions: a frame on the screen while the view moves
 
 How a pinch, pan or zoom reaches the screen within the frame budget. Split from `drawing.md` in Build 61 (that file
-neared its cap); D-207 (`tech.md`) and D-204, D-218, D-219 (`drawing.md`) stand. New ones here (D-2xx numbers).
+neared its cap); D-207 (`tech.md`) and D-204, D-218, D-219 (`drawing.md`) stand. New ones here (D-2xx numbers),
+and the tree marks' queue at 10× (D-253).
+
+### D-253 Tree marks: blocks whose marks show as they are are passed over; a long queue relines 2×2 (Claude-led, PR 77)
+A grown valley at 10× queues nearly every wooded block each season (a cell crossed `FOREST_MARK_STEP`), but most
+blocks' marks come out the same. `ui/treework.js` now keeps, per block, a key of the marks last stroked there
+(`render/forest.js` marksKey; forgotten when anything else strokes the block, all of them on a whole stroke) and
+passes over blocks queued for the trees alone whose key is unchanged, for up to `TREE_CHECK_MS` (1) a frame. With
+`TREE_JOIN_QUEUE` (32) or more queued, the blocks beside the head within `TREE_JOIN` (2) blocks a side that need it
+are relined with it in one box. Measured (`npm run perf`, 4×, a valley wooded end to end growing 1/120 a season): a
+block waits ~9.9 → ~2.8 s; work p95 there 14.8 → 14.5 ms (noise ±2). Not chosen: 3×3 joins (wait 1.3 s, but work
+p95 19.3 ms); joins alone (work p95 11 → 17 ms with every block changed); relining several blocks far apart (one
+wide box between them).
 
 ### D-237 Two fingers move the drawn frame by a CSS transform (Claude-led, PR 61; extends D-207)
 While two fingers are down (`ui/input.js` calls `pinch(on)`), `render/frame.js` § glide draws nothing: it sets a CSS

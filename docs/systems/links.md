@@ -1,7 +1,8 @@
 # Links: how the valley's systems touch each other (Design 75, D-126)
 
 Status: the map below reads the code at 0.3.74 (`src/sim/`, `src/audio/`). The open loops at the end are
-**Proposed**; which come first is the owner's pick (mechanics are Shared, Q-042). The pillar is Confirmed (D-126):
+**Proposed**. **Confirmed** (D-252, Q-042 a): they close in the order A, B, C, as Links 1, 2, 3 (PRs 78, 79, 81, D-251).
+The pillar is Confirmed (D-126):
 "Everything in the game is deeply connected: an evolving, interactive ecosystem that responds to itself and to player
 input."
 
@@ -64,7 +65,7 @@ No system calls another. Each reads and writes a few shared layers, and the link
 - **E. The river never feeds the land beyond its banks.** Silt lands only in wet years; a high plain left by a
   cutting river stays dry. Small; closes by itself if A or B lands.
 
-## Proposed next builds (each one Build PR, each a slice to see; order: Q-042)
+## Proposed next builds (each one Build PR, each a slice to see; order Confirmed: 1, 2, 3, D-252)
 - **Links 1, woods soak the rain (A):** under cover, a share `FOREST_SOAK` of each step's rain goes into the soil's
   moisture and comes out over a season as a trickle to the lowest neighbour. Seen: a wooded catchment's stream runs
   steadier (smaller spring flood, longer summer flow) on the Water sheet. Measure first: the spring peak and the

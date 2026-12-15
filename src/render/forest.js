@@ -61,6 +61,14 @@ export function findAllMarks(forest, water, view, x0, y0, x1, y1) {
   }
   return out;
 }
+// § key: one number for the marks a box of cells shows at this view (Build 77), so a block whose cover crossed a step
+// but whose marks came out the same need not be relined (ui/treework.js).
+export function marksKey(forest, water, view, box) {
+  const k = view.side / forest.size, m = findAllMarks(forest, water, view, view.x + box.x0 * k, view.y + box.y0 * k, view.x + (box.x1 + 1) * k, view.y + (box.y1 + 1) * k);
+  let h = 2166136261;
+  for (const [t, a] of [[1, m.trees], [2, m.embers], [3, m.stumps], [4, m.tufts]]) { h = Math.imul(h ^ t, 16777619); for (const v of a) h = Math.imul(h ^ Math.round(v * 8), 16777619); }
+  return h >>> 0;
+}
 // Is any cell of the spot's grid square (S cells a side; under a cell, the cell under it) burning now?
 function burningIn(burn, size, gx, gy, S) {
   const s = Math.max(1, S), x0 = Math.floor(gx * S), y0 = Math.floor(gy * S);
