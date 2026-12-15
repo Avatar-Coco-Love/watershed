@@ -23,6 +23,7 @@ No system calls another. Each reads and writes a few shared layers, and the link
 | floods → soil | a wet year lays silt where water stands slow beside a river (`silt.js`) |
 | trees → soil | roots hold the wash (×(1 − 0.9 cover)); shade keeps ground moist (`soil.js`) |
 | soil → trees | trees grow slower on thin, dry soil; never seed onto bare rock (`forest.js`) |
+| floods → land, salmon | a wet year's rivers carry half their bed soil down to slack water or the mouth (`scour.js`, Links 2) |
 | trees → water | woods soak `FOREST_SOAK` × cover of the rain; it seeps out over a season (`water.js`, Links 1) |
 | trees → soil, land | deadwood rots into soil and raises the land (`forest.js`) |
 | water → trees | deep standing water drowns trees into deadwood (`forest.js`) |
@@ -56,7 +57,7 @@ No system calls another. Each reads and writes a few shared layers, and the link
 - **A. Closed by Links 1 (0.3.78, D-254).** Was: **Woods and marsh do not slow the water.** Rain runs off a forest as fast as off bare rock: only marsh holds
   water. Floods are as big in a wooded valley as a bare one, so planting never tames a flood (and its silt and
   egg scour). Real valleys: a forest floor soaks rain and lets it go over weeks.
-- **B. Floods do not move the beds.** The beds the bends and the wash fill only ever fill: the mean river cell's soil
+- **B. Closed by Links 2 (0.3.79, D-255).** Was: **Floods do not move the beds.** The beds the bends and the wash fill only ever fill: the mean river cell's soil
   doubles by Year 150 (0.013 to 0.025, seeds 1 to 4) and passes `SALMON_SOIL` (0.02, a stony bed) near Year 80 to
   110. That is one cause of bends settling (`meanders.md` § why bends settle) and may be quietly burying gravel.
 - **C. Dry years never kill trees** (Q-023 asks). A long spell slows growth only; no dieback means no dry-year fuel
@@ -76,7 +77,11 @@ No system calls another. Each reads and writes a few shared layers, and the link
   and ×1.01: the lakes above even the swing out already.
 - **Links 2, floods scour the beds (B):** in a wet year, river cells over `BEAVER_FLOW` × `RIVER_FLOW` lose a share of
   their bed soil downstream (kept exactly, the mouth takes the rest). Seen: the bends move again after a big flood;
-  gravel comes back after a flood washes it. Measure: bed soil, gravel cells and bend speed by Year 300.
+  gravel comes back after a flood washes it. Measure: bed soil, gravel cells and bend speed by Year 300. **Built 79;
+  measured** (`meander-run.cjs`, 256², seeds 1 to 4, 300 years, novice and idle, against 0.3.78): bed soil 0.025 to
+  0.038 → 0.007 to 0.016; novice gravel cells +41 to +100%; bend speed Years 100 to 300 mean 0.07 → 0.31 cells in 25
+  years (0.5+ on 2 of 8, was 1); rivers 0.6 to 3.5 points fewer cells (deeper channels). Every river scours
+  (`SCOUR_FLOW` 1): at `BEAVER_FLOW` no cell ran fast enough.
 - **Links 3, a long drought thins young woods (C, with Q-023):** a second dry year in a row kills a share of
   saplings on dry ground; their deadwood is fuel. Seen: grey patches after a long spell, then fires find them.
 - Not proposed now: D (a new layer; a Design after Scenarios), E (waits on A and B).

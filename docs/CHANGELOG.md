@@ -2,6 +2,14 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.79 (2026-12-15)
+- **Floods scour the river beds.** In a wet year the swollen rivers now pick up the loose soil of their beds and
+  carry it down to the next lake, a slack reach or out at the mouth. Beds stay stony instead of slowly silting up, so
+  salmon find more gravel (about half again, in long runs), rivers sit in deeper, narrower channels, and bends keep
+  creeping after the first century (slowly). Older saves load as before.
+- **Picks (your run of 6 takes my recommendation, D-251; change any with one line):** every river scours, not only
+  the biggest; a wet year moves about half of a bed's soil.
+
 ## v0.3.78 (2026-12-15)
 - **Woods soak the rain.** Under trees, most of the rain now sinks into the forest floor and seeps out to the streams
   over about a season, instead of running straight off. A stream below a wooded slope rises less in a wet spring
