@@ -2,6 +2,14 @@
 
 Newest first. Spec: `systems/timelapse.md`. The owner asked for it in the fourth run of 6 (D-259).
 
+### D-268 Build 88 ships the marks; the sheet switch is Build 89 (Claude, Build 88; D-265)
+The years that mattered are kept as [year, kind] pairs in the store's index (format 2), with `seen` for the first dam
+and run; a format-1 store reads with no marks and notes what stands at its first look. A tap jumps to the first frame
+at or after the mark; a group says its most telling mark. The Map / Forest / Water switch moves to PR 89 (one topic a
+PR, each slice playable on its own). Not chosen: a flag byte in each frame's entry, as the
+spec had it (thinning would drop marks with their frames; fires need their own year for the line); ticks in a row of
+their own (a 44 px row more on a 568 px phone); weather words while playing (most decades have a wet year).
+
 ### D-267 Build 87's look and behaviour picks (Claude, Build 87; D-264)
 Frames: the map's hill shade at its own strength per block; woods washes 0.2 / 0.38 / 0.55; rivers a light wash (0.32:
 a river flag per 4×4 block at full blue drowned the frame); a thinned store doubles its spacing. Year 500 opens the

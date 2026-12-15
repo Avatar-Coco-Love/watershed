@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.87';
+export const VERSION = '0.3.88';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -369,7 +369,8 @@ export const LAPSE_SIZE = 64;     // a frame is this many blocks a side (4×4 ce
 export const LAPSE_EVERY = 10;    // a frame as Autumn begins of Year 1 and of every year divisible by this
 export const LAPSE_KEEP = 60;     // past this many, every other frame between the first and the last is dropped
 export const LAPSE_FPS = 5;       // frames a second when the time-lapse plays, cross-faded
-export const LAPSE_KEY = 'watershed.lapse'; // { format, seed, years, every, shown500 }; each frame at LAPSE_KEY + '.' + year
+export const LAPSE_KEY = 'watershed.lapse'; // { format 2, seed, years, every, shown500, marks, seen }; each frame at LAPSE_KEY + '.' + year
+export const LAPSE_FIRE_SHARE = 0.02; // a fire marks the scrub bar when it burns more than this share of the valley in a year (Build 88)
 export const LAPSE_OPEN_YEAR = 500; // the time-lapse opens by itself, once, as the clock first reaches this year
 export const LAPSE_CARD = [1080, 1350]; // the share picture, px (a phone post)
 

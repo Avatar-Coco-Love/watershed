@@ -11,14 +11,7 @@ ten seconds: lakes fill, woods creep up the slopes and burn back, rivers wander.
 500 the time-lapse opens by itself, once, and plays. **Share** makes one picture (the valley now, large, with a strip
 of earlier years under it) to post or save. Play goes on after Year 500: the free valley has no ending (`scenarios.md`).
 
-## Options (Shared mechanic, (a) taken as recommended, D-259; the rest is Claude-led)
-- **(a, recommended) Note small frames as you play.** A 64×64 frame each 10 years, kept in storage beside the save.
-  Cheap, works from any save, needs no extra running.
-- (b) Replay the seed and a log of the player's strokes in the background: exact, nothing stored, but minutes of
-  work on a phone, and any later change to the rules breaks old replays. Not chosen.
-- (c) Only Year 1 and now, no frames: the before/after picture alone. Simplest, but no time-lapse. Not chosen.
-- At Year 500: (a, recommended) open the time-lapse once and carry on; (b) a "500 years" ending screen. Not chosen:
-  the sandbox never ends (D-104); scenarios bring endings.
+Options weighed (Design 85, D-264): `archive/timelapse-options.md`.
 
 ## Build 87: Time-lapse 1 and the share picture
 **Frames** (`sim/lapse.js`, pure): `takeFrame(terrain, water, forest, soil)` → `Uint8Array(2 × 64 × 64)`, each byte
@@ -71,6 +64,17 @@ silver one for the first salmon run. Fires, dams and runs are noted with each fr
 store entry: `watershed.lapse` gets `marks`, its format 2, a format-1 store reads with no marks). A tap on a tick (≥ 44 px
 target, ticks closer than that share one) jumps to that frame; the year line then says what happened in plain words
 ("Year 212 · a wet year", "Year 340 · fire"). The share picture's strip prefers frames at marked years.
-Plus a **sheet switch** on the plate (Map / Forest / Water, the frame's own bits drawn as those sheets draw them).
+**Moved to Build 89 (D-268):** a **sheet switch** on the plate (Map / Forest / Water, the frame's own bits drawn as
+those sheets draw them).
 Tests: ticks from the seed match `isWetYear`/`isDryYear`; a fire over 2% sets the flag; a tap jumps; a format-1
 store loads. Fallback if Build 87 slips: 88 builds How to play following a turned phone (`ROADMAP.md` M2, Debt).
+
+**As built (0.3.88, D-268):** marks are [year, kind] pairs in the index (format 2), not a byte per frame; a fire is
+looked at as each Winter begins (`LAPSE_FIRE_SHARE` 0.02); a tap jumps to the first frame at or after the mark; a
+group says its most telling mark; while scrubbing the line names a fire, dam or run in the frame's span; Shift+← →.
+
+## Build 89: Time-lapse 3, the sheet switch (D-268)
+Three buttons under the year line, **Map / Forest / Water** (≥ 44 px, the current one pressed), drawing the frame's
+own bits as those sheets draw them: Map as now; Forest the woods steps strong over a pale land, rock and wetland as
+the Forest sheet's; Water the open water and rivers strong, land pale. Kept for the visit (not stored). The share
+picture stays the Map. Tests: each switch changes the drawn frame; buttons ≥ 44 px inside 390×844, 320×568, 844×390.

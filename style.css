@@ -130,6 +130,7 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
 #lapse-note { margin: 0; font-size: 14px; font-style: italic; text-align: center; }
 #lapse-scrub { position: relative; height: 44px; cursor: pointer; touch-action: none; }
 #lapse-scrub .track { position: absolute; left: 11px; right: 11px; top: 21px; height: 2px; background: var(--ink); }
+#lapse-scrub .ticks { position: absolute; left: 0; top: 0; height: 44px; pointer-events: none; } /* Build 88: the years that mattered */
 #lapse-scrub .knob { position: absolute; top: 11px; left: 0; width: 22px; height: 22px; box-sizing: border-box;
   border: 1.5px solid var(--ink); background: var(--paper); border-radius: 50%; }
 #lapse-scrub:focus-visible, #lapse button:focus-visible { outline: 2px solid #7a3b1d; outline-offset: -4px; }

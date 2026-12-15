@@ -1,26 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`; PR 54: `archive/log-pr54.md`; PR 55: `archive/log-pr55.md`; PR 56 to 58: `archive/log-pr56-58.md`; PR 59 to 60: `archive/log-pr59-60.md`; PR 61: `archive/log-pr61.md`; PR 62: `archive/log-pr62.md`; PR 63: `archive/log-pr63.md`; PR 64: `archive/log-pr64.md`; PR 65: `archive/log-pr65.md`; PR 66: `archive/log-pr66.md`; PR 67: `archive/log-pr67.md`; PR 68: `archive/log-pr68.md`; PR 69: `archive/log-pr69.md`; PR 70: `archive/log-pr70.md`; PR 71: `archive/log-pr71.md`; PR 72: `archive/log-pr72.md`; PR 73: `archive/log-pr73.md`; PR 74: `archive/log-pr74.md`; PR 75: `archive/log-pr75.md`; PR 76: `archive/log-pr76.md`; PR 77: `archive/log-pr77.md`; PR 78: `archive/log-pr78.md`; PR 79: `archive/log-pr79.md`; PR 80: `archive/log-pr80.md`; PR 81: `archive/log-pr81.md`; PR 82: `archive/log-pr82.md`; PR 83: `archive/log-pr83.md`; PR 84: `archive/log-pr84.md`.
-
-## PR 85 · v0.3.85 · Design: specs for Snowmelt 3, Time-lapse 1 and 2 (2026-12-15)
-- **What:** no game code. Specs: `systems/snowmelt.md` § Snowmelt 3 (PR 86, D-263), new `systems/timelapse.md`
-  (PR 87 Time-lapse 1 and the share picture, D-264; PR 88 Time-lapse 2, D-265), new `decisions/lapse.md`; Q-045
-  queued (owner: a line of story on the share picture). ROADMAP's Build 83 and Snowmelt 2 lines moved word for word to
-  `archive/roadmap-done.md` (Snowmelt 2's box was left unticked by PR 84).
-- **Observed** (Playwright, 390×844, seed 3, 10×): Winter of Year 7 shows the stippled snow on the east heights and
-  the high north-west; lakes and streams read well. A mock of a time-lapse frame drawn from the live layers at 64²
-  and 128² (scaled to 360 px): 64² is soft but reads as the valley (lakes, the main valley, the white heights); 128² is
-  sharper at four times the storage. 64² picked; a first mock with the map's own shade at 64² was far too dark (the
-  shade is tuned per 256² cell): the spec scales it.
-- **Tests:** no new test (no code); 1287 tests in all, green.
-- **Bugs:** none new.
-- **Picks (change any with one line):** Shared, taken as recommended (D-259): Snowmelt 3 as a wet spring pulling the
-  thaw forward, `SNOW_RAIN_EARLY` 0.3 (range 0.2 to 0.5, with a 5-point open-water guard); frames noted as you play;
-  the lapse opens once at Year 500 and play goes on. Claude-led: 64² frames each 10 years, up to 60, one storage key
-  each; 5 frames a second with cross-fades, no contours in frames; a 1080 × 1350 share picture (now at full detail, a
-  strip of five years, facts footer); the wording; PR 88 = Time-lapse 2 (fallback: How to play following a turned
-  phone). Next up Build 86.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`; PR 54: `archive/log-pr54.md`; PR 55: `archive/log-pr55.md`; PR 56 to 58: `archive/log-pr56-58.md`; PR 59 to 60: `archive/log-pr59-60.md`; PR 61: `archive/log-pr61.md`; PR 62: `archive/log-pr62.md`; PR 63: `archive/log-pr63.md`; PR 64: `archive/log-pr64.md`; PR 65: `archive/log-pr65.md`; PR 66: `archive/log-pr66.md`; PR 67: `archive/log-pr67.md`; PR 68: `archive/log-pr68.md`; PR 69: `archive/log-pr69.md`; PR 70: `archive/log-pr70.md`; PR 71: `archive/log-pr71.md`; PR 72: `archive/log-pr72.md`; PR 73: `archive/log-pr73.md`; PR 74: `archive/log-pr74.md`; PR 75: `archive/log-pr75.md`; PR 76: `archive/log-pr76.md`; PR 77: `archive/log-pr77.md`; PR 78: `archive/log-pr78.md`; PR 79: `archive/log-pr79.md`; PR 80: `archive/log-pr80.md`; PR 81: `archive/log-pr81.md`; PR 82: `archive/log-pr82.md`; PR 83: `archive/log-pr83.md`; PR 84: `archive/log-pr84.md`; PR 85: `archive/log-pr85.md`.
 
 ## PR 86 · v0.3.86 · Build: Snowmelt 3, rain on snow (2026-12-15)
 - **What:** `goneBy(h, cover, early)` and `meltSnow(..., early)` in `sim/snow.js`; `advanceWater` passes
@@ -53,3 +34,22 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
   clock crosses it this visit (a save already past it never pops up); in a frame (the Artifact) Share shows the
   picture to press and hold; the facts line "Woods 12% · Wetlands 3% · Salmon run 140" ("none yet"); the plate goes
   wide (frame left) when the screen is 1.2× wider than tall. No new questions; Next up Build 88 Time-lapse 2.
+
+## PR 88 · v0.3.88 · Build: Time-lapse 2, the years that mattered (2026-12-15)
+- **What:** new `sim/lapsemarks.js` (`weatherMarks`, `bigFire`, `allMarks`, `frameAt`, `groupMarks`, `groupAt`,
+  `spanEvents`, `stripMarked`); `ui/lapse.js` notes a big fire as each Winter begins, the first dam and the first run
+  as they show, draws the ticks on a canvas in the scrub bar, a tap on a tick (or Shift+← →) jumps; the store's index
+  is format 2 (`marks`, `seen`), a format-1 store reads with no marks. `LAPSE_FIRE_SHARE` 0.02. No `SAVE_FORMAT` change.
+  Split (D-268): the Map / Forest / Water switch is PR 89. LOG PR 85 archived.
+- **Observed** (Playwright, seed 11 to Year 300, 390×844): ~1 wet year in 8 and a dry spell every ~15 years make the
+  bar busy but readable; ticks group into ~8 targets on a phone. The tick under the knob after a jump is hidden by it.
+- **Tests:** new `lapse2.test` +19 (fails on 0.3.87: no `sim/lapsemarks.js`): ticks match `isWetYear`/`isDryYear`
+  over 40 seeds, a fire over 2% marks and old scars do not, a tap jumps and says "Year 43 · fire", Shift+←, a
+  format-1 store loads, hidden and shown, 320×568 and 844×390 targets ≥ 44 px apart. 1342 in all.
+- **Bugs:** none new.
+- **Picks (change any with one line, D-268):** Claude-led: marks kept as [year, kind] in the index, not a flag byte
+  per frame (thinning keeps them); a tap jumps to the first frame at or after the mark (it shows what the mark did);
+  a group says its most telling mark (fire, first dam, first run, dry spell, wet year); while scrubbing or playing
+  the line names a fire, dam or run in the frame's span ("Year 50 · fire"), not the weather (most decades have a wet
+  year); colours fire red, dam brown, run grey-silver (tall), dry ochre, wet blue (short); a dry spell marks its first
+  year; Shift+← → for keys; a format-1 store notes what stands at its first look, so it is not news. Next up Build 89.
