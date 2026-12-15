@@ -37,7 +37,8 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 Wetlands, beavers and salmon, in that order. Started before M2's share results (D-120); they are folded in when they
 come. The owner's runs of 6 (D-010): PRs 62 to 67, then 68 to 73 (D-124); for 69 to 73 every Shared question takes
 its recommended option (D-018). Third run (D-251): 77 Build, 78 Links 1, 79 Links 2, 80 Audit, 81 Links 3, 82
-Snowmelt 1; Shared questions in 77 to 82 take the recommended option.
+Snowmelt 1; Shared questions in 77 to 82 take the recommended option. Fourth run (D-259): 83 Build, 84 Snowmelt 2,
+85 Design, 86 Snowmelt 3, 87 Year-500 time-lapse, 88 Design 85's Build; Shared questions in 83 to 88 as recommended.
 - [x] PRs 62 to 65 (Wetlands 1 to Design 65): moved word for word to `archive/roadmap-done.md` in Build 71
 - [x] PRs 66 to 69 (Beavers 1 to Salmon 2): moved word for word to `archive/roadmap-done.md` in Build 71
 - [x] Audit 70: moved word for word to `archive/roadmap-done.md` in Design 75
@@ -49,14 +50,17 @@ Snowmelt 1; Shared questions in 77 to 82 take the recommended option.
   picture. Mock-up: https://claude.ai/artifact/FGEvyF2UijEjMrCathbKK8. Names, story and goals are the owner's
   (Q-004); Spec: `systems/scenarios.md` (Design 75). (Later's first-scenario line: archived)
 - [x] PRs 75 to 77 (Design 75 to Build 77): moved word for word to `archive/roadmap-done.md` in Audit 80
-- [ ] Links 1 to 3 (`links.md`, order Confirmed D-252): 78 woods soak the rain (built); 79 floods scour the beds (built); 81 a long
-  drought thins young woods (built, D-257)
-- [x] Snowmelt 1 (PR 82, D-258): snow on the heights melts into the streams through spring (`systems/snowmelt.md`)
-- [ ] Build 83: retry D-250's two bend switches on the scoured beds (D-255; Debt's bends line). Needs nothing from the owner
+- [x] PRs 78 to 82 (Links 1 to Snowmelt 1): moved word for word to `archive/roadmap-done.md` in Build 83
+- [x] Build 83: retry D-250's two bend switches on the scoured beds (D-255; Debt's bends line, moved word for word to `archive/roadmap-done.md`): neither helps, both stay off (D-261)
+- [ ] Snowmelt 2 (PR 84, Q-044 a, D-260): woods shade the snow, it melts later under a closed wood (`systems/snowmelt.md`)
+- [ ] Design 85: picks PR 88's Build (Proposed spec and options)
+- [ ] Snowmelt 3 (PR 86, Q-044's b, D-259): rain on snow, a wet spring's melt comes all at once, a flood below the peaks
+- [ ] Year-500 time-lapse and its share image (PR 87, D-259)
+- [ ] PR 88: the Build that Design 85 picks
 
 ## Later (order to be decided in Design PRs)
-- Snowmelt 2 (Q-044: woods shade the snow, rain on snow, or snowy winters); Snowmelt 1 built in PR 82 (D-258)
-- Year-500 time-lapse and share image · Daily seeded scenario
+- Snowy and thin winters from the seed (Q-044 c, not picked first) · Daily seeded scenario
+- Bends after Year 100 travel ~0.4 cells in 25 years, under D-122's ~1 (D-261): a Design PR could look for the cause
 
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
@@ -67,8 +71,6 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
 - The Worker's autumn step reaches 64 ms unthrottled (Audit 70, 256²: `fishRings` tries up to `SALMON_RING_TRY` ways),
   ~250 ms on a 4× phone: the water lags a beat, the frames don't. The main-thread stand-in would hitch. Claude: code
-- Bends slow after about Year 100 (D-247): the beds filled. Links 2 (D-255) halves the beds; travel Years 100 to 300
-  mean 0.07 → 0.31 cells in 25 years, still under D-122's ~1. Retry D-250's two switches on the scoured beds. Claude: code
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms); 28 ms at 1.41 MB once the flow is saved (Audit 70, D-246). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.

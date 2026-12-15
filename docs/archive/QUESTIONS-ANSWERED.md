@@ -156,3 +156,10 @@ longer: a spell of 3 to 5 years once or twice a century that also kills young tr
 mention). Some valleys meet their first dry year late (seed 1: Year 73); (c) makes that rarer still.
 Three lines in `config.js` (`DRY_START`, `DRY_ON`, `DRY_YEAR_RAIN`). Built on (a) in 0.2.27: a spell's last summer has
 about 20% (one dry year) to 50% (two or three) less open water than ordinary years; try `?seed=3`, Year 12.
+
+<!-- Answered 2026-12-15 by the owner: option (a), woods shade the snow (Snowmelt 2, PR 84); (b) follows in PR 86. Decisions D-260 and D-259 (decisions/links.md). -->
+## Q-044 What does Snowmelt 2 add first? (Shared: mechanics, Build 82, `systems/snowmelt.md`)
+Snowmelt 1 lays snow on the heights and melts it through spring. (a, recommended) woods shade the snow: it melts
+later under a closed wood, so planting the heights keeps streams running longer into summer (a new link, trees →
+snow); (b) rain on snow: in a wet spring the melt comes all at once, a big flood below the peaks; (c) snowy and thin
+winters drawn from the seed, as wet and dry years are.

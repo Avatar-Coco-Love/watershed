@@ -43,6 +43,6 @@ below run fuller into summer. A valley shaped higher (Raise) holds more snow; on
   step 11.2 ms both. A save with snow lying is one more 16-bit layer (on hide: 117 → 133 ms all at once).
 
 ## Later slices (Proposed)
-- **Snowmelt 2:** woods shade the snow (it melts later under cover); rain on snow in a wet spring brings the big
-  melt flood at once. Q-044 asks which comes first.
+- **Snowmelt 2 (PR 84):** woods shade the snow (it melts later under cover; Q-044 a, D-260). **Snowmelt 3 (PR 86):**
+  rain on snow in a wet spring brings the big melt flood at once (Q-044's b, D-259).
 - A late-autumn first snow on the peaks; snow by warmth (option b); avalanches clearing a slope (needs the owner).

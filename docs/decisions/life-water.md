@@ -1,6 +1,13 @@
-# Decisions: M3 wetlands and meanders, Claude's code picks (D-245 to D-250; D-238 to D-240 archived)
+# Decisions: M3 wetlands and meanders, Claude's code picks (D-245 to D-250, D-261; D-238 to D-240 archived)
 
 Moved word for word from `life.md` (near its cap) in PR 68; newest first. The owner's M3 decisions stay in `life.md`.
+
+### D-261 Build 83: on the scoured beds neither switch helps either; both stay off, the Debt line closes (Claude-led code; D-250, D-255)
+Measured (`meanders.md` § Build 83; 256², seeds 1 to 4, 300 years, novice and idle, against 0.3.82): bend speed
+Years 100 to 300 as built −0.23 to 1.11 (mean 0.40), 0.5+ on 3 of 8; `MEANDER_BEACH` 1: mean 0.26, 1 of 8;
+plus `MEANDER_ALONG` 1: mean 0.30, 3 of 8, rivers up to 0.8 points narrower, fewer gravel cells on 3 of 4 novice runs.
+D-249 asked 6 of 8. Both stay in the code, off (0); no third retry is planned. Since Links 2 the beds hold half the
+soil, so the beds alone no longer explain the slowing. Not chosen: shipping either (no gain); a faster rate (Meanders 2).
 
 ### D-250 Build 76: neither try keeps bends travelling; both stay off, the beds wait on a flood scour (Claude-led code; supersedes D-249's plan)
 Measured (`meanders.md` § Build 76): a beach capped `MEANDER_POOL` under its inner bank, its surplus carried

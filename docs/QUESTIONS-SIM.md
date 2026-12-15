@@ -82,9 +82,3 @@ In a wet year, slow flood water beside a river leaves new soil (it comes from be
 little each flood: over a century the wettest plain and river-fed lakes rise up to about a contour step, the rest a
 skin you see on the Soil sheet; (b) a third of that (silt is barely seen within a sitting); (c) three times or more
 (each flood visibly raises the plain; lakes beside rivers fill within a century or two). One line (`SILT_RATE`).
-
-## Q-044 What does Snowmelt 2 add first? (Shared: mechanics, Build 82, `systems/snowmelt.md`)
-Snowmelt 1 lays snow on the heights and melts it through spring. (a, recommended) woods shade the snow: it melts
-later under a closed wood, so planting the heights keeps streams running longer into summer (a new link, trees →
-snow); (b) rain on snow: in a wet spring the melt comes all at once, a big flood below the peaks; (c) snowy and thin
-winters drawn from the seed, as wet and dry years are.
