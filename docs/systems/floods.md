@@ -24,7 +24,9 @@ soil on the plain (§ silt). Nothing warns of it ahead of time yet, and no numbe
 - Rain by season is multiplied by `WET_YEAR_RAIN` = spring 3, summer 1, autumn 2, winter 1. Evaporation is unchanged.
 - Measured on seeds 1 to 3 from Year 5 (256², erosion on): open water 4.5–5.5% → 7.5–9% through the wet year,
   river cells ~5% → 9–13% (highest in summer, as the spring water drains down).
-- What a flood does to the land needs no rule of its own: more water running means more soil moved.
+- What a flood does to the land needs no rule of its own: more water running means more soil moved. Since Build 79
+  the fast rivers also scour their beds, carrying the soil down to slack water or out at the mouth (`sim/scour.js`,
+  Links 2, D-255, `systems/links.md` B).
 
 ## § silt (Build 21, D-217; Q-022 a placeholder, `SILT_RATE` = 0.003)
 - **Where:** a wet year's swollen rivers bring fine silt from beyond the valley (it is new soil, not taken from the map)

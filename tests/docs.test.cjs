@@ -31,6 +31,9 @@ async function run() {
   check('VERSION matches the top changelog entry', !!version && versions[0] === version, `config ${version}, changelog ${versions[0]}`);
   check('PROGRESS.md version matches VERSION', prog.includes(`Version: ${version}`));
   check('changelog versions are unique', new Set(versions).size === versions.length);
+  // Audit 80: systems/save.md still said format 10 a whole run after Audit 70 made it 11.
+  const fmt = (read('src/config.js').match(/SAVE_FORMAT = (\d+)/) || [])[1];
+  check('systems/save.md names the current SAVE_FORMAT', !!fmt && read('docs/systems/save.md').includes('`SAVE_FORMAT` ' + fmt + ':'), `config ${fmt}`);
 
   const dec = walk('docs/decisions').map(read).join('\n');
   const ids = [...dec.matchAll(/^### (D-\d{3})/gm)].map(m => m[1]);

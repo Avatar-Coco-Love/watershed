@@ -1,7 +1,7 @@
 // An Audit's touch and layout sweep (Audit 40, D-016): at each phone, tablet and PC size, for a new player (hints on)
 // and a returning one, with the clock plate at its widest ("Year 500", "Wet year", "Dry year · Fire"): every button
 // at least 44 px and on screen, no overlap between the plates, the map, the hint and the bar, the bar's rows, and any
-// console error. One line per size. Run: `npm run touch`.
+// console error; then the menu's buttons, opened. One line per size. Run: `npm run touch`.
 const { serve } = require('../tests/serve.cjs');
 const SIZES = [[390, 844, 1], [375, 667, 1], [360, 740, 1], [320, 568, 1], [568, 320, 1], [844, 390, 1], [1280, 800, 0]];
 (async () => {
@@ -35,6 +35,11 @@ const SIZES = [[390, 844, 1], [375, 667, 1], [360, 740, 1], [320, 568, 1], [568,
         out.hint = window.__ws.hint.step; out.zoom = window.__ws.cam.zoom.toFixed(2);
         return out;
       });
+      // The menu open (Audit 80): its buttons, Sound's − and + among them, are 44 px or more too (the plate scrolls, so
+      // a button below its fold is not off screen).
+      await page.click('#menu-btn'); await page.waitForTimeout(200);
+      r.menuSmall = await page.evaluate(() => [...document.querySelectorAll('#menu button')].filter(b => !b.closest('[hidden]') && b.getBoundingClientRect().width > 0)
+        .filter(b => { const q = b.getBoundingClientRect(); return q.width < 44 || q.height < 44; }).map(b => b.id || b.textContent));
       console.log(`${w}x${h} ${fresh ? 'new' : 'returning'}`, JSON.stringify(r), errs.length ? 'ERRORS ' + errs.join('|') : '');
       await ctx.close();
     }

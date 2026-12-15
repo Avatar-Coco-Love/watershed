@@ -89,28 +89,6 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
     });
     await record('10× with a fire front', wait);
     await page.evaluate(() => { window.__perf.extra = null; });
-    // A valley wooded end to end, growing at 10× (Build 77, ROADMAP Debt from Audit 70): each cell's cover starts
-    // anywhere from 0.1 to 1 and grows a canopy in 30 years (1/120 a season, a season is 1 s at 10×), so about one cell
-    // in six crosses a mark step each season and nearly every block on screen is queued. The Worker's replies are taken
-    // as usual with their cover swapped for this one. The queue's length is sampled each frame.
-    await page.evaluate(async () => {
-      const ws = window.__ws, take = ws.treeWork.take, N = ws.forest.cover.length, cover = new Float32Array(N);
-      let s = 1; for (let i = 0; i < N; i++) { s = Math.imul(s ^ (s >>> 15), 2246822519) + i | 0; cover[i] = 0.1 + 0.9 * ((s >>> 0) / 4294967296); }
-      window.__trees = { take, samples: [] };
-      ws.treeWork.take = (r, seq, held) => {
-        for (let i = 0; i < N; i++) cover[i] = cover[i] >= 1 ? 0.1 : Math.min(1, cover[i] + 1 / 120);
-        return take({ ...r, cover: cover.slice() }, seq, held);
-      };
-      // Blocks queued on screen, each frame (main.js onScreen), and blocks that left the queue (relined or passed over).
-      const v = ws.view, k = v.side / ws.terrain.size, on = b => v.x + (b.x1 + 2) * k >= 0 && v.y + (b.y1 + 2) * k >= 0 && v.x + (b.x0 - 1) * k <= innerWidth && v.y + (b.y0 - 1) * k <= innerHeight;
-      let last = 0; window.__trees.cleared = 0;
-      window.__perf.extra = () => { const q = ws.treeWork.queue.filter(on).length; window.__trees.samples.push(q); window.__trees.cleared += Math.max(0, last - q); last = q; };
-    });
-    await record('10× in a growing wood', wait);
-    results['tree marks at 10×'] = await page.evaluate(() => {
-      const t = window.__trees, s = t.samples, ws = window.__ws; window.__perf.extra = null; ws.treeWork.take = t.take;
-      return { mean: s.reduce((a, b) => a + b, 0) / Math.max(1, s.length), max: Math.max(0, ...s), cleared: t.cleared };
-    });
     // One fire step with a front of about 300 cells, timed on the throttled main thread (the Worker runs it unthrottled).
     results['fire step'] = await page.evaluate(async () => {
       const { makeForest } = await import('./src/sim/forest.js'), F = await import('./src/sim/fire.js'), n = 256, N = n * n;
@@ -173,6 +151,29 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
     await record('10× + water, Worker', wait);
     const wk = await page.evaluate(() => { window.__perf.extra = null; return window.__wk; });
     results['water steps done in the Worker'] = { steps: wk.steps, perSecond: wk.steps / seconds, ms: wk.ms / Math.max(1, wk.steps) };
+    // Last (Audit 80: run earlier, it left the valley wooded and its queue full for the scenarios after it, so they
+    // measured the tree marks too). A valley wooded end to end, growing at 10× (Build 77, ROADMAP Debt from Audit 70): each cell's cover starts
+    // anywhere from 0.1 to 1 and grows a canopy in 30 years (1/120 a season, a season is 1 s at 10×), so about one cell
+    // in six crosses a mark step each season and nearly every block on screen is queued. The Worker's replies are taken
+    // as usual with their cover swapped for this one. The queue's length is sampled each frame.
+    await page.evaluate(async () => {
+      const ws = window.__ws, take = ws.treeWork.take, N = ws.forest.cover.length, cover = new Float32Array(N);
+      let s = 1; for (let i = 0; i < N; i++) { s = Math.imul(s ^ (s >>> 15), 2246822519) + i | 0; cover[i] = 0.1 + 0.9 * ((s >>> 0) / 4294967296); }
+      window.__trees = { take, samples: [] };
+      ws.treeWork.take = (r, seq, held) => {
+        for (let i = 0; i < N; i++) cover[i] = cover[i] >= 1 ? 0.1 : Math.min(1, cover[i] + 1 / 120);
+        return take({ ...r, cover: cover.slice() }, seq, held);
+      };
+      // Blocks queued on screen, each frame (main.js onScreen), and blocks that left the queue (relined or passed over).
+      const v = ws.view, k = v.side / ws.terrain.size, on = b => v.x + (b.x1 + 2) * k >= 0 && v.y + (b.y1 + 2) * k >= 0 && v.x + (b.x0 - 1) * k <= innerWidth && v.y + (b.y0 - 1) * k <= innerHeight;
+      let last = 0; window.__trees.cleared = 0;
+      window.__perf.extra = () => { const q = ws.treeWork.queue.filter(on).length; window.__trees.samples.push(q); window.__trees.cleared += Math.max(0, last - q); last = q; };
+    });
+    await record('10× in a growing wood', wait);
+    results['tree marks at 10×'] = await page.evaluate(() => {
+      const t = window.__trees, s = t.samples, ws = window.__ws; window.__perf.extra = null; ws.treeWork.take = t.take;
+      return { mean: s.reduce((a, b) => a + b, 0) / Math.max(1, s.length), max: Math.max(0, ...s), cleared: t.cleared };
+    });
     results.throttle = throttle; results.seconds = seconds;
     await page.close();
   } finally { await browser.close(); srv.close(); }
