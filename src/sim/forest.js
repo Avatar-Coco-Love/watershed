@@ -9,7 +9,7 @@ import { makeWet, isWet } from './wetland.js';
 import { readBeavers, readInvite } from './beaver.js';
 import { readSalmon } from './salmon.js';
 
-const SALT_SPREAD = 801, SALT_DIE = 802;
+const SALT_SPREAD = 801, SALT_DIE = 802, SALT_DROUGHT = 803;
 
 // § state per cell: cover 0 (none) to 1 (closed canopy), the stand's age in years (cover-weighted when stands mix),
 // deadwood on the ground in soil-depth units, `burn` (sim/fire.js: burning, or years since a fire) and `wet` (sim/wetland.js:
@@ -136,6 +136,29 @@ export function yearForest(forest, soil, height, water, seed, year) {
   }
   forest.seeded = (forest.seeded || 0) + seeded; forest.died = (forest.died || 0) + died; forest.rotted = (forest.rotted || 0) + rotted;
   return forest;
+}
+
+// § drought (Links 3, systems/links.md C, D-257): at the start of the summer of a dry year that follows a dry year (the
+// caller checks the years), each young stand (younger than DROUGHT_YOUNG years) on dry ground (moisture under DROUGHT_DRY)
+// dies outright with chance DROUGHT_KILL × (1 − moisture / DROUGHT_DRY). The draw is shared by a patch of DROUGHT_PATCH ×
+// DROUGHT_PATCH cells (seeded per patch and year), so a stand dies in patches the map can show, driest cells first.
+// Its trees stand dead: DROUGHT_SNAG times the deadwood a fallen stand leaves, dry fuel for the summer's fires, then soil as
+// it rots; the gap reseeds from the woods around it. A closed canopy keeps its floor damp (shade), so sparse saplings die
+// first and old woods never do. Returns the cover lost.
+export function droughtForest(forest, soil, seed, year) {
+  const { size, cover, age, dead } = forest, moist = soil.moist, DRY = C.DROUGHT_DRY, P = C.DROUGHT_PATCH;
+  const hs = hashStart(seed, SALT_DROUGHT, year), wood = C.FOREST_WOOD * C.DROUGHT_SNAG, pw = Math.ceil(size / P);
+  let lost = 0, cells = 0;
+  for (let y = 0, i = 0; y < size; y++) {
+    for (let x = 0; x < size; x++, i++) {
+      const c = cover[i];
+      if (!(c > 0) || !(age[i] < C.DROUGHT_YOUNG) || !(moist[i] < DRY)) continue;
+      if ((hashMore(hs, Math.floor(y / P) * pw + Math.floor(x / P)) >>> 0) / 4294967296 >= C.DROUGHT_KILL * (1 - moist[i] / DRY)) continue;
+      dead[i] += c * wood; cover[i] = 0; age[i] = 0; lost += c; cells++;
+    }
+  }
+  forest.parched = (forest.parched || 0) + lost; forest.parchedCells = cells;
+  return lost;
 }
 
 // § reading: the share of the valley under any trees (cover ≥ FOREST_MARK_MIN, what the map marks) and under a closed

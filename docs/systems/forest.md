@@ -47,6 +47,9 @@ feed the soil. Pillar 3 (slow cause, visible effect) in one tool.
 - **Deadwood feeds the soil:** each year a share `FOREST_ROT` (1/20) of `dead` becomes soil depth (a wood adds about a
   third of `SOIL_DEEP` a century) on that cell (land
   height rises with it, as soil does). Later: deadwood is what fire burns (Wildfire, roadmap).
+- **Drought (Links 3, D-257):** as the summer of a second dry year in a row starts, young stands (under
+  `DROUGHT_YOUNG`, 30 years) on dry ground die in patches; they stand dead (`DROUGHT_SNAG` × the deadwood) and burn
+  or rot. Spec: `drought.md` § a long drought.
 
 ## § drawing (Claude-led look, within D-101)
 - **Map:** woodland as on a survey sheet: small tree marks (a short stem and a round head, ink green-grey) scattered

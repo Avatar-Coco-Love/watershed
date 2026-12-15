@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.80';
+export const VERSION = '0.3.81';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -165,6 +165,13 @@ export const FOREST_OLD = 120;      // past this age (years) a stand thins
 export const FOREST_DIE = 0.03;     // ... losing on average DIE × (age / OLD) of its cover a year
 export const FOREST_FALL = 0.5;     // ... in gaps: when an old stand falls it loses this share at once (Claude-led)
 export const FOREST_ROT = 0.05;     // a year, this share of the deadwood rots into soil (1/20)
+// Links 3 (systems/links.md C, D-257; Q-023 superseded in part): as the summer of a second dry year in a row starts, a
+// stand younger than DROUGHT_YOUNG years on ground drier than DROUGHT_DRY dies with chance KILL × (1 − moisture / DRY).
+export const DROUGHT_YOUNG = 30;
+export const DROUGHT_DRY = 0.2;
+export const DROUGHT_KILL = 0.3;
+export const DROUGHT_PATCH = 4;   // cells: a patch of this many on a side shares the draw, so stands die in patches (Claude-led)
+export const DROUGHT_SNAG = 2;    // a drought-killed stand stands dead: this many times a fallen stand's deadwood (fuel)
 // The Plant brush and the map's tree marks. Claude-led feel and look picks; change any with one line.
 export const PLANT_TAP = 0.5;       // a single tap plants this share of a sapling at the brush centre
 export const PLANT_RATE = 2;        // ... and holding plants this many saplings a second (a quarter second more to full)
