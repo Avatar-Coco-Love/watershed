@@ -180,3 +180,8 @@ Moved from `ROADMAP.md` in Build 76:
 ## Debt closed in Build 83 (moved word for word; D-261: both switches retried, still off)
 - Bends slow after about Year 100 (D-247): the beds filled. Links 2 (D-255) halves the beds; travel Years 100 to 300
   mean 0.07 → 0.31 cells in 25 years, still under D-122's ~1. Retry D-250's two switches on the scoured beds. Claude: code
+
+## Moved in Design 85 (word for word)
+- [x] Build 83: retry D-250's two bend switches on the scoured beds (D-255; Debt's bends line, moved word for word to `archive/roadmap-done.md`): neither helps, both stay off (D-261)
+- [ ] Snowmelt 2 (PR 84, Q-044 a, D-260): woods shade the snow, it melts later under a closed wood (`systems/snowmelt.md`)
+(Snowmelt 2 was built and merged in PR 84, 0.3.84, D-262.)

@@ -51,12 +51,11 @@ Snowmelt 1; Shared questions in 77 to 82 take the recommended option. Fourth run
   (Q-004); Spec: `systems/scenarios.md` (Design 75). (Later's first-scenario line: archived)
 - [x] PRs 75 to 77 (Design 75 to Build 77): moved word for word to `archive/roadmap-done.md` in Audit 80
 - [x] PRs 78 to 82 (Links 1 to Snowmelt 1): moved word for word to `archive/roadmap-done.md` in Build 83
-- [x] Build 83: retry D-250's two bend switches on the scoured beds (D-255; Debt's bends line, moved word for word to `archive/roadmap-done.md`): neither helps, both stay off (D-261)
-- [ ] Snowmelt 2 (PR 84, Q-044 a, D-260): woods shade the snow, it melts later under a closed wood (`systems/snowmelt.md`)
-- [ ] Design 85: picks PR 88's Build (Proposed spec and options)
-- [ ] Snowmelt 3 (PR 86, Q-044's b, D-259): rain on snow, a wet spring's melt comes all at once, a flood below the peaks
-- [ ] Year-500 time-lapse and its share image (PR 87, D-259)
-- [ ] PR 88: the Build that Design 85 picks
+- [x] PRs 83 and 84 (bends retry, Snowmelt 2): moved word for word to `archive/roadmap-done.md` in Design 85
+- [x] Design 85: specs for 86 to 88; 88 is Time-lapse 2 (D-263 to D-265)
+- [ ] Snowmelt 3 (PR 86, Q-044's b, D-263): a wet spring pulls the thaw forward, the melt floods at once (`systems/snowmelt.md` § Snowmelt 3)
+- [ ] Time-lapse 1 and the share picture (PR 87, D-264): frames every 10 years, the lapse at Year 500 (`systems/timelapse.md`)
+- [ ] Time-lapse 2 (PR 88, D-265): the years that mattered on the scrub bar, sheets in the lapse (`systems/timelapse.md`)
 
 ## Later (order to be decided in Design PRs)
 - Snowy and thin winters from the seed (Q-044 c, not picked first) · Daily seeded scenario
