@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.87 (2026-12-15)
+- **Time-lapse.** Every 10 years your valley is quietly noted. Menu → **Time-lapse** plays it from Year 1 to now in a
+  few seconds: lakes fill, woods creep and burn back, rivers wander. Drag the bar to any year. At Year 500 it opens by
+  itself, once, and plays; the valley carries on after.
+- **Share** makes one picture: your valley now, large, with five of its years underneath, to post or save.
+
 ## v0.3.86 (2026-12-15)
 - **Rain on snow.** In a wet year, spring rain falls on the snow on the heights and takes it in the first days of
   spring instead of letting it climb slowly up the slopes. Snow under woods still lingers a little longer.

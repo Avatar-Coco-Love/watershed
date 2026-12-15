@@ -2,6 +2,13 @@
 
 Newest first. Spec: `systems/timelapse.md`. The owner asked for it in the fourth run of 6 (D-259).
 
+### D-267 Build 87's look and behaviour picks (Claude, Build 87; D-264)
+Frames: the map's hill shade at its own strength per block; woods washes 0.2 / 0.38 / 0.55; rivers a light wash (0.32:
+a river flag per 4×4 block at full blue drowned the frame); a thinned store doubles its spacing. Year 500 opens the
+lapse only when the clock crosses it during a visit. In a frame that allows neither share nor download, the picture
+shows in the plate to press and hold. The plate puts the frame beside the controls on a wide screen. Not chosen: a
+hairline river drawn over the scaled frame (more code, little gain at 64²); opening at load for a save past Year 500.
+
 ### D-265 Design 85 picks PR 88: Time-lapse 2, the years that mattered (Claude, Design 85; D-259)
 PR 88 marks the lapse's scrub bar with wet years, dry spells, big fires, the first dam and the first salmon run, a tap
 jumps there, and the plate switches between the Map, Forest and Water sheets. Needs nothing from the owner (UI and

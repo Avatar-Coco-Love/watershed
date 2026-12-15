@@ -1,6 +1,6 @@
 # Time-lapse: the valley's 500 years in a few seconds, and a picture to share
 
-Status: **Proposed** (Design 85, D-264, D-265; asked for by the owner in D-259). Pillars 3 (slow cause, visible
+Status: **Proposed** (Design 85, D-264, D-265; asked for by the owner in D-259). Build 87 built in 0.3.87 (D-267). Pillars 3 (slow cause, visible
 effect) and 7 (made to be shared, `VISION.md`). The look stays the living topographic map (D-101, Confirmed); how the
 frames and the picture are drawn inside it is Claude-led. Code to come: `src/sim/lapse.js` (take and read a frame,
 pure), `src/ui/lapse.js` (the store, the plate, the player), `src/render/lapse.js` (a frame and the share picture).
@@ -59,6 +59,9 @@ Year 500 it opens once, not again after a reload; `card()` is 1080 × 1350 and n
 hidden and shown with the plate open, and a frame not dropped at 10× (`npm run perf` once).
 **Wording** (Claude-led, change any with one line): the row "Time-lapse", the buttons, "Year N" under the frame,
 the footer line above. A line of story on the picture is the owner's (Q-045); the build ships without one.
+
+**As built (0.3.87, D-267):** shade at the map's strength per block; rivers a light wash; `every` in the index doubles
+when the store is thinned; Year 500 opens when crossed during a visit; Share's picture shows in the plate inside a frame.
 
 ## Build 88: Time-lapse 2, the years that mattered (Design 85's pick, D-265)
 Marks along the scrub bar for the valley's big moments, so the lapse tells its story through the land itself: a blue
