@@ -10,7 +10,7 @@ import { staySilt } from './silt.js';
 import { stepForest, yearForest } from './forest.js';
 import { stepFire, strike, quench, ageScars } from './fire.js';
 import { lookWet, yearWet } from './wetland.js';
-import { yearBeavers } from './beaver.js';
+import { yearBeavers, leakDams } from './beaver.js';
 import { yearSalmon } from './salmon.js';
 
 // § state: depth per cell, four outflows (right, down, left, up) and the season-long average flow across each cell
@@ -41,13 +41,15 @@ export function weatherOfStep(k, seed = 0) {
 // With `forest` (sim/forest.js) and soil, roots hold the washing soil, at the end of every season the trees grow, and at
 // the end of every year woods spread, old stands thin and deadwood rots into soil; in dry summers fires burn (sim/fire.js).
 // At each wash every cell is looked at for soaked ground, and at each year's end wetlands form or fade (sim/wetland.js),
-// then (with `erode`: the land can change) beavers come to ready streams and top up their dams (sim/beaver.js).
+// then (with `erode`: the land can change) beavers come to ready streams and top up their dams (sim/beaver.js); after
+// every step each kept dam leaks a little of its pond to the stream below.
 // At the start of each autumn the salmon run (sim/salmon.js); its chevrons go at the start of winter.
 export function advanceWater(water, height, n, erode = false, soil = null, forest = null) {
   if (soil && forest && !soil.siltYear) soil.siltYear = new Float32Array(water.size * water.size); // silt laid this year (sim/silt.js)
   for (let i = 0; i < n; i++) {
     const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed);
     stepWater(water, height, rain, evaporation, film, C.OPEN_EDGES, forest && forest.wet); // a wetland holds its water (D-121)
+    if (forest && forest.beavers && forest.beavers.length) leakDams(water, forest.beavers); // a dam seeps a little (Q-038 a)
     if (erode && water.steps % C.EROSION_EVERY === 0) stepErosion(water, height, C.EROSION_RATE * C.EROSION_EVERY, undefined, undefined, soil);
     if (erode && water.steps % C.MEANDER_EVERY === 0) stepMeander(water, height, C.MEANDER_RATE * C.MEANDER_EVERY, soil, forest && forest.cover); // bends wander (D-122)
     if (soil && water.steps % C.SOIL_WASH_EVERY === 0) {

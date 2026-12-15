@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.73';
+export const VERSION = '0.3.74';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -218,6 +218,9 @@ export const BEAVER_DAM = 0.02;     // a dam's crest over the stream bed below i
 // wood within reach falls under BEAVER_LEAVE of BEAVER_WOOD; a site with half of BEAVER_WOOD or more shows a ring.
 export const BEAVER_EAT = 3;         // cover a year (spec started 0.5: no colony ever left in 100 years; 3 stays 14 to 61, D-243)
 export const BEAVER_LEAVE = 0.5;
+// Build 74 (Q-038 a, Confirmed: D-125): each water step a kept dam lets this share of the water just upstream of each of
+// its cells seep to the cell below (Proposed; measured with tools/beaver-run.cjs).
+export const BEAVER_LEAK = 0.05;   // 0.02 hardly showed; 0.1 drained most ponds (D-248)
 export const BEAVER_RING_PX = 12;  // a site's dotted ring, radius in CSS px (Claude-led look)
 export const BEAVER_HIT_PX = 22;   // a tap this near a ring's centre invites (a 44 px target)
 export const BEAVER_INK = 'rgba(70, 52, 30, 0.95)'; // dam and lodge: the land's dark brown ink (Claude-led look)
