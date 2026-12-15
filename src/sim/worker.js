@@ -1,14 +1,15 @@
 // The simulation's own thread (D-207): water steps run here, off the thread that draws and listens to fingers.
-// Messages in:  { type: 'init', size, seed, height, depth?, fx?, fy?, steps?, seq?, soil?, forest? }  a valley (heights copied in; a
-//                                                   saved depth, season-long flow, step count, soil depth and trees; the seed picks the wet and dry years)
+// Messages in:  { type: 'init', size, seed, height, depth?, fx?, fy?, snow?, steps?, seq?, soil?, forest? }  a valley (heights copied in; a
+//                                                   saved depth, season-long flow, snow (Snowmelt 1), step count, soil depth and trees; the seed picks the wet and dry years)
 //               { type: 'land', height, seq }       the land changed (after a brush stroke); seq counts the strokes sent
 //               { type: 'plant', dabs, seq }        a Plant stroke: dabs [x, y, radius, amount], planted as on the main thread
 //               { type: 'invite', cell, seq, fish } the player invited beavers to a ring (sim/beaver.js; the next spring),
 //                                                  or with `fish` salmon to a red ring (sim/salmon.js, Salmon 2)
 //               { type: 'steps', n }                advance n fixed water steps (each with its own season's weather)
 //               { type: 'base' }                    the valley's start land, made again from its seed (the Change sheet)
-// Message out:  { type: 'water', steps, ms, depth, flow, fx, fy, rainIn, evaporated, outflow, height?, seq }  after each
-//               'steps' (copies; fx, fy: the season-long flow east and south, for the overlay's arrows). The running water
+// Message out:  { type: 'water', steps, ms, depth, flow, fx, fy, snow, rainIn, evaporated, outflow, height?, seq }  after each
+//               'steps' (copies; fx, fy: the season-long flow east and south, for the overlay's arrows; snow: the snow
+//               lying on each cell, sim/snow.js, or null when none lies). The running water
 //               wears the land here (D-211), so once a season (LAND_SYNC_STEPS) the reply carries the land too, with the
 //               seq of the last stroke it includes: the main thread takes it only if no stroke has been sent since. The
 //               same replies carry the soil (soil, moist: depth and moisture, systems/soil.md), which no stroke changes,
@@ -34,6 +35,7 @@ export function makeWaterHost() {
       if (m.depth && m.depth.length === water.depth.length) water.depth.set(m.depth);
       // The saved season-long flow (Audit 70, B-018): rivers, gravel and dam sites read as before the load from its first step.
       if (m.fx && m.fy && m.fx.length === water.fx.length && m.fy.length === water.fy.length) { water.fx.set(m.fx); water.fy.set(m.fy); water.flowN = C.WATER_STEPS_PER_SEASON; }
+      if (m.snow && m.snow.length === water.depth.length) water.snow = Float32Array.from(m.snow); // the snow lying (Snowmelt 1)
       water.steps = m.steps | 0;
       soil = makeSoil(height, m.size, m.soil || null, water.depth);
       forest = makeForest(m.size, m.forest || null); burnSent = forest.burnTick = 0;
@@ -48,7 +50,7 @@ export function makeWaterHost() {
       for (let i = 0; i < flow.length; i++) flow[i] = flowAt(water, i);
       const sync = Math.floor(water.steps / C.LAND_SYNC_STEPS) !== Math.floor(from / C.LAND_SYNC_STEPS);
       const burn = forest.burnTick !== burnSent ? forest.burn.slice() : null; burnSent = forest.burnTick;
-      return { type: 'water', steps: water.steps, ms: performance.now() - t, depth, flow, fx: water.fx.slice(), fy: water.fy.slice(),
+      return { type: 'water', steps: water.steps, ms: performance.now() - t, depth, flow, fx: water.fx.slice(), fy: water.fy.slice(), snow: water.snow ? water.snow.slice() : null,
         rainIn: water.rainIn, evaporated: water.evaporated, outflow: water.outflow, soilOut: water.soilOut || 0,
         height: sync ? height.slice() : null, soil: sync ? soil.depth.slice() : null, moist: sync ? soil.moist.slice() : null,
         cover: sync ? forest.cover.slice() : null, age: sync ? forest.age.slice() : null, dead: sync ? forest.dead.slice() : null,
@@ -67,6 +69,6 @@ if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScop
   self.onmessage = ({ data }) => {
     const r = handle(data);
     if (r && r.type === 'base') self.postMessage(r, [r.height.buffer]);
-    else if (r) self.postMessage(r, [r.depth.buffer, r.flow.buffer, r.fx.buffer, r.fy.buffer, ...(r.height ? [r.height.buffer, r.soil.buffer, r.moist.buffer, r.cover.buffer, r.age.buffer, r.dead.buffer, r.wet.buffer] : []), ...(r.burn ? [r.burn.buffer] : [])]);
+    else if (r) self.postMessage(r, [r.depth.buffer, r.flow.buffer, r.fx.buffer, r.fy.buffer, ...(r.snow ? [r.snow.buffer] : []), ...(r.height ? [r.height.buffer, r.soil.buffer, r.moist.buffer, r.cover.buffer, r.age.buffer, r.dead.buffer, r.wet.buffer] : []), ...(r.burn ? [r.burn.buffer] : [])]);
   };
 }

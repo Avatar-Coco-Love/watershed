@@ -51,10 +51,11 @@ Snowmelt 1; Shared questions in 77 to 82 take the recommended option.
 - [x] PRs 75 to 77 (Design 75 to Build 77): moved word for word to `archive/roadmap-done.md` in Audit 80
 - [ ] Links 1 to 3 (`links.md`, order Confirmed D-252): 78 woods soak the rain (built); 79 floods scour the beds (built); 81 a long
   drought thins young woods (built, D-257)
-- [ ] Snowmelt 1 (PR 82, D-251): a short Proposed spec in `systems/`, then the first playable slice
+- [x] Snowmelt 1 (PR 82, D-258): snow on the heights melts into the streams through spring (`systems/snowmelt.md`)
+- [ ] Build 83: retry D-250's two bend switches on the scoured beds (D-255; Debt's bends line). Needs nothing from the owner
 
 ## Later (order to be decided in Design PRs)
-- Snowmelt (seasons on the map: Build 32; wildfire and drought: Builds 27 and 28): its first slice is PR 82 (D-251)
+- Snowmelt 2 (Q-044: woods shade the snow, rain on snow, or snowy winters); Snowmelt 1 built in PR 82 (D-258)
 - Year-500 time-lapse and share image · Daily seeded scenario
 
 ## Debt

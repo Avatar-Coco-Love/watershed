@@ -13,6 +13,7 @@ import { stepFire, strike, quench, ageScars } from './fire.js';
 import { lookWet, yearWet } from './wetland.js';
 import { yearBeavers, leakDams } from './beaver.js';
 import { yearSalmon } from './salmon.js';
+import { meltSnow } from './snow.js';
 
 // § state: depth per cell, four outflows (right, down, left, up) and the season-long average flow across each cell
 // (east and south; water sloshing to and fro in a lake cancels out, a river's steady run does not), the same size and
@@ -24,10 +25,12 @@ export function makeWater(size, seed = 0) {
 // How much water runs across a cell, averaged over a season (what tells a river from a trickle).
 export function flowAt(water, i) { return Math.hypot(water.fx[i], water.fy[i]); }
 
-// Total water in the valley (summed in double precision, for the mass-balance check), with what woods hold in the ground.
+// Total water in the valley (summed in double precision, for the mass-balance check), with what woods hold in the ground
+// and what lies as snow (sim/snow.js).
 export function waterTotal(water) {
   let s = 0; for (const d of water.depth) s += d;
   if (water.soak) for (const d of water.soak) s += d;
+  if (water.snow) for (const d of water.snow) s += d;
   return s;
 }
 
@@ -66,11 +69,14 @@ export function weatherOfStep(k, seed = 0) {
 // then (with `erode`: the land can change) beavers come to ready streams and top up their dams (sim/beaver.js); after
 // every step each kept dam leaks a little of its pond to the stream below.
 // At the start of each autumn the salmon run (sim/salmon.js); its chevrons go at the start of winter.
+// With a seed (a real valley, not a bare test), winter's rain on high ground lies as snow and melts through spring
+// into the streams, low ground first (sim/snow.js, Snowmelt 1).
 export function advanceWater(water, height, n, erode = false, soil = null, forest = null) {
   if (soil && forest && !soil.siltYear) soil.siltYear = new Float32Array(water.size * water.size); // silt laid this year (sim/silt.js)
   for (let i = 0; i < n; i++) {
-    const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed);
-    stepWater(water, height, rain, evaporation, film, C.OPEN_EDGES, forest && forest.wet); // a wetland holds its water (D-121)
+    const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed), season = seasonOfStep(water.steps);
+    if (water.seed && season === 0 && water.snow) meltSnow(water, height, water.steps % C.WATER_STEPS_PER_SEASON); // the thaw (Snowmelt 1)
+    stepWater(water, height, rain, evaporation, film, C.OPEN_EDGES, forest && forest.wet, !!water.seed && season === 3); // a wetland holds its water (D-121); winter snows
     if (forest && forest.cover) soakRain(water, rain, forest.cover); // woods soak the rain, let it go slowly (Links 1)
     if (forest && forest.beavers && forest.beavers.length) leakDams(water, forest.beavers); // a dam seeps a little (Q-038 a)
     if (erode && water.steps % C.EROSION_EVERY === 0) stepErosion(water, height, C.EROSION_RATE * C.EROSION_EVERY, undefined, undefined, soil);
@@ -120,14 +126,22 @@ function fireOfStep(water, height, soil, forest, k) {
 // beyond them the ground keeps falling at the same slope as the last step down. Closed edges are walls (ridges).
 // With `wet` (forest.wet, sim/wetland.js), a wetland is a sponge (D-121, D-239): its water dries WETLAND_HOLD slower
 // (evaporation × (1 − WETLAND_HOLD)) and still runs on downhill, so it feeds the streams below into a dry summer.
-export function stepWater(water, height, rain = 0, evaporation = 0, film = 0, open = C.OPEN_EDGES, wet = null) {
+// With `snowing` (winter, Snowmelt 1), a share of each cell's rain by its height (sim/snow.js snowShare, inlined) lies
+// as snow in `water.snow` instead: it neither runs nor dries until the thaw.
+export function stepWater(water, height, rain = 0, evaporation = 0, film = 0, open = C.OPEN_EDGES, wet = null, snowing = false) {
   const { size, depth, out, fx, fy } = water, [oR, oD, oL, oU] = out, n = size * size;
   const keep = C.PIPE_KEEP, rate = C.PIPE_RATE, last = size - 1;
   const eR = !!open.right, eD = !!open.bottom, eL = !!open.left, eU = !!open.top;
   const Y = C.WETLAND_YEARS, slow = 1 - C.WETLAND_HOLD, hasWet = wet !== null;
   // Rain, and the water surface (land + water) each cell's neighbours compare against.
   const surf = water.surf || (water.surf = new Float32Array(n));
-  for (let i = 0; i < n; i++) { depth[i] += rain; surf[i] = height[i] + depth[i]; }
+  if (snowing && rain > 0) {
+    const snow = water.snow || (water.snow = new Float32Array(n)), l0 = C.SNOW_LINE[0], hk = 1 / (C.SNOW_LINE[1] - l0);
+    for (let i = 0; i < n; i++) {
+      const k = (height[i] - l0) * hk, t = k <= 0 ? 0 : k >= 1 ? rain : rain * k;
+      snow[i] += t; depth[i] += rain - t; surf[i] = height[i] + depth[i];
+    }
+  } else for (let i = 0; i < n; i++) { depth[i] += rain; surf[i] = height[i] + depth[i]; }
   water.rainIn += rain * n;
   // Outflows: keep part of last step's flow, add more where the neighbour's surface is lower; never more than held.
   for (let y = 0; y < size; y++) {

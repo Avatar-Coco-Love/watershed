@@ -2,8 +2,9 @@
 
 Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localStorage), `src/ui/saver.js` (when). Decision: D-205.
 
-- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 11: seed, size, every height, the clock
-  (seasons, speed, paused), the water (its step count and every depth, stored as √depth in 16 bits), the soil depth
+- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 12: seed, size, every height, the clock
+  (seasons, speed, paused), the water (its step count and every depth, stored as √depth in 16 bits, and the snow lying the same way, or null;
+  `systems/snowmelt.md`), the soil depth
   (the same way; `systems/soil.md`), the trees (cover and age, to the nearest year, in 8 bits, deadwood as soil;
   `systems/forest.md`) fires and scars (`burn`, 8 bits; `systems/fire.md`) and wetlands (`wet`, soaked years signed, 8 bits;
   `systems/wetlands.md`), and beaver colonies (`beavers`, 3 whole numbers each; `systems/beavers.md`). A 256² save is ~1.4 MB (with the flow, Audit 70). The camera, the tool and the brush are not kept.
@@ -18,7 +19,8 @@ Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localSt
   with no run (`forest.salmon`: 4 years' spawners and this year's run); a number that can't be read is 0. The
   gravel and the way are worked out each autumn, never saved: a valley reloaded in autumn shows its chevrons next year. Format 9 (PR 68) upgrades to 10 with no salmon invite
   (`forest.fishInvite`, a cell or −1); red rings and fed banks were then worked out at the next run. Format 10
-  (PR 69) upgrades to 11 with no flow, no red rings and no fed banks; since 11 all three are kept (Audit 70, D-246). Not saved: the water the woods hold in the ground (`water.soak`,
+  (PR 69) upgrades to 11 with no flow, no red rings and no fed banks; since 11 all three are kept (Audit 70, D-246). Format 11 (PR 70 to 81) upgrades to 12 with no
+  snow lying (`water.snow`, Snowmelt 1); its next winter lays it; snow that can't be read is none, the water kept. Not saved: the water the woods hold in the ground (`water.soak`,
   Links 1, D-254; a loaded valley's ground starts empty and fills within a season).
 - It saves `SAVE_MIN_GAP` (0.5 s) after a stroke is lifted or a button or key is pressed, every `AUTOSAVE_SECONDS` (5 s)
   while the clock runs, and when the page is hidden or closed. Never in the middle of a stroke, except on hide.

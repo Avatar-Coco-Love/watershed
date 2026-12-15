@@ -18,3 +18,12 @@ Moved from `PROGRESS.md` in Build 76:
 - **Hear the valley wake up (new in 0.3.68 to 0.3.74).** Headphones, tap once, then plant woods along the streams
   near the bottom edge at 10×. Salmon come in autumn (a splash), beavers dam a gentle stream (a slap), red and brown
   rings say where you can Invite more, bends creep on the Change sheet, a dam now trickles in a dry summer. Fun? Sounds too busy? Menu: Sound, − and +.
+
+## Moved in Build 82 (word for word)
+- **Play 0.3.74 to 0.3.81** (75 to 77 and 80 change nothing you can see; 78: woods soak the rain, so a stream below
+  planted slopes floods less; 79: wet-year floods scour the river beds, so rivers run in deeper, narrower channels and
+  salmon find more gravel; 81: a second dry year in a row kills young woods on dry ground in patches, hatched brown
+  on the Forest sheet). Headphones, tap once, then plant woods along the
+  streams near the bottom edge at 10×. Salmon come in autumn (a splash), beavers dam a gentle stream (a slap), red and
+  brown rings say where you can Invite more, bends creep on the Change sheet, a dam now trickles in a dry summer.
+  Fun? Sounds too busy? Menu: Sound, − and +.
