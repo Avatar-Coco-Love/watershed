@@ -23,6 +23,7 @@ No system calls another. Each reads and writes a few shared layers, and the link
 | floods → soil | a wet year lays silt where water stands slow beside a river (`silt.js`) |
 | trees → soil | roots hold the wash (×(1 − 0.9 cover)); shade keeps ground moist (`soil.js`) |
 | soil → trees | trees grow slower on thin, dry soil; never seed onto bare rock (`forest.js`) |
+| trees → water | woods soak `FOREST_SOAK` × cover of the rain; it seeps out over a season (`water.js`, Links 1) |
 | trees → soil, land | deadwood rots into soil and raises the land (`forest.js`) |
 | water → trees | deep standing water drowns trees into deadwood (`forest.js`) |
 | trees → fire | cover plus deadwood is fuel (`fire.js`) |
@@ -52,7 +53,7 @@ No system calls another. Each reads and writes a few shared layers, and the link
 7. **Bends and woods:** roots slow a bend; a bend fells the trees that held it.
 
 ## Open loops: a system that gives but never hears back
-- **A. Woods and marsh do not slow the water.** Rain runs off a forest as fast as off bare rock: only marsh holds
+- **A. Closed by Links 1 (0.3.78, D-254).** Was: **Woods and marsh do not slow the water.** Rain runs off a forest as fast as off bare rock: only marsh holds
   water. Floods are as big in a wooded valley as a bare one, so planting never tames a flood (and its silt and
   egg scour). Real valleys: a forest floor soaks rain and lets it go over weeks.
 - **B. Floods do not move the beds.** The beds the bends and the wash fill only ever fill: the mean river cell's soil
@@ -69,7 +70,10 @@ No system calls another. Each reads and writes a few shared layers, and the link
 - **Links 1, woods soak the rain (A):** under cover, a share `FOREST_SOAK` of each step's rain goes into the soil's
   moisture and comes out over a season as a trickle to the lowest neighbour. Seen: a wooded catchment's stream runs
   steadier (smaller spring flood, longer summer flow) on the Water sheet. Measure first: the spring peak and the
-  late-summer flow of one stream, wooded against bare, seeds 1 to 4. Save shape unchanged.
+  late-summer flow of one stream, wooded against bare, seeds 1 to 4. Save shape unchanged. **Built 78; measured**
+  (`tools/soak-run.cjs`, 128², 60 years, one headwater stream, valley wooded end to end against bare): wet-spring peak
+  ×0.91, dry late summer ×1.13 (at 0.5 soaked: ×0.96, ×1.08; two seasons: ×0.90, ×1.15). In ordinary years ×0.98
+  and ×1.01: the lakes above even the swing out already.
 - **Links 2, floods scour the beds (B):** in a wet year, river cells over `BEAVER_FLOW` × `RIVER_FLOW` lose a share of
   their bed soil downstream (kept exactly, the mouth takes the rest). Seen: the bends move again after a big flood;
   gravel comes back after a flood washes it. Measure: bed soil, gravel cells and bend speed by Year 300.

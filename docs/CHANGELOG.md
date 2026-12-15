@@ -2,6 +2,14 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.78 (2026-12-15)
+- **Woods soak the rain.** Under trees, most of the rain now sinks into the forest floor and seeps out to the streams
+  over about a season, instead of running straight off. A stream below a wooded slope rises less in a wet spring
+  (about a tenth less) and keeps running longer into a dry summer (about an eighth more water). A bare slope sends
+  its rain down at once, as before. Plant the slopes above a stream to steady it. Older saves load as before.
+- **Picks (your run of 6 takes my recommendation, D-251; change any with one line):** a full wood soaks 9 tenths
+  of the rain; it seeps out over one season.
+
 ## v0.3.77 (2026-12-15)
 - **Tree marks keep up at 10×.** On a big, growing wood the map's little trees used to trail the seasons by several
   seconds; now they redraw about three times as fast, without slowing the frame. The trees look the same.
@@ -51,46 +59,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **Claude-led picks (change any with one line):** the four voices and their mix (quiet: a fifth of full scale at
   the loudest); sound on by default; mute in the menu and on N (no room in the bar at 320 px); rain in 8 showers a
   season; a flood from 1.3 times the usual river, full at 2.5.
-
-## v0.3.71 (2026-12-14)
-- **Rivers wander.** On the valley floor a river now keeps eating the outside of each bend and laying a beach on the
-  inside, so its bends creep sideways over the decades, about a cell every 25 years at first, then more slowly. After
-  a few centuries a river can lie three cells from where it ran.
-- **Everything follows the river.** Woods on an eaten bank fall in. A loop cut off by its own river is left as a pond,
-  and its shallows turn to marsh. Salmon find their gravel, and beavers their streams, where the water runs now.
-- Watch it on the Change sheet: red on the outer bank, brown on the inner. Older saves load as before.
-
-## v0.3.70 (2026-12-14)
-- **A reloaded valley carries on as it was.** Coming back to a saved valley used to start every river from still
-  water for a season: salmon arriving soon after found almost no gravel and that year's spawners were lost, and
-  beavers and their invites missed their streams. Saves now keep how the water runs, so rivers, gravel and dam sites
-  read the same the moment you return.
-- The red salmon rings and the red dots on fed banks now stay on the map when you come back, instead of vanishing
-  until the next autumn's run (or longer).
-- Saves are a little larger (about 1.4 MB for a grown valley). Older saves load as before.
-
-## v0.3.69 (2026-12-14)
-- **Salmon feed the land.** After each run, the fish that spawned feed the banks of their streams: the soil there
-  grows deeper and the woods grow faster, a little each year. Small red dots along the banks show where, all year
-  round; the first time, a note says "Salmon feed the banks: red dots, woods grow faster".
-- **Invite salmon.** Where salmon nearly reach clean gravel (a cut-off stream or a lake a few steps from their way, or
-  a step just too high to leap), a dotted **red ring** shows. With the **Invite** tool, tap it: the fish are brought
-  over and a run starts the next autumn. Or dig a way through with Lower. Brown rings are still for beavers.
-- **Claude-led picks (change any with one line):** red ring 13 px with a chevron inside (solid when invited); fed
-  banks as red dots, one per 9 px; rings only where an invite would open 6+ gravel cells, at most 3; the notes' wording.
-- Fixed: a note that replaced another note kept showing the first one's words.
-
-## v0.3.68 (2026-12-14)
-- **Salmon.** Each autumn salmon swim up from the river's mouth (the bottom edge of the map) as far as the water lets
-  them, and spawn on clean, shaded gravel: a stony stream bed with woods along its banks and no fresh flood mud. Small
-  red chevrons on those streams point the way they swim, and the Water sheet's key gives the run's size ("salmon: 120").
-  The first time, a note says "Salmon are running up the river".
-- Plant woods along the streams that run to the mouth, and a few salmon stray in within a few years. Their young come
-  back four years later, three for each fish that spawned, so the run grows until the gravel is full. A wet spring
-  scours half the eggs; mud from a flood or bare banks shrinks the gravel. Salmon leap beaver dams, and a beaver pond
-  or marsh on their way raises more young.
-- In valleys whose rivers end in lakes, salmon only reach the streams below the lowest lake: open a way down to the
-  mouth with Lower to let them further up.
-- **Claude-led picks (change any with one line):** chevrons 10 px wide in red with a pale edge, at most one per 16 px,
-  at least 6 for any run; the run's number on the Water key in autumn; the note's wording.
-

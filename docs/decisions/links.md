@@ -3,6 +3,16 @@
 The owner's decisions for the run that closes the open loops (`systems/links.md`) and starts Snowmelt; newest first.
 Split from `life.md` (at its cap) in Build 77. Claude's code picks for each link go beside it here.
 
+### D-254 Links 1: woods soak the rain, 0.9 of it, out over a season, onto the cell itself (Claude, Build 78; D-251)
+Under cover, after each water step a cell takes `FOREST_SOAK` (0.9) × cover of that step's rain off its surface into
+`water.soak` (never more than stands there) and lets 1 / (`SOAK_SEASONS` (1) × 30) of its store seep back each step
+onto the same cell; the pipes carry it on next step. Kept exactly (`waterTotal` counts the store); not saved, so the
+save shape is unchanged and a loaded valley's ground refills within a season. The value is a Shared balance pick
+taken as recommended (D-251): 0.9 against 0.5 (wet-spring peak ×0.96 not ×0.91) and two seasons (×0.90, little
+more for a slower answer to the player's planting). Seeping onto the cell, not the lowest neighbour as the spec
+said: 0.8 ms a 256² step instead of 1.7 (a water step is ~4.3), the same water a step later. Not chosen: saving the
+store (a save-format bump for a season's water); soaking in `stepWater`'s hot loop (more code in the hottest place).
+
 ### D-252 Q-042 answered (a), in the order a, b, c; Q-043 answered (a) (owner, 2026-12-15; D-018)
 Confirmed: the open loops close in the order **woods soak the rain** (Links 1), **floods scour the beds** (Links 2),
 **a long drought thins young woods** (Links 3) (Q-042 a). A scenario runs with **no clock against you**: goals tick
