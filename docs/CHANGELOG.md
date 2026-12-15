@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.83 (2026-12-15)
+- **Nothing changes on the map.** I tried again, on the flood-scoured river beds, the two fixes meant to keep river
+  bends travelling after the first century. Neither helped, so both stay off; bends still wander, slower after
+  Year 100. Your answers are in: woods will shade the snow next (0.3.84), then rain on snow (0.3.86).
+
 ## v0.3.82 (2026-12-15)
 - **Snow on the high ground.** In winter the rain on the heights lies as snow, drawn as a survey sheet marks a
   snowfield: white with a fine blue stipple. Through spring it melts, low slopes first, and the white climbs back up

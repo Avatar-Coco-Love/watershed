@@ -171,3 +171,12 @@ Moved from `ROADMAP.md` in Build 76:
 ## Debt partly fixed in Audit 80 (moved word for word; the main plate is now in `npm run touch`)
 - `npm run touch` opens no menu plate; How to play's sizes are checked in `help.test`, the confirm plate by hand
   (Audit 60). Add the menu's three plates to the tool if a plate ever changes size. Claude: tools
+
+## Moved in Build 83 (M3, PRs 78 to 82)
+- [ ] Links 1 to 3 (`links.md`, order Confirmed D-252): 78 woods soak the rain (built); 79 floods scour the beds (built); 81 a long
+  drought thins young woods (built, D-257)
+- [x] Snowmelt 1 (PR 82, D-258): snow on the heights melts into the streams through spring (`systems/snowmelt.md`)
+
+## Debt closed in Build 83 (moved word for word; D-261: both switches retried, still off)
+- Bends slow after about Year 100 (D-247): the beds filled. Links 2 (D-255) halves the beds; travel Years 100 to 300
+  mean 0.07 → 0.31 cells in 25 years, still under D-122's ~1. Retry D-250's two switches on the scoured beds. Claude: code

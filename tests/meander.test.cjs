@@ -72,7 +72,7 @@ async function run() {
     const h = r.height.slice(); M.stepMeander(r.water, r.height, 0.05, null, null, C.MEANDER_SLOPE, 1, b); return [r, sum(r.height) - sum(h)]; };
   const [on, dOn] = low(1), [off] = low(0);
   check('Build 76: the beach cap (on) carries surplus soil down the river, and keeps it exactly', on.water.meanderCarried > 0 && Math.abs(dOn) < 1e-12, `carried ${(on.water.meanderCarried || 0).toExponential(2)}`);
-  check('... and it ships off (D-250): no soil carried, the bends as in Build 75', C.MEANDER_BEACH === 0 && C.MEANDER_ALONG === 0 && !off.water.meanderCarried);
+  check('... and it ships off (D-250; Build 83 retried it, D-261): no soil carried, the bends as in Build 75', C.MEANDER_BEACH === 0 && C.MEANDER_ALONG === 0 && !off.water.meanderCarried);
 
   // § a real valley: rivers run, bends move soil, the land is kept and stays in 0..1; batches never change it
   const SS = C.WATER_STEPS_PER_SEASON, t = makeTerrain(2, 64), w = W.makeWater(64, 2), so = S.makeSoil(t.height, 64);

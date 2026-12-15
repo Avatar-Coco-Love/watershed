@@ -25,3 +25,11 @@
   Without the pool (cut only to the bed), rates 0.02 to 1 held near a cell too; with it, 0.05 and 0.2 both hold at
   1.2 to 1.5 cells over 100 years, 0.2 shifting more cells. 0.05 is the gentler pick (Proposed).
 
+<!-- Moved word for word from `systems/meanders.md` in Build 83. -->
+## Why bends settle (Design 75, scratch probe, 256², seeds 1 to 4, no planting, 150 years)
+- Not rock: banks cut down to rock stay 0.2 to 0.4 of cuts every decade. The bends keep cutting as hard (3 to 12
+  units a decade on seed 1, swinging with wet years), but 70 to 95% of each decade's cut is back on those cells by
+  its end (wash, beaches, other bends), and 11 to 37% of cut cells are cut again the next decade.
+- The beds fill: mean river-bed soil doubles (0.013 to 0.025) on all 4 seeds, so the river rides level with its
+  banks: gentle bend edges with no higher outer bank to cut rise from 0.91 to 0.96. Nothing ever takes bed soil out.
+- Build 76 fixes it (D-249); a flood that scours the beds is the other way, `links.md` Links 2 (Q-042).

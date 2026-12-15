@@ -3,6 +3,18 @@
 The owner's decisions for the run that closes the open loops (`systems/links.md`) and starts Snowmelt; newest first.
 Split from `life.md` (at its cap) in Build 77. Claude's code picks for each link go beside it here.
 
+### D-260 Q-044 answered (a): woods shade the snow, it melts later under a closed wood (owner, 2026-12-15)
+Snowmelt 2 adds first **woods shade the snow**: snow under a closed wood melts later in spring, so planting the
+heights keeps the streams running longer into summer (a new link, trees → snow). Built in PR 84. Not chosen first:
+(b) rain on snow, a wet spring's melt all at once (it comes next, PR 86, D-259); (c) snowy and thin winters from the seed.
+
+### D-259 A fourth run of 6: bends retry, Snowmelt 2 and 3, Design 85, a Year-500 time-lapse (owner, 2026-12-15; D-010, D-251)
+The owner asked for 6 more PRs: 83 Build, retry the two bend fixes (D-250) on the scoured beds; 84 Snowmelt 2, woods
+shade the snow (Q-044 a, D-260); 85 Design; 86 Snowmelt 3, rain on snow (Q-044's option b); 87 the Year-500
+time-lapse and its share image; 88 the Build that Design 85 picks. As in D-251, every Shared question raised in PRs
+83 to 88 takes its recommended option. Not covered: owner-led areas (names, story, look) and scenario content
+(Q-004). Not chosen: Scenarios 1 in this run (its content still waits on Q-004); snowy winters (Q-044 c).
+
 ### D-258 Snowmelt 1: winter's rain on the heights lies as snow and melts through spring (Claude, Build 82; D-251)
 Spec `systems/snowmelt.md`. Shared mechanic, taken as recommended (D-251): (a) a snowpack above a snow line. Winter's
 rain lies as snow by land height, none below `SNOW_LINE[0]` (0.6), all above `SNOW_LINE[1]` (0.75); through spring
