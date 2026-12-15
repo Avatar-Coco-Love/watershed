@@ -7,6 +7,7 @@ import { stepMeander } from './meander.js';
 import { rainShare, evapShare, isDryYear } from './weather.js';
 import { stepWash } from './soil.js';
 import { staySilt } from './silt.js';
+import { scourBeds } from './scour.js';
 import { stepForest, yearForest } from './forest.js';
 import { stepFire, strike, quench, ageScars } from './fire.js';
 import { lookWet, yearWet } from './wetland.js';
@@ -57,7 +58,8 @@ export function weatherOfStep(k, seed = 0) {
 }
 // Advance n steps with the weather of each step's own season, so batching never changes the valley. With `erode`, the
 // running water wears the land every EROSION_EVERY steps (sim/erosion.js, by that step's flow), so `height` changes too.
-// With `soil` (sim/soil.js) too, rivers cut its soil first, and every SOIL_WASH_EVERY steps rain washes it down slopes.
+// With `soil` (sim/soil.js) too, rivers cut its soil first, and every SOIL_WASH_EVERY steps rain washes it down slopes;
+// in a wet year the floods lay silt beside the rivers and (with `erode`) scour the beds (sim/scour.js, Links 2).
 // With `forest` (sim/forest.js) and soil, roots hold the washing soil, at the end of every season the trees grow, and at
 // the end of every year woods spread, old stands thin and deadwood rots into soil; in dry summers fires burn (sim/fire.js).
 // At each wash every cell is looked at for soaked ground, and at each year's end wetlands form or fade (sim/wetland.js),
@@ -76,7 +78,9 @@ export function advanceWater(water, height, n, erode = false, soil = null, fores
     if (soil && water.steps % C.SOIL_WASH_EVERY === 0) {
       stepWash(soil, height, water.depth, rain / C.RAIN_SCALE, C.SOIL_WASH_EVERY, undefined, forest && forest.cover);
       // A wet year's floods lay silt where they stand slow beside a river (sim/silt.js); `rain` is that step's season's.
-      staySilt(soil, height, water, rain / (C.RAIN[seasonOfStep(water.steps - 1)] * C.RAIN_SCALE) - 1, C.SOIL_WASH_EVERY, C.OPEN_EDGES, forest && forest.wet);
+      const extra = rain / (C.RAIN[seasonOfStep(water.steps - 1)] * C.RAIN_SCALE) - 1;
+      staySilt(soil, height, water, extra, C.SOIL_WASH_EVERY, C.OPEN_EDGES, forest && forest.wet);
+      if (erode) scourBeds(soil, height, water, extra, C.SOIL_WASH_EVERY); // ... and scour the fast beds (Links 2)
       if (forest) lookWet(forest, soil.moist, water.depth, water.fx, water.fy); // is each cell soaked now? (sim/wetland.js)
     }
     if (soil && forest) fireOfStep(water, height, soil, forest, water.steps - 1);

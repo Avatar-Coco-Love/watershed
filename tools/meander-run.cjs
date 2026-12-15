@@ -20,6 +20,7 @@
 //   bends cut in Year 21 (each bank one cell of bend), over the years since; D-122 aims at about 1.
 // - Build 76 (D-250): bend speed after Year 100 (river cells moved onto since Year 100, as above), the mean soil under
 //   the rivers (the beds) and the cells that would be salmon gravel, at the end; in both valleys.
+// - Links 2 (D-255): the bed soil the wet years' floods scoured, and the share of it that left at the mouth.
 // Run: `node tools/meander-run.cjs` (4 seeds × 300 years at 256², novice and idle, ~12 min on 4 cores);
 // `node tools/meander-run.cjs --seeds 2 --years 60 --bots idle` for a quick look.
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
@@ -84,7 +85,7 @@ async function runValley({ seed, years, size, bot, root, before, every }) {
   // Build 76 (D-249): the mean soil under the rivers (the beds) and the cells that would be salmon gravel (sim/salmon.js).
   const { gravelBed } = await import(require('url').pathToFileURL(path.join(root, 'src', 'sim', 'salmon.js')).href);
   const beds = v => { let s = 0, k = 0, g = 0; for (let i = 0; i < n; i++) if (v.river(i)) { s += v.soil.depth[i]; k++; if (gravelBed(v.w, v.soil, v.fo, i)) g++; } return [s / (k || 1), g]; };
-  return { bed: [beds(a), beds(b)], wet: [oldWet(a), oldWet(b)], wood: a.w.meanderWood || 0, looks, cut, ox: [oxbows(a), oxbows(b)], sa: shares(a), sb: shares(b), moved: a.w.meandered || 0, net: a.w.meanderNet || 0 };
+  return { bed: [beds(a), beds(b)], wet: [oldWet(a), oldWet(b)], wood: a.w.meanderWood || 0, looks, cut, ox: [oxbows(a), oxbows(b)], sa: shares(a), sb: shares(b), moved: a.w.meandered || 0, net: a.w.meanderNet || 0, scour: [a.w.scoured || 0, a.w.scourOut || 0] };
 }
 
 if (!isMainThread) { runValley(workerData).then(r => parentPort.postMessage(r)); return; }
@@ -126,7 +127,8 @@ const root = rate === null && !sets ? here : copy(rate, sets), before = copy(0);
     console.log(`${j.bot} seed ${j.seed}: travel (share of river 2+ cells off its own Year-20 course): ${T.map(l => `Y${l.year} ${pct(l.travel[0])} (before ${pct(l.travel[1])}, bend speed ${l.speed.toFixed(2)} cells in 25 years)`).join(', ')}`);
     const late = r.looks.filter(l => l.year > 100);
     if (late.length) console.log(`${j.bot} seed ${j.seed}: bend speed after Year 100 (cells in 25 years): ${late.map(l => `Y${l.year} ${l.late.toFixed(2)}`).join(', ')}; ` +
-      `river-bed soil ${r.bed[0][0].toFixed(4)} (before ${r.bed[1][0].toFixed(4)}), gravel cells ${r.bed[0][1]} (before ${r.bed[1][1]})`);
+      `river-bed soil ${r.bed[0][0].toFixed(4)} (before ${r.bed[1][0].toFixed(4)}), gravel cells ${r.bed[0][1]} (before ${r.bed[1][1]}); ` +
+      `floods scoured ${r.scour[0].toFixed(2)} of soil, ${r.scour[1].toFixed(2)} out at the mouth`);
     console.log(`${j.bot} seed ${j.seed}: shift from the before by look ${r.looks.map(l => `Y${l.year} ${l.shift.toFixed(2)} (${pct(l.off)} moved, by ${l.far.toFixed(1)})`).join(', ')}; ` +
       `bend speed ${(L.far / ((L.year - 20) / 100)).toFixed(1)} cells a century; banks cut through ${r.cut}; oxbows ${r.ox[0]} (before ${r.ox[1]}); ` +
       `wetland in old channels ${r.wet[0]} cells (before ${r.wet[1]}); wood the bends took ${r.wood.toFixed(1)} cells of cover; ` +

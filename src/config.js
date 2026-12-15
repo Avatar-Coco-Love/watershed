@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.78';
+export const VERSION = '0.3.79';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -127,6 +127,11 @@ export const SILT_EXTRA_PER_YEAR = WET_YEAR_RAIN.reduce((s, r) => s + r - 1, 0);
 export const SILT_REACH = 4;            // silt reaches cells this many cells from a river cell (Claude-led)
 export const SILT_DEPTH = 0.01;         // water this deep or more lays the full silt (WATER_SHOW: open water); less in proportion (Claude-led)
 export const SILT_MIN_DEPTH = 0.001;    // ... and below this (a rain film, damp ground) none (Claude-led)
+// Links 2 (systems/links.md B, D-255): in a wet year a river (season-long flow over SCOUR_FLOW × RIVER_FLOW) loses about
+// SCOUR_RATE of its bed soil over the year; it travels down to where the water slows, or out at the mouth. Shared picks
+// taken as recommended (D-251); the spec's SCOUR_FLOW 6 (BEAVER_FLOW) scoured nothing: no cell runs that fast.
+export const SCOUR_RATE = 0.5;
+export const SCOUR_FLOW = 1;
 // § soil (systems/soil.md, D-213): the loose top of the land; rain washes it down bare slopes. Measured numbers in the spec.
 export const SOIL_START = 0.02;       // soil on flat ground in a new valley: half a contour step (Claude-led)
 export const SOIL_BARE_SLOPE = 0.02;  // a drop to a neighbour this steep or more starts as bare rock; thinner soil between

@@ -53,7 +53,7 @@ Snowmelt 1; Shared questions in 77 to 82 take the recommended option.
 - [x] Build 76 (D-250): two tries (a capped beach; the scour reading the bed along the river) kept bends no faster;
   both off. The wash fills every bed: Links 2 (floods scour the beds, Q-042 b) is the way left
 - [x] Build 77 (D-253): tree marks keep up at 10× (Debt): unchanged blocks passed over, a long queue relines 2×2
-- [ ] Links 1 to 3 (`links.md`, order Confirmed D-252): 78 woods soak the rain; 79 floods scour the beds; 81 a long
+- [ ] Links 1 to 3 (`links.md`, order Confirmed D-252): 78 woods soak the rain (built); 79 floods scour the beds (built); 81 a long
   drought thins young woods (Q-023 a)
 - [ ] Snowmelt 1 (PR 82, D-251): a short Proposed spec in `systems/`, then the first playable slice
 
@@ -69,8 +69,8 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
 - The Worker's autumn step reaches 64 ms unthrottled (Audit 70, 256²: `fishRings` tries up to `SALMON_RING_TRY` ways),
   ~250 ms on a 4× phone: the water lags a beat, the frames don't. The main-thread stand-in would hitch. Claude: code
-- Bends settle after about Year 100 (Meanders 2, D-247): later travel is near 0 on 8 of 8 runs. Cause (Design 75):
-  the beds fill (soil doubles by Year 150), not rock. Build 76 (D-250): bends alone can't fix it; waits on Links 2. Claude: code
+- Bends slow after about Year 100 (D-247): the beds filled. Links 2 (D-255) halves the beds; travel Years 100 to 300
+  mean 0.07 → 0.31 cells in 25 years, still under D-122's ~1. Retry D-250's two switches on the scoured beds. Claude: code
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms); 28 ms at 1.41 MB once the flow is saved (Audit 70, D-246). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
