@@ -15,6 +15,8 @@ looked the same. Each season now has its own face, so time passing reads at a gl
 - **Winter: frost.** A pale wash over dry land, thin on the valley floor (`FROST_LOW`), thick on the heights
   (`FROST_HIGH`, rising between the heights in `FROST_LINE`), and thinner under a wood (`FROST_UNDER_WOOD`: a closed
   canopy keeps off 60%). From late autumn, full all winter, thawing in the first days of spring (`FROST_SHOW`).
+- **Winter: snow** (Snowmelt 1, `snowmelt.md`). Dry land under snow is paper white with a blue stipple, over the
+  frost; it lies from the snow the sim lays in winter and shrinks up the slopes through spring.
 - **Winter: ice.** Still lakes (not their inked shore) go `ICE_MIX` of the way toward pale ice; rivers keep their ink,
   since they still run.
 - **Spring: the wet ground greens.** Dry land the water has left damp (deeper than `OVERLAY_DAMP`, the Water sheet's

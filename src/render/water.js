@@ -50,11 +50,23 @@ function seasonWash(look, size, y0 = 0, y1 = size - 1) {
   return u32;
 }
 
+// § snow (Snowmelt 1): a survey sheet's snowfield, paper white from SNOW_ALPHA[0] at the edge to [1] where SNOW_FULL
+// deep, with a blue dot every SNOW_DOT_EVERY cells (rows offset by half, so the dots lie in a quincunx).
+let snowWhite = null, snowDot = 0;
+export function snowWord(s, x, y) {
+  if (!snowWhite) { snowWhite = Uint32Array.from({ length: 256 }, (_, a) => word(C.SNOW_WHITE, a)); snowDot = word(C.SNOW_DOT, Math.round(C.SNOW_DOT[3] * 255)); }
+  const e = C.SNOW_DOT_EVERY, h = e >> 1;
+  if (y % e === 0 && (x + ((y / e) & 1) * h) % e === 0) return snowDot;
+  const k = s >= C.SNOW_FULL ? 1 : (s - C.SNOW_SHOW) / (C.SNOW_FULL - C.SNOW_SHOW);
+  return snowWhite[(255 * (C.SNOW_ALPHA[0] + (C.SNOW_ALPHA[1] - C.SNOW_ALPHA[0]) * k) + 0.5) | 0];
+}
+
 // Fill `img` (ImageData, size²) from depth and flow. Transparent where the land is dry, unless `look` ({ spring, autumn,
 // frost } from render/seasons.js, with the land's `height` and the woods' `cover`) puts a season's wash there. Spring's
 // green follows the water shown, so it is worked out here each repaint (one test a dry cell), not cached with the wash.
 // Only rows y0..y1 are filled (all by default): main.js repaints the sheet in bands, one a frame. With `look.wet`
 // (sim/wetland.js), a wetland's dry ground takes the marsh's faint blue-green wash (MARSH_WASH) in every season.
+// With `look.snow` (sim/snow.js, Snowmelt 1), dry land under snow is paper white, stippled blue (snowWord).
 export function renderWater(img, size, depth, flow, look = null, y0 = 0, y1 = size - 1) {
   const px = img.data, show = C.WATER_SHOW, deep = C.WATER_DEEP, rf = C.RIVER_FLOW, full = C.RIVER_FULL;
   const frost = look ? look.frost : 0, ice = frost * C.ICE_MIX;
@@ -62,7 +74,8 @@ export function renderWater(img, size, depth, flow, look = null, y0 = 0, y1 = si
   const spring = look && look.spring > 0 ? look.spring : 0, damp = C.OVERLAY_DAMP, gk = 1 / (show - damp);
   const g0 = 255 * C.SPRING_LOW * spring, gs = 255 * (C.SPRING_HIGH - C.SPRING_LOW) * spring;
   const wet = look && look.wet, mw = wet && (marshWord || (marshWord = word(C.MARSH_WASH, Math.round(C.MARSH_WASH[3] * 255))));
-  const out = (wash || spring || wet) && new Uint32Array(px.buffer, px.byteOffset, size * size);
+  const snow = look && look.snow, sShow = C.SNOW_SHOW;
+  const out = (wash || spring || wet || snow) && new Uint32Array(px.buffer, px.byteOffset, size * size);
   for (let y = y0; y <= y1; y++) {
     for (let x = 0; x < size; x++) {
       const i = y * size + x, o = i * 4, d = depth[i], f = flow[i];
@@ -76,7 +89,8 @@ export function renderWater(img, size, depth, flow, look = null, y0 = 0, y1 = si
         const k = Math.min(1, (f - rf) / (full - rf)), ra = RIVER_BED[0] + RIVER_BED[1] * k; // a soft bed under the river line (render/rivers.js)
         if (ra > a || d <= show) { c = RIVER; a = Math.max(a, ra); lake = false; }
       }
-      if (a === 0) { // dry land: the marsh's wash on a wetland, spring green where it is damp, else the season's wash, if any
+      if (a === 0) { // dry land: snow, the marsh's wash on a wetland, spring green where it is damp, else the season's wash, if any
+        if (snow && snow[i] > sShow) { out[i] = snowWord(snow[i], x, y); continue; }
         if (wet && isWet(wet[i])) { out[i] = mw; continue; }
         if (spring && d > damp) { out[i] = GW[(g0 + gs * (d - damp) * gk + 0.5) | 0]; continue; }
         if (wash) { out[i] = wash[i]; continue; }

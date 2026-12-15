@@ -1,6 +1,6 @@
 # Links: how the valley's systems touch each other (Design 75, D-126)
 
-Status: the map below reads the code at 0.3.74 (links added since: Links 1 to 3) (`src/sim/`, `src/audio/`). The open loops at the end are
+Status: the map below reads the code at 0.3.74 (links added since: Links 1 to 3, Snowmelt 1) (`src/sim/`, `src/audio/`). The open loops at the end are
 **Proposed**. **Confirmed** (D-252, Q-042 a): they close in the order A, B, C, as Links 1, 2, 3 (PRs 78, 79, 81, D-251).
 The pillar is Confirmed (D-126):
 "Everything in the game is deeply connected: an evolving, interactive ecosystem that responds to itself and to player
@@ -9,7 +9,7 @@ input."
 ## The shared ground
 No system calls another. Each reads and writes a few shared layers, and the links run through them:
 - **land** (height, rock = height − soil) · **soil** (depth, moisture) · **water** (depth, four outflows, the
-  season-long flow `fx, fy`) · **trees** (cover, age, deadwood) · **burn** (burning, scar age) · **wet** (soaked
+  season-long flow `fx, fy`, snow) · **trees** (cover, age, deadwood) · **burn** (burning, scar age) · **wet** (soaked
   years) · **colonies** (dam cell, year, side) · **the run** (spawners by year, gravel, fed banks)
 - The weather (wet and dry years, from the seed) and the player's hands (raise, lower, plant, invite) push in from
   outside. Sound only listens: it reads land, trees, flow and events, and changes nothing (by design, D-127).
@@ -18,6 +18,7 @@ No system calls another. Each reads and writes a few shared layers, and the link
 | From → to | How |
 | --- | --- |
 | weather → water | wet years rain ×3 in spring, dry years ×0.2 to 0.8 and dry faster (`weather.js`) |
+| land, winter → snow → water | winter's rain on the heights lies as snow, melting into the streams through spring (`snow.js`, Snowmelt 1) |
 | water → land | running water cuts beds, soil first, rock at a quarter (`erosion.js`) |
 | water → soil | rain washes soil downhill; moisture eases toward the water on each cell (`soil.js`) |
 | floods → soil | a wet year lays silt where water stands slow beside a river (`silt.js`) |

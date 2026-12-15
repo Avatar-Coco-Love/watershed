@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.81';
+export const VERSION = '0.3.82';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -43,7 +43,7 @@ export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
-export const SAVE_FORMAT = 11;  // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers; 8: and an invite; 9: and the salmon run; 10: and a salmon invite; 11: and the flow, the red rings and the fed banks (Audit 70)
+export const SAVE_FORMAT = 12;  // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers; 8: and an invite; 9: and the salmon run; 10: and a salmon invite; 11: and the flow, the red rings and the fed banks (Audit 70); 12: and the snow (Snowmelt 1)
 export const FLOW_SAVE_MAX = 0.05; // the strongest season-long flow a save keeps exactly (Audit 70; rivers reach ~0.011 at 256²)
 export const SAVE_KEY = 'watershed.valley';
 
@@ -155,6 +155,12 @@ export const FOREST_SHADE = 0.4;    // shade: a forest floor's moisture never ea
 // it seep back onto the cell (D-254) over about SOAK_SEASONS seasons (a share 1 / (SOAK_SEASONS × steps a season) a step).
 export const FOREST_SOAK = 0.9;
 export const SOAK_SEASONS = 1;
+// § snow (systems/snowmelt.md, D-258, Snowmelt 1): winter's rain on high ground lies as snow, none below SNOW_LINE[0]
+// of the land's height, all above SNOW_LINE[1] (on seeds 1 to 4 snow shows on a quarter to a third of the valley), a share between. Through
+// spring it melts into the streams, gone SNOW_GONE[0] of the way through spring at the line's foot, SNOW_GONE[1] at its
+// top. Shared balance, taken as recommended (D-251): line 0.6 to 0.75, melt over spring. Claude-led: the gone-by pair.
+export const SNOW_LINE = [0.6, 0.75];
+export const SNOW_GONE = [0.2, 0.7];
 export const FOREST_DROWN = 0.25;   // a season under open water (≥ SOIL_WET_DEPTH × 4) kills this share of the cover
 export const FOREST_WOOD = 0.004;   // deadwood (soil-depth units) left by a full cover of dead trees (Claude-led)
 export const FOREST_GONE = 0.01;    // cover below this is gone (its last trees become deadwood) (Claude-led)
@@ -321,6 +327,15 @@ export const FROST_HIGH = 0.55;    // ... and on the heights (from FROST_LINE up
 export const FROST_LINE = [0.25, 0.75]; // land heights (0 to 1) between which frost thickens
 export const FROST_UNDER_WOOD = 0.6; // a closed wood's canopy keeps off this share of the frost
 export const ICE_MIX = 0.6;        // still lakes go this far toward pale ice at full winter (rivers keep running)
+// Snow (Snowmelt 1, render/water.js): dry land under snow deeper than SNOW_SHOW is paper white, SNOW_ALPHA[0] at the
+// edge to SNOW_ALPHA[1] from SNOW_FULL deep, stippled with SNOW_DOT every SNOW_DOT_EVERY cells, as a survey sheet marks
+// a snowfield. Claude-led look picks; change any with one line. A full winter on the heights lays ~3.6e-4.
+export const SNOW_SHOW = 0.00004;  // about three steps of winter snow on the heights
+export const SNOW_FULL = 0.00018;  // half a winter's snow on the heights
+export const SNOW_ALPHA = [0.55, 0.92];
+export const SNOW_WHITE = [253, 253, 251];
+export const SNOW_DOT = [104, 146, 190, 0.9];
+export const SNOW_DOT_EVERY = 4;
 // Spring (Build 33): damp ground greens where the spring water spread, fresh green over the land's own tint, wetter
 // ground stronger. Measured on seeds 1, 3, 7 in Year 7: damp 15 to 16% of the valley in late spring, 10 to 12% in
 // autumn; in a wet spring 29 to 37%. Gone by early summer, so the next spring's flush reads as new.

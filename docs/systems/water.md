@@ -32,8 +32,8 @@ behind it. Nothing is placed by hand: rivers and lakes appear on their own (pill
 
 ## § rain by season
 - Each season adds rain spread evenly over every cell, a little each step: `RAIN[season] * RAIN_SCALE`.
-- Placeholder pattern (Q-008 a): spring 1.0, summer 0.4, autumn 0.8, winter 0.6 (snow comes later, in "Seasons and
-  snowmelt"). The same rain every year for now; wet and dry years arrive with Floods and Drought years.
+- Placeholder pattern (Q-008 a): spring 1.0, summer 0.4, autumn 0.8, winter 0.6 (on high ground winter's share lies
+  as snow and melts in spring since Snowmelt 1, `snowmelt.md`, D-258). The same rain every year for now; wet and dry years arrive with Floods and Drought years.
 - Evaporation (D-208): standing water loses `EVAPORATION[season] × RAIN_SCALE` of depth a step (more in summer), water
   on the move hardly any, and every cell `FILM_EVAPORATION` of what it holds. It keeps small hollows from all becoming
   lakes (Q-009). Measured, 5 seeds after 8 years: 5 to 6.5% open water in spring, 4 to 5.5% river.

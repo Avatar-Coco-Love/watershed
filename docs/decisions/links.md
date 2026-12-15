@@ -3,6 +3,16 @@
 The owner's decisions for the run that closes the open loops (`systems/links.md`) and starts Snowmelt; newest first.
 Split from `life.md` (at its cap) in Build 77. Claude's code picks for each link go beside it here.
 
+### D-258 Snowmelt 1: winter's rain on the heights lies as snow and melts through spring (Claude, Build 82; D-251)
+Spec `systems/snowmelt.md`. Shared mechanic, taken as recommended (D-251): (a) a snowpack above a snow line. Winter's
+rain lies as snow by land height, none below `SNOW_LINE[0]` (0.6), all above `SNOW_LINE[1]` (0.75); through spring
+each cell melts an even share a step onto itself, gone `SNOW_GONE` 0.2 of the way through spring at the line's foot,
+0.7 at its top. Kept exactly; saved (`SAVE_FORMAT` 12, an older save has none). Not chosen: (b) snow by warmth
+(degree-days: a new layer, twice the cost); (c) a melt pulse with nothing stored (nothing to see, no link to the
+land). Shared balance (as recommended): the line 0.6 to 0.75 (0.55 to 0.7 snowed on 36 to 56% of a valley). Claude-led:
+the melt schedule (0.3 to 1 measured the same; 0.7 clears the map by summer); snow drawn paper white with a blue
+quincunx stipple every 4 cells, alpha 0.55 to 0.92; only on dry land; melt before the step's rain; no snow without a seed.
+
 ### D-257 Links 3: a second dry year in a row kills young stands on dry ground, in patches (Claude, Build 81; D-251)
 As the summer of a dry year that follows a dry year starts (`longDrought`, before the lightning), each stand younger
 than `DROUGHT_YOUNG` (30) on ground drier than `DROUGHT_DRY` (0.2) dies with chance `DROUGHT_KILL` (0.3) × (1 −
