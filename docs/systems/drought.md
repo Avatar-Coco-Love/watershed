@@ -1,7 +1,7 @@
 # Drought: dry years and dry spells
 
 Status: **Proposed**, built in PR 27 (v0.2.27) on Q-023 (a). Droughts are in the Confirmed pitch (D-100: "live through droughts,
-wildfires and hundred-year floods"); how often and how hard is open: Q-023 (`QUESTIONS-FIRE.md`). Build on the
+wildfires and hundred-year floods"); how often and how hard: Q-023 answered (a) (D-256). Build on the
 recommended option as one-line placeholders in `config.js`, as wet years were (floods.md).
 Code: `isDryYear`, `rainShare`, `evapShare` in `src/sim/weather.js`, read by `weatherOfStep` in `src/sim/water.js`; the
 plate line in `src/ui/hud.js` (`#dry`). Tests: `tests/drought.test.cjs`. Measured in Build 27: `LOG.md` PR 27.
@@ -28,8 +28,15 @@ open slopes pale: pillar 3 made visible. Dry spells can last a few years. Later 
   (1.3, all seasons). The water sim, soil moisture, wash and erosion need no rule of their own: less water does less.
 - Measured (Build 27, seeds 1 to 3, first spell, 128², vs the same years ordinary, last summer): open water −18% (a
   one-year spell) to −51%, river cells −21% to −63%, open-ground moisture about halved, woods' near unchanged (0.4+).
-- Forests: growth already slows on dry ground (`fit` = 0.5 + 0.5 × moisture). No die-off of its own in Build 27:
-  Q-023 asks whether a long spell should kill young trees.
+- Forests: growth already slows on dry ground (`fit` = 0.5 + 0.5 × moisture). Build 27 had no die-off; Links 3 adds
+  one (below). Q-023 answered (a) (D-256).
+
+## § a long drought (Links 3, Build 81, D-257)
+- As the summer of a second dry year in a row starts (`longDrought` in `sim/water.js`), `droughtForest`
+  (`sim/forest.js`) kills young stands (under `DROUGHT_YOUNG`, 30 years) on ground drier than `DROUGHT_DRY` (0.2) with
+  chance `DROUGHT_KILL` (0.3) × (1 − moisture / 0.2), one draw per 4 × 4 patch (salt 803). They stand dead
+  (`DROUGHT_SNAG` × the deadwood: fuel, then soil). Shade spares closed and old woods. Seen: thinner tree marks and
+  brown hatched patches on the Forest sheet after a spell. Tests: `tests/thin.test.cjs`. Measured: `links.md` § Links 3.
 - The Build's test must show the plate line, and that a spell's last year leaves less water than an ordinary year.
 
 ## § the plate (Claude-led wording and look)
@@ -43,5 +50,5 @@ open slopes pale: pillar 3 made visible. Dry spells can last a few years. Later 
   open water falls through a spell; a wooded cell stays moister than a bare one beside it; the plate line.
 
 ## § later
-- Q-023 (b, c) options; dry spells that kill young trees; a dry year that drops the water table (no table yet).
+- Q-023 (b, c) options; a dry year that drops the water table (no table yet).
 - A drought sheet is not planned: the Soil sheet's moisture already shows it (pillar 2, one fewer button).

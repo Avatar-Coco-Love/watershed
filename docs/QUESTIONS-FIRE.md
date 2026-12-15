@@ -4,15 +4,6 @@ Split from `QUESTIONS-SIM.md` by topic in Design 25 (it neared its 8 KB cap). Sa
 recommendation first; once answered, a D-xxx decision, and the question moves word for word to
 `archive/QUESTIONS-ANSWERED.md`. Specs: `systems/drought.md`, `systems/fire.md`.
 
-## Q-023 How often do dry years come, and how hard are they? (Shared: balance, Design 25)
-(a, recommended) about one year in eleven, often in spells of two or three: spring rain halves, summer rain nearly
-stops, lakes shrink and open slopes dry out, woods keep their ground damp; no trees die of drought alone; (b) single
-dry years only, about one in eight, the mirror of wet years (easier to read, no spells to live through); (c) rarer and
-longer: a spell of 3 to 5 years once or twice a century that also kills young trees (the "megadrought" the scenarios
-mention). Some valleys meet their first dry year late (seed 1: Year 73); (c) makes that rarer still.
-Three lines in `config.js` (`DRY_START`, `DRY_ON`, `DRY_YEAR_RAIN`). Built on (a) in 0.2.27: a spell's last summer has
-about 20% (one dry year) to 50% (two or three) less open water than ordinary years; try `?seed=3`, Year 12.
-
 ## Q-024 Who starts fires, and can the player do anything about them? (Shared: mechanics, Design 25)
 (a, recommended) lightning in dry summers only; the player has no fire tool, and defends with what they already
 have: water, rock and bare ground stop a fire, damp woods burn less, so where you plant and where you lower land into

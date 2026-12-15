@@ -1,6 +1,6 @@
 # Links: how the valley's systems touch each other (Design 75, D-126)
 
-Status: the map below reads the code at 0.3.74 (`src/sim/`, `src/audio/`). The open loops at the end are
+Status: the map below reads the code at 0.3.74 (links added since: Links 1 to 3) (`src/sim/`, `src/audio/`). The open loops at the end are
 **Proposed**. **Confirmed** (D-252, Q-042 a): they close in the order A, B, C, as Links 1, 2, 3 (PRs 78, 79, 81, D-251).
 The pillar is Confirmed (D-126):
 "Everything in the game is deeply connected: an evolving, interactive ecosystem that responds to itself and to player
@@ -24,6 +24,7 @@ No system calls another. Each reads and writes a few shared layers, and the link
 | trees → soil | roots hold the wash (×(1 − 0.9 cover)); shade keeps ground moist (`soil.js`) |
 | soil → trees | trees grow slower on thin, dry soil; never seed onto bare rock (`forest.js`) |
 | floods → land, salmon | a wet year's rivers carry half their bed soil down to slack water or the mouth (`scour.js`, Links 2) |
+| drought → trees | a second dry year in a row kills young stands on dry ground, in patches; they stand as deadwood (`forest.js`, Links 3) |
 | trees → water | woods soak `FOREST_SOAK` × cover of the rain; it seeps out over a season (`water.js`, Links 1) |
 | trees → soil, land | deadwood rots into soil and raises the land (`forest.js`) |
 | water → trees | deep standing water drowns trees into deadwood (`forest.js`) |
@@ -60,7 +61,7 @@ No system calls another. Each reads and writes a few shared layers, and the link
 - **B. Closed by Links 2 (0.3.79, D-255).** Was: **Floods do not move the beds.** The beds the bends and the wash fill only ever fill: the mean river cell's soil
   doubles by Year 150 (0.013 to 0.025, seeds 1 to 4) and passes `SALMON_SOIL` (0.02, a stony bed) near Year 80 to
   110. That is one cause of bends settling (`meanders.md` § why bends settle) and may be quietly burying gravel.
-- **C. Dry years never kill trees** (Q-023 asks). A long spell slows growth only; no dieback means no dry-year fuel
+- **C. Closed by Links 3 (0.3.81, D-257).** Was: **Dry years never kill trees** (Q-023 asked). A long spell slows growth only; no dieback means no dry-year fuel
   and no loop from drought through fire to fresh soil.
 - **D. Fallen wood goes nowhere.** Trees a bend fells or a flood drowns become deadwood on their cell; real rivers
   carry it into jams that make pools (for salmon) and wetlands. New layer; larger than A to C.
@@ -68,20 +69,12 @@ No system calls another. Each reads and writes a few shared layers, and the link
   cutting river stays dry. Small; closes by itself if A or B lands.
 
 ## Proposed next builds (each one Build PR, each a slice to see; order Confirmed: 1, 2, 3, D-252)
-- **Links 1, woods soak the rain (A):** under cover, a share `FOREST_SOAK` of each step's rain goes into the soil's
-  moisture and comes out over a season as a trickle to the lowest neighbour (built: back onto the cell itself, D-254). Seen: a wooded catchment's stream runs
-  steadier (smaller spring flood, longer summer flow) on the Water sheet. Measure first: the spring peak and the
-  late-summer flow of one stream, wooded against bare, seeds 1 to 4. Save shape unchanged. **Built 78; measured**
-  (`tools/soak-run.cjs`, 128², 60 years, one headwater stream, valley wooded end to end against bare): wet-spring peak
-  ×0.91, dry late summer ×1.13 (at 0.5 soaked: ×0.96, ×1.08; two seasons: ×0.90, ×1.15). In ordinary years ×0.98
-  and ×1.01: the lakes above even the swing out already.
-- **Links 2, floods scour the beds (B):** in a wet year, river cells over `BEAVER_FLOW` × `RIVER_FLOW` lose a share of
-  their bed soil downstream (kept exactly, the mouth takes the rest). Seen: the bends move again after a big flood;
-  gravel comes back after a flood washes it. Measure: bed soil, gravel cells and bend speed by Year 300. **Built 79;
-  measured** (`meander-run.cjs`, 256², seeds 1 to 4, 300 years, novice and idle, against 0.3.78): bed soil 0.025 to
-  0.038 → 0.007 to 0.016; novice gravel cells +41 to +100%; bend speed Years 100 to 300 mean 0.07 → 0.31 cells in 25
-  years (0.5+ on 2 of 8, was 1); rivers 0.6 to 3.5 points fewer cells (deeper channels). Every river scours
-  (`SCOUR_FLOW` 1): at `BEAVER_FLOW` no cell ran fast enough.
+- Links 1 and 2 (built 78 and 79, measured): moved word for word to `archive/links-built.md` in Build 81.
 - **Links 3, a long drought thins young woods (C, with Q-023):** a second dry year in a row kills a share of
-  saplings on dry ground; their deadwood is fuel. Seen: grey patches after a long spell, then fires find them.
+  saplings on dry ground; their deadwood is fuel. Seen: grey patches after a long spell, then fires find them. **Built
+  81; measured** (`tools/drought-run.cjs`, 256², seeds 1 to 4, 300 years, novice and idle, against 0.3.80): 9 to 13
+  long droughts a valley; each kills 0 to 2% of the woods (5 to 10% of the young stands), but 4 to 14% when it comes
+  while a novice's planting is young (seed 3, Year 13: 3339 cells); woods at each century's end within −3.0 to +0.4
+  points of 0.3.80 (most within 1). Fires seldom find the patches yet: 0 to 8 dead cells burn in a spell's summer (a
+  strike needs fuel 0.3 and lands in thick woods; patches lie at thin edges). The dead wood rots into soil instead.
 - Not proposed now: D (a new layer; a Design after Scenarios), E (waits on A and B).

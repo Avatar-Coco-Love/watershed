@@ -1,12 +1,12 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 80
-Version: 0.3.80
+PR counter: 81
+Version: 0.3.81
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). The owner's
 second run of 6 (D-124) is built: 68 Salmon 1, 69 Salmon 2, 70 Audit, 71 Meanders 2, 72 Sound 1, 73 Sound 2; 74 a dam leaks (Q-038 a);
 76 tried two bend fixes, both off (D-250). Pillar: everything is deeply connected (D-126; `systems/links.md`,
-`systems/scenarios.md`). Third run of 6 (D-251): 77 tree marks at 10×, 78 Links 1 (woods soak the rain, D-254), 79 Links 2 (floods scour the beds, D-255), 80 Audit (no bugs; perf as Audit 70), 81 Links 3,
-82 Snowmelt 1; Shared questions in 77 to 82 take the recommended option. Q-042 and Q-043 answered (a) (D-252).
+`systems/scenarios.md`). Third run of 6 (D-251): 77 tree marks at 10×, 78 Links 1 (woods soak the rain, D-254), 79 Links 2 (floods scour the beds, D-255), 80 Audit (no bugs; perf as Audit 70), 81 Links 3
+(a long drought thins young woods, D-257; Q-023 answered a, D-256), 82 Snowmelt 1; Shared questions in 77 to 82 take the recommended option. Q-042 and Q-043 answered (a) (D-252).
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -22,14 +22,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 81: Links 3, a long drought thins young woods (`systems/links.md` C). Q-023's (a) said no tree dies of drought
-alone; Links 3 is the later, more specific pick (Q-042 order a, b, c, D-252), so it supersedes that clause: record
-the supersession as a D-xxx in 81. Then 82 Snowmelt 1 (D-251).
+Build 82: Snowmelt 1 (D-251): write a short Proposed spec in `docs/systems/`, then build the first playable slice.
+Earlier notes: `systems/floods.md` § later, `water.md` (winter rain placeholder), `QUESTIONS-SIM.md`. Last of the run.
 
 ## Waiting on the owner
-- **Play 0.3.74 to 0.3.80** (75 to 77 and 80 change nothing you can see; 78: woods soak the rain, so a stream below
+- **Play 0.3.74 to 0.3.81** (75 to 77 and 80 change nothing you can see; 78: woods soak the rain, so a stream below
   planted slopes floods less; 79: wet-year floods scour the river beds, so rivers run in deeper, narrower channels and
-  salmon find more gravel). Headphones, tap once, then plant woods along the
+  salmon find more gravel; 81: a second dry year in a row kills young woods on dry ground in patches, hatched brown
+  on the Forest sheet). Headphones, tap once, then plant woods along the
   streams near the bottom edge at 10×. Salmon come in autumn (a splash), beavers dam a gentle stream (a slap), red and
   brown rings say where you can Invite more, bends creep on the Change sheet, a dam now trickles in a dry summer.
   Fun? Sounds too busy? Menu: Sound, − and +.

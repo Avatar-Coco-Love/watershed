@@ -8,7 +8,7 @@ import { rainShare, evapShare, isDryYear } from './weather.js';
 import { stepWash } from './soil.js';
 import { staySilt } from './silt.js';
 import { scourBeds } from './scour.js';
-import { stepForest, yearForest } from './forest.js';
+import { stepForest, yearForest, droughtForest } from './forest.js';
 import { stepFire, strike, quench, ageScars } from './fire.js';
 import { lookWet, yearWet } from './wetland.js';
 import { yearBeavers, leakDams } from './beaver.js';
@@ -83,6 +83,8 @@ export function advanceWater(water, height, n, erode = false, soil = null, fores
       if (erode) scourBeds(soil, height, water, extra, C.SOIL_WASH_EVERY); // ... and scour the fast beds (Links 2)
       if (forest) lookWet(forest, soil.moist, water.depth, water.fx, water.fy); // is each cell soaked now? (sim/wetland.js)
     }
+    // A second dry year in a row thins young woods on dry ground as its summer starts, before the lightning (Links 3).
+    if (soil && forest && water.steps % (4 * C.WATER_STEPS_PER_SEASON) === C.WATER_STEPS_PER_SEASON && longDrought(water.seed, yearOfStep(water.steps))) droughtForest(forest, soil, water.seed, yearOfStep(water.steps));
     if (soil && forest) fireOfStep(water, height, soil, forest, water.steps - 1);
     if (soil && forest && water.steps % C.WATER_STEPS_PER_SEASON === 0) stepForest(forest, soil, water.depth);
     if (soil && forest && water.steps % (4 * C.WATER_STEPS_PER_SEASON) === 0) {
@@ -97,6 +99,9 @@ export function advanceWater(water, height, n, erode = false, soil = null, fores
   }
   return water;
 }
+
+// § long drought (Links 3, D-257): this year and the one before are both dry.
+export const longDrought = (seed, year) => isDryYear(seed, year) && isDryYear(seed, year - 1);
 
 // § fire (systems/fire.md): through summer and autumn a fire step follows every water step (step index k, just taken);
 // lightning strikes at the first step of a dry summer (after that step's spread, so a strike spreads from the next

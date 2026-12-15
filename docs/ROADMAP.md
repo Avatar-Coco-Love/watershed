@@ -50,7 +50,7 @@ Snowmelt 1; Shared questions in 77 to 82 take the recommended option.
   (Q-004); Spec: `systems/scenarios.md` (Design 75). (Later's first-scenario line: archived)
 - [x] PRs 75 to 77 (Design 75 to Build 77): moved word for word to `archive/roadmap-done.md` in Audit 80
 - [ ] Links 1 to 3 (`links.md`, order Confirmed D-252): 78 woods soak the rain (built); 79 floods scour the beds (built); 81 a long
-  drought thins young woods (Q-023 a)
+  drought thins young woods (built, D-257)
 - [ ] Snowmelt 1 (PR 82, D-251): a short Proposed spec in `systems/`, then the first playable slice
 
 ## Later (order to be decided in Design PRs)

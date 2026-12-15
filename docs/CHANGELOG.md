@@ -2,6 +2,15 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.81 (2026-12-15)
+- **A long drought thins young woods.** When a second dry year comes in a row, young trees on dry ground die in
+  patches as the summer starts: tree marks thin out, and the Forest sheet hatches the dead wood brown. Closed and old
+  woods keep their ground damp and survive. The dead trees stand as dry fuel, then rot into soil, and the woods around
+  reseed the gaps. In long runs a spell takes 0 to 2% of the woods, more when it hits a freshly planted valley.
+  Older saves load as before.
+- **Picks (your run of 6 takes my recommendation, D-251; change any with one line):** about a third of the driest
+  young patches die; only stands under 30 years; dead stands are fuel as large as the living ones.
+
 ## v0.3.80 (2026-12-15)
 - **A check-up, nothing new to play.** The audit looked over the last three builds (tree marks at 10×, woods soaking
   the rain, floods scouring the beds) for bugs, speed on a slow phone, touch sizes and out-of-date notes. No bugs

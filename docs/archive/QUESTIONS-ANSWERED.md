@@ -146,3 +146,13 @@ wandering after Year 100 (D-250).
 and when every goal is done a completed screen offers Share or Keep playing; (b) a year limit: what is not done by
 then is missed, and the screen shows the score; (c) both: most scenarios free, a few with a deadline in their story.
 The story, names and goals of each scenario stay yours (Q-004).
+
+<!-- Answered 2026-12-15 by the owner's run of 6 (D-251): option (a), with its "no trees die of drought alone" clause superseded by Links 3. Decision D-256 (decisions/links.md). -->
+## Q-023 How often do dry years come, and how hard are they? (Shared: balance, Design 25)
+(a, recommended) about one year in eleven, often in spells of two or three: spring rain halves, summer rain nearly
+stops, lakes shrink and open slopes dry out, woods keep their ground damp; no trees die of drought alone; (b) single
+dry years only, about one in eight, the mirror of wet years (easier to read, no spells to live through); (c) rarer and
+longer: a spell of 3 to 5 years once or twice a century that also kills young trees (the "megadrought" the scenarios
+mention). Some valleys meet their first dry year late (seed 1: Year 73); (c) makes that rarer still.
+Three lines in `config.js` (`DRY_START`, `DRY_ON`, `DRY_YEAR_RAIN`). Built on (a) in 0.2.27: a spell's last summer has
+about 20% (one dry year) to 50% (two or three) less open water than ordinary years; try `?seed=3`, Year 12.

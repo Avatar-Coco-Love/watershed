@@ -3,6 +3,23 @@
 The owner's decisions for the run that closes the open loops (`systems/links.md`) and starts Snowmelt; newest first.
 Split from `life.md` (at its cap) in Build 77. Claude's code picks for each link go beside it here.
 
+### D-257 Links 3: a second dry year in a row kills young stands on dry ground, in patches (Claude, Build 81; D-251)
+As the summer of a dry year that follows a dry year starts (`longDrought`, before the lightning), each stand younger
+than `DROUGHT_YOUNG` (30) on ground drier than `DROUGHT_DRY` (0.2) dies with chance `DROUGHT_KILL` (0.3) × (1 −
+moisture / 0.2); the draw is shared by a 4 × 4-cell patch (`DROUGHT_PATCH`), so stands die in patches, driest first.
+A dead stand stands as `DROUGHT_SNAG` (2) × the usual deadwood: as much fuel as the living stand, but dry, and hatched
+on the Forest sheet for 5 to 25 years. Shade keeps a closed canopy's floor at 0.4 × cover, so sparse saplings die and
+closed or old woods never do. Shared balance picks taken as recommended (D-251): kill 0.3 (not 0.5: an early drought
+took 27% of a young valley's woods), young 30, dry 0.2. Claude-led: patches of 4 cells; snags ×2; at summer's start,
+not its end (so the spell's own fires can reach them). Measured in `links.md` § Links 3. Not chosen: a share of every
+stand (no patch to see); death at the year's end (the fires of the spell would never meet the dead wood).
+
+### D-256 Q-023 answered (a), its "no trees die of drought alone" clause superseded by Links 3 (run of 6, D-251)
+Q-023 takes its recommended option (a): about one year in eleven dry, in spells of two or three, as built in 0.2.27.
+Its clause "no trees die of drought alone" is superseded by the later, more specific pick, Links 3 (Q-042 order a, b,
+c, D-252): a second dry year in a row kills young stands on dry ground (D-257). Not chosen: (b) single dry years;
+(c) rare 3-to-5-year megadroughts (left for scenarios to ask for).
+
 ### D-255 Links 2: every river's wet-year flood carries half its bed soil down to slack water (Claude, Build 79; D-251)
 At each soil wash of a wet year (`sim/scour.js`, called beside the silt), each river cell (season-long flow over
 `SCOUR_FLOW` (1) × `RIVER_FLOW`) gives up a share of its soil, never rock, summing to about `SCOUR_RATE` (0.5) over
