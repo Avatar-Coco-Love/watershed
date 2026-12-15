@@ -25,7 +25,9 @@ export function way8(vx, vy) {
 // - the same amount settles on the river cell nearest the inner bank, across the river toward the centre (the beach).
 // - Meanders 2: the river cell at the outer edge is scoured to MEANDER_POOL below the lowest bed across the river, onto
 //   the same beach, so the soil wash cannot fill the cut back in: the bend keeps travelling (D-247).
-export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, cover = null, slope = C.MEANDER_SLOPE, scour = C.MEANDER_SCOUR) {
+// - Build 76 trials, both off (D-250): MEANDER_BEACH caps the beach (§ carry below), MEANDER_ALONG reads the scour's bed
+//   up and down the river too. Neither kept bends travelling after Year 100: the wash fills every bed (meanders.md).
+export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, cover = null, slope = C.MEANDER_SLOPE, scour = C.MEANDER_SCOUR, beach = C.MEANDER_BEACH) {
   if (!(rate > 0)) return 0;
   const { size, fx, fy } = water, n = size * size, last = size - 1, min2 = C.RIVER_FLOW * C.RIVER_FLOW, reach = C.MEANDER_REACH;
   const dh = water.mh || (water.mh = new Float64Array(n));
@@ -51,7 +53,19 @@ export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, c
     }
     return y * size + x;
   };
-  let moved = 0, net = 0, banks = 0, scoured = 0;
+  // Build 76 (D-249): the beach stops MEANDER_POOL under the inner bank beside it; what would rise above that is carried
+  // MEANDER_REACH cells down the river and laid there, so the beds do not fill and the river keeps a bank to cut.
+  const carry = (px, py, wi, p) => {
+    const X = px + DX[wi], Y = py + DY[wi];
+    if (!inside(X, Y)) return;
+    const ib = Y * size + X, over = height[p] + dh[p] - (height[ib] + dh[ib] - C.MEANDER_POOL);
+    if (!(over > 0)) return;
+    const d = follow(px, py, 1);
+    if (d < 0 || d === p) return;
+    const e = Math.min(over, dh[p] > 0 ? dh[p] : 0) * beach; // only this pass's deposit moves on
+    if (e > 0 && height[d] + dh[d] + e <= 1) { dh[p] -= e; dh[d] += e; carried += e; }
+  };
+  let moved = 0, net = 0, banks = 0, scoured = 0, carried = 0;
   const mc = water.meanderCut;
   for (let y = 2; y < last - 1; y++) {
     for (let x = 2; x < last - 1; x++) {
@@ -95,6 +109,7 @@ export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, c
       if (scour > 0 && p !== j) {
         let bed = Infinity, qx = x, qy = y;
         for (let k = 0; k < 4 * reach; k++) { qx += DX[wi]; qy += DY[wi]; const q = qy * size + qx; bed = Math.min(bed, height[q] + dh[q]); if (q === p) break; }
+        if (C.MEANDER_ALONG > 0) bed = Math.min(bed, height[a] + dh[a], height[b] + dh[b]); // Build 76: the bed up and down the river too
         const e = (height[j] + dh[j] - (bed - C.MEANDER_POOL)) * scour * C.MEANDER_SHARE;
         if (e > 0) {
           const bedSoil = soil ? Math.max(0, soil.depth[j] + Math.min(0, dh[j])) : Infinity, t = bedSoil >= e ? e : bedSoil + (e - bedSoil) * C.ROCK_WEAR;
@@ -102,6 +117,7 @@ export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, c
         }
       }
       dh[o] -= r; dh[p] += r; moved += r;
+      if (beach > 0) carry(px, py, wi, p);
       if (mc) { if (!mc[o]) water.meanderStep[o] = step; mc[o] += r; banks++; } // measuring only (tools/meander-run.cjs)
     }
   }
@@ -113,6 +129,7 @@ export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, c
     net += h - height[k]; height[k] = h;
   }
   water.meandered = (water.meandered || 0) + moved;
+  water.meanderCarried = (water.meanderCarried || 0) + carried; // measuring only: beach surplus carried downstream
   water.meanderScoured = scoured; // this pass's share from the river's outer edge (the rest: banks)
   water.meanderNet = (water.meanderNet || 0) + net; // the land the bends made or lost: 0 but for rounding
   return moved;

@@ -37,7 +37,8 @@ The map of links found three loops the valley does not close yet. (a, recommende
 valley has smaller floods and streams that run longer into summer, so planting tames floods (Links 1); (b) **floods
 scour the beds**: a big flood clears the river beds, so bends move again and spawning gravel comes back (Links 2);
 (c) **a long drought thins young woods**: grey patches after a dry spell that fires then find (Links 3, with Q-023).
-Each is one Build; the others follow in the order you give.
+Each is one Build; the others follow in the order you give. Build 76 found (b) is also the only way left to keep bends
+wandering after Year 100 (D-250).
 
 ## Q-043 How does a scenario run? (Shared: mechanics, Design 75, `systems/scenarios.md`)
 (a, recommended) no clock against you: goals tick as the valley changes, a broken Keep is marked but play goes on,

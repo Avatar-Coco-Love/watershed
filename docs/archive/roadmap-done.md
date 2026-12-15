@@ -148,3 +148,10 @@ Debt fixed by Build 39 (PR 39, D-113), moved word for word from `ROADMAP.md`:
 
 Moved from `ROADMAP.md` in Design 75:
 - [x] Audit 70 (D-246): a reload keeps the flow, the red rings and fed banks (format 11); rings and dots read at 320 px
+
+Moved from `ROADMAP.md` in Build 76:
+- [x] Meanders 2 (PR 71, D-247): the outer edge is scoured as well as the bank: bends travel near D-122's speed for
+  the first decades, then settle (2.6 to 3.5 cells off by Year 300, was 1.2 to 1.7); more oxbows and marsh in them
+- [x] A dam leaks a little (PR 74, D-248): 0.05 of the water above each dam cell seeps below each step
+- [x] Sound 1 (PR 72, D-127): wind in the trees and over the heights, rain and river read from the map; mute (menu, N)
+- [x] Sound 2 (PR 73, D-128): fire, flood, beaver and salmon sounds, rate-limited and pooled; volume in the menu

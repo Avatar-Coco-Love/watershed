@@ -13,3 +13,8 @@ Moved word for word from `PROGRESS.md` in Build 73 (`progress-waiting.md` is nea
   **red ring** may show where salmon nearly reach more gravel: pick Invite, tap it, and they come over next autumn.
 - **Play 0.3.67 at 10×:** plant two holds of Plant beside a gentle stream on the valley floor. A dotted brown ring
   shows: Invite, tap it, and beavers dam the stream next spring. Also 0.3.66: does the pond and its marsh read?
+
+Moved from `PROGRESS.md` in Build 76:
+- **Hear the valley wake up (new in 0.3.68 to 0.3.74).** Headphones, tap once, then plant woods along the streams
+  near the bottom edge at 10×. Salmon come in autumn (a splash), beavers dam a gentle stream (a slap), red and brown
+  rings say where you can Invite more, bends creep on the Change sheet, a dam now trickles in a dry summer. Fun? Sounds too busy? Menu: Sound, − and +.

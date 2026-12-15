@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.75';
+export const VERSION = '0.3.76';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -98,6 +98,8 @@ export const MEANDER_POOL = 0.004;   // an outer bank may be cut this far below 
 export const MEANDER_REACH = 3;      // the bend is read between the heading this many cells upstream and downstream
 export const MEANDER_MIN_BEND = 0.1; // a turn gentler than this (sin) is a straight reach: no wander
 export const MEANDER_SCOUR = 1;     // Meanders 2: the outer edge of the river is scoured too, down to the pool below the cross-section's bed, onto the beach
+export const MEANDER_BEACH = 0;     // Build 76 trial, off (D-250): 1 = a beach stops MEANDER_POOL under its inner bank, the surplus carried MEANDER_REACH cells downstream
+export const MEANDER_ALONG = 0;     // Build 76 trial, off (D-250): 1 = the scour reads the bed MEANDER_REACH cells up and down the river too
 export const MEANDER_SLOPE = 0.004;  // a river falling this much a cell or more is a mountain stream: no wander
 export const LAND_SYNC_STEPS = 30;      // the Worker sends the worn land back once a season (Claude-led)
 export const LAND_REDRAW_DELTA = 0.002; // a block of the map is redrawn once its land has moved this much since last drawn (Claude-led)

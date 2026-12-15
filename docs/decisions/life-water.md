@@ -1,6 +1,13 @@
-# Decisions: M3 wetlands and meanders, Claude's code picks (D-238 to D-240, D-245 to D-249)
+# Decisions: M3 wetlands and meanders, Claude's code picks (D-245 to D-250; D-238 to D-240 archived)
 
 Moved word for word from `life.md` (near its cap) in PR 68; newest first. The owner's M3 decisions stay in `life.md`.
+
+### D-250 Build 76: neither try keeps bends travelling; both stay off, the beds wait on a flood scour (Claude-led code; supersedes D-249's plan)
+Measured (`meanders.md` § Build 76): a beach capped `MEANDER_POOL` under its inner bank, its surplus carried
+`MEANDER_REACH` cells down (`MEANDER_BEACH`), passed 0 of 8 runs; with the scour reading the bed up and down the river
+too (`MEANDER_ALONG`), 2 of 8 with rivers 2.8 points narrower (D-249 asked 6 of 8, within 1.5). The beds fill as much
+with no bends at all: the wash fills them. Both kept in the code, off (0), for `--set` trials after Links 2. Not
+chosen: shipping either (no gain, a cost to rivers); a stronger beach cap (it moves soil, not out of the bed).
 
 ### D-249 Bends settle because the beds fill; Build 76 keeps the beaches from filling them (Claude-led code, Design 75; D-122, D-247)
 Probed in Design 75 (`meanders.md` § why bends settle): not rock; bed soil doubles by Year 150 and 70 to 95% of each
@@ -48,30 +55,4 @@ full run, kept through an empty autumn; drawn as red dots, one per 9 px. Not cho
 rings from raw gravel counts (cut-off fragments of 2 cells won none); strays on every empty autumn once invited (it
 undid Q-040 a); rings worked out every season (30 to 100 ms in the Worker).
 
-### D-240 Meanders 1: edge cells read a 7-cell bend and may cut to a pool below the bed (Claude-led, PR 64; D-122)
-`src/sim/meander.js`, every 9th water step. Only a river's edge cells act; the bend is the turn between the 3×3-summed
-heading 3 cells up and down the river; the outer bank may be cut to `MEANDER_POOL` below the bed; the land goes to the
-river cell by the inner bank. Measured (`meanders.md`): 3 to 12% of the plain's river cells shift 1.2 to 1.7 cells by
-Year 300 and hold there; soil kept to 1e-15; rivers and open water as before. Short of D-122's cell in 25 years: the
-stream's wear refills the cut. Meanders 2 (roadmap) goes after that. Not chosen: the spec's one-cell bend (8 ways;
-noise on 6- to 8-cell-wide rivers, nothing moved); cutting only to the bed (held at a cell at any rate); a faster rate
-now (0.2: more cells shifted, the same hold, more bank woods lost for no more wander).
-
-### D-239 The sponge is slower drying; the other three are one check each (Claude-led, PR 63; D-121)
-A wetland's evaporation × (1 − `WETLAND_HOLD`) in `stepWater` (inlined: a closure there cost 15% a step); its water
-still runs downhill, so the streams below get it. Silt × `WETLAND_SILT` in `staySilt`; `canLight` and `canTake`/`sow`
-each refuse a wetland. Measured: dry-summer water +11 to 14%, rivers up, wetland 2.2 to 4.7%. Not chosen: outflows
-slowed too (a true holding back): wetland spread to 3.3 to 8.1% (slow water makes more marsh) and dry-summer river
-cells fell 0.4 to 1.2 points, against the spec; drowning the trees already there (a mechanic, Q-032).
-
-### D-238 The wetland count lives with the trees; "shallow" is under the open-water step (Claude-led, PR 62; D-121)
-`forest.wet` (`src/sim/wetland.js`): one signed byte a cell (0 dry; 1 to 2 soaked years; 3+ wetland; −1, −2 a wetland
-drying), kept with the trees because the Worker owns both, a reply carries both once a season and the save already
-writes the trees (format 6, `forest.wet`; 5 → 6 starts every cell at 0). Each soil wash (8 a year) looks at every cell
-(moisture ≥ `WETLAND_MOIST` 0.9, water under `WETLAND_DEEP`, flow under `RIVER_FLOW`); a year counts as soaked at
-`WETLAND_SHARE` 0.5 of its looks. The looks are not saved: a valley loaded mid-year judges that year on the looks
-after the load. "Shallow" as the spec wrote it (under `OVERLAY_DEEP`) measured 5 to 7.5% of the valley, half of it
-the floor of shallow ponds; under `WATER_SHOW` (soaked ground, not open water) gives 1.9 to 4.4% on seeds 1 to 4 over
-100 years, the spec's 1 to 4% aim. Map: tufts on the tree marks' spots (in rows), a wash in the map sheet. Not
-chosen: a separate wetland object through the link and save (four more plumbing paths for one byte); sampling every
-step (15× the cost, the same years); saving the looks (a byte a cell for less than a year's precision).
+D-238 to D-240: `archive/decisions-life-water-238-240.md` (moved word for word in Build 76).
