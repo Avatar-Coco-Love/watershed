@@ -31,3 +31,9 @@ to "up to 3 PRs, or the count you name (D-004, D-010)"; (b) leave CLAUDE.md as i
 ## Q-020 A title screen on first launch? (Shared: UI and mechanics, Design 15, `systems/menu.md`)
 (a, recommended) no: the valley opens straight away, with the hints, and the Menu holds the rest (play in one tap);
 (b) a title plate over the map on the very first visit only, with one "Begin" button; (c) the menu opens on every launch.
+
+## Q-045 A line of story on the share picture? (Owner: story, Design 85, `systems/timelapse.md`)
+The Year-500 share picture (PR 87) shows the valley now, a strip of earlier years and plain facts (seed, year, woods,
+wetlands, salmon run). Should it also tell the valley's story in words? (a, recommended) not yet: facts only until
+the scenarios have their story (Q-004); (b) one line naming the valley's biggest moment, from lines you write
+("Year 212: the great fire"); (c) your own idea. PR 87 ships with (a)'s facts; nothing waits on this.

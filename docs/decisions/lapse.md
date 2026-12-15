@@ -1,0 +1,22 @@
+# Decisions: the time-lapse and its share picture (D-264 on)
+
+Newest first. Spec: `systems/timelapse.md`. The owner asked for it in the fourth run of 6 (D-259).
+
+### D-265 Design 85 picks PR 88: Time-lapse 2, the years that mattered (Claude, Design 85; D-259)
+PR 88 marks the lapse's scrub bar with wet years, dry spells, big fires, the first dam and the first salmon run, a tap
+jumps there, and the plate switches between the Map, Forest and Water sheets. Needs nothing from the owner (UI and
+code are Claude-led; it reads systems already built). Chosen because it turns PR 87's frames into the valley's story
+told by the land (pillars 2, 3, 7). Not chosen for 88: How to play following a turned phone (small; stays the
+fallback if 87 slips); a late-autumn first snow (a fourth snow PR in a row); `main.js`'s split (nothing to play);
+snowy and thin winters (Q-044 c, not picked by the owner for this run).
+
+### D-264 Time-lapse 1: small frames noted as you play, the lapse opens once at Year 500, play goes on (Shared, taken as recommended; Design 85, D-259)
+Mechanic (Shared, as recommended per D-259): (a) a 64×64 frame every 10 years, noted on the main thread as Autumn
+begins, kept in its own storage keys beside the save (no `SAVE_FORMAT` change); at Year 500 the time-lapse opens once
+and play goes on (the free valley has no ending, D-104). Not chosen: (b) replaying the seed and a stroke log (minutes
+on a phone, breaks when rules change); (c) only a before/after picture; an ending screen at Year 500.
+Claude-led picks: 64² (measured in Design 85 at 390×844 against 128²: softer but reads as the valley, a quarter of the
+storage: ~11 KB a frame, ~560 KB for 51); 10 years apart; up to 60 kept, thinned evenly; one key a frame (no
+1 MB rewrite each decade, Debt's autosave hitch); 5 frames a second with cross-fades; no contours in frames; the
+share picture 1080 × 1350 (a phone post), the valley now at full detail plus a strip of five years; its wording.
+A line of story on the picture waits on the owner (Q-045).

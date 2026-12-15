@@ -2,6 +2,13 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.85 (2026-12-15)
+- **Nothing changes on the map yet: this one plans the next three.** 0.3.86: in a wet year, spring rain falls on the
+  snow and takes it all at once, so the streams below the peaks flood hard and early (woods on the heights still hold
+  some back). 0.3.87: a time-lapse of your valley, Year 1 to now in a few seconds, from the Menu and by itself at
+  Year 500, with a picture to share. 0.3.88: the time-lapse marks the years that mattered (wet years, droughts, big
+  fires, the first beavers and salmon), and a tap jumps there.
+
 ## v0.3.84 (2026-12-15)
 - **Woods shade the snow.** Snow under a wood now melts later in spring than snow on open ground at the same height:
   a closed wood keeps its white well into late spring (still gone by summer). So planting the high slopes holds the
