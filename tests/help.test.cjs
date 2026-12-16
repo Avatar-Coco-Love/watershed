@@ -69,6 +69,25 @@ async function run() {
       await ctx.close();
     }
 
+    // § turned (Build 92, D-272): a phone turned while How to play shows: the touch rows follow the bar at once,
+    // both ways, and the plate keeps Back focused
+    {
+      const { ctx, page } = await open(390, 844, true);
+      await page.tap('#menu-btn'); await page.tap('#menu-help-btn');
+      const rows = () => page.evaluate(() => ({ compact: document.getElementById('bar').classList.contains('compact'),
+        sheet: [...document.querySelectorAll('#help-list [data-part="touch"] li b')].some(b => /sheet button/.test(b.textContent)),
+        focus: document.activeElement && document.activeElement.id, step: window.__ws.menu.step }));
+      const r0 = await rows();
+      await page.setViewportSize({ width: 844, height: 390 }); await page.waitForTimeout(150);
+      const r1 = await rows();
+      await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(150);
+      const r2 = await rows();
+      check('a phone turned while How to play shows: the touch rows follow the bar both ways',
+        r0.compact && r0.sheet && !r1.compact && !r1.sheet && r2.compact && r2.sheet, JSON.stringify([r0, r1, r2]));
+      check('turning keeps How to play open with Back focused', [r1, r2].every(r => r.step === 'help' && r.focus === 'help-back'), JSON.stringify([r1, r2]));
+      await ctx.close();
+    }
+
     // § keys: H and ? from the map; Esc steps back then closes; pause kept; Tab stays on Back
     const { ctx, page } = await open(1280, 800, false);
     await page.keyboard.press('h');

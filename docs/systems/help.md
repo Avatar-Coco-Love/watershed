@@ -22,6 +22,7 @@ Lower exists on touch, or what the keys are. On a PC the keys are named only in 
     holds it down · + and − zoom, 0 fits · N sound on or off (Build 72) · M or Esc the menu · H this page.
   - One closing line on the goal, in today's words only (no new story, `VISION.md` pitch): "Plant woods to hold the
     soil; watch the water, the floods, the dry years and the fires shape the valley."
+  - Built in Build 92 (D-272): a phone turned while the page shows refills the touch rows for the new bar at once.
   - A **Back** button (focus lands on it), Esc goes back to the main plate, a second Esc closes the menu.
 - **Wording:** read from the same table the hud's keyboard uses where it can (a test checks every key named exists).
 - **Not chosen:** a separate help button in the bar (no room at 320 px, D-114); a tutorial valley (Q-004 is the

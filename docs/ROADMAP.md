@@ -30,7 +30,7 @@ Drought and fire close M2 (D-108): the losses forests need (pillar 4), then the 
 - [x] PRs 50 to 54 (Audit 50 to Build 54): moved word for word to `archive/roadmap-done.md` in Audit 60
 - [x] PRs 55 to 58 (Design 55 to Build 58): moved word for word to `archive/roadmap-done.md` in Build 64
 - [x] PRs 59 to 61 (Build 59 to Build 61): moved word for word to `archive/roadmap-done.md` in Build 69
-- [ ] How to play follows a turned phone: was Build 62's plan; the owner started M3 first (D-120), so it waits in Debt
+- [x] How to play follows a turned phone: was Build 62's plan; built in PR 92 (D-272)
 - [ ] Learn step: prepared in Design 35 (`playtests/m2.md`); the owner sends only this message, closing M1's Learn step too (D-015). ⏳ waiting on the owner to share it
 
 ## M3 Life in the river (0.3.x; D-112, owner)
@@ -56,7 +56,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended.
 - [x] PRs 83 to 89 (bends retry to Time-lapse 3): moved word for word to `archive/roadmap-done.md` in Build 89
 - [x] Audit 90: four sweeps (LOG)
 - [x] Snowy and thin winters from the seed (PR 91, Q-044 c, D-271): Snowmelt 4 in `systems/snowmelt.md`
-- [ ] How to play follows a turned phone (PR 92, Debt below)
+- [x] How to play follows a turned phone (PR 92, D-272; its Debt line moved word for word to `archive/roadmap-done.md`)
 - [ ] Bends' cause (PR 93, D-261): why bends after Year 100 travel ~0.4 cells in 25 years; measure, fix only if a cause is found
 - [ ] The wheel and mouse pan glide like the pinch (PR 94, Debt below)
 
@@ -84,7 +84,5 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code
-- How to play reads the bar once per opening: a phone turned while the page shows keeps the other bar's two touch
-  rows until it is opened again (Audit 60, D-119). Claude: wording
 - `npm run touch` opens the menu's main plate (Audit 80) and the time-lapse plate (Audit 90); How to play's sizes are checked in `help.test`, the confirm
   plate by hand. Add those two to the tool if a plate ever changes size. Claude: tools

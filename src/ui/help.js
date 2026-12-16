@@ -52,9 +52,9 @@ export function helpRows(id, compact) {
   return id === 'touch' ? [...part.rows, ...(compact ? part.compact : part.full)] : part.rows;
 }
 
-// § fill: writes the sections into `box` (once per open, so a phone turned or a mouse plugged in is followed).
+// § fill: writes the sections into `box` on each open, and again while it shows if the bar or the pointer changes.
 export function fillHelp(box, coarse = coarsePointer(), compact = barCompact()) {
-  box.textContent = '';
+  box.textContent = ''; box.dataset.fit = (coarse ? 'coarse' : 'fine') + (compact ? ' compact' : ' full');
   for (const id of helpOrder(coarse)) {
     const part = HELP[id], sec = document.createElement('section');
     sec.className = 'help-part'; sec.dataset.part = id;
@@ -67,4 +67,22 @@ export function fillHelp(box, coarse = coarsePointer(), compact = barCompact()) 
     sec.appendChild(ul); box.appendChild(sec);
   }
   const p = document.createElement('p'); p.className = 'help-goal'; p.textContent = HELP.goal; box.appendChild(p);
+}
+
+// § follow (Build 92, D-272): a phone turned while How to play shows folds or opens the bar (layout() in main.js runs
+// fitBar on resize); the rows follow at once, not at the next opening. `shown()` says whether the page is up. A pointer
+// that changes (a mouse plugged into a tablet) is followed the same way. The plate keeps its scroll and focus.
+export function followHelp(box, shown) {
+  const refresh = () => {
+    if (!shown()) return;
+    const coarse = coarsePointer(), compact = barCompact();
+    if (box.dataset.fit === (coarse ? 'coarse' : 'fine') + (compact ? ' compact' : ' full')) return;
+    const plate = box.closest('.menu-plate'), top = plate ? plate.scrollTop : 0;
+    fillHelp(box, coarse, compact);
+    if (plate) plate.scrollTop = top;
+  };
+  const bar = document.getElementById('bar');
+  try { if (bar) new MutationObserver(refresh).observe(bar, { attributes: true, attributeFilter: ['class'] }); } catch (_) { /* no observer */ }
+  try { matchMedia('(pointer: coarse)').addEventListener('change', refresh); } catch (_) { /* old browser */ }
+  return refresh;
 }
