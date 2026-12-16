@@ -57,11 +57,11 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended.
 - [x] Audit 90: four sweeps (LOG)
 - [x] Snowy and thin winters from the seed (PR 91, Q-044 c, D-271): Snowmelt 4 in `systems/snowmelt.md`
 - [x] How to play follows a turned phone (PR 92, D-272; its Debt line moved word for word to `archive/roadmap-done.md`)
-- [ ] Bends' cause (PR 93, D-261): why bends after Year 100 travel ~0.4 cells in 25 years; measure, fix only if a cause is found
+- [x] Bends' cause (PR 93, D-273): the count, not the bends; per 25-year window they keep ~1.5 cells after Year 100
 - [ ] The wheel and mouse pan glide like the pinch (PR 94, Debt below)
 
 ## Later (order to be decided in Design PRs)
-- Daily seeded scenario (snowy winters and the bends' cause moved into the fifth run, D-269)
+- Daily seeded scenario (snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
 
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.

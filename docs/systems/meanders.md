@@ -62,21 +62,9 @@ cut, sliding the bank above and the bed beside into each cut. Two changes:
   more); the scour alone at Meanders 1's rate (barely moved). A first scour measured its bed after the beach's
   deposit and so did nothing on narrow rivers (caught by the ring test before the numbers above).
 
-Why bends settle (Design 75 probe, D-249): `archive/meanders-design45.md` (moved in Build 83).
+Why bends seemed to settle: Build 93 below (D-273). Design 75 probe (D-249): `archive/meanders-design45.md` (moved in Build 83).
 
-## Build 76: two tries, both off (D-250; `tools/meander-run.cjs`, 256², seeds 1 to 4, 300 years, novice and idle)
-New in the tool: bend speed after Year 100 (moved since Year 100, over the Year-21 banks), river-bed soil, gravel cells.
-- As built: 0.5+ cells in 25 years over Years 100 to 300 on 2 of 8 runs (−0.36 to 0.89).
-- `MEANDER_BEACH` 1 (a beach stops `MEANDER_POOL` under its inner bank, the rest carried `MEANDER_REACH` cells down):
-  0 of 8 (−0.11 to 0.44; better at Year 200 on 5 of 8); beds unchanged; rivers within 1.5 points.
-- Plus `MEANDER_ALONG` 1 (the scour reads the bed up and down the river too): 2 of 8, rivers 2.8 points narrower
-  (seed 4 novice), 300 to 1000 fewer gravel cells on 3 of 4 novice runs.
-- Why: the before-valley's beds (no bends at all) fill as much (0.024 to 0.036 at Year 300 against 0.025 to 0.039):
-  the wash fills every bed, and bends cannot carry it away. A flood that scours the beds (Q-042 b) is the way left.
-
-## Links 2: floods scour the beds (D-255, Build 79; same tool and runs, against 0.3.78)
-- Bed soil at Year 300 0.007 to 0.016 (was 0.025 to 0.038). Bend speed Years 100 to 300: mean 0.31 cells in 25 years
-  (was 0.07), 0.5+ on 2 of 8 (was 1), still under D-122's ~1; by Year 200 about as before (0.47 against 0.59).
+Build 76 (two tries, D-250) and Links 2 (beds scoured, D-255) measured: `archive/meanders-76-79.md` (moved in Build 93).
 
 ## Build 83: the two switches again, on scoured beds (D-261; same tool and runs, against 0.3.82)
 Bend speed Years 100 to 300 (cells in 25 years), 0.5+ runs of 8, rivers against the before-valley:
@@ -84,3 +72,12 @@ Bend speed Years 100 to 300 (cells in 25 years), 0.5+ runs of 8, rivers against 
 - `MEANDER_BEACH` 1: −0.71 to 1.08, mean 0.26, 1 of 8; beds a little lower on 7 of 8; rivers within 0.6 of as built.
 - Plus `MEANDER_ALONG` 1: −0.60 to 0.98, mean 0.30, 3 of 8; rivers up to 0.8 points narrower than as built; gravel
   cells 15 to 340 fewer on 3 of 4 novice runs. Neither reaches D-249's 6 of 8; soil kept (under 5e-15) in all.
+
+## Build 93: the bends' cause, the count (D-273; same tool and runs, against 0.3.92; nothing in play changed)
+New in the tool: bend speed per 25-year window (`--window`), banks cut a pass, rivers' distance from their Year-100 course.
+- Since-Year-100 count as before: Year 300 −0.37 to 0.62, mean 0.23, 3 of 8 at 0.5+ (shrinks as the window grows).
+- Per window, mean to Year 100 / after: novice 0.58/0.68, 2.41/1.76, 1.96/3.61, 1.20/2.31; idle 1.16/0.41,
+  1.23/0.58, 1.07/0.60, 0.53/2.10. All runs 1.27/1.51; after Year 100, 0.5+ on 7 of 8. Windows swing −1.8 to 6.5.
+- Banks cut a pass: 2 to 22 to Year 100, 8 to 24 after; no fall. Gentle rivers from their Year-100 course grow on
+  all 8 (Y150 0.76 to 1.41, Y300 1.08 to 2.63 cells; the before 0.69 to 2.25): the bends add about 0.3 net.
+- Why the old count fell: cells gained since one fixed course stop at the river's width (`tests/bendspeed.test.cjs`).
