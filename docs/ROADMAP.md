@@ -55,7 +55,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended.
 - [x] PRs 78 to 82 (Links 1 to Snowmelt 1): moved word for word to `archive/roadmap-done.md` in Build 83
 - [x] PRs 83 to 89 (bends retry to Time-lapse 3): moved word for word to `archive/roadmap-done.md` in Build 89
 - [x] Audit 90: four sweeps (LOG)
-- [ ] Snowy and thin winters from the seed (PR 91, Q-044 c): spec as Snowmelt 4 in `systems/snowmelt.md`, in that Build
+- [x] Snowy and thin winters from the seed (PR 91, Q-044 c, D-271): Snowmelt 4 in `systems/snowmelt.md`
 - [ ] How to play follows a turned phone (PR 92, Debt below)
 - [ ] Bends' cause (PR 93, D-261): why bends after Year 100 travel ~0.4 cells in 25 years; measure, fix only if a cause is found
 - [ ] The wheel and mouse pan glide like the pinch (PR 94, Debt below)

@@ -4,7 +4,7 @@
 import * as C from '../config.js';
 import { rand01 } from './rng.js';
 
-const SALT_WET_YEAR = 303, SALT_DRY_START = 304, SALT_DRY_ON = 305;
+const SALT_WET_YEAR = 303, SALT_DRY_START = 304, SALT_DRY_ON = 305, SALT_WINTER = 306;
 
 // § which years: year index 0 is "Year 1" on the clock plate. The first FLOOD_FIRST_YEAR years are never wet, so a new
 // valley's rivers form first. `seed` 0 or missing (tests, bare water) means no wet years at all.
@@ -36,3 +36,13 @@ export function rainShare(seed, year, season) {
 export function evapShare(seed, year) {
   return isDryYear(seed, year) ? C.DRY_YEAR_EVAP : 1;
 }
+// § winters (Snowmelt 4, systems/snowmelt.md, D-271): the winter of `year` is snowy (1), thin (−1) or usual (0), from the
+// seed with its own salt, whatever the year's rain: SNOWY_WINTER_CHANCE of winters are snowy, THIN_WINTER_CHANCE thin.
+// None before FLOOD_FIRST_YEAR, and no seed none at all, as wet years.
+export function winterKind(seed, year) {
+  if (!seed || year < C.FLOOD_FIRST_YEAR) return 0;
+  const r = rand01(seed, SALT_WINTER, year);
+  return r < C.SNOWY_WINTER_CHANCE ? 1 : r >= 1 - C.THIN_WINTER_CHANCE ? -1 : 0;
+}
+// How far that winter's snow line moves, as a share of the land's height: down in a snowy winter, up in a thin one.
+export const winterShift = (seed, year) => -winterKind(seed, year) * C.SNOW_WINTER_SHIFT;

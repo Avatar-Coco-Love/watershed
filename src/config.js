@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.90';
+export const VERSION = '0.3.91';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -169,6 +169,12 @@ export const SNOW_SHADE = 0.6;
 // (shade included), so the pack goes in the first fifth of spring on top of the wet spring's rain. Shared balance range
 // 0.2 / 0.3 / 0.5, taken as recommended (D-259); kept at 0.3, a wet spring's open water +0.1 points at most (D-266).
 export const SNOW_RAIN_EARLY = 0.3;
+// Snowmelt 4 (D-271): snowy and thin winters from the seed (sim/weather.js winterKind). A snowy winter's snow line sits
+// SNOW_WINTER_SHIFT lower (0.55 to 0.7), a thin winter's as much higher (0.65 to 0.8): the same rain, more or less of it
+// held as snow for spring. Shared balance, taken as recommended (D-269): shift 0.03 / 0.05 / 0.08, chances 1 in 8 each.
+export const SNOW_WINTER_SHIFT = 0.05;
+export const SNOWY_WINTER_CHANCE = 0.125;
+export const THIN_WINTER_CHANCE = 0.125;
 export const FOREST_DROWN = 0.25;   // a season under open water (≥ SOIL_WET_DEPTH × 4) kills this share of the cover
 export const FOREST_WOOD = 0.004;   // deadwood (soil-depth units) left by a full cover of dead trees (Claude-led)
 export const FOREST_GONE = 0.01;    // cover below this is gone (its last trees become deadwood) (Claude-led)
