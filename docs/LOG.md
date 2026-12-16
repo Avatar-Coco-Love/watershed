@@ -1,20 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`; PR 54: `archive/log-pr54.md`; PR 55: `archive/log-pr55.md`; PR 56 to 58: `archive/log-pr56-58.md`; PR 59 to 60: `archive/log-pr59-60.md`; PR 61: `archive/log-pr61.md`; PR 62: `archive/log-pr62.md`; PR 63: `archive/log-pr63.md`; PR 64: `archive/log-pr64.md`; PR 65: `archive/log-pr65.md`; PR 66: `archive/log-pr66.md`; PR 67: `archive/log-pr67.md`; PR 68: `archive/log-pr68.md`; PR 69: `archive/log-pr69.md`; PR 70: `archive/log-pr70.md`; PR 71: `archive/log-pr71.md`; PR 72: `archive/log-pr72.md`; PR 73: `archive/log-pr73.md`; PR 74: `archive/log-pr74.md`; PR 75: `archive/log-pr75.md`; PR 76: `archive/log-pr76.md`; PR 77: `archive/log-pr77.md`; PR 78: `archive/log-pr78.md`; PR 79: `archive/log-pr79.md`; PR 80: `archive/log-pr80.md`; PR 81: `archive/log-pr81.md`; PR 82: `archive/log-pr82.md`; PR 83: `archive/log-pr83.md`; PR 84: `archive/log-pr84.md`; PR 85: `archive/log-pr85.md`; PR 86: `archive/log-pr86.md`; PR 87: `archive/log-pr87.md`; PR 88: `archive/log-pr88.md`; PR 89: `archive/log-pr89.md`; PR 90: `archive/log-pr90.md`; PR 91: `archive/log-pr91.md`.
-
-## PR 92 · v0.3.92 · Build: How to play follows a turned phone (2026-12-16)
-- **What:** `followHelp` in `ui/help.js`: while How to play shows, a change to the bar's class (fitBar on resize) or
-  to `(pointer: coarse)` refills the list if the bar or pointer differs from what it was filled for; the plate keeps
-  its scroll and focus. `ui/menu.js` wires it. Closes the Debt line from Audit 60 (moved word for word to
-  `archive/roadmap-done.md`). CHANGELOG 0.3.75 to 0.3.77 and LOG PR 89 archived word for word.
-- **Observed** (Playwright, 390×844 touch, turned to 844×390 and back with the page open): the sheet and speed
-  button rows give way to the full bar's rows and come back; Back keeps focus.
-- **Tests:** `help.test` +2 (the turn check fails on 0.3.91: the rows stay compact on the full bar). 1375 in all.
-- **Bugs:** none new.
-- **Picks (Claude-led, change any with one line, D-272):** a MutationObserver on the bar's class, not a resize
-  listener (layout() sets the class after its own resize work); refill only when the fit changed; a mouse plugged in
-  is followed too; the scroll is kept. No Shared or owner question. Next up Build 93, bends' cause.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`; PR 54: `archive/log-pr54.md`; PR 55: `archive/log-pr55.md`; PR 56 to 58: `archive/log-pr56-58.md`; PR 59 to 60: `archive/log-pr59-60.md`; PR 61: `archive/log-pr61.md`; PR 62: `archive/log-pr62.md`; PR 63: `archive/log-pr63.md`; PR 64: `archive/log-pr64.md`; PR 65: `archive/log-pr65.md`; PR 66: `archive/log-pr66.md`; PR 67: `archive/log-pr67.md`; PR 68: `archive/log-pr68.md`; PR 69: `archive/log-pr69.md`; PR 70: `archive/log-pr70.md`; PR 71: `archive/log-pr71.md`; PR 72: `archive/log-pr72.md`; PR 73: `archive/log-pr73.md`; PR 74: `archive/log-pr74.md`; PR 75: `archive/log-pr75.md`; PR 76: `archive/log-pr76.md`; PR 77: `archive/log-pr77.md`; PR 78: `archive/log-pr78.md`; PR 79: `archive/log-pr79.md`; PR 80: `archive/log-pr80.md`; PR 81: `archive/log-pr81.md`; PR 82: `archive/log-pr82.md`; PR 83: `archive/log-pr83.md`; PR 84: `archive/log-pr84.md`; PR 85: `archive/log-pr85.md`; PR 86: `archive/log-pr86.md`; PR 87: `archive/log-pr87.md`; PR 88: `archive/log-pr88.md`; PR 89: `archive/log-pr89.md`; PR 90: `archive/log-pr90.md`; PR 91: `archive/log-pr91.md`; PR 92: `archive/log-pr92.md`.
 
 ## PR 93 · v0.3.93 · Build: the bends' cause (2026-12-16)
 - **What:** `tools/meander-run.cjs` gains a per-window bend speed (`--window`, 25 years), banks cut a pass and the
@@ -41,3 +28,18 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Picks (Claude-led, change any with one line, D-274):** the wheel rests 150 ms (the same as the lines' settle);
   + / − / 0 keys not glided (one jump, one draw); a wheel during a pinch keeps one glide. No Shared or owner
   question. Next up Design 95.
+
+## PR 95 · v0.3.95 · Design: Builds 96 and 97, both from Debt (2026-12-16)
+- **What:** no game code. Picks Build 96 (the autumn step's red rings cost less) and Build 97 (§ sheets out of
+  `src/main.js`, with a 400-line check): specs in new `systems/upkeep.md`, D-275 in new `decisions/upkeep.md`.
+  ROADMAP's PRs 90 to 94 lines and LOG PR 92 archived word for word.
+- **Observed** (Playwright, 390×844 touch, seed 1, 10×, 45 s): Summer of Year 12, lakes, streams and marsh tufts read
+  well; no console error. Headless at 256² (seeds 1, 3; 60 years, stream-side dabs): the autumn step 10 to 18 ms
+  against 2.3 for an ordinary step, `fishRings` 3 to 7 ms of it, its self time in whole-map loops (CPU profile). A
+  scratch cut seeding the tries from the ring alone kept 300 of 300 autumns' rings (128², 6 seeds) but saved only
+  7%: the spec targets the loops.
+- **Tests:** no new test (no code); 1382 tests in all, green.
+- **Bugs:** none new. The Debt line's 64 ms (Audit 70) no longer matches this container (10 to 18 ms); noted there.
+- **Picks (Claude-led, change any with one line, D-275):** both items from Debt; rings first (it can be felt on a
+  phone), the file split second; the 400-line cap for main.js; not chosen: the autosave slice, tree ages, the touch
+  tool's plates, a daily valley (owner-led goals). No Shared or owner question. Next up Build 96.
