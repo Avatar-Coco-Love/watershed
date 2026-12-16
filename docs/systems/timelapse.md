@@ -78,3 +78,5 @@ Three buttons under the year line, **Map / Forest / Water** (≥ 44 px, the curr
 own bits as those sheets draw them: Map as now; Forest the woods steps strong over a pale land, rock and wetland as
 the Forest sheet's; Water the open water and rivers strong, land pale. Kept for the visit (not stored). The share
 picture stays the Map. Tests: each switch changes the drawn frame; buttons ≥ 44 px inside 390×844, 320×568, 844×390.
+
+**As built (0.3.89, D-270):** as specced; keys F, W, M; Forest woods 0.6 / 0.8 / 0.92 in the Forest sheet's greens.

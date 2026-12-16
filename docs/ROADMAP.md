@@ -39,6 +39,8 @@ come. The owner's runs of 6 (D-010): PRs 62 to 67, then 68 to 73 (D-124); for 69
 its recommended option (D-018). Third run (D-251): 77 Build, 78 Links 1, 79 Links 2, 80 Audit, 81 Links 3, 82
 Snowmelt 1; Shared questions in 77 to 82 take the recommended option. Fourth run (D-259): 83 Build, 84 Snowmelt 2,
 85 Design, 86 Snowmelt 3, 87 Year-500 time-lapse, 88 Design 85's Build; Shared questions in 83 to 88 as recommended.
+Fifth run (D-269): 89 Time-lapse 3, 90 Audit, 91 snowy and thin winters, 92 How to play turned, 93 bends' cause, 94
+wheel and pan glide; Shared questions in 89 to 94 as recommended.
 - [x] PRs 62 to 65 (Wetlands 1 to Design 65): moved word for word to `archive/roadmap-done.md` in Build 71
 - [x] PRs 66 to 69 (Beavers 1 to Salmon 2): moved word for word to `archive/roadmap-done.md` in Build 71
 - [x] Audit 70: moved word for word to `archive/roadmap-done.md` in Design 75
@@ -51,16 +53,15 @@ Snowmelt 1; Shared questions in 77 to 82 take the recommended option. Fourth run
   (Q-004); Spec: `systems/scenarios.md` (Design 75). (Later's first-scenario line: archived)
 - [x] PRs 75 to 77 (Design 75 to Build 77): moved word for word to `archive/roadmap-done.md` in Audit 80
 - [x] PRs 78 to 82 (Links 1 to Snowmelt 1): moved word for word to `archive/roadmap-done.md` in Build 83
-- [x] PRs 83 and 84 (bends retry, Snowmelt 2): moved word for word to `archive/roadmap-done.md` in Design 85
-- [x] Design 85: specs for 86 to 88; 88 is Time-lapse 2 (D-263 to D-265)
-- [x] Snowmelt 3 (PR 86, D-266, Q-044's b, D-263): a wet spring pulls the thaw forward, the melt floods at once (`systems/snowmelt.md` § Snowmelt 3)
-- [x] Time-lapse 1 and the share picture (PR 87, D-264): frames every 10 years, the lapse at Year 500 (`systems/timelapse.md`)
-- [x] Time-lapse 2 (PR 88, D-265, D-268): the years that mattered on the scrub bar (`systems/timelapse.md`)
-- [ ] Time-lapse 3 (PR 89, D-268): Map / Forest / Water in the lapse. PR 90 is an Audit.
+- [x] PRs 83 to 89 (bends retry to Time-lapse 3): moved word for word to `archive/roadmap-done.md` in Build 89
+- [ ] Audit 90
+- [ ] Snowy and thin winters from the seed (PR 91, Q-044 c): spec as Snowmelt 4 in `systems/snowmelt.md`, in that Build
+- [ ] How to play follows a turned phone (PR 92, Debt below)
+- [ ] Bends' cause (PR 93, D-261): why bends after Year 100 travel ~0.4 cells in 25 years; measure, fix only if a cause is found
+- [ ] The wheel and mouse pan glide like the pinch (PR 94, Debt below)
 
 ## Later (order to be decided in Design PRs)
-- Snowy and thin winters from the seed (Q-044 c, not picked first) · Daily seeded scenario
-- Bends after Year 100 travel ~0.4 cells in 25 years, under D-122's ~1 (D-261): a Design PR could look for the cause
+- Daily seeded scenario (snowy winters and the bends' cause moved into the fifth run, D-269)
 
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.

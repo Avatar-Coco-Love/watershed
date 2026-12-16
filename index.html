@@ -77,6 +77,11 @@
     </div>
     <div class="lapse-side">
       <p id="lapse-year" aria-live="polite">Year 1</p>
+      <div class="lapse-row lapse-sheets" role="group" aria-label="Sheet">
+        <button type="button" id="lapse-map" aria-pressed="true" title="The Map sheet (M)">Map</button>
+        <button type="button" id="lapse-forest" aria-pressed="false" title="The Forest sheet (F)">Forest</button>
+        <button type="button" id="lapse-water" aria-pressed="false" title="The Water sheet (W)">Water</button>
+      </div>
       <p id="lapse-note" hidden>Press and hold the picture to save it.</p>
       <div id="lapse-scrub" role="slider" tabindex="0" aria-label="Year" aria-valuemin="1"><span class="track"></span><canvas class="ticks" aria-hidden="true"></canvas><span class="knob"></span></div>
       <div class="lapse-row">

@@ -14,16 +14,36 @@ import { readFrame } from '../sim/lapse.js';
 const WOODS = [[84, 128, 70, 0.2], [62, 108, 60, 0.38], [44, 82, 52, 0.55]]; // the three woods steps
 const LAKE = [86, 132, 178, 0.8], RIVER = [36, 74, 128, 0.32], MARSH = [58, 104, 84, 0.5], ROCK = [228, 224, 214, 0.55];
 const SERIF = 'Georgia, "Times New Roman", serif', INK = '#3b3428', PAPER = '#e9e2cf';
+// Build 89, the sheet switch: the frame's own bits as the Forest and Water sheets draw them, over the land paled toward
+// paper as under an overlay sheet (OVERLAY_FADE). Forest: the woods steps strong (the Forest sheet's greens), bare rock
+// and open water as that sheet's, wetland a soft green. Water: open water and rivers strong (the Water sheet's blues),
+// wetland the damp step; woods and rock not drawn.
+const F_WOODS = [[150, 178, 104, 0.6], [84, 128, 70, 0.8], [44, 82, 52, 0.92]], F_ROCK = [136, 132, 124, 0.55], F_WATER = [86, 132, 178, 0.85], F_MARSH = [58, 104, 84, 0.35];
+const W_LAKE = [86, 132, 178, 0.88], W_RIVER = [36, 74, 128, 0.85], W_MARSH = [150, 178, 196, 0.6], PALE = [240, 236, 224];
+export const SHEETS = ['map', 'forest', 'water'];
 const mix = (px, o, c) => { const a = c[3]; px[o] += (c[0] - px[o]) * a; px[o + 1] += (c[1] - px[o + 1]) * a; px[o + 2] += (c[2] - px[o + 2]) * a; };
 
 // § a frame: its bytes as an n×n image (one pixel a block)
-export function frameImage(bytes) {
+export function frameImage(bytes, sheet = 'map') {
   const f = readFrame(bytes), n = f.n, img = new ImageData(n, n), px = img.data, s = C.SHADE_STRENGTH;
+  const fade = sheet === 'map' ? 0 : C.OVERLAY_FADE;
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     const i = y * n + x, o = i * 4, h = f.height[i];
     const shade = 1 + ((h - f.height[y * n + Math.max(0, x - 1)]) + (h - f.height[Math.max(0, y - 1) * n + x])) * s; // the map's × 4, ÷ 4 for the 4-cell blocks
-    const t = tint(h);
-    px[o] = t[0] * shade; px[o + 1] = t[1] * shade; px[o + 2] = t[2] * shade; px[o + 3] = 255;
+    const t = tint(h), keep = shade * (1 - fade);
+    px[o] = t[0] * keep + PALE[0] * fade; px[o + 1] = t[1] * keep + PALE[1] * fade; px[o + 2] = t[2] * keep + PALE[2] * fade; px[o + 3] = 255;
+    if (sheet === 'forest') {
+      if (f.water[i]) mix(px, o, F_WATER);
+      else if (f.woods[i]) mix(px, o, F_WOODS[f.woods[i] - 1]);
+      else if (f.rock[i]) mix(px, o, F_ROCK);
+      if (f.wet[i] && !f.water[i]) mix(px, o, F_MARSH);
+      continue;
+    }
+    if (sheet === 'water') {
+      if (f.wet[i]) mix(px, o, W_MARSH);
+      if (f.water[i]) mix(px, o, W_LAKE); else if (f.river[i]) mix(px, o, W_RIVER);
+      continue;
+    }
     if (f.rock[i]) mix(px, o, ROCK);
     if (f.woods[i]) mix(px, o, WOODS[f.woods[i] - 1]);
     if (f.wet[i]) mix(px, o, MARSH);
@@ -32,8 +52,8 @@ export function frameImage(bytes) {
   return img;
 }
 // The image on a canvas of its own, to be scaled (drawImage takes a canvas, not ImageData).
-export function frameCanvas(bytes) {
-  const img = frameImage(bytes), c = document.createElement('canvas');
+export function frameCanvas(bytes, sheet = 'map') {
+  const img = frameImage(bytes, sheet), c = document.createElement('canvas');
   c.width = c.height = img.width; c.getContext('2d').putImageData(img, 0, 0);
   return c;
 }
