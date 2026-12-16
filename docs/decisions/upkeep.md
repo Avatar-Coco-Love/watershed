@@ -10,3 +10,14 @@ Not chosen: the autosave's write slice (Debt says act only if a phone shows a hi
 255 years (rare, needs a save format bump for little); `npm run touch` gaining How to play and the confirm plate (only
 needed if a plate changes size); a daily seeded valley from Later (its goals are Scenarios', owner-led, Q-004);
 another bends try (D-273 found nothing to fix).
+
+### D-276 Build 96: the red rings' search cut, same rings (Claude: code, Build 96)
+`fishRings` keeps its result and drops its whole-map loops: each try climbs from its ring alone (`salmonWay`'s
+`starts`; the way is closed under the leap) and counts gravel only among the cells it adds (`added`); the gravel above
+a step counts only the cells the wider climb added; patches of water off the way are labelled only if a cell lies
+within SALMON_NEAR of the way (a mask from two sliding passes), and only their edge cells in reach look round them
+(the nearest pair always has an edge cell; ties go to the lowest way cell, as before). Proof: `ringspeed.test` against
+Build 95's copy (`tests/rings-plain.cjs`), 300 of 300 autumns; timing: `tools/ring-time.cjs`.
+Not chosen: looking round every way cell (the old way: 4,400 way cells on seed 1), or round every patch cell (worse on
+valleys with big lakes and a short way, seed 4: 12,000 patch cells); a cache of the way between autumns (the land
+changes every step); sharing `yearSalmon`'s way with `fishRings` (only when nothing is invited; under 0.1 ms).

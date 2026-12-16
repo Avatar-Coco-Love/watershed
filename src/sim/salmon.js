@@ -33,7 +33,9 @@ export const runOf = forest => (forest.salmon ? forest.salmon[4] : 0);
 // of it too (the invited fish are brought over the step or the strip of land) and climbs on from there. `leap` other
 // than SALMON_LEAP (fishRings: a step "just over the leap") sets it everywhere; `from` starts the climb from a way
 // already found (only its cells' neighbours are new) and `root` then gets, for each new cell, the way cell it left from.
-export function salmonWay(water, height, forest = null, open = C.OPEN_EDGES, leap = C.SALMON_LEAP, from = null, root = null) {
+// Build 96: `starts` (cells of `from`) climbs from those alone (the rest of `from` is closed under this leap already);
+// `added` gets each cell the climb adds to `from`, so callers need not look over the whole map.
+export function salmonWay(water, height, forest = null, open = C.OPEN_EDGES, leap = C.SALMON_LEAP, from = null, root = null, starts = null, added = null) {
   const { size, depth, fx, fy } = water, n = size * size, way = new Uint8Array(n), wet = forest && forest.wet;
   const inv = forest && forest.fishInvite >= 0 && forest.fishInvite < n ? forest.fishInvite : -1;
   const r2 = C.RIVER_FLOW * C.RIVER_FLOW;
@@ -42,7 +44,8 @@ export function salmonWay(water, height, forest = null, open = C.OPEN_EDGES, lea
   for (let q = 0; q < b.length; q += 3) { for (const c of damCells(size, b[q], b[q + 2])) dam[c] = 1; dam[belowDam(size, b[q], b[q + 2])] = 1; }
   const stack = [];
   const seed = i => { if (!way[i] && holds(i)) { way[i] = 1; stack.push(i); } };
-  if (from) for (let i = 0; i < n; i++) { if (from[i]) { way[i] = 1; stack.push(i); if (root) root[i] = i; } }
+  if (from && starts) { way.set(from); for (const i of starts) { stack.push(i); if (root) root[i] = i; } }
+  else if (from) for (let i = 0; i < n; i++) { if (from[i]) { way[i] = 1; stack.push(i); if (root) root[i] = i; } }
   else for (let k = 0; k < size; k++) {
     if (open.bottom) seed((size - 1) * size + k);
     if (open.top) seed(k);
@@ -53,7 +56,7 @@ export function salmonWay(water, height, forest = null, open = C.OPEN_EDGES, lea
     const i = stack.pop(), x = i % size, y = (i - x) / size, s = height[i] + depth[i];
     if (i === inv) { const R = C.SALMON_NEAR; // the invited ring: the water near it joins the way
       for (let Y = Math.max(0, y - R); Y <= Math.min(size - 1, y + R); Y++) for (let X = Math.max(0, x - R); X <= Math.min(size - 1, x + R); X++) {
-        const j = Y * size + X; if (!way[j] && holds(j)) { way[j] = 1; stack.push(j); if (root) root[j] = root[i]; } } }
+        const j = Y * size + X; if (!way[j] && holds(j)) { way[j] = 1; stack.push(j); if (root) root[j] = root[i]; if (added) added.push(j); } } }
     for (let d = 0; d < 4; d++) {
       const X = x + DX[d], Y = y + DY[d];
       if (X < 0 || Y < 0 || X >= size || Y >= size) continue;
@@ -61,7 +64,7 @@ export function salmonWay(water, height, forest = null, open = C.OPEN_EDGES, lea
       if (way[j] || !holds(j)) continue;
       const up = height[j] + depth[j] - s;
       if (up < -FLAT || up > leap + (dam[i] || dam[j] ? C.BEAVER_DAM : 0)) continue;
-      way[j] = 1; stack.push(j); if (root) root[j] = root[i];
+      way[j] = 1; stack.push(j); if (root) root[j] = root[i]; if (added) added.push(j);
     }
   }
   return way;
@@ -123,7 +126,7 @@ export function yearSalmon(forest, soil, height, water, seed, year) {
   forest.gravel = run > 0 ? cells : [];
   forest.share = room > 0 ? Math.min(1, run / room) : 0;
   if (run > 0) forest.fed = feedBanks(forest, soil, height, water, cells, forest.share); // kept through an empty autumn
-  forest.fishRings = fishRings(forest, soil, height, water); // Salmon 2: once a year (30 to 100 ms at 256²)
+  forest.fishRings = fishRings(forest, soil, height, water); // Salmon 2: once a year (see tools/ring-time.cjs)
   return run;
 }
 
@@ -150,6 +153,52 @@ export function feedBanks(forest, soil, height, water, cells, share) {
   return out;
 }
 
+// The patches of water off `way` (4 ways; `water` holds() as salmonWay's) within SALMON_NEAR of `way` and, for each, the way cell nearest it (the lowest of those as
+// near): [[site, patch size], ...]. Only patches with a cell in reach of the way (nearMask) are labelled, and only their
+// edge cells (beside a cell not of it) in reach look round them: the nearest pair always has an edge cell (a cell
+// further in has a nearer neighbour).
+function patchSites(way, water, wet, size) {
+  const n = size * size, R = C.SALMON_NEAR, near = nearMask(way, size, R), patch = new Uint8Array(n), stack = [], out = [];
+  const { depth, fx, fy } = water, show = C.WATER_SHOW, r2 = C.RIVER_FLOW * C.RIVER_FLOW;
+  const off = j => !way[j] && (depth[j] > show || fx[j] * fx[j] + fy[j] * fy[j] > r2 || (wet && isWet(wet[j])));
+  for (let i0 = 0; i0 < n; i0++) {
+    if (!near[i0] || patch[i0] || !off(i0)) continue;
+    let k = 0, site = -1, best = Infinity; patch[i0] = 1; stack.push(i0);
+    while (stack.length) {
+      const c = stack.pop(), x = c % size, y = (c - x) / size; let shore = false; k++;
+      for (let d = 0; d < 4; d++) {
+        const X = x + DX[d], Y = y + DY[d], j = Y * size + X;
+        if (X < 0 || Y < 0 || X >= size || Y >= size) continue;
+        if (patch[j]) continue;
+        if (off(j)) { patch[j] = 1; stack.push(j); } else shore = true;
+      }
+      if (!shore || !near[c]) continue;
+      for (let Y = Math.max(0, y - R); Y <= Math.min(size - 1, y + R); Y++) for (let X = Math.max(0, x - R); X <= Math.min(size - 1, x + R); X++) {
+        const i = Y * size + X; if (!way[i]) continue;
+        const d = (X - x) * (X - x) + (Y - y) * (Y - y);
+        if (d < best || (d === best && i < site)) { best = d; site = i; }
+      }
+    }
+    if (site >= 0) out.push([site, k]);
+  }
+  return out;
+}
+// 1 on every cell within R cells (a square) of a cell set in `on`: a sliding count along the rows, then the columns.
+function nearMask(on, size, R) {
+  const row = new Uint8Array(on.length), out = new Uint8Array(on.length), e = Math.min(R, size - 1);
+  for (let y = 0; y < size; y++) {
+    const o = y * size; let c = 0;
+    for (let x = 0; x <= e; x++) c += on[o + x];
+    for (let x = 0; x < size; x++) { if (c) row[o + x] = 1; if (x + R + 1 < size) c += on[o + x + R + 1]; if (x >= R) c -= on[o + x - R]; }
+  }
+  for (let x = 0; x < size; x++) {
+    let c = 0;
+    for (let y = 0; y <= e; y++) c += row[y * size + x];
+    for (let y = 0; y < size; y++) { if (c) out[y * size + x] = 1; if (y + R + 1 < size) c += row[(y + R + 1) * size + x]; if (y >= R) c -= row[(y - R) * size + x]; }
+  }
+  return out;
+}
+
 // § rings (Salmon 2, D-123; Q-035 a, Q-037 a): where the run nearly reaches gravel, worked out on the way as it would be
 // with no invite. Sites to try: (a) where the way climbed again with steps up to SALMON_STEP (just over the leap) leaves
 // the way, ranked by the gravel beds (gravelBed) above; (b) for each patch of water off the way (a lake with no outlet,
@@ -158,45 +207,22 @@ export function feedBanks(forest, soil, height, water, cells, share) {
 // where that wins SALMON_RING_GAIN gravel cells or more, the most first (then by cell), each SALMON_RING_APART from the
 // others, SALMON_RINGS at most. The invited ring is kept first while it is a site. A list of cells.
 export function fishRings(forest, soil, height, water) {
-  const { size, depth, fx, fy } = water, n = size * size, bare = { ...forest, fishInvite: -1 }, way = salmonWay(water, height, bare);
-  const r2 = C.RIVER_FLOW * C.RIVER_FLOW, wet = forest.wet;
-  const holds = i => depth[i] > C.WATER_SHOW || fx[i] * fx[i] + fy[i] * fy[i] > r2 || (wet && isWet(wet[i]));
+  const { size } = water, n = size * size, bare = { ...forest, fishInvite: -1 }, way = salmonWay(water, height, bare);
   const prio = new Map(), bump = (c, v) => prio.set(c, Math.max(prio.get(c) || 0, v));
-  const root = new Int32Array(n).fill(-1), wide = salmonWay(water, height, bare, C.OPEN_EDGES, C.SALMON_STEP, way, root);
+  // (a) the gravel above a step: only the cells the wider climb added (Build 96: not a look over the whole map).
+  const root = new Int32Array(n).fill(-1), up = [];
+  salmonWay(water, height, bare, C.OPEN_EDGES, C.SALMON_STEP, way, root, null, up);
   const above = new Map();
-  for (let i = 0; i < n; i++) if (wide[i] && !way[i] && gravelBed(water, soil, forest, i)) above.set(root[i], (above.get(root[i]) || 0) + 1);
+  for (const i of up) if (gravelBed(water, soil, forest, i)) above.set(root[i], (above.get(root[i]) || 0) + 1);
   for (const [c, k] of above) bump(c, k);
-  // (b) patches of water off the way: label them, then each way cell looks SALMON_NEAR round it for one.
-  const patch = new Int32Array(n).fill(-1), sizes = [], stack = [];
-  for (let i = 0; i < n; i++) {
-    if (way[i] || patch[i] >= 0 || !holds(i)) continue;
-    const id = sizes.length; let k = 0; patch[i] = id; stack.push(i);
-    while (stack.length) {
-      const c = stack.pop(), x = c % size, y = (c - x) / size; k++;
-      for (let d = 0; d < 4; d++) {
-        const X = x + DX[d], Y = y + DY[d], j = Y * size + X;
-        if (X >= 0 && Y >= 0 && X < size && Y < size && patch[j] < 0 && !way[j] && holds(j)) { patch[j] = id; stack.push(j); }
-      }
-    }
-    sizes.push(k);
-  }
-  if (sizes.length) {
-    const site = new Int32Array(sizes.length).fill(-1), best = new Float64Array(sizes.length).fill(Infinity), R = C.SALMON_NEAR;
-    for (let i = 0; i < n; i++) {
-      if (!way[i]) continue;
-      const x = i % size, y = (i - x) / size;
-      for (let Y = Math.max(0, y - R); Y <= Math.min(size - 1, y + R); Y++) for (let X = Math.max(0, x - R); X <= Math.min(size - 1, x + R); X++) {
-        const p = patch[Y * size + X], d = (X - x) * (X - x) + (Y - y) * (Y - y);
-        if (p >= 0 && d < best[p]) { best[p] = d; site[p] = i; }
-      }
-    }
-    for (let p = 0; p < sizes.length; p++) if (site[p] >= 0) bump(site[p], sizes[p]);
-  }
+  // (b) patches of water off the way, each bumping the way cell nearest it (patchSites; Build 96: no look round every way cell).
+  for (const [site, k] of patchSites(way, water, forest.wet, size)) bump(site, k);
   const tried = [...prio.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, C.SALMON_RING_TRY), gains = [];
-  for (const [c] of tried) {
-    const more = salmonWay(water, height, { ...bare, fishInvite: c }, C.OPEN_EDGES, C.SALMON_LEAP, way);
+  for (const [c] of tried) { // each try climbs from its ring alone (the way is closed under the leap) and counts what it adds
+    const more = [];
+    salmonWay(water, height, { ...bare, fishInvite: c }, C.OPEN_EDGES, C.SALMON_LEAP, way, null, [c], more);
     let gain = 0;
-    for (let i = 0; i < n; i++) if (more[i] && !way[i] && gravelBed(water, soil, forest, i)) gain++;
+    for (const i of more) if (gravelBed(water, soil, forest, i)) gain++;
     if (gain >= C.SALMON_RING_GAIN) gains.push([c, gain]);
   }
   gains.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
