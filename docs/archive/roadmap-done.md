@@ -205,3 +205,10 @@ From Later:
 ## Debt fixed in Build 94 (PR 94, D-274; moved word for word)
 - The wheel and a mouse pan still redraw each frame (lines scaled, D-207); the pinch glides (D-237). If a PC trackpad
   shows a hitch, give them the same glide. Claude: code
+
+## M3 lines done in PRs 90 to 94 (moved word for word in Design 95)
+- [x] Audit 90: four sweeps (LOG)
+- [x] Snowy and thin winters from the seed (PR 91, Q-044 c, D-271): Snowmelt 4 in `systems/snowmelt.md`
+- [x] How to play follows a turned phone (PR 92, D-272; its Debt line moved word for word to `archive/roadmap-done.md`)
+- [x] Bends' cause (PR 93, D-273): the count, not the bends; per 25-year window they keep ~1.5 cells after Year 100
+- [x] The wheel and mouse pan glide like the pinch (PR 94, D-274; its Debt line moved word for word to `archive/roadmap-done.md`)

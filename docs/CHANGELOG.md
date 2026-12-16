@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.95 (2026-12-16)
+- **Nothing you see changes.** A planning step: the next two versions make each autumn's salmon work lighter (so the
+  water should not pause a beat on a slow phone at 10×) and tidy the code to make room for Scenarios.
+
 ## v0.3.94 (2026-12-16)
 - **On a PC, the wheel and a mouse pan glide.** Zooming with the mouse wheel (or a trackpad) and dragging the map with
   the middle button (or Alt + drag) now slide the map as smoothly as a pinch on a phone: the picture moves at once and

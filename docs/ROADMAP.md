@@ -54,12 +54,10 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended.
 - [x] PRs 75 to 77 (Design 75 to Build 77): moved word for word to `archive/roadmap-done.md` in Audit 80
 - [x] PRs 78 to 82 (Links 1 to Snowmelt 1): moved word for word to `archive/roadmap-done.md` in Build 83
 - [x] PRs 83 to 89 (bends retry to Time-lapse 3): moved word for word to `archive/roadmap-done.md` in Build 89
-- [x] Audit 90: four sweeps (LOG)
-- [x] Snowy and thin winters from the seed (PR 91, Q-044 c, D-271): Snowmelt 4 in `systems/snowmelt.md`
-- [x] How to play follows a turned phone (PR 92, D-272; its Debt line moved word for word to `archive/roadmap-done.md`)
-- [x] Bends' cause (PR 93, D-273): the count, not the bends; per 25-year window they keep ~1.5 cells after Year 100
-- [x] The wheel and mouse pan glide like the pinch (PR 94, D-274; its Debt line moved word for word to `archive/roadmap-done.md`)
-- [ ] Design 95: pick the next items from Later, Debt and open questions (needs nothing from the owner)
+- [x] PRs 90 to 94 (Audit 90 to the wheel's glide): moved word for word to `archive/roadmap-done.md` in Design 95
+- [x] Design 95: picks Builds 96 and 97 from Debt, both Claude-led, needing nothing from the owner (D-275, `systems/upkeep.md`)
+- [ ] Build 96: the autumn step's red rings cost less (`systems/upkeep.md` § Build 96). Ready, Claude: code
+- [ ] Build 97: § sheets moves out of `src/main.js` into `src/ui/sheets.js` (`systems/upkeep.md` § Build 97). Ready, Claude: code
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario (snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
@@ -72,14 +70,15 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   Audit 80's build (2 runs): 10× 7.8–10.3 / 21.5–24.8, fire front 10.9–12.1 / 22.2–24.5, pinch 6.6–7.0 / 18.5–18.7.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
 - The Worker's autumn step reaches 64 ms unthrottled (Audit 70, 256²: `fishRings` tries up to `SALMON_RING_TRY` ways),
-  ~250 ms on a 4× phone: the water lags a beat, the frames don't. The main-thread stand-in would hitch. Claude: code
+  ~250 ms on a 4× phone: the water lags a beat, the frames don't. The main-thread stand-in would hitch. Claude: code.
+  Design 95 measured 10 to 18 ms (fishRings 3 to 7 of it); Build 96 takes it
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms); 28 ms at 1.41 MB once the flow is saved (Audit 70, D-246). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
   Claude: code
 - `src/main.js` is at 429 of 500 lines (Audit 90; Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
   timing, Build 51 § water sweep, Build 53 § worn land, Build 54 § fire's marks, Build 59 § the tree queue). Next near
-  the cap: the Plant dab or § sheets into `src/ui/`. Claude: code
+  the cap: the Plant dab or § sheets into `src/ui/`. Claude: code. Build 97 moves § sheets
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code
