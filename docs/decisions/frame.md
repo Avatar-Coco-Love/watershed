@@ -2,7 +2,16 @@
 
 How a pinch, pan or zoom reaches the screen within the frame budget. Split from `drawing.md` in Build 61 (that file
 neared its cap); D-207 (`tech.md`) and D-204, D-218, D-219 (`drawing.md`) stand. New ones here (D-2xx numbers),
-and the tree marks' queue at 10× (D-253).
+and the tree marks' queue at 10× (D-253). The wheel and a mouse pan glide too (D-274).
+
+### D-274 The wheel and a mouse pan glide like the pinch (Claude-led, PR 94; extends D-237)
+`ui/input.js` keeps a set of what is moving the view: two fingers, a middle-button (or Alt) pan, the wheel. The
+frame's § glide starts with the first and ends with the last, so a wheel during a pinch keeps one glide. A wheel has
+no lift: it ends `WHEEL_REST_MS` (150, the lines' settle) after the last notch, and the frame is drawn sharp.
+Measured (`npm run perf` "wheel and mouse pan", 4×, 390×844 at 2×, 3 runs, medians): 42.2 → 59.0 fps, gap p95 42.6
+→ 19.5 ms, work p95 11.4 → 6.7 ms. Not chosen: the + / − / 0 keys (one jump and one draw each; nothing to glide);
+a longer wheel rest (a trackpad's lines stay soft longer); scaling the lines only, as before Build 61 (the sheet's
+2× copy is most of the cost, D-237).
 
 ### D-253 Tree marks: blocks whose marks show as they are are passed over; a long queue relines 2×2 (Claude-led, PR 77)
 A grown valley at 10× queues nearly every wooded block each season (a cell crossed `FOREST_MARK_STEP`), but most

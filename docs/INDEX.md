@@ -13,7 +13,7 @@
 | `decisions/ui.md` | UI layout, wording and sound picks (D-114+; How to play follows a turned phone, D-272; older ones in `design.md`) | Touching the bar, hints, layout or sound |
 | `decisions/tech.md` | Code and tool decisions (D-200+) | Touching architecture or tests |
 | `decisions/drawing.md` | How the map is drawn within budget (D-204, D-209, D-210, D-218, D-219, D-223, D-224, D-233, D-234, D-235, D-236) | Touching drawing or perf |
-| `decisions/frame.md` | A frame on screen while the view moves: the pinch's glide (D-237); tree marks at 10× (D-253) | Touching pinch, pan or zoom drawing, or the tree marks' queue |
+| `decisions/frame.md` | A frame on screen while the view moves: the pinch's glide (D-237), the wheel and pan's too (D-274); tree marks at 10× (D-253) | Touching pinch, pan or zoom drawing, or the tree marks' queue |
 | `decisions/water-drawing.md` | Drawing the water, shores and rivers within budget (D-225, D-226, D-227, D-230, D-231) | Touching water drawing or perf |
 | `decisions/life.md` | M3, life in the river: wetlands, meanders, beavers, salmon; the connected-ecosystem pillar (D-120 to D-126, D-241 to D-244) | Touching M3 |
 | `decisions/life-water.md` | M3 code picks for wetlands, meanders 1 and 2, Salmon 2, the saved flow, the leaking dam and why bends settle (D-238 to D-240, D-245 to D-250); the bend switches retried (D-261); bends do not slow, the count did (D-273) | Touching wetlands, meanders, salmon or the save |

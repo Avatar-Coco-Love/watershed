@@ -13,6 +13,15 @@ export function makeInput(canvas, cam, hooks) {
     const m = two(), p = mapPoint(cam, m.x, m.y);
     pinch = { u: p.u, w: p.w, d: m.d, zoom: cam.zoom };
   }
+  // § glide. Two fingers, a mouse pan and the wheel all move the drawn frame by a CSS transform (render/frame.js § glide,
+  // D-237; the wheel and pan from Build 94, D-274): it starts when the first of them starts and ends with the last.
+  const gliders = new Set();
+  let wheelRest = 0;
+  function glideBy(who, on) {
+    const was = gliders.size > 0;
+    if (on) gliders.add(who); else gliders.delete(who);
+    if (was !== gliders.size > 0) hooks.pinch(!was);
+  }
 
   canvas.addEventListener('pointerdown', e => {
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -25,12 +34,12 @@ export function makeInput(canvas, cam, hooks) {
         if (performance.now() - strokeAt < C.PINCH_GRACE_MS) hooks.cancel(); else hooks.release();
         shaper = null;
       }
-      if (mode !== 'pinch') hooks.pinch(true); // two fingers down: the frame glides (render/frame.js § glide)
+      if (mode !== 'pinch') glideBy('pinch', true); // two fingers down: the frame glides (§ glide)
       mode = 'pinch'; startPinch(); return;
     }
     if (mode !== 'none') return;
     if (e.pointerType === 'mouse' && (e.button === 1 || (e.button === 0 && e.altKey))) {
-      mode = 'pan'; panner = e.pointerId; return;
+      mode = 'pan'; panner = e.pointerId; glideBy('pan', true); return;
     }
     if (!hooks.onMap(e)) return;
     mode = 'shape'; shaper = e.pointerId; strokeAt = performance.now();
@@ -51,9 +60,9 @@ export function makeInput(canvas, cam, hooks) {
   const up = e => {
     if (!pts.delete(e.pointerId)) return;
     if (mode === 'shape' && e.pointerId === shaper) { shaper = null; mode = 'none'; hooks.release(e); }
-    else if (mode === 'pan' && e.pointerId === panner) mode = 'none';
+    else if (mode === 'pan' && e.pointerId === panner) { mode = 'none'; glideBy('pan', false); }
     // A pinch ends only when every finger has lifted, so the last finger never paints.
-    else if (mode === 'pinch' && pts.size === 0) { mode = 'none'; hooks.pinch(false); }
+    else if (mode === 'pinch' && pts.size === 0) { mode = 'none'; glideBy('pinch', false); }
     else if (mode === 'pinch' && pts.size >= 2) startPinch();
   };
   canvas.addEventListener('pointerup', up);
@@ -61,9 +70,12 @@ export function makeInput(canvas, cam, hooks) {
   canvas.addEventListener('pointerleave', e => { if (mode === 'none' && e.pointerType === 'mouse') hooks.hover(null); });
   canvas.addEventListener('contextmenu', e => e.preventDefault());
 
-  // § wheel: zoom about the cursor (a trackpad pinch arrives as a wheel with Ctrl held, and works the same)
+  // § wheel: zoom about the cursor (a trackpad pinch arrives as a wheel with Ctrl held, and works the same). A wheel
+  // has no lift: its glide ends once it has rested WHEEL_REST_MS, and the frame is then drawn sharp.
   canvas.addEventListener('wheel', e => {
     e.preventDefault();
+    glideBy('wheel', true); clearTimeout(wheelRest);
+    wheelRest = setTimeout(() => glideBy('wheel', false), C.WHEEL_REST_MS);
     const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
     zoomAt(cam, e.clientX, e.clientY, cam.zoom * Math.exp(-dy * C.WHEEL_ZOOM)); hooks.view();
   }, { passive: false });

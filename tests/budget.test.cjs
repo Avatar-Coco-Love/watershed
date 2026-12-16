@@ -65,6 +65,19 @@ async function run() {
     check('the lift draws the frame at its new view and clears the transform', g2.css === '' && g2.drawn > g1.drawn, `transform "${g2.css}", draws ${g1.drawn} → ${g2.drawn}`);
     check('a pinch does not re-stroke every contour line on each move', s1 - s0 <= 1, `${s1 - s0} full strokes in 8 moves`);
     check('the lines are stroked sharp again once the pinch rests', s2 > s1, `${s0} → ${s1} → ${s2}`);
+    // Build 94 (D-274): the wheel and a mouse pan glide the same way; the frame is drawn once they stop.
+    const css = () => page.evaluate(() => ({ drawn: window.__ws.drawn, css: document.getElementById('map').style.transform }));
+    await page.mouse.move(cx, cy); await page.waitForTimeout(250);
+    const w0 = await css();
+    for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, -60); await page.waitForTimeout(30); }
+    const w1 = await css(); await page.waitForTimeout(450); const w2 = await css();
+    check('the wheel moves the drawn frame by a CSS transform instead of redrawing it', /scale\(/.test(w1.css) && w1.drawn - w0.drawn <= 1, `${w1.drawn - w0.drawn} draws in 6 notches, transform "${w1.css}"`);
+    check('once the wheel rests the frame is drawn and the transform cleared', w2.css === '' && w2.drawn > w1.drawn, `transform "${w2.css}", draws ${w1.drawn} → ${w2.drawn}`);
+    await page.mouse.down({ button: 'middle' });
+    for (let i = 1; i <= 6; i++) { await page.mouse.move(cx + i * 10, cy + i * 5); await page.waitForTimeout(30); }
+    const p1 = await css(); await page.mouse.up({ button: 'middle' }); await page.waitForTimeout(250); const p2 = await css();
+    check('a mouse pan moves the drawn frame by a CSS transform, and its end draws it', /translate\(/.test(p1.css) && p1.drawn - w2.drawn <= 1 && p2.css === '' && p2.drawn > p1.drawn, `${p1.drawn - w2.drawn} draws in 6 moves, transform "${p1.css}" → "${p2.css}"`);
+    await page.keyboard.press('0'); await page.waitForTimeout(300); // back to the whole valley for the checks below
 
     // Brush strokes repaint only the damaged box; the result must match a full repaint pixel for pixel (no seams, no trails).
     await page.evaluate(() => { window.__ws.hud.actions.togglePause(); window.__ws.brush.visible = false; window.__ws.draw(); }); // still water

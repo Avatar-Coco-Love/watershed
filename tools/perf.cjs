@@ -64,8 +64,19 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
       }
       await touch('touchEnd', []);
     });
+    // Build 94 (D-274): a PC's wheel and middle-button pan, which glide like the pinch.
+    await record('wheel and mouse pan', async () => {
+      await page.mouse.move(cx, cy);
+      const end = Date.now() + seconds * 1000 / 2; let i = 0;
+      while (Date.now() < end) { await page.mouse.wheel(0, 40 * Math.sin(i / 8)); i++; await page.waitForTimeout(16); }
+      await page.mouse.down({ button: 'middle' });
+      const end2 = Date.now() + seconds * 1000 / 2;
+      while (Date.now() < end2) { await page.mouse.move(cx + 40 * Math.sin(i / 12), cy + 40 * Math.cos(i / 15)); i++; await page.waitForTimeout(16); }
+      await page.mouse.up({ button: 'middle' });
+    });
+    await page.keyboard.press('0'); await page.waitForTimeout(300); // the whole valley again for the scenarios below
     await page.evaluate(() => window.__ws.hud.actions.speed(10));
-    const s0 = await page.evaluate(() => window.__ws.link.done);
+    const s0 =await page.evaluate(() => window.__ws.link.done);
     await record('10× (the game: water in its Worker)', wait);
     const s1 = await page.evaluate(() => ({ done: window.__ws.link.done, mode: window.__ws.link.mode }));
     results['the game\'s water steps'] = { perSecond: (s1.done - s0) / seconds, mode: s1.mode };

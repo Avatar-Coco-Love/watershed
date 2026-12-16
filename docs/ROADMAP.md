@@ -58,7 +58,8 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended.
 - [x] Snowy and thin winters from the seed (PR 91, Q-044 c, D-271): Snowmelt 4 in `systems/snowmelt.md`
 - [x] How to play follows a turned phone (PR 92, D-272; its Debt line moved word for word to `archive/roadmap-done.md`)
 - [x] Bends' cause (PR 93, D-273): the count, not the bends; per 25-year window they keep ~1.5 cells after Year 100
-- [ ] The wheel and mouse pan glide like the pinch (PR 94, Debt below)
+- [x] The wheel and mouse pan glide like the pinch (PR 94, D-274; its Debt line moved word for word to `archive/roadmap-done.md`)
+- [ ] Design 95: pick the next items from Later, Debt and open questions (needs nothing from the owner)
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario (snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
@@ -79,8 +80,6 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - `src/main.js` is at 429 of 500 lines (Audit 90; Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
   timing, Build 51 § water sweep, Build 53 § worn land, Build 54 § fire's marks, Build 59 § the tree queue). Next near
   the cap: the Plant dab or § sheets into `src/ui/`. Claude: code
-- The wheel and a mouse pan still redraw each frame (lines scaled, D-207); the pinch glides (D-237). If a PC trackpad
-  shows a hitch, give them the same glide. Claude: code
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code

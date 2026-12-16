@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.93';
+export const VERSION = '0.3.94';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -21,6 +21,7 @@ export const CONTOUR_SETTLE_MS = 150; // while the view moves, lines are scaled;
 
 // § camera (phone controls pass). Claude-led feel picks; change any with one line.
 export const MAX_ZOOM = 12;         // 12× the fitted valley: a cell is about 17 px on a 390 px phone
+export const WHEEL_REST_MS = 150;   // a wheel (or trackpad) that rests this long has stopped: its glide ends, the frame is drawn
 export const WHEEL_ZOOM = 0.0015;   // zoom per wheel pixel (one notch of 100 px ≈ 1.16×)
 export const KEY_ZOOM = 1.5;        // + and − zoom by this much
 export const START_ZOOM_MAX = 1.6;   // a tall phone opens zoomed to fill the map's space, at most this much (D-107)
