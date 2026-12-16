@@ -3,7 +3,7 @@
 Builds that change nothing the player is asked about: the cost of a step, the size of a file. Each spec says what to
 measure before, what to change, how a test proves it, and what must not change. Claude: code (Reins).
 
-## § Build 96: the autumn step's red rings cost less
+## § Build 96: the autumn step's red rings cost less (built: PR 96, D-276)
 **Why.** Each autumn the Worker works out the salmon run and the red rings (`sim/salmon.js` `yearSalmon`, then
 `fishRings`). Debt since Audit 70 says the step reached 64 ms unthrottled. Design 95 measured it again (256², seeds
 1 and 3, 60 years, 5 stream-side dabs a year for 30 years, this container, unthrottled):

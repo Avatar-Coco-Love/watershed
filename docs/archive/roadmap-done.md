@@ -212,3 +212,8 @@ From Later:
 - [x] How to play follows a turned phone (PR 92, D-272; its Debt line moved word for word to `archive/roadmap-done.md`)
 - [x] Bends' cause (PR 93, D-273): the count, not the bends; per 25-year window they keep ~1.5 cells after Year 100
 - [x] The wheel and mouse pan glide like the pinch (PR 94, D-274; its Debt line moved word for word to `archive/roadmap-done.md`)
+
+## Debt fixed in Build 96 (PR 96, D-276; moved word for word)
+- The Worker's autumn step reaches 64 ms unthrottled (Audit 70, 256²: `fishRings` tries up to `SALMON_RING_TRY` ways),
+  ~250 ms on a 4× phone: the water lags a beat, the frames don't. The main-thread stand-in would hitch. Claude: code.
+  Design 95 measured 10 to 18 ms (fishRings 3 to 7 of it); Build 96 takes it

@@ -56,7 +56,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended.
 - [x] PRs 83 to 89 (bends retry to Time-lapse 3): moved word for word to `archive/roadmap-done.md` in Build 89
 - [x] PRs 90 to 94 (Audit 90 to the wheel's glide): moved word for word to `archive/roadmap-done.md` in Design 95
 - [x] Design 95: picks Builds 96 and 97 from Debt, both Claude-led, needing nothing from the owner (D-275, `systems/upkeep.md`)
-- [ ] Build 96: the autumn step's red rings cost less (`systems/upkeep.md` § Build 96). Ready, Claude: code
+- [x] Build 96: the autumn step's red rings cost less (PR 96, D-276; its Debt line moved word for word to `archive/roadmap-done.md`)
 - [ ] Build 97: § sheets moves out of `src/main.js` into `src/ui/sheets.js` (`systems/upkeep.md` § Build 97). Ready, Claude: code
 
 ## Later (order to be decided in Design PRs)
@@ -69,9 +69,6 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   10× 8.5–9.7 / 21.9–25.3, fire front 11.2–12.8 / 24.0–26.9, pinch 6.4–6.9 / 18.7–18.9, growing wood 12.8–14.6 / 27.8–29.6;
   Audit 80's build (2 runs): 10× 7.8–10.3 / 21.5–24.8, fire front 10.9–12.1 / 22.2–24.5, pinch 6.6–7.0 / 18.5–18.7.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
-- The Worker's autumn step reaches 64 ms unthrottled (Audit 70, 256²: `fishRings` tries up to `SALMON_RING_TRY` ways),
-  ~250 ms on a 4× phone: the water lags a beat, the frames don't. The main-thread stand-in would hitch. Claude: code.
-  Design 95 measured 10 to 18 ms (fishRings 3 to 7 of it); Build 96 takes it
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms); 28 ms at 1.41 MB once the flow is saved (Audit 70, D-246). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.

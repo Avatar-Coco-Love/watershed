@@ -27,3 +27,6 @@ Moved from `PROGRESS.md` in Build 76:
   streams near the bottom edge at 10×. Salmon come in autumn (a splash), beavers dam a gentle stream (a slap), red and
   brown rings say where you can Invite more, bends creep on the Change sheet, a dam now trickles in a dry summer.
   Fun? Sounds too busy? Menu: Sound, − and +.
+
+Moved word for word from PROGRESS.md in Build 96:
+- Still open from 0.3.77 to 0.3.82: calmer floods below planted woods (78), stony moving beds (79), dead patches after two dry years (81), snow on the heights (82).
