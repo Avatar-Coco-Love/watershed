@@ -57,7 +57,8 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended.
 - [x] PRs 90 to 94 (Audit 90 to the wheel's glide): moved word for word to `archive/roadmap-done.md` in Design 95
 - [x] Design 95: picks Builds 96 and 97 from Debt, both Claude-led, needing nothing from the owner (D-275, `systems/upkeep.md`)
 - [x] Build 96: the autumn step's red rings cost less (PR 96, D-276; its Debt line moved word for word to `archive/roadmap-done.md`)
-- [ ] Build 97: § sheets moves out of `src/main.js` into `src/ui/sheets.js` (`systems/upkeep.md` § Build 97). Ready, Claude: code
+- [x] Build 97: § sheets moves out of `src/main.js` into `src/ui/sheets.js` (PR 97, D-277)
+- [ ] Build 98: the Plant dab moves out of `src/main.js` (`systems/upkeep.md` § Build 98). Ready, Claude: code
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario (snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
@@ -73,9 +74,9 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms); 28 ms at 1.41 MB once the flow is saved (Audit 70, D-246). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
   Claude: code
-- `src/main.js` is at 429 of 500 lines (Audit 90; Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
+- `src/main.js` is at 399 of 500 lines (Build 97; 429 at Audit 90; Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
   timing, Build 51 § water sweep, Build 53 § worn land, Build 54 § fire's marks, Build 59 § the tree queue). Next near
-  the cap: the Plant dab or § sheets into `src/ui/`. Claude: code. Build 97 moves § sheets
+  the cap: the Plant dab into `src/ui/` (Build 98); § sheets moved in Build 97. Claude: code
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code

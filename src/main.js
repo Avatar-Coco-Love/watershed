@@ -21,17 +21,16 @@ import { makeFireWork } from './ui/firework.js';
 import { makeTreeWork } from './ui/treework.js';
 import { makeInvite } from './ui/invite.js';
 import { seasonLook } from './render/seasons.js';
-import { findArrows, drawArrows } from './render/arrows.js';
+import { makeSheets } from './ui/sheets.js';
 import { makeSoil } from './sim/soil.js';
 import { makeMenu, tidyAddress } from './ui/menu.js';
-import { makeForest, plantDab, canTake } from './sim/forest.js';
+import { makeForest, plantDab, canTake, forestShares } from './sim/forest.js';
 import { renderForestSheet, findAllMarks, marksKey } from './render/forest.js';
 import { renderChangeSheet } from './render/change.js';
 import { makeFrame, union } from './render/frame.js';
 import { makeSound } from './audio/sound.js';
 import { makeLapse } from './ui/lapse.js';
 import { drawCard } from './render/lapse.js';
-import { forestShares } from './sim/forest.js';
 import { countWet } from './sim/wetland.js';
 import { runOf } from './sim/salmon.js';
 
@@ -108,47 +107,19 @@ const wornWork = makeWornWork(terrain, { redraw });
 const wornLand = r => wornWork.take(r, link.seq, !!(stroke || brush.key));
 // § water sweep (ui/sweep.js, Build 34): a repaint of the water sheet is spread over WATER_SWEEP_BANDS frames, a band of
 // rows a frame, each from the same water; only the box a band changed is copied, composed and redrawn on screen.
-const sweeper = makeSweep({ size: terrain.size, img: waterImg, ctx: waterCtx, compose, done: wt => shoreWork.give(wt),
+const sweeper = makeSweep({ size: terrain.size, img: waterImg, ctx: waterCtx, compose: (x, y, w, h) => sheets.compose(x, y, w, h), done: wt => shoreWork.give(wt),
   damage: b => { const k = view.side / terrain.size; // the smoothing reaches a cell past the box
     fr.damageScreen({ x0: view.x + (b.x0 - 1) * k - 2, y0: view.y + (b.y0 - 1) * k - 2, x1: view.x + (b.x1 + 2) * k + 2, y1: view.y + (b.y1 + 2) * k + 2 }); } });
 function paintWater(now = false, wt = water) {
-  sweeper.start({ sheet: shownSheet, water: wt, soil: { ...soil }, forest, height: terrain.height, base: () => baseHeight,
-    look: shownSheet === 'map' && { ...seasonLook(wt.steps / C.WATER_STEPS_PER_SEASON), height: terrain.height, cover: forest.cover, wet: forest.wet, snow: wt.snow } }); // seasons: render/seasons.js; marsh: sim/wetland.js; snow: sim/snow.js
+  sweeper.start({ sheet: sheets.shown, water: wt, soil: { ...soil }, forest, height: terrain.height, base: () => sheets.baseHeight,
+    look: sheets.shown === 'map' && { ...seasonLook(wt.steps / C.WATER_STEPS_PER_SEASON), height: terrain.height, cover: forest.cover, wet: forest.wet, snow: wt.snow } }); // seasons: render/seasons.js; marsh: sim/wetland.js; snow: sim/snow.js
   waterFresh = false; waterDrawnAt = performance.now(); waterDrawnSteps = wt.steps;
   if (now) { sweeper.finish(); shoreWork.setNow(wt); }
 }
 const putWater = sweeper.put; // copy a box of the water sheet to its canvas (a stroke's repaint)
-// § sheets: the map, the water overlay (systems/water.md § the water overlay: the land fades to pale paper, depth
-// shows in four blue steps and arrows run along the rivers), the soil overlay (systems/soil.md) or the forest overlay
-// (systems/forest.md § drawing) or the Change sheet (systems/sheets.md: land lost and gained since Year 1, against the
-// start land the Worker makes again from the seed, asked for when first shown). The brush works on each.
-let shownSheet = 'map', arrows = [], arrowsKey = '', baseHeight = null;
-link.onBase = h => { baseHeight = h; lapse.gotBase(h); if (shownSheet === 'change' && water) paintWater(); };
-const landFade = () => shownSheet === 'map' ? 0 : C.OVERLAY_FADE;
-function showSheet() {
-  shownSheet = game.sheet;
-  shores.showHigh = shownSheet === 'water'; // the year's high water, dashed on the Water sheet only (render/highwater.js)
-  if (shownSheet === 'change' && !baseHeight) link.base();
-  renderMapRegion(terrain, image, 0, 0, terrain.size - 1, terrain.size - 1, landFade());
-  landCtx.putImageData(image, 0, 0);
-  if (water) paintWater(true); // the whole sheet at once; only the water that changed is copied, but the land changed everywhere:
-  compose(0, 0, terrain.size, terrain.size);
-  arrowsKey = ''; fr.full = fr.dirty = true;
-}
-function drawFlowArrows() {
-  const wt = sweeper.shown; // the water last swept onto the sheet (§ water sweep), so the arrows match the depths
-  if (shownSheet !== 'water' || !wt) return;
-  const w = window.innerWidth, h = window.innerHeight, { x, y, side } = view, key = [wt.steps, x, y, side, w, h].join();
-  if (key !== arrowsKey) { arrows = findArrows(terrain.size, wt.flow, wt.fx, wt.fy, view, w, h); arrowsKey = key; }
-  ctx.save(); ctx.beginPath(); ctx.rect(x, y, side, side); ctx.clip();
-  drawArrows(ctx, arrows, view, terrain.size);
-  ctx.restore();
-}
-// Repaint a box of the on-screen sheet (cells x, y, w, h): the land, then the water over it.
-function compose(x, y, w, h) {
-  sheetCtx.drawImage(land, x, y, w, h, x, y, w, h);
-  sheetCtx.drawImage(waterSheet, x, y, w, h, x, y, w, h);
-}
+// § sheets (ui/sheets.js, Build 97): which sheet shows, its flow arrows, the box repaint of the on-screen sheet.
+const sheets = makeSheets({ terrain, image, land, landCtx, sheetCtx, waterSheet, ctx, link, shores, game, paintWater,
+  water: () => water, sweeper: () => sweeper, fr: () => fr, gotBase: h => lapse.gotBase(h) }), { compose, landFade } = sheets;
 const hint = makeHint(game); // first-minute hints (ui/hint.js)
 const key = makeKey(game, hint, () => (forest.gravel && forest.gravel.length ? forest.salmon[4] : 0)); // the shown sheet's key, in the hint's place (ui/key.js); the run in autumn
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
@@ -159,10 +130,10 @@ let viewMoved = false; // the player has pinched, panned or zoomed: a resize the
 let view = viewOf(cam);
 // § draw (render/frame.js): the frame on screen, redrawn only where something changed (D-207).
 const fr = makeFrame({ canvas, ctx, sheet, terrain, contours, shores, forest, brush, game, view: () => view, water: () => water,
-  brushRadius, takesAt, overlay: drawFlowArrows, restored, stroked: box => treeWork.stroked(box) });
+  brushRadius, takesAt, overlay: () => sheets.drawArrows(view), restored, stroked: box => treeWork.stroked(box) });
 // A canvas handed back blank by the phone (B-013): the sheets are painted again from the images kept in memory, the
 // screen canvases sized and scaled again, and the lines restroked whole.
-function restored() { showSheet(); layout(); }
+function restored() { sheets.show(); layout(); }
 for (const c of [sheet, land, waterSheet]) c.addEventListener('contextrestored', restored);
 
 // § layout: at zoom 1 the whole valley fits the space above the tool bar, on survey-paper margins (ui/camera.js)
@@ -236,7 +207,7 @@ function plant(amount) {
   dabs.push([brush.x, brush.y, r, amount]);
   if (stroke) stroke.box = union(stroke.box, box);
   treeWork.planted(box);
-  if (shownSheet === 'forest' && water) { // the Forest sheet shows the saplings at once, even paused
+  if (sheets.shown === 'forest' && water) { // the Forest sheet shows the saplings at once, even paused
     const w = box.x1 - box.x0 + 1, h = box.y1 - box.y0 + 1;
     renderForestSheet(waterImg, terrain.size, forest, soil.depth, water.depth, box);
     putWater(box.x0, box.y0, w, h); compose(box.x0, box.y0, w, h);
@@ -264,8 +235,8 @@ function redraw(box) {
   // Off screen, the lines wait for the view to move there (it then strokes them all). Relined anyway, worn blocks off
   // screen joined the next one on screen into a box as wide as the valley: the top cost at 10× after the water (Build 34).
   if (onScreen(box)) fr.relines(box);
-  if (shownSheet === 'change' && baseHeight && water) { // a stroke is change: it shows at once, even paused
-    renderChangeSheet(waterImg, terrain.size, terrain.height, baseHeight, water.depth, r);
+  if (sheets.shown === 'change' && sheets.baseHeight && water) { // a stroke is change: it shows at once, even paused
+    renderChangeSheet(waterImg, terrain.size, terrain.height, sheets.baseHeight, water.depth, r);
     putWater(r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1); compose(r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
   }
 }
@@ -297,7 +268,7 @@ const input = makeInput(canvas, cam, {
       saver.changed = true;
       terrain.height.set(stroke.before); forest.cover.set(stroke.cover); forest.age.set(stroke.age);
       treeWork.reset();
-      if (shownSheet === 'forest' && water) paintWater();
+      if (sheets.shown === 'forest' && water) paintWater();
       redraw(stroke.box);
       if (landMoved) link.land(terrain.height);
     }
@@ -367,7 +338,7 @@ function handsOff() {
 const pct = v => Math.round(v * 100) + '%';
 const lapse = makeLapse(game, { hud, opened: handsOff, busy: () => menu.open,
   layers: () => water && { land: terrain, water, forest, soil: soil.depth },
-  base: () => { if (!baseHeight) link.base(); return baseHeight; },
+  base: () => { if (!sheets.baseHeight) link.base(); return sheets.baseHeight; },
   card: (canvas, strip, year) => drawCard(canvas, { terrain, contours, shores, forest, water, strip, seed, year,
     facts: `Woods ${pct(forestShares(forest).wooded)} · Wetlands ${pct(countWet(forest.wet) / forest.wet.length)} · Salmon run ${runOf(forest) || 'none yet'}` }) }, !resume);
 // § menu (systems/menu.md): opening it pauses (ui/menu.js) and saves; a held brush or stroke ends first.
@@ -384,11 +355,10 @@ else if (asked) tidyAddress(resume || saver.save() ? '' : '?seed=' + seed); // a
 // so shaping works while paused). A long gap (tab hidden) counts as one short frame.
 let last = performance.now();
 function frame(now) {
-  const dt = Math.min(C.MAX_FRAME_SECONDS, Math.max(0, (now - last) / 1000));
-  last = now;
+  const dt = Math.min(C.MAX_FRAME_SECONDS, Math.max(0, (now - last) / 1000)); last = now;
   if (tickClock(game.clock, dt)) hud.updateClock();
   hint.tick(dt, game); key.sync();
-  if (game.sheet !== shownSheet) showSheet();
+  if (game.sheet !== sheets.shown) sheets.show();
   link.tick(waterTarget());
   // Repaint the water once enough has changed: WATER_REDRAW_STEPS new steps, and not more often than WATER_REDRAW_SECONDS.
   if (!sweeper.job && waterFresh && now - waterDrawnAt >= C.WATER_REDRAW_SECONDS * 1000 && (water.steps - waterDrawnSteps >= C.WATER_REDRAW_STEPS || !water.flow)) paintWater();
@@ -426,4 +396,4 @@ layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, lapse, sound, terrain, game, brush, brushRadius, hud, invite, treeWork, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return arrows; }, get sheet() { return shownSheet; }, get baseHeight() { return baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, lapse, sound, terrain, game, brush, brushRadius, hud, invite, treeWork, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return sheets.arrows; }, get sheet() { return sheets.shown; }, get baseHeight() { return sheets.baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
