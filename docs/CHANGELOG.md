@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.93 (2026-12-16)
+- **Nothing you see changes.** We looked into why river bends seemed to stop moving after Year 100. They don't:
+  measured 25 years at a time they keep swinging about as fast as early on (the old count stopped growing once a
+  river had moved a full width). Bends play as before.
+
 ## v0.3.92 (2026-12-16)
 - **How to play follows a turned phone.** With How to play open, turn the phone: the lines about the bar's buttons
   now change at once to match the bar you see (one sheet button and one speed button upright; every sheet and speed

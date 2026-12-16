@@ -24,7 +24,7 @@
 // Run: `node tools/meander-run.cjs` (4 seeds × 300 years at 256², novice and idle, ~12 min on 4 cores);
 // `node tools/meander-run.cjs --seeds 2 --years 60 --bots idle` for a quick look.
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
-const os = require('os'), fs = require('fs'), path = require('path');
+const os = require('os'), fs = require('fs'), path = require('path'), { movedCells } = require('./bend-speed.cjs');
 
 async function makeValley(root, seed, size) {
   const src = f => require('url').pathToFileURL(path.join(root, 'src', f)).href;
@@ -40,7 +40,7 @@ async function makeValley(root, seed, size) {
   return v;
 }
 
-async function runValley({ seed, years, size, bot, root, before, every }) {
+async function runValley({ seed, years, size, bot, root, before, every, win }) {
   const n = size * size, last = size - 1;
   const a = await makeValley(root, seed, size), b = await makeValley(before, seed, size), C = a.C;
   const slope = C.MEANDER_SLOPE;
@@ -52,15 +52,24 @@ async function runValley({ seed, years, size, bot, root, before, every }) {
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X > last || Y > last) continue;
         const k = Y * size + X; if (d[k] > d[i] + 1) { d[k] = d[i] + 1; q.push(k); } } }
     return d; };
-  const looks = []; let a20 = null, b20 = null, m20 = null, c20 = null, banks20 = 0, m100 = null;
-  const gain = (v, m) => { let g = 0, l = 0; for (let i = 0; i < n; i++) if (gentle(v, i)) { if (v.river(i) && !m[i]) g++; else if (!v.river(i) && m[i]) l++; } return Math.min(g, l); };
+  const looks = []; let a20 = null, b20 = null, m20 = null, c20 = null, banks20 = 0, m100 = null, d100 = null;
+  // Build 93 (D-273): the bend speed in each WIN-year window on its own (moved onto since the window's start), the banks
+  // the bends cut a pass in it, and how far the gentle rivers lie from their own Year-100 course (by look).
+  const wins = []; let wm = null, wBanks = 0, wPasses = 0;
+  const gain = (v, m) => movedCells(n, v.river, m, i => gentle(v, i));
   const mask = v => { const m = new Uint8Array(n); for (let i = 0; i < n; i++) if (v.river(i)) m[i] = 1; return m; };
+  const far100 = (v, d) => { let s = 0, k = 0; for (let i = 0; i < n; i++) if (v.river(i) && gentle(v, i)) { s += d[i]; k++; } return s / (k || 1); };
   const away = (v, d) => { let cnt = 0, two = 0; for (let i = 0; i < n; i++) if (v.river(i) && gentle(v, i)) { cnt++; if (d[i] >= 2) two++; } return two / (cnt || 1); };
   for (let y = 0; y < years; y++) {
     if (bot === 'novice' && y < 30) for (let s = 0; s < 5; s++) { a.plant(y * 5 + s); b.plant(y * 5 + s); }
     a.year(); b.year();
     if (y + 1 === 20) { a20 = dist(mask(a)); b20 = dist(mask(b)); m20 = [mask(a), mask(b)]; c20 = a.w.meanderCut.slice(); }
-    if (y + 1 === 100) m100 = [mask(a), mask(b)];
+    if (y + 1 === 100) { m100 = [mask(a), mask(b)]; d100 = [dist(m100[0]), dist(m100[1])]; }
+    if ((y + 1) % win === 0) {
+      const now = [mask(a), mask(b)], bk = (a.w.meanderBanks || 0) - wBanks, ps = (a.w.meanderPasses || 0) - wPasses;
+      if (wm && banks20) wins.push({ year: y + 1, speed: (gain(a, wm[0]) - gain(b, wm[1])) / banks20 / win * 25, banks: bk / (ps || 1) });
+      wm = now; wBanks = a.w.meanderBanks || 0; wPasses = a.w.meanderPasses || 0;
+    }
     if (y + 1 === 21) for (let i = 0; i < n; i++) if (a.w.meanderCut[i] > c20[i]) banks20++;
     if ((y + 1) % every && y + 1 !== years) continue;
     for (const v of [a, b]) for (let i = 0; i < n; i++) if (v.river(i)) v.ever[i] = 1;
@@ -69,7 +78,8 @@ async function runValley({ seed, years, size, bot, root, before, every }) {
     for (let i = 0; i < n; i++) if (a.river(i) && gentle(a, i)) { cnt++; s += d[i]; if (d[i] >= 1) { off++; far += d[i]; } }
     looks.push({ year: y + 1, shift: s / (cnt || 1), off: off / (cnt || 1), far: far / (off || 1), travel: a20 ? [away(a, a20), away(b, b20)] : [0, 0],
       speed: m20 && banks20 && y + 1 > 20 ? (gain(a, m20[0]) - gain(b, m20[1])) / banks20 / (y + 1 - 20) * 25 : 0,
-      late: m100 && banks20 && y + 1 > 100 ? (gain(a, m100[0]) - gain(b, m100[1])) / banks20 / (y + 1 - 100) * 25 : 0 });
+      late: m100 && banks20 && y + 1 > 100 ? (gain(a, m100[0]) - gain(b, m100[1])) / banks20 / (y + 1 - 100) * 25 : 0,
+      from100: d100 ? [far100(a, d100[0]), far100(b, d100[1])] : null });
   }
   const oxbows = v => { const { w, river } = v, still = i => w.depth[i] > C.WATER_SHOW && !river(i), seen = new Uint8Array(n); let k = 0;
     for (let i = 0; i < n; i++) { if (seen[i] || !still(i)) continue;
@@ -85,13 +95,13 @@ async function runValley({ seed, years, size, bot, root, before, every }) {
   // Build 76 (D-249): the mean soil under the rivers (the beds) and the cells that would be salmon gravel (sim/salmon.js).
   const { gravelBed } = await import(require('url').pathToFileURL(path.join(root, 'src', 'sim', 'salmon.js')).href);
   const beds = v => { let s = 0, k = 0, g = 0; for (let i = 0; i < n; i++) if (v.river(i)) { s += v.soil.depth[i]; k++; if (gravelBed(v.w, v.soil, v.fo, i)) g++; } return [s / (k || 1), g]; };
-  return { bed: [beds(a), beds(b)], wet: [oldWet(a), oldWet(b)], wood: a.w.meanderWood || 0, looks, cut, ox: [oxbows(a), oxbows(b)], sa: shares(a), sb: shares(b), moved: a.w.meandered || 0, net: a.w.meanderNet || 0, scour: [a.w.scoured || 0, a.w.scourOut || 0] };
+  return { wins, bed: [beds(a), beds(b)], wet: [oldWet(a), oldWet(b)], wood: a.w.meanderWood || 0, looks, cut, ox: [oxbows(a), oxbows(b)], sa: shares(a), sb: shares(b), moved: a.w.meandered || 0, net: a.w.meanderNet || 0, scour: [a.w.scoured || 0, a.w.scourOut || 0] };
 }
 
 if (!isMainThread) { runValley(workerData).then(r => parentPort.postMessage(r)); return; }
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
-const seeds = +arg('seeds', 4), years = +arg('years', 300), size = +arg('size', 256), every = +arg('every', 50);
+const win = +arg('window', 25), seeds = +arg('seeds', 4), years = +arg('years', 300), size = +arg('size', 256), every = +arg('every', 50);
 const bots = arg('bots', 'novice,idle').split(','), rate = arg('rate', null), sets = arg('set', ''), threads = Math.max(1, os.cpus().length);
 const here = path.join(__dirname, '..');
 const copy = (r, more = '') => { // a copy of src with MEANDER_RATE = r (null: as built) and the --set numbers
@@ -108,7 +118,7 @@ const copy = (r, more = '') => { // a copy of src with MEANDER_RATE = r (null: a
 const root = rate === null && !sets ? here : copy(rate, sets), before = copy(0);
 (async () => {
   const jobs = [];
-  for (const bot of bots) for (let seed = 1; seed <= seeds; seed++) jobs.push({ seed, years, size, bot, root, before, every });
+  for (const bot of bots) for (let seed = 1; seed <= seeds; seed++) jobs.push({ seed, years, size, bot, root, before, every, win });
   const results = new Array(jobs.length);
   let next = 0;
   const one = () => new Promise(res => {
@@ -129,6 +139,10 @@ const root = rate === null && !sets ? here : copy(rate, sets), before = copy(0);
     if (late.length) console.log(`${j.bot} seed ${j.seed}: bend speed after Year 100 (cells in 25 years): ${late.map(l => `Y${l.year} ${l.late.toFixed(2)}`).join(', ')}; ` +
       `river-bed soil ${r.bed[0][0].toFixed(4)} (before ${r.bed[1][0].toFixed(4)}), gravel cells ${r.bed[0][1]} (before ${r.bed[1][1]}); ` +
       `floods scoured ${r.scour[0].toFixed(2)} of soil, ${r.scour[1].toFixed(2)} out at the mouth`);
+    const mean = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0, E = r.wins.filter(w => w.year <= 100), Lw = r.wins.filter(w => w.year > 100);
+    console.log(`${j.bot} seed ${j.seed}: bend speed in each ${win}-year window (cells in 25 years; banks cut a pass): ${r.wins.map(w => `Y${w.year} ${w.speed.toFixed(2)} (${w.banks.toFixed(0)})`).join(', ')}; ` +
+      `mean to Year 100 ${mean(E.map(w => w.speed)).toFixed(2)}, after ${mean(Lw.map(w => w.speed)).toFixed(2)}; ` +
+      `gentle rivers from their own Year-100 course (cells): ${r.looks.filter(l => l.from100).map(l => `Y${l.year} ${l.from100[0].toFixed(2)} (before ${l.from100[1].toFixed(2)})`).join(', ')}`);
     console.log(`${j.bot} seed ${j.seed}: shift from the before by look ${r.looks.map(l => `Y${l.year} ${l.shift.toFixed(2)} (${pct(l.off)} moved, by ${l.far.toFixed(1)})`).join(', ')}; ` +
       `bend speed ${(L.far / ((L.year - 20) / 100)).toFixed(1)} cells a century; banks cut through ${r.cut}; oxbows ${r.ox[0]} (before ${r.ox[1]}); ` +
       `wetland in old channels ${r.wet[0]} cells (before ${r.wet[1]}); wood the bends took ${r.wood.toFixed(1)} cells of cover; ` +

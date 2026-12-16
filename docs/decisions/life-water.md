@@ -1,6 +1,15 @@
-# Decisions: M3 wetlands and meanders, Claude's code picks (D-245 to D-250, D-261; D-238 to D-240 archived)
+# Decisions: M3 wetlands and meanders, Claude's code picks (D-245 to D-250, D-261, D-273; D-238 to D-240 archived)
 
 Moved word for word from `life.md` (near its cap) in PR 68; newest first. The owner's M3 decisions stay in `life.md`.
+
+### D-273 Build 93: bends do not slow after Year 100; the count did. Play unchanged (Claude-led code and tools; D-261, D-269)
+Measured (`meanders.md` § Build 93; 256², seeds 1 to 4, 300 years, novice and idle, against 0.3.92): the bend speed
+counted cells moved onto since ONE course (Year 20 or 100); once a river lies a width off it, that count stops
+growing, so a steady river read as slowing (Years 100 to 300: mean 0.23, 3 of 8 at 0.5+). Counted per 25-year window
+(`tools/bend-speed.cjs`): mean 1.27 cells to Year 100, 1.51 after; 7 of 8 runs 0.5+ after (D-249 asked 6 of 8),
+banks cut a pass 8 to 24 with no fall; every river keeps moving off its Year-100 course (Years 150 to 300). No play
+change. Not chosen: a faster rate or either switch (D-250, D-261: nothing to fix); dropping the old count (kept,
+labelled, for comparison). Open: the net drift beyond the before-valley's own wander stays small (about 0.3 cells).
 
 ### D-261 Build 83: on the scoured beds neither switch helps either; both stay off, the Debt line closes (Claude-led code; D-250, D-255)
 Measured (`meanders.md` § Build 83; 256², seeds 1 to 4, 300 years, novice and idle, against 0.3.82): bend speed

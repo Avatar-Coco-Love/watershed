@@ -1,30 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`; PR 54: `archive/log-pr54.md`; PR 55: `archive/log-pr55.md`; PR 56 to 58: `archive/log-pr56-58.md`; PR 59 to 60: `archive/log-pr59-60.md`; PR 61: `archive/log-pr61.md`; PR 62: `archive/log-pr62.md`; PR 63: `archive/log-pr63.md`; PR 64: `archive/log-pr64.md`; PR 65: `archive/log-pr65.md`; PR 66: `archive/log-pr66.md`; PR 67: `archive/log-pr67.md`; PR 68: `archive/log-pr68.md`; PR 69: `archive/log-pr69.md`; PR 70: `archive/log-pr70.md`; PR 71: `archive/log-pr71.md`; PR 72: `archive/log-pr72.md`; PR 73: `archive/log-pr73.md`; PR 74: `archive/log-pr74.md`; PR 75: `archive/log-pr75.md`; PR 76: `archive/log-pr76.md`; PR 77: `archive/log-pr77.md`; PR 78: `archive/log-pr78.md`; PR 79: `archive/log-pr79.md`; PR 80: `archive/log-pr80.md`; PR 81: `archive/log-pr81.md`; PR 82: `archive/log-pr82.md`; PR 83: `archive/log-pr83.md`; PR 84: `archive/log-pr84.md`; PR 85: `archive/log-pr85.md`; PR 86: `archive/log-pr86.md`; PR 87: `archive/log-pr87.md`; PR 88: `archive/log-pr88.md`; PR 89: `archive/log-pr89.md`.
-
-## PR 90 · v0.3.90 · Audit: four sweeps of PRs 81 to 89 (2026-12-16)
-- **How:** no subagent tool in this run, so the four sweeps were done in this PR, briefly.
-- **Correctness** (`ui/lapse.js`, `sim/lapse.js`, `sim/lapsemarks.js`, `sim/snow.js`, the snow in the save): no bug
-  found. Played seed 1 at 10× with speed switches, 40 years of frames, the plate open (F, W, Space), the page hidden
-  then shown, Esc, a save and reload: no errors, the clock's pause restored, frames kept. Read: thinning doubles
-  `every` so a dropped year is never due again; a fire is marked once a year even after a reload in winter.
-- **Performance** (`npm run perf`, 4×, against Audit 80's merge fb9cce5 in a worktree, 2 runs each): as Audit 80
-  within run noise (ROADMAP Debt). Profile (10 s at 10×, 4×) top self time: `drawImage` 849 ms, `renderWater` 207,
-  garbage collector 193. The lapse's per-frame `tick` does not show.
-- **Touch** (`npm run touch`): every size clean. The tool now opens the time-lapse plate too: its buttons, the sheet
-  switch, the scrub bar and the frame are ≥ 44 px and on screen at all 7 sizes (568×320 included).
-- **Docs drift fixed:** INDEX lacked D-266, D-268, D-269, D-270 (it lacked D-255 at Audit 80: twice, so now a check);
-  ROADMAP said main.js 412 lines (429). Dead code: `snowCover` in `sim/snow.js` (never called) removed.
-- **Tests:** `docs.test` +1 (each decisions file's INDEX line names all its D-numbers; fails on 0.3.89's INDEX). 1356 in all.
-- **Bugs:** none in the game. **B-021** (test, fixed): `lapse2.test` failed once in the full suite: it gave the
-  valley a dam and then, in a second call, moved the clock to Year 47; a frame between them noted the dam in Year 44.
-  Both are now set in one call (3 runs of the file green).
-- **Claude-led picks (change any with one line):** `snowCover` removed (Build 91 can bring it back if it measures
-  snow cover); the touch tool checks the plate on a fresh valley (no frames needed for sizes); LOG PRs 87 and 88 and
-  Audit 80's perf line archived word for word; Next up Build 91, snowy and thin winters.
-- **Workflow review:** too much: hand-built Playwright probes for one plate each audit (now in the touch tool). Too
-  little: INDEX kept in step with new decisions (now a check). No change to the workflow.
+Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`; PR 54: `archive/log-pr54.md`; PR 55: `archive/log-pr55.md`; PR 56 to 58: `archive/log-pr56-58.md`; PR 59 to 60: `archive/log-pr59-60.md`; PR 61: `archive/log-pr61.md`; PR 62: `archive/log-pr62.md`; PR 63: `archive/log-pr63.md`; PR 64: `archive/log-pr64.md`; PR 65: `archive/log-pr65.md`; PR 66: `archive/log-pr66.md`; PR 67: `archive/log-pr67.md`; PR 68: `archive/log-pr68.md`; PR 69: `archive/log-pr69.md`; PR 70: `archive/log-pr70.md`; PR 71: `archive/log-pr71.md`; PR 72: `archive/log-pr72.md`; PR 73: `archive/log-pr73.md`; PR 74: `archive/log-pr74.md`; PR 75: `archive/log-pr75.md`; PR 76: `archive/log-pr76.md`; PR 77: `archive/log-pr77.md`; PR 78: `archive/log-pr78.md`; PR 79: `archive/log-pr79.md`; PR 80: `archive/log-pr80.md`; PR 81: `archive/log-pr81.md`; PR 82: `archive/log-pr82.md`; PR 83: `archive/log-pr83.md`; PR 84: `archive/log-pr84.md`; PR 85: `archive/log-pr85.md`; PR 86: `archive/log-pr86.md`; PR 87: `archive/log-pr87.md`; PR 88: `archive/log-pr88.md`; PR 89: `archive/log-pr89.md`; PR 90: `archive/log-pr90.md`.
 
 ## PR 91 · v0.3.91 · Build: snowy and thin winters, Snowmelt 4 (2026-12-16)
 - **What:** `winterKind(seed, year)` and `winterShift` in `sim/weather.js` (salt 306): 1 in 8 winters snowy, the snow
@@ -55,3 +32,17 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Picks (Claude-led, change any with one line, D-272):** a MutationObserver on the bar's class, not a resize
   listener (layout() sets the class after its own resize work); refill only when the fit changed; a mouse plugged in
   is followed too; the scroll is kept. No Shared or owner question. Next up Build 93, bends' cause.
+
+## PR 93 · v0.3.93 · Build: the bends' cause (2026-12-16)
+- **What:** `tools/meander-run.cjs` gains a per-window bend speed (`--window`, 25 years), banks cut a pass and the
+  rivers' distance from their own Year-100 course; the count moves to `tools/bend-speed.cjs`. No play change (D-273).
+  LOG PR 90 and `meanders.md` § Build 76 and Links 2 archived word for word.
+- **Observed** (256², seeds 1 to 4, 300 years, novice and idle, ~12 min): bends do not slow after Year 100. The old
+  count, cells moved since one fixed course, stops at a river's width; per 25-year window the speed is 1.27 to Year
+  100 and 1.51 after, 7 of 8 runs 0.5+ (D-249's bar 6 of 8); banks cut a pass do not fall. Net drift beyond the
+  before-valley's own wander stays about 0.3 cells (left open in D-273).
+- **Tests:** `bendspeed.test` +4 (the windowed count fails on 0.3.92: no `tools/bend-speed.cjs`). 1379 in all.
+- **Bugs:** none new (the misleading count was a measuring tool's, not the game's).
+- **Picks (Claude-led, change any with one line, D-273):** 25-year windows (D-122's unit); the old count kept,
+  labelled, beside the new; no play change. No Shared or owner question. Next up Build 94, wheel glide.
+
