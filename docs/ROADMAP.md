@@ -54,7 +54,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended.
 - [x] PRs 75 to 77 (Design 75 to Build 77): moved word for word to `archive/roadmap-done.md` in Audit 80
 - [x] PRs 78 to 82 (Links 1 to Snowmelt 1): moved word for word to `archive/roadmap-done.md` in Build 83
 - [x] PRs 83 to 89 (bends retry to Time-lapse 3): moved word for word to `archive/roadmap-done.md` in Build 89
-- [ ] Audit 90
+- [x] Audit 90: four sweeps (LOG)
 - [ ] Snowy and thin winters from the seed (PR 91, Q-044 c): spec as Snowmelt 4 in `systems/snowmelt.md`, in that Build
 - [ ] How to play follows a turned phone (PR 92, Debt below)
 - [ ] Bends' cause (PR 93, D-261): why bends after Year 100 travel ~0.4 cells in 25 years; measure, fix only if a cause is found
@@ -66,9 +66,9 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended.
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
 - Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
-  has not grown its cost since (each audit against the last one's build, D-017). Audit 80 (3 runs, medians, work / gap):
-  10× 11.4 / 23.1, fire front 12.9 / 25.9, pinch 8.6 / 18.5, growing wood 17.4 / 29.8; Audit 70's build (2 runs):
-  10× 12.4–13.3 / 23.4–27.7, fire front 11.5–12.2 / 25.6–27.1, pinch 6.3–7.9 / 18.5–19.8.
+  has not grown its cost since (each audit against the last one's build, D-017). Audit 90 (2 runs, work / gap p95):
+  10× 8.5–9.7 / 21.9–25.3, fire front 11.2–12.8 / 24.0–26.9, pinch 6.4–6.9 / 18.7–18.9, growing wood 12.8–14.6 / 27.8–29.6;
+  Audit 80's build (2 runs): 10× 7.8–10.3 / 21.5–24.8, fire front 10.9–12.1 / 22.2–24.5, pinch 6.6–7.0 / 18.5–18.7.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
 - The Worker's autumn step reaches 64 ms unthrottled (Audit 70, 256²: `fishRings` tries up to `SALMON_RING_TRY` ways),
   ~250 ms on a 4× phone: the water lags a beat, the frames don't. The main-thread stand-in would hitch. Claude: code
@@ -76,7 +76,7 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms); 28 ms at 1.41 MB once the flow is saved (Audit 70, D-246). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
   Claude: code
-- `src/main.js` is at 412 of 500 lines (Audit 80; Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
+- `src/main.js` is at 429 of 500 lines (Audit 90; Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
   timing, Build 51 § water sweep, Build 53 § worn land, Build 54 § fire's marks, Build 59 § the tree queue). Next near
   the cap: the Plant dab or § sheets into `src/ui/`. Claude: code
 - The wheel and a mouse pan still redraw each frame (lines scaled, D-207); the pinch glides (D-237). If a PC trackpad
@@ -86,5 +86,5 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code
 - How to play reads the bar once per opening: a phone turned while the page shows keeps the other bar's two touch
   rows until it is opened again (Audit 60, D-119). Claude: wording
-- `npm run touch` opens the menu's main plate (Audit 80); How to play's sizes are checked in `help.test`, the confirm
+- `npm run touch` opens the menu's main plate (Audit 80) and the time-lapse plate (Audit 90); How to play's sizes are checked in `help.test`, the confirm
   plate by hand. Add those two to the tool if a plate ever changes size. Claude: tools

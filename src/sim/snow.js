@@ -34,9 +34,3 @@ export function meltSnow(water, height, k, cover = null, early = 1) {
   if (left <= 0) water.snow = null; // all gone: winter makes it afresh
   return melted;
 }
-// § reading: how much of the valley lies under snow deeper than SNOW_SHOW.
-export function snowCover(snow) {
-  if (!snow) return 0;
-  let c = 0; for (let i = 0; i < snow.length; i++) if (snow[i] > C.SNOW_SHOW) c++;
-  return c / snow.length;
-}

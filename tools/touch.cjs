@@ -1,7 +1,7 @@
 // An Audit's touch and layout sweep (Audit 40, D-016): at each phone, tablet and PC size, for a new player (hints on)
 // and a returning one, with the clock plate at its widest ("Year 500", "Wet year", "Dry year · Fire"): every button
 // at least 44 px and on screen, no overlap between the plates, the map, the hint and the bar, the bar's rows, and any
-// console error; then the menu's buttons, opened. One line per size. Run: `npm run touch`.
+// console error; then the menu's buttons, opened, and the time-lapse plate's (Audit 90). One line per size. Run: `npm run touch`.
 const { serve } = require('../tests/serve.cjs');
 const SIZES = [[390, 844, 1], [375, 667, 1], [360, 740, 1], [320, 568, 1], [568, 320, 1], [844, 390, 1], [1280, 800, 0]];
 (async () => {
@@ -40,6 +40,10 @@ const SIZES = [[390, 844, 1], [375, 667, 1], [360, 740, 1], [320, 568, 1], [568,
       await page.click('#menu-btn'); await page.waitForTimeout(200);
       r.menuSmall = await page.evaluate(() => [...document.querySelectorAll('#menu button')].filter(b => !b.closest('[hidden]') && b.getBoundingClientRect().width > 0)
         .filter(b => { const q = b.getBoundingClientRect(); return q.width < 44 || q.height < 44; }).map(b => b.id || b.textContent));
+      // The time-lapse plate (Audit 90): its buttons, the sheet switch and the scrub bar are 44 px or more and on screen.
+      await page.evaluate(() => { window.__ws.menu.close(); window.__ws.lapse.open(); }); await page.waitForTimeout(200);
+      r.lapseBad = await page.evaluate(() => [...document.querySelectorAll('#lapse button, #lapse-scrub, #lapse-view')].filter(b => !b.closest('[hidden]'))
+        .filter(b => { const q = b.getBoundingClientRect(); return q.width < 44 || q.height < 44 || q.left < 0 || q.top < 0 || q.right > innerWidth + 0.5 || q.bottom > innerHeight + 0.5; }).map(b => b.id));
       console.log(`${w}x${h} ${fresh ? 'new' : 'returning'}`, JSON.stringify(r), errs.length ? 'ERRORS ' + errs.join('|') : '');
       await ctx.close();
     }

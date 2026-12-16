@@ -56,8 +56,8 @@ async function run() {
     await toSeason(page, 42 * 4 + 3);
     await page.evaluate(() => { window.__ws.forest.burn = new Uint8Array(window.__ws.forest.burn.length); });
     await toSeason(page, 43 * 4 + 3); // a quiet Winter: no mark
-    await page.evaluate(() => { const f = window.__ws.forest; f.beavers = [1000, 46, 0]; });
-    await toSeason(page, 46 * 4 + 1);
+    // The dam and its season set together (Audit 90): set apart, a frame between them noted the dam in Year 44.
+    await page.evaluate(() => { const f = window.__ws.forest; f.beavers = [1000, 46, 0]; window.__ws.game.clock.seasons = 46 * 4 + 1; }); await page.waitForTimeout(90);
     for (let y = 50; y <= 80; y += 10) await toSeason(page, (y - 1) * 4 + 2);
     await page.waitForTimeout(300);
     const s1 = await page.evaluate(() => ({ marks: window.__ws.lapse.meta.marks, stored: JSON.parse(localStorage.getItem('watershed.lapse')) }));
