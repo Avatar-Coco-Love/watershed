@@ -22,6 +22,9 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
 /* a fire burning (fire.md): after "Dry year" in the ember colour */
 #fire { font-style: normal; font-weight: 600; color: #a83c12; }
 #fire[hidden] { display: none; }
+/* a snowy or thin winter (Snowmelt 4): its own line, in winter only, in the map's slate blue-grey (Claude-led) */
+#winter { display: block; text-align: right; font-size: 13px; font-style: italic; color: #44546a; }
+#winter[hidden] { display: none; }
 
 /* § first-minute hint: a small plate between the map and the tool bar (ui/hint.js places it) */
 #hint { position: fixed; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 56px;

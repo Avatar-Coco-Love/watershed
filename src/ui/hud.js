@@ -1,6 +1,6 @@
 // The tool bar, clock plate and keyboard: turns taps, clicks and keys into actions on the game state.
 import { setSpeed, clockLabel } from '../sim/clock.js';
-import { isWetYear, isDryYear } from '../sim/weather.js';
+import { isWetYear, isDryYear, winterKind } from '../sim/weather.js';
 import * as C from '../config.js';
 
 // § compact bar (D-113): where the full bar would wrap (a portrait phone), the three sheet buttons fold into one that
@@ -16,6 +16,7 @@ export function makeHud(game, onKeyBrush) {
   const sheetBtn = document.getElementById('sheet-step'), speedBtn = document.getElementById('speed-step');
   const plate = document.getElementById('clock'), seasonEl = document.getElementById('season'), yearEl = document.getElementById('year');
   const wetEl = document.getElementById('wet'), dryEl = document.getElementById('dry'), fireEl = document.getElementById('fire');
+  const winterEl = document.getElementById('winter');
   let shown = '';
 
   const actions = {
@@ -48,6 +49,8 @@ export function makeHud(game, onKeyBrush) {
     shown = key; seasonEl.textContent = season; yearEl.textContent = year;
     wetEl.hidden = !isWetYear(game.seed, year - 1); // a wet year (floods.md): the plate says so all year
     dryEl.hidden = !isDryYear(game.seed, year - 1); // a dry year (drought.md): the same place; never both
+    const kind = season === 'Winter' ? winterKind(game.seed, year - 1) : 0; // a snowy or thin winter (snowmelt.md, Snowmelt 4): winter only
+    winterEl.hidden = !kind; winterEl.textContent = kind > 0 ? 'Snowy winter' : kind < 0 ? 'Thin winter' : '';
   }
 
   // § buttons (touch and mouse)

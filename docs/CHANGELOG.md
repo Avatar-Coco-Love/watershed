@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.91 (2026-12-16)
+- **Snowy and thin winters.** Some winters are snowy: the white reaches far down the slopes, and the streams below
+  run fuller into summer. Some are thin: only the peaks go white and the rain runs off at once. The clock plate says
+  **Snowy winter** or **Thin winter** while it lasts. About one winter in eight each way, from Year 4.
+
 ## v0.3.90 (2026-12-16)
 - **A check-up, nothing new to see.** The time-lapse, the snow and the frame rate were looked over on phone and PC
   sizes: no bugs found in the game, speed the same as ten versions ago. Behind the scenes, two new checks keep the notes honest.

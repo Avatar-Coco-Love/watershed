@@ -4,7 +4,7 @@
 import * as C from '../config.js';
 import { stepErosion } from './erosion.js';
 import { stepMeander } from './meander.js';
-import { rainShare, evapShare, isDryYear, isWetYear } from './weather.js';
+import { rainShare, evapShare, isDryYear, isWetYear, winterShift } from './weather.js';
 import { stepWash } from './soil.js';
 import { staySilt } from './silt.js';
 import { scourBeds } from './scour.js';
@@ -76,7 +76,7 @@ export function advanceWater(water, height, n, erode = false, soil = null, fores
   for (let i = 0; i < n; i++) {
     const { rain, evaporation, film } = weatherOfStep(water.steps, water.seed), season = seasonOfStep(water.steps);
     if (water.seed && season === 0 && water.snow) meltSnow(water, height, water.steps % C.WATER_STEPS_PER_SEASON, forest && forest.cover, isWetYear(water.seed, yearOfStep(water.steps)) ? C.SNOW_RAIN_EARLY : 1); // the thaw (Snowmelt 1), later under woods (2), early in a wet spring (3)
-    stepWater(water, height, rain, evaporation, film, C.OPEN_EDGES, forest && forest.wet, !!water.seed && season === 3); // a wetland holds its water (D-121); winter snows
+    stepWater(water, height, rain, evaporation, film, C.OPEN_EDGES, forest && forest.wet, !!water.seed && season === 3 && winterShift(water.seed, yearOfStep(water.steps))); // a wetland holds its water (D-121); winter snows, the line lower or higher by the winter (Snowmelt 4)
     if (forest && forest.cover) soakRain(water, rain, forest.cover); // woods soak the rain, let it go slowly (Links 1)
     if (forest && forest.beavers && forest.beavers.length) leakDams(water, forest.beavers); // a dam seeps a little (Q-038 a)
     if (erode && water.steps % C.EROSION_EVERY === 0) stepErosion(water, height, C.EROSION_RATE * C.EROSION_EVERY, undefined, undefined, soil);
@@ -127,7 +127,8 @@ function fireOfStep(water, height, soil, forest, k) {
 // With `wet` (forest.wet, sim/wetland.js), a wetland is a sponge (D-121, D-239): its water dries WETLAND_HOLD slower
 // (evaporation × (1 − WETLAND_HOLD)) and still runs on downhill, so it feeds the streams below into a dry summer.
 // With `snowing` (winter, Snowmelt 1), a share of each cell's rain by its height (sim/snow.js snowShare, inlined) lies
-// as snow in `water.snow` instead: it neither runs nor dries until the thaw.
+// as snow in `water.snow` instead: it neither runs nor dries until the thaw. A number instead of `true` moves the snow
+// line by that share of the land's height (Snowmelt 4: a snowy winter's is lower, a thin one's higher; 0 is the usual).
 export function stepWater(water, height, rain = 0, evaporation = 0, film = 0, open = C.OPEN_EDGES, wet = null, snowing = false) {
   const { size, depth, out, fx, fy } = water, [oR, oD, oL, oU] = out, n = size * size;
   const keep = C.PIPE_KEEP, rate = C.PIPE_RATE, last = size - 1;
@@ -135,8 +136,8 @@ export function stepWater(water, height, rain = 0, evaporation = 0, film = 0, op
   const Y = C.WETLAND_YEARS, slow = 1 - C.WETLAND_HOLD, hasWet = wet !== null;
   // Rain, and the water surface (land + water) each cell's neighbours compare against.
   const surf = water.surf || (water.surf = new Float32Array(n));
-  if (snowing && rain > 0) {
-    const snow = water.snow || (water.snow = new Float32Array(n)), l0 = C.SNOW_LINE[0], hk = 1 / (C.SNOW_LINE[1] - l0);
+  if (snowing !== false && rain > 0) {
+    const snow = water.snow || (water.snow = new Float32Array(n)), l0 = C.SNOW_LINE[0] + (snowing === true ? 0 : snowing), hk = 1 / (C.SNOW_LINE[1] - C.SNOW_LINE[0]);
     for (let i = 0; i < n; i++) {
       const k = (height[i] - l0) * hk, t = k <= 0 ? 0 : k >= 1 ? rain : rain * k;
       snow[i] += t; depth[i] += rain - t; surf[i] = height[i] + depth[i];

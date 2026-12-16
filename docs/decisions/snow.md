@@ -3,6 +3,16 @@
 Snowmelt's code and balance picks from Snowmelt 2 on, and Snowmelt 3's spec (D-263); newest first. Snowmelt 1 (D-258) and the owner's answers
 (D-259, D-260) are in `links.md`. Spec: `systems/snowmelt.md`.
 
+### D-271 Snowmelt 4: snowy and thin winters move the snow line (Shared, taken as recommended, D-269; Build 91)
+Q-044's c, spec `systems/snowmelt.md` § Snowmelt 4. Mechanic (a): from the seed (salt 306) 1 in 8 winters are snowy,
+the snow line `SNOW_WINTER_SHIFT` 0.05 lower, 1 in 8 thin, as much higher; the same rain, only its share held as snow
+changes; none before `FLOOD_FIRST_YEAR`; nothing saved. Balance range 0.03 / 0.05 / 0.08, 0.05 taken (snow at winter's
+end ±10 to 20 points of the valley, seeds 1 to 4). Not chosen: (b) more or less snow falls (adds and takes water,
+moves the tuned floods and droughts); (c) winters follow the year (no new surprise). Claude-led: snowy and thin from
+one draw, independent of wet and dry years; the melt keeps the usual line's timing (snow below it goes at 0.2 of
+spring); the plate line "Snowy winter" / "Thin winter" in winter only, its own line in slate #44546a (6:1 on the paper);
+no sound, no time-lapse mark yet.
+
 ### D-266 Snowmelt 3 built: `SNOW_RAIN_EARLY` stays 0.3 (Shared balance, taken as recommended, D-259; Build 86)
 Measured (`snow-run.cjs --wet 1`): a wet spring's most open water +0 to +0.1 points over 0.3.85, far inside D-263's
 5-point guard, so 0.3 is kept. Not chosen: 0.2 (the pack goes in 1 to 5 steps, a little harsher, no reason found);
