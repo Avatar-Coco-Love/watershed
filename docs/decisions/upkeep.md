@@ -21,3 +21,10 @@ Build 95's copy (`tests/rings-plain.cjs`), 300 of 300 autumns; timing: `tools/ri
 Not chosen: looking round every way cell (the old way: 4,400 way cells on seed 1), or round every patch cell (worse on
 valleys with big lakes and a short way, seed 4: 12,000 patch cells); a cache of the way between autumns (the land
 changes every step); sharing `yearSalmon`'s way with `fishRings` (only when nothing is invited; under 0.1 ms).
+
+### D-277 Build 97: § sheets in `src/ui/sheets.js` (Claude: code, Build 97)
+`makeSheets` owns the shown sheet, the arrows and the start land; main.js passes `water`, `sweeper`, `fr` and the
+time-lapse's `gotBase` as getters, since they are made after it, and keeps `paintWater`. main.js is 399 lines; a
+`docs.test` soft cap keeps it under 400 (lines counted as `wc -l` does).
+Not chosen: moving `paintWater` too (it reads the water clock's state, kept in main.js by the spec); making the sheets
+before the sweep (the sweep would still need a getter); a cap at 390 (the spec's target, not its test).

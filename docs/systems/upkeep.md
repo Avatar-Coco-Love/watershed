@@ -38,7 +38,7 @@ step at least a third faster. Update the Debt line with the new numbers (or move
 **Player-facing.** Nothing to see on a PC; on a slow phone at 10× the water should no longer pause a beat each autumn.
 The changelog says so in one line.
 
-## § Build 97: § sheets moves out of `src/main.js`
+## § Build 97: § sheets moves out of `src/main.js` (built: PR 97, D-277)
 **Why.** `src/main.js` is at 429 of 500 lines (Debt, Audit 90); Scenarios, when the owner sets their story (Q-004),
 will need room there. The Debt line names § sheets or the Plant dab as the next to move; § sheets is one block
 (lines 121 to 159 at 0.3.94: which sheet shows, the arrows, `compose`), the Plant dab is spread through § input.
@@ -55,3 +55,9 @@ sheets (`budget.test`), and the pictures: one screenshot per sheet at 390×844 b
 **Test.** `docs.test` gains a soft cap: `src/main.js` under 400 lines (fails on 0.3.96 at 429). Target ~390.
 
 **Player-facing.** Nothing changes; the changelog says the game is tidied for what comes next.
+
+## § Build 98: the Plant dab moves out of `src/main.js` (Proposed, Build 97)
+**Why.** The Debt line's other half: main.js is 399 lines, the cap 400. `plant`, `takesAt` and the stroke's `dabs`
+(§ input and § shaping) go to `src/ui/plant.js`; main.js keeps the stroke's start and end and calls in.
+**What must not change.** Every test untouched (`forest*.test`, `invite`, `brush`), the Plant ring (dashed on a marsh),
+and a stroke's dabs reaching the Worker on release. **Test.** Lower the `docs.test` cap to 390.
