@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.89 (2026-12-16)
+- **Sheets in the time-lapse.** Under the year line, three buttons: **Map**, **Forest** and **Water**. Forest shows
+  your woods strong over pale land; Water shows the lakes and rivers. Play or scrub on any of them to watch the
+  woods spread or the rivers wander over the centuries (keys F, W and M). The share picture stays the Map.
+
 ## v0.3.88 (2026-12-15)
 - **The years that mattered.** The time-lapse's bar now has marks: blue for each wet year, ochre where a dry spell
   began, and taller ones for a big fire (red), your valley's first beaver dam (brown) and its first salmon run

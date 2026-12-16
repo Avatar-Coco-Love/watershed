@@ -185,3 +185,15 @@ Moved from `ROADMAP.md` in Build 76:
 - [x] Build 83: retry D-250's two bend switches on the scoured beds (D-255; Debt's bends line, moved word for word to `archive/roadmap-done.md`): neither helps, both stay off (D-261)
 - [ ] Snowmelt 2 (PR 84, Q-044 a, D-260): woods shade the snow, it melts later under a closed wood (`systems/snowmelt.md`)
 (Snowmelt 2 was built and merged in PR 84, 0.3.84, D-262.)
+
+## Moved in Build 89 (word for word)
+- [x] PRs 83 and 84 (bends retry, Snowmelt 2): moved word for word to `archive/roadmap-done.md` in Design 85
+- [x] Design 85: specs for 86 to 88; 88 is Time-lapse 2 (D-263 to D-265)
+- [x] Snowmelt 3 (PR 86, D-266, Q-044's b, D-263): a wet spring pulls the thaw forward, the melt floods at once (`systems/snowmelt.md` § Snowmelt 3)
+- [x] Time-lapse 1 and the share picture (PR 87, D-264): frames every 10 years, the lapse at Year 500 (`systems/timelapse.md`)
+- [x] Time-lapse 2 (PR 88, D-265, D-268): the years that mattered on the scrub bar (`systems/timelapse.md`)
+- [ ] Time-lapse 3 (PR 89, D-268): Map / Forest / Water in the lapse. PR 90 is an Audit.
+(Time-lapse 3 was built in PR 89, 0.3.89, D-270.)
+From Later:
+- Snowy and thin winters from the seed (Q-044 c, not picked first) · Daily seeded scenario
+- Bends after Year 100 travel ~0.4 cells in 25 years, under D-122's ~1 (D-261): a Design PR could look for the cause

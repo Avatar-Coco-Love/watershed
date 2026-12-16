@@ -10,7 +10,7 @@ import { colonies } from '../sim/beaver.js';
 import { runOf } from '../sim/salmon.js';
 import { makeSoil } from '../sim/soil.js';
 import { clockLabel } from '../sim/clock.js';
-import { frameCanvas, drawFrame, drawCard } from '../render/lapse.js';
+import { frameCanvas, drawFrame, drawCard, SHEETS } from '../render/lapse.js';
 
 // § store: one key a frame, base64, and the index. A store from another seed, or a New valley, is cleared.
 const frameKey = y => C.LAPSE_KEY + '.' + y;
@@ -54,7 +54,9 @@ export function makeLapse(game, hooks, fresh = false) {
   const ticks = scrub.querySelector('.ticks'), shareBtn = $('lapse-share'), pic = $('lapse-card'), note = $('lapse-note');
   const { meta, frames } = loadStore(game.seed, fresh);
   let unsaved = [], open = false, wasPaused = false, playing = false, t = 0, last = 0, seenYear = 0, pending = false, side = 0, showingCard = false;
-  const canvases = new Map(); // year → its frame drawn small, kept while the plate is open
+  const canvases = new Map(); // year → its frame drawn small on the shown sheet, kept while the plate is open
+  const sheetBtns = SHEETS.map(k => $('lapse-' + k));
+  let sheet = 'map'; // Build 89: Map / Forest / Water, kept for the visit (not stored); the share picture stays the Map
   const writeMeta = () => set(C.LAPSE_KEY, JSON.stringify(meta));
   const years = () => { const y = meta.years.slice(); if (!y.includes(1) && frames.has(1)) y.unshift(1); return y; };
 
@@ -109,14 +111,21 @@ export function makeLapse(game, hooks, fresh = false) {
   function fit() {
     const w = window.innerWidth, h = window.innerHeight, wide = w > h * 1.2;
     plate.classList.toggle('wide', wide);
-    side = Math.floor(Math.max(120, Math.min(480, wide ? h - 56 : w - 56, wide ? w - 280 : h - 230)));
+    side = Math.floor(Math.max(120, Math.min(480, wide ? h - 56 : w - 56, wide ? w - 280 : h - 286)));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     view.style.width = view.style.height = pic.style.maxWidth = side + 'px';
     pic.style.maxHeight = side + 'px';
     view.width = view.height = Math.round(side * dpr);
     drawTicks(); show();
   }
-  const canvasOf = y => { if (!canvases.has(y)) canvases.set(y, frameCanvas(frames.get(y))); return canvases.get(y); };
+  const canvasOf = y => { if (!canvases.has(y)) canvases.set(y, frameCanvas(frames.get(y), sheet)); return canvases.get(y); };
+  // § the sheet switch (Build 89): the pressed button is the sheet shown; a frame is drawn again on the new sheet.
+  function setSheet(k) {
+    if (!SHEETS.includes(k)) return;
+    if (k !== sheet) { sheet = k; canvases.clear(); }
+    sheetBtns.forEach((b, j) => { if (b) b.setAttribute('aria-pressed', String(SHEETS[j] === sheet)); });
+    cardOff(); show();
+  }
   function show() {
     const ys = years(), n = ys.length;
     if (!open) return;
@@ -223,6 +232,7 @@ export function makeLapse(game, hooks, fresh = false) {
   // § controls: touch, mouse and keys reach each one
   play.addEventListener('click', () => { if (showingCard) cardOff(); setPlaying(!playing); });
   shareBtn.addEventListener('click', share);
+  sheetBtns.forEach((b, j) => { if (b) b.addEventListener('click', () => setSheet(SHEETS[j])); });
   $('lapse-close').addEventListener('click', close);
   root.addEventListener('click', e => { if (e.target === root) close(); });
   root.addEventListener('pointerdown', e => e.stopPropagation());
@@ -250,6 +260,9 @@ export function makeLapse(game, hooks, fresh = false) {
     else if ((k === 'ArrowLeft' || k === 'ArrowRight') && e.shiftKey) { e.preventDefault(); jumpMark(k === 'ArrowLeft' ? -1 : 1); }
     else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); stepBy(k === 'ArrowLeft' ? -1 : 1); }
     else if (k === 's' || k === 'S') { e.preventDefault(); if (!e.repeat) share(); }
+    else if ('fFwWmM'.includes(k) && k.length === 1) { // F, W: the Forest or Water sheet (again: back to the Map); M: the Map
+      e.preventDefault(); const want = { f: 'forest', w: 'water', m: 'map' }[k.toLowerCase()]; setSheet(want === sheet ? 'map' : want);
+    }
     else if (k === 'Tab') { // Tab stays inside the plate
       const list = [...root.querySelectorAll('button, [tabindex="0"]')].filter(b => !b.hidden && !b.closest('[hidden]'));
       const i = list.indexOf(document.activeElement), n = list.length;
@@ -264,6 +277,6 @@ export function makeLapse(game, hooks, fresh = false) {
     tick, gotBase, sync, close, card, share,
     open: () => openPlate(false),
     get isOpen() { return open; }, get playing() { return playing; }, get at() { return t; },
-    get frames() { return frames; }, get groups() { return groups; }, get line() { return yearLine.textContent; }, get years() { return years(); }, get meta() { return meta; },
+    get frames() { return frames; }, get sheet() { return sheet; }, setSheet, get groups() { return groups; }, get line() { return yearLine.textContent; }, get years() { return years(); }, get meta() { return meta; },
   };
 }

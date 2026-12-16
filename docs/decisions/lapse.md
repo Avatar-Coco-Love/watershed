@@ -2,6 +2,14 @@
 
 Newest first. Spec: `systems/timelapse.md`. The owner asked for it in the fourth run of 6 (D-259).
 
+### D-270 Build 89's sheet switch picks (Claude, Build 89; D-268)
+One row of three buttons, Map / Forest / Water, under the year line, the pressed one inked; F, W, M on keys (F or W
+again goes back to the Map, as the game's own sheet keys do). Forest: the land paled by `OVERLAY_FADE`, woods steps in
+the Forest sheet's three greens at 0.6 / 0.8 / 0.92, rock and open water as that sheet's, wetland a soft green. Water:
+lakes 0.88, rivers the deep step at 0.85, wetland the damp step. Kept for the visit, never stored; the share picture
+stays the Map. Not chosen: the switch following the game's shown sheet (the lapse is its own plate); Soil and Change
+sheets (frames hold no soil depth beyond bare rock, and no start land per frame).
+
 ### D-268 Build 88 ships the marks; the sheet switch is Build 89 (Claude, Build 88; D-265)
 The years that mattered are kept as [year, kind] pairs in the store's index (format 2), with `seen` for the first dam
 and run; a format-1 store reads with no marks and notes what stands at its first look. A tap jumps to the first frame
