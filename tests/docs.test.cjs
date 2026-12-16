@@ -38,6 +38,16 @@ async function run() {
   const dec = walk('docs/decisions').map(read).join('\n');
   const ids = [...dec.matchAll(/^### (D-\d{3})/gm)].map(m => m[1]);
   check('decision IDs are unique', ids.length > 0 && new Set(ids).size === ids.length, `${ids.length} decisions`);
+  // Audit 90: INDEX lacked D-255 at Audit 80 and D-266, D-268 to D-270 at Audit 90. Each decisions file's INDEX line
+  // names every one of its D-numbers, alone, in a range ("D-120 to D-126") or open-ended ("D-200+").
+  const index = read('docs/INDEX.md'), unindexed = [];
+  for (const f of fs.readdirSync(path.join(ROOT, 'docs/decisions'))) {
+    const line = index.split('\n').find(l => l.includes('`decisions/' + f + '`')) || '', named = new Set();
+    for (const m of line.matchAll(/D-(\d{3})(?: to D-(\d{3}))?/g)) for (let i = +m[1]; i <= +(m[2] || m[1]); i++) named.add(i);
+    const plus = [...line.matchAll(/D-(\d{3})\+/g)].map(m => +m[1]);
+    for (const m of read('docs/decisions/' + f).matchAll(/^### D-(\d{3})/gm)) if (!named.has(+m[1]) && !plus.some(p => +m[1] >= p)) unindexed.push(f + ' D-' + m[1]);
+  }
+  check('INDEX.md names every decision in its file\'s line', unindexed.length === 0, unindexed.join(', '));
   // Open questions live in QUESTIONS*.md (split by topic, Design 15); answered ones move to the archive (never both).
   const qFiles = fs.readdirSync(path.join(ROOT, 'docs')).filter(f => /^QUESTIONS.*\.md$/.test(f));
   const qs = qFiles.flatMap(f => [...read('docs/' + f).matchAll(/^## (Q-\d{3})/gm)].map(m => m[1]));

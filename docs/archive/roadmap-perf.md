@@ -11,3 +11,8 @@
 Audit 70's line, moved word for word in Audit 80:
 Audit 70 (one run each, work / gap):
   10× 12.2 / 24.2, fire front 14.4 / 32.2, pinch 7.1 / 18.8; Audit 60's build 11.7 / 25.2, 14.9 / 43.9, 9.3 / 68.2.
+
+## Audit 80's perf line (moved word for word from `ROADMAP.md` Debt in Audit 90)
+Audit 80 (3 runs, medians, work / gap):
+  10× 11.4 / 23.1, fire front 12.9 / 25.9, pinch 8.6 / 18.5, growing wood 17.4 / 29.8; Audit 70's build (2 runs):
+  10× 12.4–13.3 / 23.4–27.7, fire front 11.5–12.2 / 25.6–27.1, pinch 6.3–7.9 / 18.5–19.8.

@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.90 (2026-12-16)
+- **A check-up, nothing new to see.** The time-lapse, the snow and the frame rate were looked over on phone and PC
+  sizes: no bugs found in the game, speed the same as ten versions ago. Behind the scenes, two new checks keep the notes honest.
+
 ## v0.3.89 (2026-12-16)
 - **Sheets in the time-lapse.** Under the year line, three buttons: **Map**, **Forest** and **Water**. Forest shows
   your woods strong over pale land; Water shows the lakes and rivers. Play or scrub on any of them to watch the
