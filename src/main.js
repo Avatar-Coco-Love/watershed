@@ -306,7 +306,7 @@ const input = makeInput(canvas, cam, {
   },
   hover(e) { if (e) toCells(e); brush.visible = !!e && onMap(e); fr.dirty = true; },
   view() { viewMoved = true; view = viewOf(cam); fr.viewMoved(); },
-  pinch(on) { fr.glide(on); }, // moved by a CSS transform while two fingers are down, drawn when they lift
+  pinch(on) { fr.glide(on); }, // moved by a CSS transform while two fingers, a pan or the wheel move it, drawn when they stop
 });
 
 // § keyboard brush: arrows move it, Enter or E holds it down

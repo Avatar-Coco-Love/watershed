@@ -201,3 +201,7 @@ From Later:
 ## Debt fixed in Build 92 (PR 92, D-272; moved word for word)
 - How to play reads the bar once per opening: a phone turned while the page shows keeps the other bar's two touch
   rows until it is opened again (Audit 60, D-119). Claude: wording
+
+## Debt fixed in Build 94 (PR 94, D-274; moved word for word)
+- The wheel and a mouse pan still redraw each frame (lines scaled, D-207); the pinch glides (D-237). If a PC trackpad
+  shows a hitch, give them the same glide. Claude: code

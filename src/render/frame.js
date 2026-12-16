@@ -139,11 +139,12 @@ export function makeFrame(o) {
     return { x0: view.x + (b.x0 - 1) * k - pad, y0: view.y + (b.y0 - 1) * k - pad, x1: view.x + (b.x1 + 2) * k + pad, y1: view.y + (b.y1 + 2) * k + pad };
   }
 
-  // § glide (Build 61). While two fingers are down, the frame already drawn is moved and scaled by a CSS transform on
-  // the canvas: the browser's compositor does that without repainting a pixel, where a redraw of the sheet and the
-  // lines at 2× pixels cost a slow phone most of a frame (37 fps in Audit 60). A real draw comes when the fingers lift,
-  // when they rest CONTOUR_SETTLE_MS, or when the canvas was emptied (a resize); it clears the transform. Damage
-  // from the running valley waits for that draw. Returns true when the transform stood in for a draw.
+  // § glide (Build 61). While two fingers are down (and from Build 94 a mouse pan or the wheel, D-274), the frame
+  // already drawn is moved and scaled by a CSS transform on the canvas: the browser's compositor does that without
+  // repainting a pixel, where a redraw of the sheet and the lines at 2× pixels cost a slow phone most of a frame (37 fps
+  // in Audit 60). A real draw comes when the fingers lift (the pan ends, the wheel rests WHEEL_REST_MS), when they
+  // rest CONTOUR_SETTLE_MS, or when the canvas was emptied (a resize); it clears the transform. Damage from the running
+  // valley waits for that draw. Returns true when the transform stood in for a draw.
   // Land the moved frame uncovers (panning, or zooming out) shows the map sheet without lines from `under`, a copy of
   // the sheet at one pixel a cell behind the screen canvas, scaled by the compositor too, so no paper slides in.
   let gliding = false, glidden = false, under = null;
@@ -195,7 +196,8 @@ export function makeFrame(o) {
       layerView = null; f.full = true;
     },
     viewMoved() { viewMovedAt = performance.now(); f.dirty = true; },
-    // Two fingers came down (true) or all lifted (false): § glide. The lift draws the frame at the view it left.
+    // Two fingers, a mouse pan or the wheel began (true) or all stopped (false): § glide. The stop draws the frame at
+    // the view it left.
     glide(on) {
       gliding = on;
       if (on) { if (!under) makeUnder(); under.getContext('2d').drawImage(sheet, 0, 0); }
