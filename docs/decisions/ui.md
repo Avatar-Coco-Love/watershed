@@ -60,3 +60,10 @@ dropped while sound is off. Volume: − and + in the menu under Sound, five step
 Not chosen: a slider (the menu's keys are buttons-only, and a thumb under 44 px); queuing sounds while paused (a burst
 on return); a sound per tree felled or cell burned (spam at 10×); birdsong or new creatures (the owner's call); a
 preview tick on a volume change (the menu is paused, so silent by Sound 1's rule).
+
+### D-272 How to play follows a turned phone while it shows (Claude: UI, Build 92; D-269, refines D-119)
+While How to play is open, the touch rows refill as soon as the bar folds or opens (a phone turned) or the pointer
+changes (a mouse plugged into a tablet), keeping the plate's scroll and Back's focus. Watched by a MutationObserver
+on the bar's class, so it reads the bar after layout() has fitted it. Not chosen: a resize listener (it can run
+before the bar is fitted); naming both bars' buttons at once (longer, and the Audit 60 check is that it names only
+what shows); closing the page on a turn (loses the reader's place).

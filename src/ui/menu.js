@@ -3,7 +3,7 @@
 // While open the menu is modal: the clock is paused, the map and the bar take nothing, Tab stays inside the plate.
 // How to play (Build 57, systems/help.md) is a third step of the same plate: its button, or H or ? from the map.
 import * as C from '../config.js';
-import { fillHelp } from './help.js';
+import { fillHelp, followHelp } from './help.js';
 import { clockLabel } from '../sim/clock.js';
 
 // § seed: a random whole number from 1 to NEW_SEED_MAX, never the current one. Not part of the simulation (no salt).
@@ -34,6 +34,7 @@ export function makeMenu(game, hooks) {
   const ask = $('menu-ask'), go = $('menu-go'), help = $('menu-help'), plate = root.querySelector('.menu-plate');
   let open = false, step = 'main', wasPaused = false, linkSeed = 0;
   $('menu-version').textContent = 'v' + C.VERSION;
+  followHelp($('help-list'), () => open && step === 'help'); // a phone turned while it shows (Build 92)
 
   const sheet = () => { const { year } = clockLabel(game.clock); return { name: 'Survey sheet No. ' + game.seed, year }; };
   function show(to, focus = 'menu-continue') {

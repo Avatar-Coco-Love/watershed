@@ -197,3 +197,7 @@ Moved from `ROADMAP.md` in Build 76:
 From Later:
 - Snowy and thin winters from the seed (Q-044 c, not picked first) · Daily seeded scenario
 - Bends after Year 100 travel ~0.4 cells in 25 years, under D-122's ~1 (D-261): a Design PR could look for the cause
+
+## Debt fixed in Build 92 (PR 92, D-272; moved word for word)
+- How to play reads the bar once per opening: a phone turned while the page shows keeps the other bar's two touch
+  rows until it is opened again (Audit 60, D-119). Claude: wording

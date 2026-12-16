@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.92 (2026-12-16)
+- **How to play follows a turned phone.** With How to play open, turn the phone: the lines about the bar's buttons
+  now change at once to match the bar you see (one sheet button and one speed button upright; every sheet and speed
+  sideways). Before, they changed only when the page was opened again.
+
 ## v0.3.91 (2026-12-16)
 - **Snowy and thin winters.** Some winters are snowy: the white reaches far down the slopes, and the streams below
   run fuller into summer. Some are thin: only the peaks go white and the rain runs off at once. The clock plate says
@@ -88,17 +93,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
   its rain down at once, as before. Plant the slopes above a stream to steady it. Older saves load as before.
 - **Picks (your run of 6 takes my recommendation, D-251; change any with one line):** a full wood soaks 9 tenths
   of the rain; it seeps out over one season.
-
-## v0.3.77 (2026-12-15)
-- **Tree marks keep up at 10×.** On a big, growing wood the map's little trees used to trail the seasons by several
-  seconds; now they redraw about three times as fast, without slowing the frame. The trees look the same.
-
-## v0.3.76 (2026-12-15)
-- **No change to play: a test that didn't pan out.** Two ways to keep river bends wandering after the first century
-  were tried over hundreds of simulated years; neither helped enough, so both stay off. The reason: every river bed
-  slowly fills with washed-down soil, bends or not. A big flood that scours the beds is the likely fix (your pick).
-
-## v0.3.75 (2026-12-15)
-- **No change to play: a plan.** A map of how everything in the valley touches everything else (woods, soil, water,
-  floods, marsh, fire, beavers, salmon, river bends), the loops still open, and how scenarios with goals will work.
-  Found: rivers stop wandering after about a hundred years because their beds slowly fill; the next update fixes it.

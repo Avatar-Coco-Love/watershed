@@ -10,7 +10,7 @@
 | `QUESTIONS-FIRE.md` | Open questions: drought and fire | Before asking about dry years or fire |
 | `decisions/process.md` | How we work (D-001+) | Changing the workflow |
 | `decisions/design.md` | Game decisions (D-100+) | Touching a mechanic or the look |
-| `decisions/ui.md` | UI layout, wording and sound picks (D-114+; older ones in `design.md`) | Touching the bar, hints, layout or sound |
+| `decisions/ui.md` | UI layout, wording and sound picks (D-114+; How to play follows a turned phone, D-272; older ones in `design.md`) | Touching the bar, hints, layout or sound |
 | `decisions/tech.md` | Code and tool decisions (D-200+) | Touching architecture or tests |
 | `decisions/drawing.md` | How the map is drawn within budget (D-204, D-209, D-210, D-218, D-219, D-223, D-224, D-233, D-234, D-235, D-236) | Touching drawing or perf |
 | `decisions/frame.md` | A frame on screen while the view moves: the pinch's glide (D-237); tree marks at 10× (D-253) | Touching pinch, pan or zoom drawing, or the tree marks' queue |
