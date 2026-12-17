@@ -56,7 +56,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Build 98: the Plant dab moves out of `src/main.js` into `src/ui/plant.js` (PR 98, D-279; its Debt line moved word for word)
 - [x] Build 99: the autosave saves only when something changed, and less often at 10× (PR 99, D-280; its Debt line moved word for word)
 - [x] Audit 100: four sweeps of PRs 91 to 99; the touch tool shows the winter line, now checked (PR 100)
-- [ ] Build 101: tree ages beyond 255 years survive a save (Debt; `SAVE_FORMAT` bump, an upgrade step and its test). Ready, Claude: code
+- [x] Build 101: tree ages beyond 255 years survive a save (PR 101, D-281, `SAVE_FORMAT` 13; its Debt line moved word for word)
 - [ ] Build 102: Today's valley, a daily seed everyone shares (Later, "Daily seeded scenario"; a seed from the date, no
   goals or story). Ready; Shared mechanics take the recommended option and the question is queued (D-278)
 - [ ] Build 103: `npm run touch` also checks How to play and the confirm plate (Debt). Ready, Claude: tools
@@ -74,6 +74,5 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
-- Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code
 - `npm run touch` opens the menu's main plate (Audit 80) and the time-lapse plate (Audit 90), and shows every line of the clock plate (Audit 100, checked); How to play's sizes are checked in `help.test`, the confirm
   plate by hand. Add those two to the tool if a plate ever changes size. Claude: tools

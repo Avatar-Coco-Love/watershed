@@ -3,13 +3,13 @@ import * as C from '../config.js';
 import { readBeavers, readInvite } from './beaver.js';
 import { readSalmon } from './salmon.js';
 
-// § shape (SAVE_FORMAT 12)
-// { format: 12, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
+// § shape (SAVE_FORMAT 13)
+// { format: 13, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
 //   water: { steps, depth: base64 of Uint16 little-endian (√depth × 65535),
 //            fx, fy: the season-long flow east and south, as heights of (1 + sign × √(|flow| / FLOW_SAVE_MAX)) / 2, or null,
 //            snow: the snow lying on each cell (sim/snow.js), as depth, or null when none lies } or null,
 //   soil: base64 of Uint16 little-endian (√soil depth × 65535) or null,
-//   forest: { cover: base64 of Uint8 (cover × 255), age: base64 of Uint8 (nearest whole year, at most 255), dead: as soil,
+//   forest: { cover: base64 of Uint8 (cover × 255), age: base64 of Uint16 little-endian (nearest whole year; Uint8, at most 255, before 13), dead: as soil,
 //             burn: base64 of Uint8 (sim/fire.js: 1 burning, 2+ years since a fire + 1),
 //             wet: base64 of Uint8 (sim/wetland.js: soaked years, signed, as its low byte),
 //             beavers: [dam cell, year come, flags, ...] (sim/beaver.js: 3 whole numbers a colony),
@@ -45,7 +45,19 @@ export const UPGRADES = {
   10: s => ({ ...s, format: 11, water: s.water ? { ...s.water, fx: null, fy: null } : null, forest: s.forest ? { ...s.forest, fishRings: [], fed: null } : null }),
   // 11 → 12: snow arrives (Snowmelt 1, systems/snowmelt.md). An old valley has none lying; its next winter lays it.
   11: s => ({ ...s, format: 12, water: s.water ? { ...s.water, snow: null } : null }),
+  // 12 → 13: tree ages are kept in 16 bits, not 8 (Build 101), so a stand past 255 years keeps its age. An old valley's
+  // ages (255 at most) are read as they were; ages that can't be read are left as they are, and readSave drops the trees.
+  12: s => ({ ...s, format: 13, forest: s.forest ? { ...s.forest, age: age8to16(s.forest.age, s.size * s.size) } : null }),
 };
+function age8to16(b64, n) {
+  try {
+    const s = atob(b64);
+    if (s.length !== n) return b64;
+    const b = new Uint8Array(n * 2);
+    for (let i = 0; i < n; i++) b[i * 2] = s.charCodeAt(i);
+    return base64(b);
+  } catch (_) { return b64; }
+}
 
 // § heights ↔ base64 (Uint16: steps of 1/65535, far finer than any brush stroke)
 function bytes16(height, f = v => v) {
@@ -65,7 +77,7 @@ function decodeHeights(b64, n, f = v => v) {
   for (let i = 0; i < n; i++) out[i] = f((s.charCodeAt(i * 2) | (s.charCodeAt(i * 2 + 1) << 8)) / 65535);
   return out;
 }
-// § bytes ↔ base64 (Uint8: cover in steps of 1/255, age in whole years)
+// § bytes ↔ base64 (Uint8: cover in steps of 1/255; ages are whole years in Uint16, see ageUp)
 function bytes8(a, f) {
   const bytes = new Uint8Array(a.length);
   for (let i = 0; i < a.length; i++) bytes[i] = Math.round(Math.min(255, Math.max(0, f(a[i]))));
@@ -79,6 +91,8 @@ function decodeBytes(b64, n, f) {
   return out;
 }
 const decodeDepth = (b64, n) => decodeHeights(b64, n, v => v * v);
+// § ages ↔ heights (Build 101): whole years, 0 to 65535, as a Uint16 each.
+const ageUp = a => Math.round(a) / 65535, decodeAge = (b64, n) => decodeHeights(b64, n, v => Math.round(v * 65535));
 // § flow ↔ heights (Audit 70): signed, kept as its square root so a trickle keeps fine steps and a river still fits.
 const flowUp = v => (1 + Math.sign(v) * Math.sqrt(Math.min(1, Math.abs(v) / C.FLOW_SAVE_MAX))) / 2;
 const flowDown = u => { const t = 2 * u - 1; return Math.sign(t) * t * t * C.FLOW_SAVE_MAX; };
@@ -116,7 +130,7 @@ export function* saveSteps(terrain, clock, water = null, soil = null, forest = n
   const snow = w && w.snow ? yield* b16(w.snow, Math.sqrt) : null;
   const soilText = so ? yield* b16(so, Math.sqrt) : null;
   let trees = null;
-  if (f) trees = { cover: yield* b8(f.cover, c => c * 255), age: yield* b8(f.age, Math.round), dead: yield* b16(f.dead, Math.sqrt), burn: yield* b8(f.burn, v => v), wet: yield* b8(f.wet, v => v & 255), beavers: f.beavers, invite: f.invite, salmon: f.salmon, fishInvite: f.fishInvite, fishRings: f.fishRings, fed: bits(f.fed, f.cover.length) };
+  if (f) trees = { cover: yield* b8(f.cover, c => c * 255), age: yield* b16(f.age, ageUp), dead: yield* b16(f.dead, Math.sqrt), burn: yield* b8(f.burn, v => v), wet: yield* b8(f.wet, v => v & 255), beavers: f.beavers, invite: f.invite, salmon: f.salmon, fishInvite: f.fishInvite, fishRings: f.fishRings, fed: bits(f.fed, f.cover.length) };
   const text = JSON.stringify({ ...head, heights, clock: cl, water: w ? { steps: w.steps, depth, fx, fy, snow } : null, soil: soilText, forest: trees });
   yield; // the caller writes it in a slice of its own
   return text;
@@ -177,7 +191,7 @@ export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
   const f = s.forest;
   if (f && typeof f.cover === 'string' && typeof f.age === 'string' && typeof f.dead === 'string') {
     try {
-      const cover = decodeBytes(f.cover, size * size, v => v / 255), age = decodeBytes(f.age, size * size, v => v), dead = decodeDepth(f.dead, size * size);
+      const cover = decodeBytes(f.cover, size * size, v => v / 255), age = decodeAge(f.age, size * size), dead = decodeDepth(f.dead, size * size);
       // Scars that can't be read are dropped (no fires, no scars), never a reason to lose the trees.
       let burn = null;
       if (typeof f.burn === 'string') { try { const b = decodeBytes(f.burn, size * size, v => v); burn = b && Uint8Array.from(b); } catch (_) { burn = null; } }

@@ -44,3 +44,10 @@ speed the running clock saves every `AUTOSAVE_FAST_SECONDS` = 15 (5 at 1× and 3
 10× 12 → 4 writes a minute; paused with a key a second 60 → 2. Hide and close still save at once.
 Not chosen: a hash of the text (cheaper to keep, a collision could skip a real save); only saving once the clock has
 moved (a stroke while paused is a change too); slicing the write itself (storage has no partial write).
+
+### D-281 Build 101: tree ages saved in 16 bits (Claude: code, Build 101)
+`SAVE_FORMAT` 13 saves `forest.age` as whole years in a Uint16 each (to 65535, base64, as the heights), so a stand
+past 255 years keeps its age. `UPGRADES[12]` widens a format-12 save's 8-bit ages (255 at most) to 16 bits; ages it
+can't read pass through and the load drops only the trees, as before. ~87 KB more for a 256² save.
+Not chosen: a separate high-byte field beside the 8-bit ages (two fields for one number); reading both shapes in
+`readSave` without an upgrade step (against the save rules); a cap at 1000 years in 10 bits (no real saving in base64).
