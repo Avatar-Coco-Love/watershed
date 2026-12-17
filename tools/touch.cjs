@@ -1,5 +1,5 @@
 // An Audit's touch and layout sweep (Audit 40, D-016): at each phone, tablet and PC size, for a new player (hints on)
-// and a returning one, with the clock plate at its widest ("Year 500", "Wet year", "Dry year · Fire"): every button
+// and a returning one, with the clock plate at its widest ("Winter", "Year 500", "Wet year", "Dry year · Fire", "Snowy winter": Audit 100): every button
 // at least 44 px and on screen, no overlap between the plates, the map, the hint and the bar, the bar's rows, and any
 // console error; then the menu's buttons, opened, and the time-lapse plate's (Audit 90). One line per size. Run: `npm run touch`.
 const { serve } = require('../tests/serve.cjs');
@@ -14,7 +14,7 @@ const SIZES = [[390, 844, 1], [375, 667, 1], [360, 740, 1], [320, 568, 1], [568,
       page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
       if (!fresh) await page.addInitScript(() => localStorage.setItem('watershed.hints', 'all'));
       await page.goto(srv.url + '?seed=3'); await page.waitForFunction(() => window.__ws && window.__ws.game);
-      await page.evaluate(() => { for (const id of ['wet', 'dry', 'fire']) document.getElementById(id).hidden = false; document.getElementById('year').textContent = '500'; window.dispatchEvent(new Event('resize')); });
+      await page.evaluate(() => { for (const id of ['wet', 'dry', 'fire', 'winter']) document.getElementById(id).hidden = false; document.getElementById('winter').textContent = 'Snowy winter'; document.getElementById('season').textContent = 'Winter'; document.getElementById('year').textContent = '500'; window.dispatchEvent(new Event('resize')); });
       await page.waitForTimeout(400);
       const r = await page.evaluate(() => {
         const vis = el => el && !el.hidden && !el.closest('[hidden]') && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0;

@@ -68,6 +68,12 @@ async function run() {
   const simDom = walk('src/sim').filter(f => /\b(document|window|canvas)\b/.test(read(f)));
   check('src/sim has no DOM access (CLAUDE.md)', simDom.length === 0, simDom.join(', '));
 
+  // Audit 100: `npm run touch` shows the clock plate at its widest, so it names every line the plate can show.
+  const plate = (read('index.html').match(/<div id="clock"[^\n]*<\/div>/) || [''])[0];
+  const lines = [...plate.matchAll(/<span id="([a-z]+)" hidden/g)].map(m => m[1]), touchTool = read('tools/touch.cjs');
+  const unshown = lines.filter(id => !touchTool.includes(`'${id}'`));
+  check('npm run touch shows every hidden line of the clock plate', lines.length > 0 && unshown.length === 0, unshown.join(', '));
+
   const inbox = fs.readdirSync(path.join(ROOT, 'docs/inbox')).filter(f => f !== 'README.md');
   check('inbox processed (only README left)', inbox.length === 0, inbox.join(', '));
   return out;

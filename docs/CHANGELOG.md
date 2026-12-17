@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.100 (2026-12-17)
+- **Nothing you see changes.** A check-up of the last nine updates: no bugs found, the game runs as fast as it did
+  ten updates ago, and the layout check now covers the "Snowy winter" line on the clock plate.
+
 ## v0.3.99 (2026-12-17)
 - **Fewer pauses to save.** At 10× the valley is saved every 15 seconds instead of every 5, and a key or button that
   changes nothing no longer saves it again. Hiding or closing the page still keeps everything.
