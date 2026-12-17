@@ -2,7 +2,9 @@
 // valley asks once, then starts over on a fresh seed. A `?seed=` link for another valley asks the same way first.
 // While open the menu is modal: the clock is paused, the map and the bar take nothing, Tab stays inside the plate.
 // How to play (Build 57, systems/help.md) is a third step of the same plate: its button, or H or ? from the map.
+// Today's valley (Build 102, systems/today.md) starts the day's shared survey sheet after the same confirm step.
 import * as C from '../config.js';
+import { todaySeed, dayLabel } from './today.js';
 import { fillHelp, followHelp } from './help.js';
 import { clockLabel } from '../sim/clock.js';
 
@@ -26,28 +28,37 @@ function startSeed(n) { try { location.replace(location.pathname + '?seed=' + n 
 // § wiring. `game` holds the seed and clock; hooks: hud (sync), opened() (save, end a held brush), hintsAgain() (How
 // to play's last button, Build 58: the first hints start over, then the menu closes), and optionally start(seed)
 // (default: load the page again on that seed, as a new valley) and kept() (a link was refused; default: tidy the
-// address).
+// address), now() (the time Today's valley reads, default Date.now).
 export function makeMenu(game, hooks) {
-  hooks = { start: startSeed, kept: () => tidyAddress(''), ...hooks };
+  hooks = { start: startSeed, kept: () => tidyAddress(''), now: () => Date.now(), ...hooks };
   const $ = id => document.getElementById(id);
   const btn = $('menu-btn'), root = $('menu'), main = $('menu-main'), confirm = $('menu-confirm');
   const ask = $('menu-ask'), go = $('menu-go'), help = $('menu-help'), plate = root.querySelector('.menu-plate');
-  let open = false, step = 'main', wasPaused = false, linkSeed = 0;
+  const today = $('menu-today');
+  let open = false, step = 'main', wasPaused = false, linkSeed = 0, dayAsked = 0;
   $('menu-version').textContent = 'v' + C.VERSION;
   followHelp($('help-list'), () => open && step === 'help'); // a phone turned while it shows (Build 92)
 
   const sheet = () => { const { year } = clockLabel(game.clock); return { name: 'Survey sheet No. ' + game.seed, year }; };
   function show(to, focus = 'menu-continue') {
     step = to;
-    main.hidden = to !== 'main'; confirm.hidden = to !== 'confirm' && to !== 'link'; help.hidden = to !== 'help';
+    main.hidden = to !== 'main'; confirm.hidden = !['confirm', 'link', 'today'].includes(to); help.hidden = to !== 'help';
     plate.scrollTop = 0;
-    const s = sheet();
-    if (to === 'main') { $('menu-line').textContent = `${s.name} · Year ${s.year}`; $(focus).focus(); return; }
+    const s = sheet(), t = hooks.now(), day = todaySeed(t);
+    if (to === 'main') {
+      // The day's sheet is read each time the menu shows, so a menu left open past 00:00 UTC offers the new one.
+      const isToday = game.seed === day;
+      $('menu-line').textContent = `${s.name} · Year ${s.year}` + (isToday ? ' · Today\'s valley' : '');
+      today.hidden = isToday; if (isToday && focus === 'menu-today') focus = 'menu-continue';
+      $(focus).focus(); return;
+    }
     if (to === 'help') { fillHelp($('help-list')); $('help-back').focus({ preventScroll: true }); return; }
+    if (to === 'today') dayAsked = day;
     ask.textContent = to === 'link'
       ? `Start survey sheet No. ${linkSeed}? ${s.name} (Year ${s.year}) will be gone.`
+      : to === 'today' ? `Start today's valley (${dayLabel(t)}), survey sheet No. ${day}? ${s.name} (Year ${s.year}) will be gone.`
       : `Start a new valley? ${s.name} (Year ${s.year}) will be gone.`;
-    go.textContent = to === 'link' ? 'Start No. ' + linkSeed : 'New valley';
+    go.textContent = to === 'link' ? 'Start No. ' + linkSeed : to === 'today' ? 'Today\'s valley' : 'New valley';
     $('menu-keep').focus();
   }
   function openMenu(to = 'main') {
@@ -68,18 +79,19 @@ export function makeMenu(game, hooks) {
   // Esc, M, Keep this one, Back and a tap outside: one step back (the confirm and help steps go back to the menu; a
   // link's confirm and the menu itself close).
   function back() {
-    if (step === 'confirm') show('main'); else if (step === 'help') show('main', 'menu-help-btn'); else close();
+    if (step === 'confirm') show('main'); else if (step === 'today') show('main', 'menu-today'); else if (step === 'help') show('main', 'menu-help-btn'); else close();
   }
 
   // § buttons (touch, mouse, and Enter or Space on a focused button)
   btn.addEventListener('click', () => open ? close() : openMenu());
   $('menu-continue').addEventListener('click', close);
   $('menu-new').addEventListener('click', () => show('confirm'));
+  today.addEventListener('click', () => show('today'));
   $('menu-keep').addEventListener('click', back);
   $('menu-help-btn').addEventListener('click', () => show('help'));
   $('help-back').addEventListener('click', back);
   $('help-hints').addEventListener('click', () => { if (hooks.hintsAgain) hooks.hintsAgain(); close(); });
-  go.addEventListener('click', () => hooks.start(step === 'link' ? linkSeed : newSeed(game.seed)));
+  go.addEventListener('click', () => hooks.start(step === 'link' ? linkSeed : step === 'today' ? dayAsked : newSeed(game.seed)));
   root.addEventListener('click', e => { if (e.target === root) close(); });
   root.addEventListener('pointerdown', e => e.stopPropagation());
   btn.addEventListener('pointerdown', e => e.stopPropagation());

@@ -67,3 +67,12 @@ changes (a mouse plugged into a tablet), keeping the plate's scroll and Back's f
 on the bar's class, so it reads the bar after layout() has fitted it. Not chosen: a resize listener (it can run
 before the bar is fitted); naming both bars' buttons at once (longer, and the Audit 60 check is that it names only
 what shows); closing the page on a turn (loses the reader's place).
+
+### D-282 Today's valley: the button, its words and the date mapping (Claude: UI and code, Build 102; D-278)
+Menu → Today's valley, under New valley, asks with the same confirm step ("Start today's valley (17 December),
+survey sheet No. N? …"; go button "Today's valley"), then starts the sheet as New valley does. The sheet is
+`hash32(1201, UTC day number) % NEW_SEED_MAX + 1` (`ui/today.js`, pure, pinned by a test: changing it hands everyone
+a different valley). On today's sheet the menu line ends "· Today's valley" and the button hides. Shared picks taken
+as recommended (D-278): the UTC day (Q-046), the one save (Q-047). Not chosen: the plain date as a number
+(20261217 is past 99 999); the day number itself as the seed (neighbouring days would be neighbouring sheets in
+order, guessable); a greyed button on today's sheet (a disabled button breaks the menu's Tab loop).

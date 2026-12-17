@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.102 (2026-12-17)
+- **Today's valley.** Menu → Today's valley starts the day's survey sheet: the same valley for everyone who plays
+  today, a new one each day at midnight UTC (morning in Asia, evening the day before in the Americas). It asks first,
+  as New valley does, since it replaces the valley you have. On today's valley the menu says so.
+
 ## v0.3.101 (2026-12-17)
 - **Very old woods keep their age.** A stand older than 255 years used to come back from a save as 255 years old;
   now it keeps its true age. Older saves load as before, every tree as it was.

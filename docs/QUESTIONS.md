@@ -37,3 +37,13 @@ The Year-500 share picture (PR 87) shows the valley now, a strip of earlier year
 wetlands, salmon run). Should it also tell the valley's story in words? (a, recommended) not yet: facts only until
 the scenarios have their story (Q-004); (b) one line naming the valley's biggest moment, from lines you write
 ("Year 212: the great fire"); (c) your own idea. PR 87 ships with (a)'s facts; nothing waits on this.
+
+## Q-046 Today's valley: whose midnight? (Shared: mechanics, Build 102, `systems/today.md`)
+(a, recommended, built) the UTC date: the whole world has the same valley at the same moment; it changes at 09:00 in
+Tokyo and 16:00 (the day before) in Los Angeles; (b) each player's own midnight: "today" matches the phone's
+calendar, but two friends on different continents can be on different valleys for part of a day.
+
+## Q-047 Today's valley: one save or its own? (Shared: mechanics, Build 102, `systems/today.md`)
+(a, recommended, built) one save, as now: Today's valley replaces your valley after the same confirm as New valley;
+(b) its own save beside your valley, so you can play today's and come back to yours (a menu row to switch, a bigger
+save on the phone).

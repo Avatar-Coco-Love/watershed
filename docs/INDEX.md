@@ -10,7 +10,7 @@
 | `QUESTIONS-FIRE.md` | Open questions: drought and fire | Before asking about dry years or fire |
 | `decisions/process.md` | How we work (D-001+) | Changing the workflow |
 | `decisions/design.md` | Game decisions (D-100+) | Touching a mechanic or the look |
-| `decisions/ui.md` | UI layout, wording and sound picks (D-114+; How to play follows a turned phone, D-272; older ones in `design.md`) | Touching the bar, hints, layout or sound |
+| `decisions/ui.md` | UI layout, wording and sound picks (D-114+; How to play follows a turned phone, D-272; Today's valley, D-282; older ones in `design.md`) | Touching the bar, hints, layout or sound |
 | `decisions/tech.md` | Code and tool decisions (D-200+) | Touching architecture or tests |
 | `decisions/drawing.md` | How the map is drawn within budget (D-204, D-209, D-210, D-218, D-219, D-223, D-224, D-233, D-234, D-235, D-236) | Touching drawing or perf |
 | `decisions/frame.md` | A frame on screen while the view moves: the pinch's glide (D-237), the wheel and pan's too (D-274); tree marks at 10× (D-253) | Touching pinch, pan or zoom drawing, or the tree marks' queue |
@@ -22,7 +22,7 @@
 | `decisions/lapse.md` | The time-lapse and its share picture (D-264); PR 88's pick, Time-lapse 2 (D-265); Build 87's look picks (D-267); Build 88's marks (D-268); Build 89's sheet switch (D-270) | Touching the time-lapse or the share picture |
 | `decisions/upkeep.md` | Upkeep: the cost of a step, the size of a file; Design 95's picks, Builds 96 and 97 (D-275); the red rings' search cut (D-276); § sheets out of main.js (D-277); the Plant dab out (D-279); the autosave saves less (D-280); tree ages in 16 bits (D-281) | Touching the autumn step's cost or main.js's size |
 | `decisions/sim.md` | Simulation decisions: water, erosion, weather (D-206, D-208, D-211+), soil, forest, rock, silt (D-213 to D-217) | Touching a sim system |
-| `systems/<name>.md` | One page of current rules per system (`terrain`, `time`, `save`, `water`, `erosion`, `floods`, `soil`, `forest`, `menu`, `drought`, `fire`, `seasons`, `shores`, `sheets`, `help`, `wetlands`, `meanders`, `beavers`, `salmon`, `sound`, `links`: how they all connect, `scenarios`, `snowmelt`, `timelapse`, `upkeep`: specs for builds that keep the game light) | Working on that system |
+| `systems/<name>.md` | One page of current rules per system (`terrain`, `time`, `save`, `water`, `erosion`, `floods`, `soil`, `forest`, `menu`, `drought`, `fire`, `seasons`, `shores`, `sheets`, `help`, `wetlands`, `meanders`, `beavers`, `salmon`, `sound`, `links`: how they all connect, `scenarios`, `snowmelt`, `timelapse`, `today`: the day's shared valley, `upkeep`: specs for builds that keep the game light) | Working on that system |
 | `playtests/<milestone>.md` | A Learn step: the share message, what to watch for, results | Sharing a build, or results arrive |
 | `ORCHESTRATION.md` | PR types, subagent brief | A "continue" run, a Design, Audit or Learn PR |
 | `CHANGELOG.md` | Player-facing history | Writing the record (top entry only) |
