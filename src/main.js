@@ -24,7 +24,8 @@ import { seasonLook } from './render/seasons.js';
 import { makeSheets } from './ui/sheets.js';
 import { makeSoil } from './sim/soil.js';
 import { makeMenu, tidyAddress } from './ui/menu.js';
-import { makeForest, plantDab, canTake, forestShares } from './sim/forest.js';
+import { makeForest, forestShares } from './sim/forest.js';
+import { makePlant } from './ui/plant.js';
 import { renderForestSheet, findAllMarks, marksKey } from './render/forest.js';
 import { renderChangeSheet } from './render/change.js';
 import { makeFrame, union } from './render/frame.js';
@@ -77,9 +78,8 @@ const waterCtx = waterSheet.getContext('2d'), waterImg = waterCtx.createImageDat
 const soil = makeSoil(terrain.height, terrain.size, resume && resume.soil, water && water.depth);
 // § forest (systems/forest.md): the Worker owns the trees with the soil; a Plant stroke plants here at once (for the
 // marks) and its dabs go to the Worker on release, as a land stroke does. Once a season its trees come back, taken on
-// the same terms as the worn land; tree marks are redrawn by block (ui/treework.js).
+// the same terms as the worn land; tree marks are redrawn by block (ui/treework.js). The Plant dab: ui/plant.js.
 const forest = makeForest(terrain.size, resume && resume.forest);
-let dabs = [];
 const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, fx: water && water.fx, fy: water && water.fy, snow: water && water.snow, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
   r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 // The tree marks (ui/treework.js, Build 59): taken on the worn land's terms, redrawn a block a frame.
@@ -88,6 +88,10 @@ const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b)
   fedBanks: () => key.tell('fed'), ringed: () => key.tell('fishRing') }); // Salmon 2: the banks fed; red rings
 // § invite (ui/invite.js, Beavers 2): a tap on a site's ring brings beavers the next spring.
 const invite = makeInvite(forest, terrain.size, { link, tell: w => key.tell(w), relines: b => relines(b), box: treeWork.box });
+const planter = makePlant(forest, terrain.size, { soil, water: () => water, planted: b => treeWork.planted(b), relines: b => relines(b),
+  forestShown: () => sheets.shown === 'forest', paintForest: b => { const w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1;
+    renderForestSheet(waterImg, terrain.size, forest, soil.depth, water.depth, b); putWater(b.x0, b.y0, w, h); compose(b.x0, b.y0, w, h); } });
+const takesAt = (px, py) => planter.takesAt(view, px, py); // the Plant ring is dashed where saplings won't take
 const grownTrees = r => treeWork.take(r, link.seq, !!(stroke || brush.key));
 // § fire (ui/firework.js, systems/fire.md): a reply whose steps changed a fire or a scar brings `burn`; embers and
 // stumps are redrawn by block, and a cell just lit or burned loses its tree marks at once, mid-stroke too (Build 43).
@@ -191,7 +195,11 @@ function brushRadius() {
 }
 // `dt`: real seconds the brush was held, or null for a single tap. The Plant tool plants saplings instead (sim/forest.js).
 function shape(dt) {
-  if (game.tool === 'plant') return plant(dt === null ? C.PLANT_TAP : C.PLANT_RATE * dt);
+  if (game.tool === 'plant') { // ui/plant.js
+    const box = planter.dab(brush.x, brush.y, brushRadius(), dt === null ? C.PLANT_TAP : C.PLANT_RATE * dt);
+    if (box && stroke) stroke.box = union(stroke.box, box);
+    return;
+  }
   if (game.tool === 'invite') { const k = view.side / terrain.size; if (dt === null && invite.tap(view, view.x + brush.x * k, view.y + brush.y * k) >= 0) saver.changed = true; return; }
   const sign = (game.tool === 'lower') !== brush.invert ? -1 : 1;
   const box = applyBrush(terrain, brush.x, brush.y, brushRadius(), sign * (dt === null ? C.BRUSH_TAP : C.BRUSH_RATE * dt));
@@ -201,28 +209,10 @@ function shape(dt) {
   redraw(box);
 }
 let landMoved = false;
-function plant(amount) {
-  const r = brushRadius(), box = plantDab(forest, soil.depth, water && water.depth, brush.x, brush.y, r, amount);
-  if (!box) return;
-  dabs.push([brush.x, brush.y, r, amount]);
-  if (stroke) stroke.box = union(stroke.box, box);
-  treeWork.planted(box);
-  if (sheets.shown === 'forest' && water) { // the Forest sheet shows the saplings at once, even paused
-    const w = box.x1 - box.x0 + 1, h = box.y1 - box.y0 + 1;
-    renderForestSheet(waterImg, terrain.size, forest, soil.depth, water.depth, box);
-    putWater(box.x0, box.y0, w, h); compose(box.x0, box.y0, w, h);
-  }
-  relines(box);
-}
-// Will saplings take under this screen point? (The Plant ring is dashed where they won't: rock, open water, wetland.)
-function takesAt(px, py) {
-  const k = terrain.size / view.side, x = Math.floor((px - view.x) * k), y = Math.floor((py - view.y) * k);
-  return x >= 0 && y >= 0 && x < terrain.size && y < terrain.size && canTake(soil.depth, water && water.depth, y * terrain.size + x, forest.wet);
-}
 // A stroke is over: the Worker gets the new land, or the stroke's dabs to plant.
 function sendStroke() {
   if (landMoved) link.land(terrain.height);
-  if (dabs.length) link.plant(dabs.splice(0));
+  planter.send(link);
   landMoved = false;
 }
 // Redraw a changed box of cells: the tint and shading image, and the contour chunks over it.
@@ -272,7 +262,7 @@ const input = makeInput(canvas, cam, {
       redraw(stroke.box);
       if (landMoved) link.land(terrain.height);
     }
-    dabs = []; landMoved = false;
+    planter.clear(); landMoved = false;
     stroke = null; brush.pointer = null; brush.invert = false; brush.visible = false; fr.dirty = true;
   },
   hover(e) { if (e) toCells(e); brush.visible = !!e && onMap(e); fr.dirty = true; },

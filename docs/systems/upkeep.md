@@ -56,7 +56,7 @@ sheets (`budget.test`), and the pictures: one screenshot per sheet at 390×844 b
 
 **Player-facing.** Nothing changes; the changelog says the game is tidied for what comes next.
 
-## § Build 98: the Plant dab moves out of `src/main.js` (Proposed, Build 97)
+## § Build 98: the Plant dab moves out of `src/main.js` (Proposed, Build 97; built in PR 98, D-279)
 **Why.** The Debt line's other half: main.js is 399 lines, the cap 400. `plant`, `takesAt` and the stroke's `dabs`
 (§ input and § shaping) go to `src/ui/plant.js`; main.js keeps the stroke's start and end and calls in.
 **What must not change.** Every test untouched (`forest*.test`, `invite`, `brush`), the Plant ring (dashed on a marsh),

@@ -60,9 +60,9 @@ async function run() {
   const code = [...walk('src'), ...walk('tests')].filter(f => /\.c?js$/.test(f));
   const long = code.map(f => [f, read(f).split('\n').length]).filter(([, n]) => n > CODE_CAP);
   check(`code files under ${CODE_CAP} lines`, long.length === 0, long.map(([f, n]) => `${f}=${n}`).join(', '));
-  // Build 97 (systems/upkeep.md): main.js keeps room for what comes next (Scenarios); move a block out before it grows.
+  // Build 97, lowered in Build 98 (systems/upkeep.md): main.js keeps room for what comes next (Scenarios); move a block out before it grows.
   const mainLines = read('src/main.js').trimEnd().split('\n').length;
-  check('src/main.js under 400 lines (soft cap, Build 97)', mainLines < 400, `${mainLines} lines`);
+  check('src/main.js under 390 lines (soft cap, Build 98)', mainLines < 390, `${mainLines} lines`);
   const pasted = walk('tests').filter(f => f.endsWith('.cjs') && !f.endsWith('serve.cjs')).filter(f => /createServer\s*\(/.test(read(f)));
   check('tests serve through tests/serve.cjs', pasted.length === 0, pasted.join(', '));
   const simDom = walk('src/sim').filter(f => /\b(document|window|canvas)\b/.test(read(f)));

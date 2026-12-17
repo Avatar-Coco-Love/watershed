@@ -3,6 +3,17 @@
 The owner's decisions for the run that closes the open loops (`systems/links.md`) and starts Snowmelt; newest first.
 Split from `life.md` (at its cap) in Build 77. Claude's code picks for each link go beside it here.
 
+### D-278 A sixth run of 6: the Plant dab out, the autosave, Audit 100, tree ages, Today's valley, touch plates (owner, 2026-12-17; D-010, D-269)
+The owner asked for a sixth run of 6 PRs without naming items: 98 the Plant dab out of main.js (Debt); 99 the
+autosave saves only when something changed and less often at 10× (Debt, Claude: code; measure the storage write
+before and after); 100 Audit; 101 tree ages beyond 255 years survive a save (Debt; `SAVE_FORMAT` bump with an upgrade
+step and its test); 102 Today's valley, a daily seed everyone shares (Later, "Daily seeded scenario"; a seed from
+the date, no goals or story; Shared mechanics take the recommended option and the question is queued, as in D-269);
+103 `npm run touch` also checks How to play and the confirm plate (Debt, Claude: tools). Items picked by Claude; the
+owner can change any with one line. As in D-269, every Shared question in PRs 98 to 103 takes its recommended option.
+Not chosen for this run: Scenarios (their story and goals wait on the owner, Q-004); the frames-at-10× Debt (check
+on a real phone first); the closed side edges (wait on Q-007).
+
 ### D-269 A fifth run of 6: Time-lapse 3, Audit 90, snowy and thin winters, two Debts, the bends' cause (owner, 2026-12-16; D-010, D-259)
 The owner asked for a fifth run of 6 PRs without naming items: 89 Time-lapse 3; 90 Audit; 91 Snowy and thin winters
 from the seed (Q-044 c; spec written in that Build as Snowmelt 4 in `systems/snowmelt.md`); 92 How to play follows a

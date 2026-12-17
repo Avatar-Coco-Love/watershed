@@ -217,3 +217,18 @@ From Later:
 - The Worker's autumn step reaches 64 ms unthrottled (Audit 70, 256²: `fishRings` tries up to `SALMON_RING_TRY` ways),
   ~250 ms on a 4× phone: the water lags a beat, the frames don't. The main-thread stand-in would hitch. Claude: code.
   Design 95 measured 10 to 18 ms (fishRings 3 to 7 of it); Build 96 takes it
+
+## M3 lines done in PRs 75 to 98 (moved word for word in Build 98)
+- [x] PRs 75 to 77 (Design 75 to Build 77): moved word for word to `archive/roadmap-done.md` in Audit 80
+- [x] PRs 78 to 82 (Links 1 to Snowmelt 1): moved word for word to `archive/roadmap-done.md` in Build 83
+- [x] PRs 83 to 89 (bends retry to Time-lapse 3): moved word for word to `archive/roadmap-done.md` in Build 89
+- [x] PRs 90 to 94 (Audit 90 to the wheel's glide): moved word for word to `archive/roadmap-done.md` in Design 95
+- [x] Design 95: picks Builds 96 and 97 from Debt, both Claude-led, needing nothing from the owner (D-275, `systems/upkeep.md`)
+- [x] Build 96: the autumn step's red rings cost less (PR 96, D-276; its Debt line moved word for word to `archive/roadmap-done.md`)
+- [x] Build 97: § sheets moves out of `src/main.js` into `src/ui/sheets.js` (PR 97, D-277)
+- [ ] Build 98: the Plant dab moves out of `src/main.js` (`systems/upkeep.md` § Build 98). Ready, Claude: code
+
+## Debt fixed in Build 98 (PR 98, D-279; moved word for word)
+- `src/main.js` is at 399 of 500 lines (Build 97; 429 at Audit 90; Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
+  timing, Build 51 § water sweep, Build 53 § worn land, Build 54 § fire's marks, Build 59 § the tree queue). Next near
+  the cap: the Plant dab into `src/ui/` (Build 98); § sheets moved in Build 97. Claude: code
