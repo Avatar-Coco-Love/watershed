@@ -55,7 +55,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] PRs 75 to 97 (Design 75 to Build 97): moved word for word to `archive/roadmap-done.md` (the last in Build 98)
 - [x] Build 98: the Plant dab moves out of `src/main.js` into `src/ui/plant.js` (PR 98, D-279; its Debt line moved word for word)
 - [x] Build 99: the autosave saves only when something changed, and less often at 10× (PR 99, D-280; its Debt line moved word for word)
-- [ ] Audit 100. Ready, Claude
+- [x] Audit 100: four sweeps of PRs 91 to 99; the touch tool shows the winter line, now checked (PR 100)
 - [ ] Build 101: tree ages beyond 255 years survive a save (Debt; `SAVE_FORMAT` bump, an upgrade step and its test). Ready, Claude: code
 - [ ] Build 102: Today's valley, a daily seed everyone shares (Later, "Daily seeded scenario"; a seed from the date, no
   goals or story). Ready; Shared mechanics take the recommended option and the question is queued (D-278)
@@ -67,13 +67,13 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
 - Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
-  has not grown its cost since (each audit against the last one's build, D-017). Audit 90 (2 runs, work / gap p95):
-  10× 8.5–9.7 / 21.9–25.3, fire front 11.2–12.8 / 24.0–26.9, pinch 6.4–6.9 / 18.7–18.9, growing wood 12.8–14.6 / 27.8–29.6;
-  Audit 80's build (2 runs): 10× 7.8–10.3 / 21.5–24.8, fire front 10.9–12.1 / 22.2–24.5, pinch 6.6–7.0 / 18.5–18.7.
+  has not grown its cost since (each audit against the last one's build, D-017). Audit 100 (2 runs, work / gap p95):
+  10× 8.3–10.3 / 24.6–26.2, fire front 9.6–10.7 / 23.8–30.3, pinch 5.6–6.1 / 18.8–19.1, growing wood 10.8–13.0 / 24.6–31.1;
+  Audit 90's build (2 runs): 10× 10.5–11.0 / 24.4–24.9, fire front 11.4–13.4 / 24.6–28.1, pinch 5.7–6.0 / 18.2–18.6.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code
-- `npm run touch` opens the menu's main plate (Audit 80) and the time-lapse plate (Audit 90); How to play's sizes are checked in `help.test`, the confirm
+- `npm run touch` opens the menu's main plate (Audit 80) and the time-lapse plate (Audit 90), and shows every line of the clock plate (Audit 100, checked); How to play's sizes are checked in `help.test`, the confirm
   plate by hand. Add those two to the tool if a plate ever changes size. Claude: tools

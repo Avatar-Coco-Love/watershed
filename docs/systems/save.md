@@ -23,7 +23,8 @@ Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localSt
   snow lying (`water.snow`, Snowmelt 1); its next winter lays it; snow that can't be read is none, the water kept. Not saved: the water the woods hold in the ground (`water.soak`,
   Links 1, D-254; a loaded valley's ground starts empty and fills within a season).
 - It saves `SAVE_MIN_GAP` (0.5 s) after a stroke is lifted or a button or key is pressed, every `AUTOSAVE_SECONDS` (5 s)
-  while the clock runs, and when the page is hidden or closed. Never in the middle of a stroke, except on hide.
+  while the clock runs (`AUTOSAVE_FAST_SECONDS`, 15 s, at 10×; Build 99, D-280), and when the page is hidden or closed.
+  A save the same as the last one written is not written again (D-280). Never in the middle of a stroke, except on hide.
   The timed saves run in slices, one a frame (`saveSteps`, D-222: the largest ~10 ms at 4×, against ~80 ms at once),
   from a copy taken at the first slice; on hide, close and the menu the whole save is written at once.
 - On start: the save loads. A `?seed=` link for another valley resumes it and asks first (`systems/menu.md`, Build 16);
