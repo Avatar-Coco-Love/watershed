@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.103 (2026-12-17)
+- **Behind the scenes.** The layout check now opens How to play and every "are you sure?" plate (New valley, Today's
+  valley, a shared link) on 7 screen sizes. All were fine; nothing you see changes.
+
 ## v0.3.102 (2026-12-17)
 - **Today's valley.** Menu → Today's valley starts the day's survey sheet: the same valley for everyone who plays
   today, a new one each day at midnight UTC (morning in Asia, evening the day before in the Americas). It asks first,

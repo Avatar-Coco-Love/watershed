@@ -30,3 +30,11 @@ Moved from `PROGRESS.md` in Build 76:
 
 Moved word for word from PROGRESS.md in Build 96:
 - Still open from 0.3.77 to 0.3.82: calmer floods below planted woods (78), stony moving beds (79), dead patches after two dry years (81), snow on the heights (82).
+
+Moved word for word from PROGRESS.md in Build 103:
+- **Play 0.3.89 to 0.3.102** at 10× (90, 93, 95, 97, 98, 100 change nothing you see; 102: Menu → Today's valley, the same for everyone today; 101: woods past 255 years keep their age; 96: no pause as autumn starts on a slow phone; 99: fewer save pauses at 10×). Look for: Menu → Time-lapse after Year 10,
+  Forest and Water under its year line (89); a "Snowy winter" on the plate, white far down the slopes, and a "Thin
+  winter", only the peaks (91; seed 1 has both by Year 11); Menu → How to play, then turn the phone: the bar lines
+  follow (92); on a PC, the wheel and a middle-button drag slide smoothly (94). Fun? Too subtle?
+- Still open from 0.3.83 to 0.3.88: white lingering under woods in late spring (84); snow gone early in a wet year
+  (86); Time-lapse and Share (87); tap a mark on its bar: does the line say what happened? (88)

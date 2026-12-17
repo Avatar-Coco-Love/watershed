@@ -240,3 +240,7 @@ From Later:
 
 ## Debt fixed in Build 101 (PR 101, D-281; moved word for word)
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code
+
+## Debt fixed in Build 103 (PR 103, D-283; moved word for word)
+- `npm run touch` opens the menu's main plate (Audit 80) and the time-lapse plate (Audit 90), and shows every line of the clock plate (Audit 100, checked); How to play's sizes are checked in `help.test`, the confirm
+  plate by hand. Add those two to the tool if a plate ever changes size. Claude: tools

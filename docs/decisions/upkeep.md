@@ -51,3 +51,12 @@ past 255 years keeps its age. `UPGRADES[12]` widens a format-12 save's 8-bit age
 can't read pass through and the load drops only the trees, as before. ~87 KB more for a 256² save.
 Not chosen: a separate high-byte field beside the 8-bit ages (two fields for one number); reading both shapes in
 `readSave` without an upgrade step (against the save rules); a cap at 1000 years in 10 bits (no real saving in base64).
+
+### D-283 Build 103: `npm run touch` opens every step of the menu (Claude: tools, Build 103)
+The tool opens each menu step in turn (main, How to play, and the confirm plate as New valley, Today's valley and a
+link ask it) through `window.__ws.menu`, at all 7 sizes, and reports per step: the plate off screen, a line past its
+edge, a button under 44 px, or one the plate can't scroll to. `docs.test` reads the steps from `show()` in
+`ui/menu.js` and fails if the tool's `STEPS` lacks one, so a new step can't be left out (a rule broken twice: the
+clock line in Audit 100, the confirm plate here). Next up Build 104 moves § layout out of main.js (389 of 390 lines).
+Not chosen: tapping through the menu's buttons (the link step has no button; `help.test` already taps); a separate
+test that runs the tool in `npm test` (two minutes more per run; the tool stays an Audit sweep).

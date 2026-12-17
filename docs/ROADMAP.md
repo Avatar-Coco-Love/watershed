@@ -58,13 +58,17 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Audit 100: four sweeps of PRs 91 to 99; the touch tool shows the winter line, now checked (PR 100)
 - [x] Build 101: tree ages beyond 255 years survive a save (PR 101, D-281, `SAVE_FORMAT` 13; its Debt line moved word for word)
 - [x] Build 102: Today's valley, a daily seed everyone shares (PR 102, D-282, `systems/today.md`; Q-046, Q-047 queued)
-- [ ] Build 103: `npm run touch` also checks How to play and the confirm plate (Debt). Ready, Claude: tools
+- [x] Build 103: `npm run touch` also checks How to play and the confirm plate (PR 103, D-283; its Debt line moved word for word)
+- [ ] Build 104: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (`systems/upkeep.md`;
+  main.js is 389 lines against the 390 cap). Ready, Claude: code
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
 
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
+- `src/main.js` is 389 lines, one under the `docs.test` soft cap (390): the next PR that grows it fails. Build 104
+  moves § layout out (`systems/upkeep.md`). Claude: code
 - Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
   has not grown its cost since (each audit against the last one's build, D-017). Audit 100 (2 runs, work / gap p95):
   10× 8.3–10.3 / 24.6–26.2, fire front 9.6–10.7 / 23.8–30.3, pinch 5.6–6.1 / 18.8–19.1, growing wood 10.8–13.0 / 24.6–31.1;
@@ -73,5 +77,3 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
-- `npm run touch` opens the menu's main plate (Audit 80) and the time-lapse plate (Audit 90), and shows every line of the clock plate (Audit 100, checked); How to play's sizes are checked in `help.test`, the confirm
-  plate by hand. Add those two to the tool if a plate ever changes size. Claude: tools

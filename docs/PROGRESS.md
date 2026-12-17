@@ -1,13 +1,13 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 102
-Version: 0.3.102
+PR counter: 103
+Version: 0.3.103
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). The owner's runs of 6 (D-010):
 62 to 67, 68 to 73 (D-124), 77 to 82 (D-251), 83 to 88 (D-259), 89 to 94 (D-269), each line in `ROADMAP.md` M3;
 Design 95 (D-275): 96 the red rings cost less (D-276), 97 § sheets out of main.js (D-277). Sixth run of 6 (D-278):
 98 the Plant dab out of main.js (D-279), 99 the autosave saves less (D-280), 100 Audit (no bug; perf as 90), 101 tree ages past 255 kept, 102
-Today's valley (a daily seed), 103 `npm run touch` checks more plates; Shared questions in 98 to 103 as recommended.
+Today's valley (a daily seed), 103 `npm run touch` opens every menu step (D-283); Shared questions as recommended. The sixth run is done.
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -23,18 +23,15 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 103: `npm run touch` also checks How to play and the confirm plate (`ROADMAP.md` M3, Debt; Claude: tools). Last of
-the sixth run (D-278).
+Build 104: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (`systems/upkeep.md` § Build
+104; main.js is 389 of 390 lines). Claude: code. A new run of PRs waits for the owner's word.
 
 ## Waiting on the owner
-- **Play 0.3.89 to 0.3.102** at 10× (90, 93, 95, 97, 98, 100 change nothing you see; 102: Menu → Today's valley, the same for everyone today; 101: woods past 255 years keep their age; 96: no pause as autumn starts on a slow phone; 99: fewer save pauses at 10×). Look for: Menu → Time-lapse after Year 10,
-  Forest and Water under its year line (89); a "Snowy winter" on the plate, white far down the slopes, and a "Thin
-  winter", only the peaks (91; seed 1 has both by Year 11); Menu → How to play, then turn the phone: the bar lines
-  follow (92); on a PC, the wheel and a middle-button drag slide smoothly (94). Fun? Too subtle?
-- Still open from 0.3.83 to 0.3.88: white lingering under woods in late spring (84); snow gone early in a wet year
-  (86); Time-lapse and Share (87); tap a mark on its bar: does the line say what happened? (88)
-- **New, no rush:** Today's valley turns at midnight UTC and replaces your one save; change either? (Q-046, Q-047.)
-  A line of story on the Year-500 share picture? (Q-045; 0.3.87 has facts only.)
+- **Play 0.3.98 to 0.3.103** at 10× (98, 100, 103 change nothing you see). Look for: Menu → Today's valley, the same
+  valley for everyone today (102); fewer save pauses at 10× on a slow phone (99); woods past 255 years keep their age
+  (101). Fun? Still open from 0.3.83 to 0.3.97: `archive/progress-waiting-2.md`.
+- **New, no rush:** Today's valley turns at midnight UTC (Q-046) and replaces your one save (Q-047): keep both, or
+  change either? A line of story on the Year-500 share picture? (Q-045; 0.3.87 has facts only.)
 - **Scenarios' story and goals** (Q-004) stay yours; the frame is set (no clock, D-252). Map: `systems/links.md`.
 - Play 0.3.63 at 10×: does a fire stop at the marsh tufts? Try planting on a marsh (the ring goes dashed).
 - **Share it.** Send the message in `playtests/m2.md` with the live-site link to 3+ people to play on their phones,
