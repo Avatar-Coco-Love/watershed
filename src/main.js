@@ -359,7 +359,7 @@ function frame(now) {
   saver.tick(dt);
   // A save slice (§ save) never shares a frame with a band of water or a block of worn land (Build 34: those frames
   // made the 10× p95).
-  const saveNow = !paint && saver.due(brush.pointer === null && !brush.key, game.clock.paused);
+  const saveNow = !paint && saver.due(brush.pointer === null && !brush.key, game.clock.paused, game.clock.speed);
   // Shores take every other free frame when they have work (ui/shorework.js). Not while a pinch or pan moves the view:
   // a relined box would restroke every line each frame instead of scaling them.
   const shoreNow = !paint && !saveNow && !fr.moving && shoreWork.turn();

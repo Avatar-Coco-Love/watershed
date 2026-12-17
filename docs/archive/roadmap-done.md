@@ -232,3 +232,8 @@ From Later:
 - `src/main.js` is at 399 of 500 lines (Build 97; 429 at Audit 90; Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
   timing, Build 51 § water sweep, Build 53 § worn land, Build 54 § fire's marks, Build 59 § the tree queue). Next near
   the cap: the Plant dab into `src/ui/` (Build 98); § sheets moved in Build 97. Claude: code
+
+## Debt fixed in Build 99 (PR 99, D-280; moved word for word)
+- The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
+  JSON text ~10 ms); 28 ms at 1.41 MB once the flow is saved (Audit 70, D-246). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
+  Claude: code

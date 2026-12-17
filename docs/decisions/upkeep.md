@@ -37,3 +37,10 @@ Forest sheet's repaint; it keeps the stroke's box. main.js 399 → 389 lines; th
 headless `plant.test`.
 Not chosen: moving the stroke itself (`press`, `release`, `cancel`) too (it is the land's stroke as much as the
 Plant tool's); the Forest repaint inside the module (it would need the water canvas and `compose`).
+
+### D-280 Build 99: the autosave saves less (Claude: code, Build 99)
+`ui/saver.js` writes a save only when its text differs from the last one written (`last`, `writes`); at the fastest
+speed the running clock saves every `AUTOSAVE_FAST_SECONDS` = 15 (5 at 1× and 3×). Measured at 4× throttle, seed 1:
+10× 12 → 4 writes a minute; paused with a key a second 60 → 2. Hide and close still save at once.
+Not chosen: a hash of the text (cheaper to keep, a collision could skip a real save); only saving once the clock has
+moved (a stroke while paused is a change too); slicing the write itself (storage has no partial write).

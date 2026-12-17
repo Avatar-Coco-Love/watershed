@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.99 (2026-12-17)
+- **Fewer pauses to save.** At 10× the valley is saved every 15 seconds instead of every 5, and a key or button that
+  changes nothing no longer saves it again. Hiding or closing the page still keeps everything.
+
 ## v0.3.98 (2026-12-17)
 - **Nothing you see changes.** The Plant tool's code moved to its own file, making room for what comes next. Planting,
   the Plant ring (dashed where saplings won't take) and the Forest sheet's saplings work as before.
