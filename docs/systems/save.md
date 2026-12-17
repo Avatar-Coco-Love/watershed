@@ -2,12 +2,12 @@
 
 Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localStorage), `src/ui/saver.js` (when). Decision: D-205.
 
-- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 12: seed, size, every height, the clock
+- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 13: seed, size, every height, the clock
   (seasons, speed, paused), the water (its step count and every depth, stored as √depth in 16 bits, and the snow lying the same way, or null;
   `systems/snowmelt.md`), the soil depth
-  (the same way; `systems/soil.md`), the trees (cover and age, to the nearest year, in 8 bits, deadwood as soil;
+  (the same way; `systems/soil.md`), the trees (cover in 8 bits and age, to the nearest year, in 16 bits since format 13, deadwood as soil;
   `systems/forest.md`) fires and scars (`burn`, 8 bits; `systems/fire.md`) and wetlands (`wet`, soaked years signed, 8 bits;
-  `systems/wetlands.md`), and beaver colonies (`beavers`, 3 whole numbers each; `systems/beavers.md`). A 256² save is ~1.4 MB (with the flow, Audit 70). The camera, the tool and the brush are not kept.
+  `systems/wetlands.md`), and beaver colonies (`beavers`, 3 whole numbers each; `systems/beavers.md`). A 256² save is ~1.5 MB (with the flow, Audit 70, and 16-bit ages). The camera, the tool and the brush are not kept.
 - Format 1 (before water, PR 4 to 6) upgrades to 2 with no water: the valley starts dry from the current season.
   Water that can't be read is dropped; the land still loads. Format 2 (before soil, PR 7 to 13) upgrades to 3 with no
   soil: it is laid on the land as on a new valley (so is soil that can't be read). Format 3 (before trees, PR 14 to 16)
@@ -20,7 +20,8 @@ Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localSt
   gravel and the way are worked out each autumn, never saved: a valley reloaded in autumn shows its chevrons next year. Format 9 (PR 68) upgrades to 10 with no salmon invite
   (`forest.fishInvite`, a cell or −1); red rings and fed banks were then worked out at the next run. Format 10
   (PR 69) upgrades to 11 with no flow, no red rings and no fed banks; since 11 all three are kept (Audit 70, D-246). Format 11 (PR 70 to 81) upgrades to 12 with no
-  snow lying (`water.snow`, Snowmelt 1); its next winter lays it; snow that can't be read is none, the water kept. Not saved: the water the woods hold in the ground (`water.soak`,
+  snow lying (`water.snow`, Snowmelt 1); its next winter lays it; snow that can't be read is none, the water kept. Format 12 (PR 82 to 100) upgrades to 13 with
+  every tree age as it was (8 bits, 255 at most, widened to 16; Build 101); ages that can't be read drop only the trees. Not saved: the water the woods hold in the ground (`water.soak`,
   Links 1, D-254; a loaded valley's ground starts empty and fills within a season).
 - It saves `SAVE_MIN_GAP` (0.5 s) after a stroke is lifted or a button or key is pressed, every `AUTOSAVE_SECONDS` (5 s)
   while the clock runs (`AUTOSAVE_FAST_SECONDS`, 15 s, at 10×; Build 99, D-280), and when the page is hidden or closed.

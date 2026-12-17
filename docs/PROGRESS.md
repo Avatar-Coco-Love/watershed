@@ -1,7 +1,7 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 100
-Version: 0.3.100
+PR counter: 101
+Version: 0.3.101
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). The owner's runs of 6 (D-010):
 62 to 67, 68 to 73 (D-124), 77 to 82 (D-251), 83 to 88 (D-259), 89 to 94 (D-269), each line in `ROADMAP.md` M3;
@@ -23,11 +23,11 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 101: tree ages beyond 255 years survive a save (`ROADMAP.md` Debt; `SAVE_FORMAT` bump, an upgrade step and its
-test; `systems/save.md`). Needs nothing from the owner.
+Build 102: Today's valley, a daily seed everyone shares (`ROADMAP.md` M3; a seed from the date, no goals or story).
+Shared mechanics take the recommended option and the question is queued (D-278).
 
 ## Waiting on the owner
-- **Play 0.3.89 to 0.3.100** at 10× (90, 93, 95, 97, 98, 100 change nothing you see; 96: no pause as autumn starts on a slow phone; 99: fewer save pauses at 10×). Look for: Menu → Time-lapse after Year 10,
+- **Play 0.3.89 to 0.3.101** at 10× (90, 93, 95, 97, 98, 100 change nothing you see; 101: woods past 255 years keep their age; 96: no pause as autumn starts on a slow phone; 99: fewer save pauses at 10×). Look for: Menu → Time-lapse after Year 10,
   Forest and Water under its year line (89); a "Snowy winter" on the plate, white far down the slopes, and a "Thin
   winter", only the peaks (91; seed 1 has both by Year 11); Menu → How to play, then turn the phone: the bar lines
   follow (92); on a PC, the wheel and a middle-button drag slide smoothly (94). Fun? Too subtle?

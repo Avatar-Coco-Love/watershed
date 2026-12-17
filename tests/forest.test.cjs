@@ -99,7 +99,7 @@ async function run() {
   let wc = 0, wa = 0, wd = 0;
   if (back.forest) for (let i = 0; i < fo7.cover.length; i++) { wc = Math.max(wc, Math.abs(back.forest.cover[i] - fo7.cover[i])); wa = Math.max(wa, Math.abs(back.forest.age[i] - Math.round(fo7.age[i]))); wd = Math.max(wd, Math.abs(back.forest.dead[i] - fo7.dead[i])); }
   check('a save round-trips the trees (cover within 1/255, age to the nearest year (B-005), deadwood within 1e-5)', !back.error && !!back.forest && wc <= 0.5 / 255 + 1e-6 && wa === 0 && wd < 1e-5, back.error || `${wc} ${wa} ${wd}`);
-  check('the trees, their scars and the wetlands add about 525 KB at most to a 256² save', text.length - makeSave(ts, clock, null, so7.depth).length < 540000, `${text.length - makeSave(ts, clock, null, so7.depth).length}`);
+  check('the trees, their scars and the wetlands add about 615 KB at most to a 256² save (16-bit ages, Build 101)', text.length - makeSave(ts, clock, null, so7.depth).length < 630000, `${text.length - makeSave(ts, clock, null, so7.depth).length}`);
   const v3 = JSON.parse(makeSave(ts, clock, null, so7.depth)); v3.format = 3; delete v3.forest;
   const up = readSave(JSON.stringify(v3));
   check('a format-3 save (before trees) loads, with no trees', C.SAVE_FORMAT >= 4 && !!UPGRADES[3] && !up.error && up.forest === null && !!up.soil, up.error);
