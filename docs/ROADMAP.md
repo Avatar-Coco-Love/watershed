@@ -54,8 +54,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
   (Q-004); Spec: `systems/scenarios.md` (Design 75). (Later's first-scenario line: archived)
 - [x] PRs 75 to 97 (Design 75 to Build 97): moved word for word to `archive/roadmap-done.md` (the last in Build 98)
 - [x] Build 98: the Plant dab moves out of `src/main.js` into `src/ui/plant.js` (PR 98, D-279; its Debt line moved word for word)
-- [ ] Build 99: the autosave saves only when something changed, and less often at 10× (Debt; measure the storage
-  write before and after). Ready, Claude: code
+- [x] Build 99: the autosave saves only when something changed, and less often at 10× (PR 99, D-280; its Debt line moved word for word)
 - [ ] Audit 100. Ready, Claude
 - [ ] Build 101: tree ages beyond 255 years survive a save (Debt; `SAVE_FORMAT` bump, an upgrade step and its test). Ready, Claude: code
 - [ ] Build 102: Today's valley, a daily seed everyone shares (Later, "Daily seeded scenario"; a seed from the date, no
@@ -73,9 +72,6 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   Audit 80's build (2 runs): 10× 7.8–10.3 / 21.5–24.8, fire front 10.9–12.1 / 22.2–24.5, pinch 6.6–7.0 / 18.5–18.7.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
-- The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
-  JSON text ~10 ms); 28 ms at 1.41 MB once the flow is saved (Audit 70, D-246). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
-  Claude: code
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code

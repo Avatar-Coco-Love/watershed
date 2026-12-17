@@ -81,7 +81,7 @@ async function run() {
     // The autosave runs a slice a frame (Audit 30): spread over several frames, and it lands in storage.
     const sliced = await page.evaluate(async () => {
       const ws = window.__ws, before = localStorage.getItem('watershed.valley');
-      ws.hud.actions.speed(10);
+      ws.hud.actions.speed(3); // 3×: its clock saves every AUTOSAVE_SECONDS (10× waits AUTOSAVE_FAST_SECONDS, Build 99)
       const t0 = performance.now(); while (!ws.saving && performance.now() - t0 < 8000) await new Promise(r => requestAnimationFrame(r));
       let frames = 0; while (ws.saving && frames < 200) { await new Promise(r => requestAnimationFrame(r)); frames++; }
       ws.hud.actions.togglePause();

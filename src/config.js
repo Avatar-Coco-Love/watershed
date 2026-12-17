@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.98';
+export const VERSION = '0.3.99';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -59,6 +59,7 @@ export const NEW_SEED_MAX = 99999;   // New valley picks a random survey sheet f
 export const MENU_BUTTON_GAP_PX = 56; // the Menu button sits right of the title plate when this much room is left before the clock
 export const CLOCK_GROWTH_PX = 28;   // room kept for the clock plate's widest label ("Autumn · Year 500", +24 px measured)
 export const AUTOSAVE_SECONDS = 5;  // real seconds between saves while the clock runs; also saved when the page is hidden
+export const AUTOSAVE_FAST_SECONDS = 15; // ...at the fastest speed instead (Build 99: a write is ~30 ms on a slow phone; 15 s at 10× is 15 seasons; hiding the page still saves)
 export const SAVE_MIN_GAP = 0.5;    // after a stroke, button or key, save once this many real seconds have passed since the last
 
 // § water (D-206, spec docs/systems/water.md). Water 1 numbers; the three placeholders stand in for open questions.

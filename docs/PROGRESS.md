@@ -1,12 +1,12 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 98
-Version: 0.3.98
+PR counter: 99
+Version: 0.3.99
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). The owner's runs of 6 (D-010):
 62 to 67, 68 to 73 (D-124), 77 to 82 (D-251), 83 to 88 (D-259), 89 to 94 (D-269), each line in `ROADMAP.md` M3;
 Design 95 (D-275): 96 the red rings cost less (D-276), 97 § sheets out of main.js (D-277). Sixth run of 6 (D-278):
-98 the Plant dab out of main.js (D-279), 99 the autosave saves less, 100 Audit, 101 tree ages past 255 kept, 102
+98 the Plant dab out of main.js (D-279), 99 the autosave saves less (D-280), 100 Audit, 101 tree ages past 255 kept, 102
 Today's valley (a daily seed), 103 `npm run touch` checks more plates; Shared questions in 98 to 103 as recommended.
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
@@ -23,11 +23,11 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 99: the autosave saves only when something changed, and less often at 10× (`ROADMAP.md` M3, Debt; measure the
-storage write before and after). Needs nothing from the owner.
+Audit 100 (`docs/ORCHESTRATION.md`, Audit): perf against Audit 90's build, docs sizes, the archive moves. Needs
+nothing from the owner.
 
 ## Waiting on the owner
-- **Play 0.3.89 to 0.3.98** at 10× (90, 93, 95, 97, 98 change nothing you see; 96: no pause as autumn starts on a slow phone). Look for: Menu → Time-lapse after Year 10,
+- **Play 0.3.89 to 0.3.99** at 10× (90, 93, 95, 97, 98 change nothing you see; 96: no pause as autumn starts on a slow phone; 99: fewer save pauses at 10×). Look for: Menu → Time-lapse after Year 10,
   Forest and Water under its year line (89); a "Snowy winter" on the plate, white far down the slopes, and a "Thin
   winter", only the peaks (91; seed 1 has both by Year 11); Menu → How to play, then turn the phone: the bar lines
   follow (92); on a PC, the wheel and a middle-button drag slide smoothly (94). Fun? Too subtle?

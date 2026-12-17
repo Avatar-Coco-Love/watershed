@@ -8,10 +8,10 @@ async function run() {
   const { makeForest } = await import('../src/sim/forest.js');
   const { readSave } = await import('../src/sim/save.js');
   const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
-  const store = {}; let blocked = false;
+  const store = {}; let blocked = false, sets = 0;
   global.window = { localStorage: {
     getItem: k => store[k] ?? null,
-    setItem: (k, v) => { if (blocked) throw new Error('blocked'); store[k] = v; },
+    setItem: (k, v) => { if (blocked) throw new Error('blocked'); store[k] = v; sets++; },
   } };
   try {
     const t = makeTerrain(3), n = t.size;
@@ -31,7 +31,17 @@ async function run() {
     check('a slice under way is always due', !!s.saving && s.due(false, true));
     const ok = s.save();
     check('save() writes at once and drops the slice under way', ok === true && !s.saving && !s.changed && s.since === 0);
-    blocked = true;
+    // Build 99: the same save is not written twice, and the fastest speed saves less often.
+    const before = sets; s.save(); s.save();
+    check('a save the same as the last one written is not written again', sets === before, JSON.stringify({ writes: sets - before }));
+    t.height[0] = (t.height[0] + 0.37) % 1; s.save();
+    check('a save that changed is written', sets === before + 1 && store[C.SAVE_KEY] === s.last);
+    const fast = C.SPEEDS[C.SPEEDS.length - 1];
+    s.tick(C.AUTOSAVE_SECONDS);
+    check('at the fastest speed AUTOSAVE_SECONDS is not yet due', C.AUTOSAVE_FAST_SECONDS > C.AUTOSAVE_SECONDS && !s.due(true, false, fast) && s.due(true, false, 1));
+    s.tick(C.AUTOSAVE_FAST_SECONDS);
+    check('at the fastest speed AUTOSAVE_FAST_SECONDS is due', s.due(true, false, fast));
+    t.height[0] = (t.height[0] + 0.37) % 1; blocked = true;
     check('with storage blocked save() just reports false', s.save() === false);
   } finally { delete global.window; }
   return out;
