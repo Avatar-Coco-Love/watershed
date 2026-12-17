@@ -57,8 +57,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Build 99: the autosave saves only when something changed, and less often at 10× (PR 99, D-280; its Debt line moved word for word)
 - [x] Audit 100: four sweeps of PRs 91 to 99; the touch tool shows the winter line, now checked (PR 100)
 - [x] Build 101: tree ages beyond 255 years survive a save (PR 101, D-281, `SAVE_FORMAT` 13; its Debt line moved word for word)
-- [ ] Build 102: Today's valley, a daily seed everyone shares (Later, "Daily seeded scenario"; a seed from the date, no
-  goals or story). Ready; Shared mechanics take the recommended option and the question is queued (D-278)
+- [x] Build 102: Today's valley, a daily seed everyone shares (PR 102, D-282, `systems/today.md`; Q-046, Q-047 queued)
 - [ ] Build 103: `npm run touch` also checks How to play and the confirm plate (Debt). Ready, Claude: tools
 
 ## Later (order to be decided in Design PRs)

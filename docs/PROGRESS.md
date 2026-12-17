@@ -1,7 +1,7 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 101
-Version: 0.3.101
+PR counter: 102
+Version: 0.3.102
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). The owner's runs of 6 (D-010):
 62 to 67, 68 to 73 (D-124), 77 to 82 (D-251), 83 to 88 (D-259), 89 to 94 (D-269), each line in `ROADMAP.md` M3;
@@ -23,17 +23,18 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 102: Today's valley, a daily seed everyone shares (`ROADMAP.md` M3; a seed from the date, no goals or story).
-Shared mechanics take the recommended option and the question is queued (D-278).
+Build 103: `npm run touch` also checks How to play and the confirm plate (`ROADMAP.md` M3, Debt; Claude: tools). Last of
+the sixth run (D-278).
 
 ## Waiting on the owner
-- **Play 0.3.89 to 0.3.101** at 10× (90, 93, 95, 97, 98, 100 change nothing you see; 101: woods past 255 years keep their age; 96: no pause as autumn starts on a slow phone; 99: fewer save pauses at 10×). Look for: Menu → Time-lapse after Year 10,
+- **Play 0.3.89 to 0.3.102** at 10× (90, 93, 95, 97, 98, 100 change nothing you see; 102: Menu → Today's valley, the same for everyone today; 101: woods past 255 years keep their age; 96: no pause as autumn starts on a slow phone; 99: fewer save pauses at 10×). Look for: Menu → Time-lapse after Year 10,
   Forest and Water under its year line (89); a "Snowy winter" on the plate, white far down the slopes, and a "Thin
   winter", only the peaks (91; seed 1 has both by Year 11); Menu → How to play, then turn the phone: the bar lines
   follow (92); on a PC, the wheel and a middle-button drag slide smoothly (94). Fun? Too subtle?
 - Still open from 0.3.83 to 0.3.88: white lingering under woods in late spring (84); snow gone early in a wet year
   (86); Time-lapse and Share (87); tap a mark on its bar: does the line say what happened? (88)
-- **New, no rush:** a line of story on the Year-500 share picture? (Q-045; 0.3.87 has facts only.)
+- **New, no rush:** Today's valley turns at midnight UTC and replaces your one save; change either? (Q-046, Q-047.)
+  A line of story on the Year-500 share picture? (Q-045; 0.3.87 has facts only.)
 - **Scenarios' story and goals** (Q-004) stay yours; the frame is set (no clock, D-252). Map: `systems/links.md`.
 - Play 0.3.63 at 10×: does a fire stop at the marsh tufts? Try planting on a marsh (the ring goes dashed).
 - **Share it.** Send the message in `playtests/m2.md` with the live-site link to 3+ people to play on their phones,
