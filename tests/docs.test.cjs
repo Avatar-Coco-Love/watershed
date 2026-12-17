@@ -74,6 +74,13 @@ async function run() {
   const unshown = lines.filter(id => !touchTool.includes(`'${id}'`));
   check('npm run touch shows every hidden line of the clock plate', lines.length > 0 && unshown.length === 0, unshown.join(', '));
 
+  // Build 103: `npm run touch` opens every step the menu can show (the line in show() that hides the others).
+  const hideLine = (read('src/ui/menu.js').match(/main\.hidden = [^\n]*/) || [''])[0];
+  const steps = [...new Set([...hideLine.matchAll(/'([a-z]+)'/g)].map(m => m[1]))];
+  const toolSteps = (touchTool.match(/const STEPS = \[[^\]]*\]/) || [''])[0];
+  const unopened = steps.filter(s => !toolSteps.includes(`'${s}'`));
+  check('npm run touch opens every step of the menu', steps.length >= 4 && unopened.length === 0, unopened.join(', ') || steps.join(', '));
+
   const inbox = fs.readdirSync(path.join(ROOT, 'docs/inbox')).filter(f => f !== 'README.md');
   check('inbox processed (only README left)', inbox.length === 0, inbox.join(', '));
   return out;

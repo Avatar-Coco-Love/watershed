@@ -61,3 +61,12 @@ sheets (`budget.test`), and the pictures: one screenshot per sheet at 390×844 b
 (§ input and § shaping) go to `src/ui/plant.js`; main.js keeps the stroke's start and end and calls in.
 **What must not change.** Every test untouched (`forest*.test`, `invite`, `brush`), the Plant ring (dashed on a marsh),
 and a stroke's dabs reaching the Worker on release. **Test.** Lower the `docs.test` cap to 390.
+
+## § Build 104: § layout and § start view move out of `src/main.js` (Proposed, Build 103)
+**Why.** main.js is 389 lines, the soft cap 390 (Build 98): any PR that adds to it fails, and Scenarios need room there.
+`layout`, `tallBox` and `clearOfPlates` (~47 lines, § layout and § start view) are one job, placing the map among the
+plates, and read only the page, `menu`, `hud`, `hint`, `key`, `cam` and `fr`. They go to `src/ui/layout.js` as
+`makeLayout({ fr, cam, menu, hud, hint, key })`, returning `layout()`; main.js keeps `view` and `viewMoved` and calls in.
+**What must not change.** Every test untouched (`startview`, `camera`, `bar`, `menu`, `hint`, `lostcanvas`), `npm run
+touch` clean at all 7 sizes, the Menu button's place (top or bar, the bigger map; ties: the top).
+**Test.** Lower the `docs.test` cap to 360. **Player-facing.** Nothing changes; the changelog says so.

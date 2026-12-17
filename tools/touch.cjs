@@ -1,8 +1,12 @@
 // An Audit's touch and layout sweep (Audit 40, D-016): at each phone, tablet and PC size, for a new player (hints on)
 // and a returning one, with the clock plate at its widest ("Winter", "Year 500", "Wet year", "Dry year · Fire", "Snowy winter": Audit 100): every button
 // at least 44 px and on screen, no overlap between the plates, the map, the hint and the bar, the bar's rows, and any
-// console error; then the menu's buttons, opened, and the time-lapse plate's (Audit 90). One line per size. Run: `npm run touch`.
+// console error; then the menu's buttons, opened, and the time-lapse plate's (Audit 90); then the menu's other steps
+// (Build 103): How to play and the confirm plate as New valley, Today's valley and a link ask it. One line per size.
+// Run: `npm run touch`.
 const { serve } = require('../tests/serve.cjs');
+// Every step of the menu (src/ui/menu.js show()); `npm test` (docs.test) checks none is left out.
+const STEPS = ['main', 'help', 'confirm', 'today', 'link'];
 const SIZES = [[390, 844, 1], [375, 667, 1], [360, 740, 1], [320, 568, 1], [568, 320, 1], [844, 390, 1], [1280, 800, 0]];
 (async () => {
   const { chromium } = require('playwright');
@@ -44,6 +48,29 @@ const SIZES = [[390, 844, 1], [375, 667, 1], [360, 740, 1], [320, 568, 1], [568,
       await page.evaluate(() => { window.__ws.menu.close(); window.__ws.lapse.open(); }); await page.waitForTimeout(200);
       r.lapseBad = await page.evaluate(() => [...document.querySelectorAll('#lapse button, #lapse-scrub, #lapse-view')].filter(b => !b.closest('[hidden]'))
         .filter(b => { const q = b.getBoundingClientRect(); return q.width < 44 || q.height < 44 || q.left < 0 || q.top < 0 || q.right > innerWidth + 0.5 || q.bottom > innerHeight + 0.5; }).map(b => b.id));
+      // The menu's steps (Build 103): each plate inside the screen with no line past its edge, every button 44 px or
+      // more and reachable by scrolling the plate (its top and bottom within the plate and the screen).
+      await page.evaluate(() => window.__ws.lapse.close());
+      r.stepsBad = {};
+      for (const step of STEPS) {
+        await page.evaluate(s => { const m = window.__ws.menu; m.close(); if (s === 'link') m.askLink(123456); else m.openMenu(s); }, step);
+        await page.waitForTimeout(150);
+        const bad = await page.evaluate(s => {
+          const p = document.querySelector('.menu-plate'), q = p.getBoundingClientRect(), out = [];
+          if (window.__ws.menu.step !== s) out.push('step ' + window.__ws.menu.step);
+          if (q.left < 0 || q.top < 0 || q.right > innerWidth + 0.5 || q.bottom > innerHeight + 0.5) out.push('plate off screen');
+          const shown = [...p.querySelectorAll('button, p, li, h2, h3, span')].filter(e => !e.closest('[hidden]') && e.getBoundingClientRect().width > 0);
+          for (const e of shown) if (e.getBoundingClientRect().right > q.right - 1) out.push('wide ' + (e.id || e.tagName));
+          for (const b of shown.filter(e => e.tagName === 'BUTTON')) {
+            b.scrollIntoView({ block: 'nearest' }); const z = b.getBoundingClientRect();
+            if (z.width < 44 || z.height < 44) out.push('small ' + b.id);
+            if (z.top < q.top - 0.5 || z.bottom > q.bottom + 0.5 || z.bottom > innerHeight + 0.5) out.push('unreachable ' + b.id);
+          }
+          return out;
+        }, step);
+        if (bad.length) r.stepsBad[step] = bad;
+      }
+      await page.evaluate(() => window.__ws.menu.close());
       console.log(`${w}x${h} ${fresh ? 'new' : 'returning'}`, JSON.stringify(r), errs.length ? 'ERRORS ' + errs.join('|') : '');
       await ctx.close();
     }
