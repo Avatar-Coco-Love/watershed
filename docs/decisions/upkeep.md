@@ -28,3 +28,12 @@ time-lapse's `gotBase` as getters, since they are made after it, and keeps `pain
 `docs.test` soft cap keeps it under 400 (lines counted as `wc -l` does).
 Not chosen: moving `paintWater` too (it reads the water clock's state, kept in main.js by the spec); making the sheets
 before the sweep (the sweep would still need a getter); a cap at 390 (the spec's target, not its test).
+
+### D-279 Build 98: the Plant dab in `src/ui/plant.js` (Claude: code, Build 98)
+`makePlant` owns the stroke's dabs: `dab` plants at once (the marks, the Forest sheet if it shows, the lines), `send`
+gives them to the Worker on release, `clear` drops them when a pinch takes the stroke back, `takesAt` reads a screen
+point for the Plant ring. main.js passes `soil` (its depth is replaced each season), `water` as a getter and the
+Forest sheet's repaint; it keeps the stroke's box. main.js 399 → 389 lines; the `docs.test` cap is now 390. New
+headless `plant.test`.
+Not chosen: moving the stroke itself (`press`, `release`, `cancel`) too (it is the land's stroke as much as the
+Plant tool's); the Forest repaint inside the module (it would need the water canvas and `compose`).

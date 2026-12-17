@@ -40,7 +40,8 @@ its recommended option (D-018). Third run (D-251): 77 Build, 78 Links 1, 79 Link
 Snowmelt 1; Shared questions in 77 to 82 take the recommended option. Fourth run (D-259): 83 Build, 84 Snowmelt 2,
 85 Design, 86 Snowmelt 3, 87 Year-500 time-lapse, 88 Design 85's Build; Shared questions in 83 to 88 as recommended.
 Fifth run (D-269): 89 Time-lapse 3, 90 Audit, 91 snowy and thin winters, 92 How to play turned, 93 bends' cause, 94
-wheel and pan glide; Shared questions in 89 to 94 as recommended.
+wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-278): 98 Plant dab out, 99 autosave,
+100 Audit, 101 tree ages, 102 Today's valley, 103 touch plates; Shared questions in 98 to 103 as recommended.
 - [x] PRs 62 to 65 (Wetlands 1 to Design 65): moved word for word to `archive/roadmap-done.md` in Build 71
 - [x] PRs 66 to 69 (Beavers 1 to Salmon 2): moved word for word to `archive/roadmap-done.md` in Build 71
 - [x] Audit 70: moved word for word to `archive/roadmap-done.md` in Design 75
@@ -51,17 +52,18 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended.
   still be finished). A goal card on the map, a scenario list, and a completed screen with a before/after share
   picture. Mock-up: https://claude.ai/artifact/FGEvyF2UijEjMrCathbKK8. Names, story and goals are the owner's
   (Q-004); Spec: `systems/scenarios.md` (Design 75). (Later's first-scenario line: archived)
-- [x] PRs 75 to 77 (Design 75 to Build 77): moved word for word to `archive/roadmap-done.md` in Audit 80
-- [x] PRs 78 to 82 (Links 1 to Snowmelt 1): moved word for word to `archive/roadmap-done.md` in Build 83
-- [x] PRs 83 to 89 (bends retry to Time-lapse 3): moved word for word to `archive/roadmap-done.md` in Build 89
-- [x] PRs 90 to 94 (Audit 90 to the wheel's glide): moved word for word to `archive/roadmap-done.md` in Design 95
-- [x] Design 95: picks Builds 96 and 97 from Debt, both Claude-led, needing nothing from the owner (D-275, `systems/upkeep.md`)
-- [x] Build 96: the autumn step's red rings cost less (PR 96, D-276; its Debt line moved word for word to `archive/roadmap-done.md`)
-- [x] Build 97: § sheets moves out of `src/main.js` into `src/ui/sheets.js` (PR 97, D-277)
-- [ ] Build 98: the Plant dab moves out of `src/main.js` (`systems/upkeep.md` § Build 98). Ready, Claude: code
+- [x] PRs 75 to 97 (Design 75 to Build 97): moved word for word to `archive/roadmap-done.md` (the last in Build 98)
+- [x] Build 98: the Plant dab moves out of `src/main.js` into `src/ui/plant.js` (PR 98, D-279; its Debt line moved word for word)
+- [ ] Build 99: the autosave saves only when something changed, and less often at 10× (Debt; measure the storage
+  write before and after). Ready, Claude: code
+- [ ] Audit 100. Ready, Claude
+- [ ] Build 101: tree ages beyond 255 years survive a save (Debt; `SAVE_FORMAT` bump, an upgrade step and its test). Ready, Claude: code
+- [ ] Build 102: Today's valley, a daily seed everyone shares (Later, "Daily seeded scenario"; a seed from the date, no
+  goals or story). Ready; Shared mechanics take the recommended option and the question is queued (D-278)
+- [ ] Build 103: `npm run touch` also checks How to play and the confirm plate (Debt). Ready, Claude: tools
 
 ## Later (order to be decided in Design PRs)
-- Daily seeded scenario (snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
+- Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
 
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
@@ -74,9 +76,6 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - The autosave's largest slice is the storage write itself: 13–16 ms at 4× (Audit 40; the encoding slices are 1–8 ms,
   JSON text ~10 ms); 28 ms at 1.41 MB once the flow is saved (Audit 70, D-246). It can't be sliced; if a phone shows a hitch every 5 s, save less often at 10× or only on change.
   Claude: code
-- `src/main.js` is at 399 of 500 lines (Build 97; 429 at Audit 90; Build 42 moved § save and the menu's address helpers out, Build 44 § shores'
-  timing, Build 51 § water sweep, Build 53 § worn land, Build 54 § fire's marks, Build 59 § the tree queue). Next near
-  the cap: the Plant dab into `src/ui/` (Build 98); § sheets moved in Build 97. Claude: code
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
 - Tree ages save in 8 bits: a stand older than 255 years loads as 255 (rare: old stands fall in gaps). Claude: code

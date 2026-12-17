@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.98 (2026-12-17)
+- **Nothing you see changes.** The Plant tool's code moved to its own file, making room for what comes next. Planting,
+  the Plant ring (dashed where saplings won't take) and the Forest sheet's saplings work as before.
+
 ## v0.3.97 (2026-12-16)
 - **Nothing you see changes.** The code that switches the sheets (Map, Water, Soil, Forest, Change) moved to its own
   file, making room for Scenarios.
