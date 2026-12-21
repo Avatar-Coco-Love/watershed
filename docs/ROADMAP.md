@@ -61,8 +61,8 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
   `tools/sea-run.cjs` (PR 105). Build order (Claude-led pick, D-288):
 - [x] Build 106: the sea arrows: strong ink on rivers whose water reaches the mouth, faded on those that end in a
   lake (`systems/views.md` § the sea arrows; PR 106)
-- [ ] Build 107: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (`systems/upkeep.md`, was
-  Build 104; main.js is 389 lines against the 390 cap). Ready, Claude: code (frees `src/main.js` for 108)
+- [x] Build 107: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (PR 107; main.js 347
+  lines, cap 360; its Debt line moved word for word)
 - [ ] Build 108: salmon "what's missing" notes, one need now and then (`systems/salmon-notes.md`). Ready, Claude:
   wording and UI
 - [ ] Build 109: sea-reaching start valleys (`systems/sea.md`; `SAVE_FORMAT` 14 keeps old valleys' start land).
@@ -73,8 +73,6 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
-- `src/main.js` is 389 lines, one under the `docs.test` soft cap (390): the next PR that grows it fails. The layout
-  move (Build 107) takes § layout out (`systems/upkeep.md`). Claude: code
 - Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
   has not grown its cost since (each audit against the last one's build, D-017). Audit 100 (2 runs, work / gap p95):
   10× 8.3–10.3 / 24.6–26.2, fire front 9.6–10.7 / 23.8–30.3, pinch 5.6–6.1 / 18.8–19.1, growing wood 10.8–13.0 / 24.6–31.1;
