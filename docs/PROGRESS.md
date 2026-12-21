@@ -1,13 +1,14 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 103
-Version: 0.3.103
+PR counter: 104
+Version: 0.3.104
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). The owner's runs of 6 (D-010):
 62 to 67, 68 to 73 (D-124), 77 to 82 (D-251), 83 to 88 (D-259), 89 to 94 (D-269), each line in `ROADMAP.md` M3;
 Design 95 (D-275): 96 the red rings cost less (D-276), 97 § sheets out of main.js (D-277). Sixth run of 6 (D-278):
 98 the Plant dab out of main.js (D-279), 99 the autosave saves less (D-280), 100 Audit (no bug; perf as 90), 101 tree ages past 255 kept, 102
 Today's valley (a daily seed), 103 `npm run touch` opens every menu step (D-283); Shared questions as recommended. The sixth run is done.
+From the owner's playtest of 0.3.103 (D-284, "build them now"): 104 a sheet's first time explains it, 105 Design, 106 sea arrows.
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -23,10 +24,12 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 104: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (`systems/upkeep.md` § Build
-104; main.js is 389 of 390 lines). Claude: code. A new run of PRs waits for the owner's word.
+Design 105: spec the sea arrows, the salmon 'what's missing' notes and sea-reaching start valleys (D-284).
+Measure first: how many seeds' rivers reach the mouth (`systems/views.md` § to spec). Then Build 106, the sea arrows.
 
 ## Waiting on the owner
+- **Play 0.3.104** on a fresh look: open Water, Soil, Forest, Change once each. Does the note under the map say
+  clearly what the arrows and colours are, and how to get back? (How to play → Show the first hints again resets it.)
 - **Play 0.3.98 to 0.3.103** at 10× (98, 100, 103 change nothing you see). Look for: Menu → Today's valley, the same
   valley for everyone today (102); fewer save pauses at 10× on a slow phone (99); woods past 255 years keep their age
   (101). Fun? Still open from 0.3.83 to 0.3.97: `archive/progress-waiting-2.md`.

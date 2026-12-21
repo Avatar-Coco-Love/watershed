@@ -335,7 +335,7 @@ const lapse = makeLapse(game, { hud, opened: handsOff, busy: () => menu.open,
 const menu = makeMenu(game, {
   hud,
   opened() { handsOff(); lapse.sync(); },
-  hintsAgain() { hint.again(); key.sync(); fr.dirty = true; },
+  hintsAgain() { hint.again(); key.again(); fr.dirty = true; },
 });
 document.getElementById('menu-lapse').addEventListener('click', () => { menu.close(); lapse.open(); });
 if (linkSeed) menu.askLink(linkSeed);

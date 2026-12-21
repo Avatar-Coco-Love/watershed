@@ -53,22 +53,25 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
   picture. Mock-up: https://claude.ai/artifact/FGEvyF2UijEjMrCathbKK8. Names, story and goals are the owner's
   (Q-004); Spec: `systems/scenarios.md` (Design 75). (Later's first-scenario line: archived)
 - [x] PRs 75 to 97 (Design 75 to Build 97): moved word for word to `archive/roadmap-done.md` (the last in Build 98)
-- [x] Build 98: the Plant dab moves out of `src/main.js` into `src/ui/plant.js` (PR 98, D-279; its Debt line moved word for word)
-- [x] Build 99: the autosave saves only when something changed, and less often at 10× (PR 99, D-280; its Debt line moved word for word)
-- [x] Audit 100: four sweeps of PRs 91 to 99; the touch tool shows the winter line, now checked (PR 100)
-- [x] Build 101: tree ages beyond 255 years survive a save (PR 101, D-281, `SAVE_FORMAT` 13; its Debt line moved word for word)
-- [x] Build 102: Today's valley, a daily seed everyone shares (PR 102, D-282, `systems/today.md`; Q-046, Q-047 queued)
-- [x] Build 103: `npm run touch` also checks How to play and the confirm plate (PR 103, D-283; its Debt line moved word for word)
-- [ ] Build 104: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (`systems/upkeep.md`;
-  main.js is 389 lines against the 390 cap). Ready, Claude: code
+- [x] PRs 98 to 103 (Build 98 to Build 103): moved word for word to `archive/roadmap-done.md` in Build 104
+- [x] Build 104: the first time each sheet shows, a plate says what it shows and how to get back to the map
+  (PR 104, D-284, D-285, `systems/views.md`). From the owner's playtest of 0.3.103 (D-284, owner: build them now):
+- [ ] Design 105: spec the sea arrows, the salmon "what's missing" notes and sea-reaching start valleys, with
+  measurements (how many seeds reach the mouth today; what a start needs). Ready, Claude (look) and Shared (mechanics)
+- [ ] Build 106: the flow arrows show the way to the sea: strong ink on rivers whose water reaches the mouth, faded
+  on those that end in a lake. After Design 105. Claude: look
+- [ ] Later Builds: salmon "what's missing" notes ("No river reaches the sea yet", "This stream needs shade: plant
+  woods on its banks"); every new valley starts with at least one river that reaches the mouth. Shared: numbers from Design 105
+- [ ] Then: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (`systems/upkeep.md`, was
+  Build 104; main.js is 389 lines against the 390 cap). Ready, Claude: code
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
 
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
-- `src/main.js` is 389 lines, one under the `docs.test` soft cap (390): the next PR that grows it fails. Build 104
-  moves § layout out (`systems/upkeep.md`). Claude: code
+- `src/main.js` is 389 lines, one under the `docs.test` soft cap (390): the next PR that grows it fails. The layout
+  move after Build 106 takes § layout out (`systems/upkeep.md`). Claude: code
 - Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
   has not grown its cost since (each audit against the last one's build, D-017). Audit 100 (2 runs, work / gap p95):
   10× 8.3–10.3 / 24.6–26.2, fire front 9.6–10.7 / 23.8–30.3, pinch 5.6–6.1 / 18.8–19.1, growing wood 10.8–13.0 / 24.6–31.1;

@@ -34,7 +34,8 @@ Lower exists on touch, or what the keys are. On a PC the keys are named only in 
 ## The hints again (Build 58, built in 0.2.58)
 - **Where:** at the foot of the How to play plate, a button **Show the first hints again**.
 - **What it does:** clears the hints' flag (`HINT_KEY`) and starts the hint steps over from "shape" on this visit,
-  then closes the menu (the clock resumes as before). The valley and its save are untouched. With no storage it
+  then closes the menu (the clock resumes as before). Since Build 104 it also forgets the sheets' first-time plates
+  (`views.md`), so each shows again. The valley and its save are untouched. With no storage it
   still works for this visit. The sheet key (Build 56) yields to the hints as usual.
 - **Tests (in `help.test.cjs` and `hint.test.cjs`):** after the button the shape hint shows; a stroke moves it on as on
   a first visit; a reload keeps the steps where they got to; the save is byte for byte the same; the hint flag is
