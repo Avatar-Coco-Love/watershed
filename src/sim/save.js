@@ -3,8 +3,8 @@ import * as C from '../config.js';
 import { readBeavers, readInvite } from './beaver.js';
 import { readSalmon } from './salmon.js';
 
-// § shape (SAVE_FORMAT 13)
-// { format: 13, version, seed, size, heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
+// § shape (SAVE_FORMAT 14)
+// { format: 14, version, seed, size, land: how its start land was made (1 or 2, sim/terrain.js), heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
 //   water: { steps, depth: base64 of Uint16 little-endian (√depth × 65535),
 //            fx, fy: the season-long flow east and south, as heights of (1 + sign × √(|flow| / FLOW_SAVE_MAX)) / 2, or null,
 //            snow: the snow lying on each cell (sim/snow.js), as depth, or null when none lies } or null,
@@ -48,6 +48,9 @@ export const UPGRADES = {
   // 12 → 13: tree ages are kept in 16 bits, not 8 (Build 101), so a stand past 255 years keeps its age. An old valley's
   // ages (255 at most) are read as they were; ages that can't be read are left as they are, and readSave drops the trees.
   12: s => ({ ...s, format: 13, forest: s.forest ? { ...s.forest, age: age8to16(s.forest.age, s.size * s.size) } : null }),
+  // 13 → 14: new valleys start with the lakes on the way to the mouth filled (land 2, Build 109, D-289). An old valley
+  // was made as land 1, so its Change sheet and time-lapse make its own Year 1 again, not a filled one.
+  13: s => ({ ...s, format: 14, land: 1 }),
 };
 function age8to16(b64, n) {
   try {
@@ -119,7 +122,7 @@ export function* saveSteps(terrain, clock, water = null, soil = null, forest = n
     wet: forest.wet ? forest.wet.slice() : new Int8Array(forest.cover.length), beavers: forest.beavers ? forest.beavers.slice() : [], invite: forest.invite >= 0 ? forest.invite : -1,
     salmon: readSalmon(forest.salmon), fishInvite: forest.fishInvite >= 0 ? forest.fishInvite : -1,
     fishRings: (forest.fishRings || []).slice(), fed: (forest.fed || []).slice() } : null;
-  const head = { format: C.SAVE_FORMAT, version: C.VERSION, seed: terrain.seed, size: terrain.size }, height = terrain.height.slice();
+  const head = { format: C.SAVE_FORMAT, version: C.VERSION, seed: terrain.seed, size: terrain.size, land: terrain.land === 2 ? 2 : 1 }, height = terrain.height.slice();
   const cl = { seasons: clock.seasons, speed: clock.speed, paused: clock.paused }, so = soil ? soil.slice() : null;
   yield;
   const b16 = function* (a, g) { const b = bytes16(a, g); yield; const s = base64(b); yield; return s; };
@@ -143,7 +146,7 @@ export function makeSave(terrain, clock, water = null, soil = null, forest = nul
 // Fed banks that can't be read are none (they come back with the next run).
 function fedOf(b64, n) { if (typeof b64 !== 'string') return []; try { return readBits(b64, n) || []; } catch (_) { return []; } }
 
-// § read: returns { seed, size, height, clock, water, soil, forest } or { error } (never throws). Older formats are upgraded step by step;
+// § read: returns { seed, size, land, height, clock, water, soil, forest } or { error } (never throws). Older formats are upgraded step by step;
 // a save from a newer game, or a broken one, is refused so the caller starts a fresh valley instead of misreading it.
 export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
   let s;
@@ -204,5 +207,6 @@ export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
         fishRings: readCells(f.fishRings, size * size), fed: fedOf(f.fed, size * size) };
     } catch (_) { forest = null; }
   }
-  return { seed, size, height, clock, water, soil, forest };
+  const land = s.land === 2 ? 2 : 1; // a land number that can't be read is the old land (only Year 1 is made from it)
+  return { seed, size, land, height, clock, water, soil, forest };
 }

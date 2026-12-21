@@ -43,6 +43,11 @@ the scenarios have their story (Q-004); (b) one line naming the valley's biggest
 Tokyo and 16:00 (the day before) in Los Angeles; (b) each player's own midnight: "today" matches the phone's
 calendar, but two friends on different continents can be on different valleys for part of a day.
 
+## Q-049 How steep should the filled lake beds fall? (Shared: balance, Build 109, `systems/sea.md`, D-290)
+New valleys' filled lake beds fall toward their outlet. (a, recommended, built) 5e-4 a cell: 24 of 32 valleys have a
+river from the upper valley to the sea at Year 10; 12% of the map raised; (b) 1e-3: 31 of 32, but 19% raised, some
+spots by 12 contour lines (steep-looking meadows); (c) 2e-4, the spec's: gentlest, 14 of 32.
+
 ## Q-047 Today's valley: one save or its own? (Shared: mechanics, Build 102, `systems/today.md`)
 (a, recommended, built) one save, as now: Today's valley replaces your valley after the same confirm as New valley;
 (b) its own save beside your valley, so you can play today's and come back to yours (a menu row to switch, a bigger

@@ -1,0 +1,96 @@
+// Sea-reaching start valleys (Build 109, systems/sea.md, D-289): new valleys are land 2, the lakes on the valley's way
+// to the mouth filled; land 1 is the land as made up to 0.3.108, kept for old saves (SAVE_FORMAT 14).
+const { serve } = require('./serve.cjs');
+
+async function run() {
+  const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
+  const C = await import('../src/config.js');
+  const { makeTerrain, flood, valleyCentre } = await import('../src/sim/terrain.js');
+  const { makeSave, readSave } = await import('../src/sim/save.js');
+  const { makeWaterHost } = await import('../src/sim/worker.js');
+  const { makeClock } = await import('../src/sim/clock.js');
+  const { changeStep } = await import('../src/render/change.js');
+
+  // § land 1: byte for byte the land 0.3.108 made (FNV-1a of the Float32 bits, taken from 0.3.108's terrain.js)
+  const hash = h => { let a = 2166136261 >>> 0; for (const v of new Uint32Array(h.buffer)) { a ^= v; a = Math.imul(a, 16777619) >>> 0; } return a; };
+  const got = [[1, 256], [7, 64], [12345, 256]].map(([s, n]) => hash(makeTerrain(s, n, 1).height)).join();
+  check('land 1 is byte for byte the land made up to 0.3.108', got === '2331269473,1105007295,2687013787', got);
+
+  // § land 2: only raised, only lake cells of land 1, and the head's way runs to the mouth without a lake
+  check('new valleys are land 2', C.LAND === 2 && makeTerrain(3, 64).land === 2 && makeTerrain(3, 64, 1).land === 1);
+  const a = makeTerrain(11, 64, 2), b = makeTerrain(11, 64, 2);
+  check('the same seed gives the same land 2', a.height.every((v, i) => v === b.height[i]));
+  let lowered = 0, offLake = 0, raised = 0, dry = 0, ways = 0;
+  for (let seed = 1; seed <= 8; seed++) {
+    const one = makeTerrain(seed, 128, 1), two = makeTerrain(seed, 128, 2), { fill } = flood(one.height, 128);
+    for (let i = 0; i < one.height.length; i++) {
+      const d = two.height[i] - one.height[i];
+      if (d < 0) lowered++; else if (d > 0) { raised++; if (!(fill[i] > one.height[i])) offLake++; }
+    }
+    // From the head (the lowest cell near the valley line in the top rows), land 2's way out holds no lake.
+    const f2 = flood(two.height, 128); let hd = -1;
+    for (let y = 0; y < C.FILL_HEAD_ROWS; y++) for (let x = 0; x < 128; x++) {
+      const i = y * 128 + x; if (Math.abs(x - Math.round(128 * valleyCentre(seed, y / 128))) <= Math.round(128 * C.FILL_HEAD_REACH) && (hd < 0 || two.height[i] < two.height[hd])) hd = i; }
+    let lake = 0, steps = 0; for (let i = hd; i >= 0; i = f2.from[i]) { steps++; if (f2.fill[i] > two.height[i] + 1e-6) lake++; }
+    if (steps > 1) ways++; if (lake === 0) dry++;
+  }
+  check('land 2 is never lowered, and raised only where land 1 held a lake', lowered === 0 && offLake === 0 && raised > 0, `lowered ${lowered}, raised off a lake ${offLake}, raised ${raised}`);
+  check('the way out from the top rows\' lowest cell runs to the mouth through no lake (8 seeds)', ways === 8 && dry >= 7, `${dry} of ${ways}`);
+
+  // § B-022: a bend's scour never cut a bed below height 0 (found by land 2's soil test; seeds 16 and 26 broke on land 1)
+  const { applyBrush } = await import('../src/sim/terrain.js'), S = await import('../src/sim/soil.js'), W = await import('../src/sim/water.js');
+  let sound = 0;
+  for (const seed of [16, 26, 4]) for (const land of [1, 2]) {
+    const tn = makeTerrain(seed, 64, land), wn = W.makeWater(64, seed), sn = S.makeSoil(tn.height, 64);
+    let r = 12345; const rnd = () => (r = (r * 1103515245 + 12345) % 2147483648) / 2147483648;
+    for (let y = 0; y < 20; y++) { applyBrush(tn, rnd() * 64, rnd() * 64, 4 + rnd() * 8, (rnd() - 0.5) * 0.3); S.fitSoil(sn, tn.height); W.advanceWater(wn, tn.height, 30, true, sn); }
+    if (tn.height.every((h, i) => h >= 0 && sn.depth[i] <= h + 1e-6)) sound++;
+  }
+  check('random strokes for 5 years: no land below 0, no soil above the land (B-022, 6 valleys)', sound === 6, `${sound} of 6`);
+
+  // § the save keeps the land; a format-13 save is land 1
+  const t2 = makeTerrain(4, 32, 2), s2 = JSON.parse(makeSave(t2, makeClock()));
+  check('a save records its land', s2.land === 2 && readSave(JSON.stringify(s2)).land === 2);
+  const s13 = { ...s2, format: 13 }; delete s13.land;
+  const r13 = readSave(JSON.stringify(s13));
+  check('a format-13 save loads as land 1', !r13.error && r13.land === 1, r13.error || r13.land);
+  check('a land that can\'t be read is land 1', readSave(JSON.stringify({ ...s2, land: 'x' })).land === 1);
+
+  // § the Worker makes the start land of the valley's own land number
+  for (const land of [1, 2]) {
+    const host = makeWaterHost(), t = makeTerrain(6, 48, land);
+    host({ type: 'init', size: 48, seed: 6, land, height: t.height, steps: 0 });
+    const base = host({ type: 'base' }).height;
+    check(`the Worker's start land is land ${land} when the valley is`, base.every((v, i) => v === t.height[i]));
+  }
+
+  // § browser: an old (format-13) valley's Change sheet at Year 1 is blank; a new valley is land 2 and saves it
+  let chromium;
+  try { ({ chromium } = require('playwright')); } catch (_) { out.push({ name: 'playwright is available', ok: false, detail: 'npm i --no-save playwright' }); return out; }
+  const srv = await serve(), browser = await chromium.launch();
+  try {
+    const old = makeTerrain(3, 256, 1), v13 = JSON.parse(makeSave(old, { ...makeClock(), paused: true }));
+    v13.format = 13; delete v13.land;
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.addInitScript(t => { if (!sessionStorage.getItem('once')) { sessionStorage.setItem('once', '1'); localStorage.setItem('watershed.valley', t); } }, JSON.stringify(v13));
+    await page.goto(srv.url);
+    await page.waitForFunction(() => window.__ws && window.__ws.terrain, null, { timeout: 30000 });
+    await page.keyboard.press('c');
+    await page.waitForFunction(() => window.__ws.baseHeight && window.__ws.sheet === 'change', null, { timeout: 10000 });
+    const seen = await page.evaluate(() => { const ws = window.__ws, h = ws.terrain.height, b = ws.baseHeight; let most = 0;
+      for (let i = 0; i < h.length; i++) most = Math.max(most, Math.abs(h[i] - b[i])); return { most, land: ws.terrain.land, seasons: ws.game.clock.seasons }; });
+    check('a format-13 valley\'s Change sheet shows no change at Year 1', seen.land === 1 && changeStep(seen.most) === 0 && seen.seasons < 0.5, JSON.stringify(seen));
+    check('land: old save, no errors', errors.length === 0, errors.join(' | '));
+    await page.close();
+    const fresh = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await fresh.goto(srv.url + '?seed=3&new=1');
+    await fresh.waitForFunction(() => window.__ws && window.__ws.water, null, { timeout: 30000 });
+    const nw = await fresh.evaluate(() => { const ws = window.__ws; ws.save(); let s = null; try { s = JSON.parse(localStorage.getItem('watershed.valley')); } catch (_) { /* none */ }
+      return { land: ws.terrain.land, saved: s && s.land, h: ws.terrain.height[200 * 256 + 128] }; });
+    check('a New valley is land 2 and its save says so', nw.land === 2 && nw.saved === 2, JSON.stringify(nw));
+    await fresh.close();
+  } finally { await browser.close(); srv.close(); }
+  return out;
+}
+module.exports = { run };

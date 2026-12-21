@@ -14,7 +14,8 @@
 // `outlet` (the lake most land drains to, in the upper 60% of the map, kept at the size its rain fills (LAKE_SHARE
 // of the land it gathers) and given a way out at that level, cut to the mouth), `plane` (the land's floor, flat at height 0
 // today, tilted to fall PLANE to the mouth, then `breach`), `floor` (every lake reaching into the inner half of the
-// valley floor filled as `fill`), `tilt` (the valley tilted twice as much). The land changed is noted (`fill` and
+// valley floor filled as `fill`), `tilt` (the valley tilted twice as much), `land` (the game's own land 2,
+// sim/terrain.js § fill, Build 109; every other shape starts from land 1). The land changed is noted (`fill` and
 // `floor`: raised, not lowered).
 // Bots: `idle` plants nothing, `novice` plants at random in the first 30 years (as tools/salmon-run.cjs).
 // Run: `node tools/sea-run.cjs --seeds 32 --years 30 --shapes none` (~2 min on 4 cores);
@@ -131,6 +132,9 @@ function tilt(h, size) { const before = h.slice(); for (let i = 0; i < h.length;
   let lowered = 0, deepest = 0, sum = 0; for (let i = 0; i < h.length; i++) { const c = before[i] - h[i]; if (c > 0.002) { lowered++; sum += c; } deepest = Math.max(deepest, c); }
   return { lowered, deepest, mean: lowered ? sum / lowered : 0 }; }
 
+function raisedFrom(before, h) { let raised = 0, most = 0, sum = 0; for (let i = 0; i < h.length; i++) { const c = h[i] - before[i]; if (c > 0.002) { raised++; sum += c; } most = Math.max(most, c); }
+  return { lowered: raised, deepest: most, mean: raised ? sum / raised : 0 }; } // land 2 against land 1: cells raised
+
 // § the arrows' trace: each river cell steps to the 8-way neighbour its flow points at; a walk that leaves by the
 // mouth's row marks every cell on it "to the sea" (2), one that stops (a cell with no river flow out of it: a lake, a
 // loop) "ends" (1). Each cell is settled once, so the whole map costs one pass.
@@ -160,11 +164,11 @@ async function runValley({ seed, years, size, bot, shape, root }) {
   const C = await import(src('config.js')), W = await import(src('sim/water.js')), S = await import(src('sim/soil.js'));
   const Fo = await import(src('sim/forest.js')), Sa = await import(src('sim/salmon.js')), { rand01 } = await import(src('sim/rng.js'));
   const { makeTerrain } = await import(src('sim/terrain.js'));
-  const n = size * size, SS = C.WATER_STEPS_PER_SEASON, t = makeTerrain(seed, size);
+  const n = size * size, SS = C.WATER_STEPS_PER_SEASON, t = makeTerrain(seed, size, shape === 'land' ? 2 : 1);
   const cut = shape === 'carve' ? carve(t.height, size, C, rand01, seed) : shape === 'breach' ? breach(t.height, size, C, rand01, seed)
     : shape === 'fill' ? fillStem(t.height, size, C, rand01, seed) : shape === 'floor' ? fillStem(t.height, size, C, rand01, seed, true)
     : shape === 'plane' ? plane(t.height, size, C, rand01, seed) : shape === 'outlet' ? outlet(t.height, size, C, rand01, seed)
-    : shape === 'tilt' ? tilt(t.height, size) : { lowered: 0, deepest: 0, mean: 0 };
+    : shape === 'tilt' ? tilt(t.height, size) : shape === 'land' ? raisedFrom(makeTerrain(seed, size, 1).height, t.height) : { lowered: 0, deepest: 0, mean: 0 };
   const w = W.makeWater(size, seed), soil = S.makeSoil(t.height, size), fo = Fo.makeForest(size);
   const plant = k => { for (let a = 0; a < 200; a++) { const i = Math.floor(rand01(seed, 990, k, a) * n);
     if (Fo.canTake(soil.depth, w.depth, i, fo.wet)) { Fo.plantDab(fo, soil.depth, w.depth, i % size, Math.floor(i / size), 16 * size / 256, C.PLANT_RATE); return; } } };

@@ -47,7 +47,7 @@ const linkSeed = resume && asked > 0 && asked !== resume.seed ? asked : 0;
 const seed = resume ? resume.seed : asked || 1;
 const canvas = document.getElementById('map');
 const ctx = canvas.getContext('2d');
-const terrain = makeTerrain(seed);
+const terrain = makeTerrain(seed, C.MAP_SIZE, resume ? resume.land : C.LAND); // a saved valley keeps its land (D-289)
 if (resume) terrain.height.set(resume.height);
 // The sheet drawn on screen (one pixel per cell) is the land's tints and shading with the water painted over it, so a
 // frame scales one image, not two (D-207). The land image is kept apart, to repaint the sheet where either changes.
@@ -81,7 +81,7 @@ const soil = makeSoil(terrain.height, terrain.size, resume && resume.soil, water
 // marks) and its dabs go to the Worker on release, as a land stroke does. Once a season its trees come back, taken on
 // the same terms as the worn land; tree marks are redrawn by block (ui/treework.js). The Plant dab: ui/plant.js.
 const forest = makeForest(terrain.size, resume && resume.forest);
-const link = makeWaterLink({ size: terrain.size, seed, height: terrain.height, depth: water && water.depth, fx: water && water.fx, fy: water && water.fy, snow: water && water.snow, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
+const link = makeWaterLink({ size: terrain.size, seed, land: terrain.land, height: terrain.height, depth: water && water.depth, fx: water && water.fx, fy: water && water.fy, snow: water && water.snow, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
   r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 // The tree marks (ui/treework.js, Build 59): taken on the worn land's terms, redrawn a block a frame.
 const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), marks: b => marksKey(forest, water && water.depth, view, b), arrived: () => key.tell('beavers'), left: () => key.tell('left'),
