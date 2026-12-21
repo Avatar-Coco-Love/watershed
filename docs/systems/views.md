@@ -1,6 +1,7 @@
-# Reading the views: first-time plates (built), the sea arrows and salmon notes (to spec, D-284)
+# Reading the views: first-time plates (built) and the sea arrows (spec, Design 105)
 
-Status: **Proposed**, Claude-led wording and UI (D-285). From the owner's playtest of 0.3.103 (D-284).
+Status: **Proposed**, Claude-led wording, UI and look (D-285, D-286). From the owner's playtest of 0.3.103 (D-284).
+The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys: `sea.md`.
 
 ## A sheet's first-time plate (Build 104, built in 0.3.104)
 - **Why:** a new player tapped the Water button and arrows appeared all over the map with only "arrows: flow" in the
@@ -23,10 +24,33 @@ Status: **Proposed**, Claude-led wording and UI (D-285). From the owner's playte
   the bar and the map, two lines at most under the map, no taps; a second visit and a reload show the key; 12 s on,
   the key; leaving a sheet ends its plate; a hint makes it wait; the hints again bring it back. Fails on 0.3.103.
 
-## To spec in Design 105 (D-284)
-- **The sea arrows (Build 106, Claude: look):** arrows on river cells whose water reaches the mouth in strong ink,
-  those ending in a lake faded. Measure the cost of tracing each river to its end.
-- **Salmon "what's missing" notes (Shared):** e.g. "No river reaches the sea yet", "This stream needs shade: plant
-  woods on its banks". When each shows, and how often.
-- **Sea-reaching start valleys (Shared: balance):** every new valley starts with at least one river that reaches the
-  mouth. Measure first: on how many seeds does one reach it today (5 of 8 barely do), and what change fixes it.
+## The sea arrows (Build 106, spec in Design 105, D-286; Claude: look)
+- **Why:** on the Water sheet every river gets the same dark arrow, so the screen fills with ink and nothing says
+  which water reaches the sea, the one thing salmon need first. Today, at Year 30, 60 of 64 valleys send half or
+  more of their river cells into a lake with no way out (`sea.md`).
+- **Which water reaches the mouth:** the salmon's own way with no leap limit: `salmonWay(water, height, f,
+  OPEN_EDGES, Infinity)`, from the mouth's row up through every water cell standing no lower than the one below it
+  (water runs over a waterfall, fish do not). `f` is `{ wet, beavers }` of the forest with `fishInvite: -1`, so an
+  invited ring does not count as water to the sea. The main thread's water has no `size`: pass `{ ...wt, size }`.
+- **Cost** (`tools/sea-run.cjs`, 256², 64 seeds at Year 30): 0.02 to 0.36 ms in Node; 1.3 ms the first time in
+  headless Chromium (390×844, seed 1 Year 10). Build 106 checks it under 2 ms at a 4× throttle (`npm run perf`'s
+  setting). A cheap walk down each river's flow (8 ways) cost more (1 to 2.8 ms) and agreed with the way on only
+  35 to 63% of river cells where a wide, slow river stops the walk: not chosen.
+- **When:** in `ui/sheets.js` `drawFlowArrows`, only while the Water sheet shows, once per swept water (`wt.steps`,
+  the water's step count; it changes when the Worker sends new water, which also follows a stroke). A pan, a zoom
+  or a resize finds new arrows but reuses the mask. No new Worker message, nothing saved.
+- **Arrows:** `findArrows(..., sea)` takes the mask and gives each arrow `sea: true` when its cell is on it. `drawArrows`
+  strokes the faded ones first, then the strong ones (Claude-led picks, change any with one line):
+  - strong (to the sea): halo `rgba(240, 236, 224, 0.9)` 4 px, ink `rgba(12, 30, 64, 1)` 2 px (now 3.5 and 1.5);
+  - faded (to a lake): halo `rgba(240, 236, 224, 0.4)` 3 px, ink `rgba(18, 40, 78, 0.5)` 1.25 px.
+  Same lengths and heads as now; no new colour (red is the salmon's, blue on blue would vanish).
+- **Seen at 390×844** (a scratch mock-up drawn over 0.3.104): No. 1, Year 10: 27 of 82 arrows strong, one clear line
+  down the main valley to the bottom edge; No. 2: 3 of 81, all by the bottom edge. The faded ones all but vanish on
+  the blue lines, so the sheet reads calm, the way to the sea stands out and a lake's rivers read as going nowhere.
+- **Words** (two lines at most at 320 px; `ui/key.js`, `ui/views.js`): the Water key's note "dark arrows: to the sea ·
+  dashes: this year's high water" (autumn: "dark arrows: to the sea · dashes: high water · salmon: N"); the Water
+  plate "Water view: dark arrows run to the sea, pale ones end in a lake." then the way back as in Build 104.
+- **Tests (`tests/arrows.test.cjs`):** a valley with a channel to the bottom edge and a closed basin: the channel's
+  arrows strong, the basin's faded; a stroke that cuts the basin's rim turns them strong after the next water; a pan
+  reuses the mask (not worked out again); an invited ring adds nothing; both wordings two lines at 320 px; one
+  screenshot at 390×844. Fails on 0.3.105 (no `sea` on an arrow).

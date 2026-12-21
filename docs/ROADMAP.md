@@ -56,14 +56,17 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] PRs 98 to 103 (Build 98 to Build 103): moved word for word to `archive/roadmap-done.md` in Build 104
 - [x] Build 104: the first time each sheet shows, a plate says what it shows and how to get back to the map
   (PR 104, D-284, D-285, `systems/views.md`). From the owner's playtest of 0.3.103 (D-284, owner: build them now):
-- [ ] Design 105: spec the sea arrows, the salmon "what's missing" notes and sea-reaching start valleys, with
-  measurements (how many seeds reach the mouth today; what a start needs). Ready, Claude (look) and Shared (mechanics)
-- [ ] Build 106: the flow arrows show the way to the sea: strong ink on rivers whose water reaches the mouth, faded
-  on those that end in a lake. After Design 105. Claude: look
-- [ ] Later Builds: salmon "what's missing" notes ("No river reaches the sea yet", "This stream needs shade: plant
-  woods on its banks"); every new valley starts with at least one river that reaches the mouth. Shared: numbers from Design 105
-- [ ] Then: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (`systems/upkeep.md`, was
-  Build 104; main.js is 389 lines against the 390 cap). Ready, Claude: code
+- [x] Design 105: specs for the sea arrows (`systems/views.md`, D-286), the salmon "what's missing" notes
+  (`systems/salmon-notes.md`, D-287) and sea-reaching start valleys (`systems/sea.md`, D-288, Q-048), measured with
+  `tools/sea-run.cjs` (PR 105). Build order (Claude-led pick, D-288):
+- [ ] Build 106: the sea arrows: strong ink on rivers whose water reaches the mouth, faded on those that end in a
+  lake (`systems/views.md` § the sea arrows). Ready, Claude: look
+- [ ] Build 107: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (`systems/upkeep.md`, was
+  Build 104; main.js is 389 lines against the 390 cap). Ready, Claude: code (frees `src/main.js` for 108)
+- [ ] Build 108: salmon "what's missing" notes, one need now and then (`systems/salmon-notes.md`). Ready, Claude:
+  wording and UI
+- [ ] Build 109: sea-reaching start valleys (`systems/sea.md`; `SAVE_FORMAT` 14 keeps old valleys' start land).
+  Shared: waits on Q-048 (the way to do it); if not answered by then, the next ready item goes first
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
@@ -71,7 +74,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
 - `src/main.js` is 389 lines, one under the `docs.test` soft cap (390): the next PR that grows it fails. The layout
-  move after Build 106 takes § layout out (`systems/upkeep.md`). Claude: code
+  move (Build 107) takes § layout out (`systems/upkeep.md`). Claude: code
 - Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
   has not grown its cost since (each audit against the last one's build, D-017). Audit 100 (2 runs, work / gap p95):
   10× 8.3–10.3 / 24.6–26.2, fire front 9.6–10.7 / 23.8–30.3, pinch 5.6–6.1 / 18.8–19.1, growing wood 10.8–13.0 / 24.6–31.1;
