@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.104 (2026-12-21)
+- **The views explain themselves.** The first time you open Water, Soil, Forest or Change, the note under the map
+  says what you're looking at ("Water view: arrows show which way the rivers run.") and how to get back to the map.
+  Each shows once; How to play → Show the first hints again brings them back.
+
 ## v0.3.103 (2026-12-17)
 - **Behind the scenes.** The layout check now opens How to play and every "are you sure?" plate (New valley, Today's
   valley, a shared link) on 7 screen sizes. All were fine; nothing you see changes.

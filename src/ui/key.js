@@ -6,6 +6,8 @@ import { STEPS as WATER } from '../render/water.js';
 import { STEPS as SOIL } from '../render/soil.js';
 import { GREENS } from '../render/forest.js';
 import { LOST, GAINED } from '../render/change.js';
+import * as C from '../config.js';
+import { makeViews, introText } from './views.js';
 
 // § wording (Claude-led; change any with one line). Two lines at most at 320 px (tests/key.test.cjs).
 export const KEYS = {
@@ -47,13 +49,21 @@ export function makeKey(game, hint, run = () => 0) {
     note.textContent = k.note; note.hidden = !k.note;
     el.firstElementChild.replaceChildren(head, note);
   }
-  let note = null, noteUntil = 0;
+  let note = null, noteUntil = 0, intro = null; // intro: a sheet's first-time plate (ui/views.js), { sheet, text, until }
+  const views = makeViews(), bar = document.getElementById('bar');
+  const coarse = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   function sync() {
     if (note && !(game.clock.seasons < noteUntil)) note = null;
-    const fish = !note && game.sheet === 'water' ? run() : 0;
-    const k = note ? { name: note, steps: [], note: '' } : fish ? { ...KEYS.water, note: salmonNote(KEYS.water.note, fish) } : KEYS[game.sheet];
-    const spot = hint.spot, on = !!k && !!spot && !hint.showing;
-    const id = on ? `${note ? 'note ' + note : game.sheet} ${fish} ${spot.x} ${spot.y} ${spot.w}` : '';
+    const spot = hint.spot, room = !!spot && !hint.showing, now = performance.now();
+    if (intro && (intro.sheet !== game.sheet || now >= intro.until)) intro = null;
+    if (!intro && room && KEYS[game.sheet] && !views.seen(game.sheet)) { // first time on this sheet, and the plate can show
+      views.mark(game.sheet);
+      intro = { sheet: game.sheet, text: introText(game.sheet, bar.classList.contains('compact'), coarse()), until: now + C.VIEW_INTRO_SECONDS * 1000 };
+    }
+    const fish = !intro && !note && game.sheet === 'water' ? run() : 0, says = intro ? intro.text : note;
+    const k = says ? { name: says, steps: [], note: '' } : fish ? { ...KEYS.water, note: salmonNote(KEYS.water.note, fish) } : KEYS[game.sheet];
+    const on = !!k && room;
+    const id = on ? `${says ? 'note ' + says : game.sheet} ${fish} ${spot.x} ${spot.y} ${spot.w}` : '';
     if (id === shown) return;
     shown = id; el.hidden = !on;
     if (!on) return;
@@ -62,5 +72,8 @@ export function makeKey(game, hint, run = () => 0) {
   }
   // Show NOTES[which] from now until a season has passed on the clock.
   function tell(which) { note = NOTES[which]; noteUntil = game.clock.seasons + 1; sync(); }
-  return { sync, tell, get note() { return note; }, get sheet() { return shown && !note ? shown.split(' ')[0] : null; } };
+  // again(): How to play's "Show the first hints again" brings the sheets' first-time plates back too.
+  function again() { views.again(); intro = null; sync(); }
+  return { sync, tell, again, get note() { return note; }, get intro() { return intro && intro.sheet; },
+    get sheet() { return shown && !note && !intro ? shown.split(' ')[0] : null; } };
 }

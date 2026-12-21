@@ -36,7 +36,7 @@ async function run() {
   try {
     for (const [label, w, h, touch] of SIZES) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch });
-      await ctx.addInitScript(() => { try { localStorage.setItem('watershed.hints', 'all'); } catch (_) { /* none */ } });
+      await ctx.addInitScript(() => { try { localStorage.setItem('watershed.hints', 'all'); localStorage.setItem('watershed.views', 'water soil forest change'); } catch (_) { /* none */ } }); // first-time plates seen (views.test)
       const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(e.message));
       await page.goto(srv.url + '?seed=3');
       await page.waitForFunction(() => window.__ws && window.__ws.terrain, null, { timeout: 10000 });

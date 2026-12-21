@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.103';
+export const VERSION = '0.3.104';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -54,6 +54,8 @@ export const HINT_MIN_HEIGHT = 56;           // CSS px a hint needs (two lines o
 export const HINT_TIME_SECONDS = 25;         // the second hint goes after this long even if Water is never tapped
 export const HINT_PLANT_SECONDS = 40;        // the Plant hint (Build 39) goes after this long even if nothing is planted
 export const HINT_ALL_DONE = 'all';          // the flag once the Plant hint is done ('done' meant steps 1 and 2 only)
+export const VIEWS_KEY = 'watershed.views';  // the sheets whose first-time plate was shown (Build 104, systems/views.md)
+export const VIEW_INTRO_SECONDS = 12;       // a sheet's first-time plate shows this long (or until the sheet changes), then its key
 // § menu (systems/menu.md, D-106). Claude-led picks; change any with one line.
 export const NEW_SEED_MAX = 99999;   // New valley picks a random survey sheet from 1 to this, never the current one
 export const MENU_BUTTON_GAP_PX = 56; // the Menu button sits right of the title plate when this much room is left before the clock
