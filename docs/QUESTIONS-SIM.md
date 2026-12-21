@@ -25,7 +25,7 @@ in a chain of lakes and only 2 to 11% of the rain leaves by the mouth (filling e
 of rain and drown a fifth of the land). (a, recommended) when a valley is made, cut a gentle river line down the
 valley floor so the main river always finds the mouth (new valleys only; saved ones keep their land); (b) more water
 (Q-009 b), so the hollows fill and spill; (c) keep it: the chain of lakes is the valley's character, and digging the
-river out is the player's first job.
+river out is the player's first job. Measured and asked again as Q-048 (Design 105, `systems/sea.md`).
 
 ## Q-012 How fast do rivers wear the land? (Shared: balance, PR 11)
 (a, recommended) over decades: the river's bed lowers about one contour line in 30 years, two in 100, and lakes slowly

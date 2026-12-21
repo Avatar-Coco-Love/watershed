@@ -29,3 +29,29 @@ The way back is worded for the bar shown: the compact bar's one button ("Tap Wat
 Not chosen: a new widget or a dismiss button (one more thing to tap, and a tap target over the map); showing it on
 every visit (the key already names the steps); a game-clock timer (paused at first, it would never end); counting it
 seen only after 12 s (a quick tap through the compact bar would show it again and again).
+
+### D-286 The sea arrows: the salmon's way without the leap (Claude: look, Design 105 for Build 106; D-284)
+Which water reaches the mouth is the salmon way (`sim/salmon.js`) with no leap limit and no invite, worked out on
+the main thread only while the Water sheet shows, once per new water (0.02 to 0.36 ms at 256²). Arrows on it in
+strong ink (2 px), the rest faded (ink at 0.5, 1.25 px); the Water key and plate say "dark arrows: to the sea"
+(`systems/views.md` § the sea arrows). Not chosen: a walk down each river's flow (costs more, and agreed with the
+way on only 35 to 63% of river cells on valleys with a long river); the Worker working it out and sending it (one
+more 64 KB copy per reply for a sheet that is mostly hidden); a new colour (red is the salmon's; blue vanishes on
+blue); hiding the faded arrows (a lake's rivers still run somewhere, and the player should see where).
+
+### D-287 Salmon "what's missing" notes: one need, now and then (Claude: wording and UI, Design 105; D-284)
+At each autumn with no run the Worker names the one need that blocks it (way, soon, shade or mud, in that order;
+`systems/salmon-notes.md`), and the key's plate tells it for a season: from Year 3 until the first run, at most once
+every 3 years, the same need again after 10, after hints, first-time plates and other notes. Measured (novice bot,
+32 seeds): a median of 2 notes before the first run. Pools are never named (they never block a run). Not chosen:
+every need at once, a note every autumn (the need flickers up to 11 times), a salmon line on the key all year.
+
+### D-288 Sea-reaching start valleys: measured, the way asked (Shared, Design 105; D-284, Q-048)
+Measured with `tools/sea-run.cjs` (32 to 64 seeds): today a river runs from the upper valley to the sea on 3 of 64
+at Year 10; the novice bot still gets a run on every seed (median Year 11). Of seven ways tried, filling the lakes on
+the valley's way to the mouth did best (16 of 32 at Year 10, run +73% at Year 60; `systems/sea.md`): recommended as
+Q-048 (a), Proposed; it waits on the owner. A land number in the save (`SAVE_FORMAT` 14) keeps old valleys' start
+land for the Change sheet and the time-lapse. Build order (Claude-led): 106 sea arrows, 107 the layout move (frees
+`src/main.js`), 108 salmon notes, 109 start valleys once Q-048 is answered. Not chosen: carving a channel (5 of 32,
+gorges up to 11 contour lines), a least-cut channel (5), a tilted floor (6), the biggest lake's way out (7), a
+steeper valley (3), less evaporation (10 at Year 30, and it changes every valley's water).
