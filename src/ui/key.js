@@ -8,6 +8,7 @@ import { GREENS } from '../render/forest.js';
 import { LOST, GAINED } from '../render/change.js';
 import * as C from '../config.js';
 import { makeViews, introText } from './views.js';
+import { makeNeeds, NEEDS } from './needs.js';
 
 // § wording (Claude-led; change any with one line). Two lines at most at 320 px (tests/key.test.cjs).
 export const KEYS = {
@@ -34,8 +35,8 @@ export const swatchColour = c => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${c[3]})`;
 // Build 106: the run takes the dashes' place (all three do not fit two lines at 320 px; the other seasons name them).
 export const salmonNote = (note, run) => `${note.split(' · dashes')[0]} · salmon: ${run}`;
 // § wiring. sync() is called every frame and after layout; it touches the page only when the key or its spot changes.
-// `run()` gives the salmon run to show on the Water sheet, or 0 for none.
-export function makeKey(game, hint, run = () => 0) {
+// `run()` gives the salmon run to show on the Water sheet, or 0 for none; `fish()` the salmon's { need, salmon } (Build 108).
+export function makeKey(game, hint, run = () => 0, fish = () => null) {
   const el = document.getElementById('key');
   let shown = null;
   function build(k) {
@@ -51,7 +52,7 @@ export function makeKey(game, hint, run = () => 0) {
     el.firstElementChild.replaceChildren(head, note);
   }
   let note = null, noteUntil = 0, intro = null; // intro: a sheet's first-time plate (ui/views.js), { sheet, text, until }
-  const views = makeViews(), bar = document.getElementById('bar');
+  const needs = makeNeeds(), views = makeViews(), bar = document.getElementById('bar');
   const coarse = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   function sync() {
     if (note && !(game.clock.seasons < noteUntil)) note = null;
@@ -61,20 +62,23 @@ export function makeKey(game, hint, run = () => 0) {
       views.mark(game.sheet);
       intro = { sheet: game.sheet, text: introText(game.sheet, bar.classList.contains('compact'), coarse()), until: now + C.VIEW_INTRO_SECONDS * 1000 };
     }
-    const fish = !intro && !note && game.sheet === 'water' ? run() : 0, says = intro ? intro.text : note;
-    const k = says ? { name: says, steps: [], note: '' } : fish ? { ...KEYS.water, note: salmonNote(KEYS.water.note, fish) } : KEYS[game.sheet];
+    const f = fish(), whole = Math.floor(game.clock.seasons + 1e-9); // Build 108: a salmon need, when nothing else holds the plate
+    if (f) { const w = needs.pick({ year: Math.floor(whole / 4) + 1, season: whole % 4, need: f.need, salmon: f.salmon, busy: !room || !!note || !!intro });
+      if (w) { note = NEEDS[w]; noteUntil = game.clock.seasons + 1; } }
+    const runs = !intro && !note && game.sheet === 'water' ? run() : 0, says = intro ? intro.text : note;
+    const k = says ? { name: says, steps: [], note: '' } : runs ? { ...KEYS.water, note: salmonNote(KEYS.water.note, runs) } : KEYS[game.sheet];
     const on = !!k && room;
-    const id = on ? `${says ? 'note ' + says : game.sheet} ${fish} ${spot.x} ${spot.y} ${spot.w}` : '';
+    const id = on ? `${says ? 'note ' + says : game.sheet} ${runs} ${spot.x} ${spot.y} ${spot.w}` : '';
     if (id === shown) return;
     shown = id; el.hidden = !on;
     if (!on) return;
     build(k);
     Object.assign(el.style, { left: spot.x + 'px', top: spot.y + 'px', width: spot.w + 'px' });
   }
-  // Show NOTES[which] from now until a season has passed on the clock.
-  function tell(which) { note = NOTES[which]; noteUntil = game.clock.seasons + 1; sync(); }
+  // Show NOTES[which] (or a salmon need, NEEDS[which]) from now until a season has passed on the clock.
+  function tell(which) { note = NOTES[which] || NEEDS[which]; noteUntil = game.clock.seasons + 1; sync(); }
   // again(): How to play's "Show the first hints again" brings the sheets' first-time plates back too.
   function again() { views.again(); intro = null; sync(); }
-  return { sync, tell, again, get note() { return note; }, get intro() { return intro && intro.sheet; },
+  return { sync, tell, again, needs, get note() { return note; }, get intro() { return intro && intro.sheet; },
     get sheet() { return shown && !note && !intro ? shown.split(' ')[0] : null; } };
 }

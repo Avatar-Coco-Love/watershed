@@ -44,6 +44,7 @@ export function makeTreeWork(forest, size, { onScreen, relines, marks = null, ar
       if (r.rings) tw.rings(r.rings, r.invite);
       if (r.salmon) tw.salmon(r.salmon, r.gravel || [], r.share || 0, r.fed || []);
       if (r.fishRings) tw.fishRings(r.fishRings, r.fishInvite);
+      if (typeof r.need === 'string') forest.need = r.need; // Build 108: the salmon's missing need (ui/needs.js)
       const now = marksOf(forest);
       tw.add(changedBoxes(tw.drawn, now, n, CH, 0.5).map(b => ({ ...b, trees: true }))); tw.drawn = now;
       return true;

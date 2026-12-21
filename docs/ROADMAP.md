@@ -63,8 +63,8 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
   lake (`systems/views.md` § the sea arrows; PR 106)
 - [x] Build 107: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (PR 107; main.js 347
   lines, cap 360; its Debt line moved word for word)
-- [ ] Build 108: salmon "what's missing" notes, one need now and then (`systems/salmon-notes.md`). Ready, Claude:
-  wording and UI
+- [x] Build 108: salmon "what's missing" notes, one need now and then (`systems/salmon-notes.md`; PR 108,
+  `ui/needs.js`)
 - [ ] Build 109: sea-reaching start valleys (`systems/sea.md`; `SAVE_FORMAT` 14 keeps old valleys' start land).
   Ready: the owner picked fill the lakes (Q-048 a, D-289); its numbers Shared
 
