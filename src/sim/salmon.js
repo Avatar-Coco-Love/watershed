@@ -117,6 +117,26 @@ export function findGravel(water, height, soil, forest, way) {
   return { cells, ponds };
 }
 
+// § the need (Build 108, systems/salmon-notes.md, D-287): with no run, the one thing that blocks it, for the key's note.
+// Of the stream cells on the way: fewer than SALMON_MISS_STREAMS: 'way' (the river does not reach far enough); one
+// clean and shaded: 'soon' (gravel waits for strays); else the more of clean-but-bare ('shade') and shaded-but-muddy
+// ('mud'), shade on a tie (woods also hold the slopes). '' once a run comes. Pools are never named: they never block a run.
+export function salmonNeed(water, soil, forest, way, run = 0) {
+  if (run > 0) return '';
+  const { size, fx, fy } = water, n = size * size, silt = soil.siltYear || null, lo = C.RIVER_FLOW ** 2, hi = (C.RIVER_FLOW * C.BEAVER_FLOW) ** 2;
+  let streams = 0, gravel = 0, bare = 0, mud = 0;
+  for (let i = 0; i < n; i++) {
+    if (!way[i]) continue;
+    const f2 = fx[i] * fx[i] + fy[i] * fy[i];
+    if (!(f2 > lo) || f2 > hi) continue;
+    streams++;
+    const clean = soil.depth[i] < C.SALMON_SOIL && !(silt && !(silt[i] < C.SALMON_SILT));
+    const shade = woodNear(forest.cover, size, i, C.SALMON_SHADE) >= C.SALMON_SHADE_WOOD;
+    if (clean && shade) gravel++; else if (clean) bare++; else if (shade) mud++;
+  }
+  return streams < C.SALMON_MISS_STREAMS ? 'way' : gravel ? 'soon' : bare >= mud ? 'shade' : 'mud';
+}
+
 // § a year's run, at the start of autumn (sim/water.js). The young of the spawners SALMON_RETURN years ago come back:
 // spawners × SALMON_GROW, less SALMON_FLOOD of them if the spring after they were laid was a wet year's (floods scour
 // the eggs). A valley with gravel and no run gets SALMON_STRAY fish with chance SALMON_STRAY_CHANCE (a draw per seed
@@ -125,7 +145,7 @@ export function findGravel(water, height, soil, forest, way) {
 // (the share of the gravel the run fills, 0 to 1). Returns the run.
 export function yearSalmon(forest, soil, height, water, seed, year) {
   const s = forest.salmon || (forest.salmon = readSalmon(null)), slot = year % C.SALMON_RETURN;
-  const { cells, ponds } = findGravel(water, height, soil, forest, salmonWay(water, height, forest));
+  const way = salmonWay(water, height, forest), { cells, ponds } = findGravel(water, height, soil, forest, way);
   const room = cells.length ? C.SALMON_PER_CELL * (cells.length / 2 + C.SALMON_POND * ponds) : 0; // ponds rear young; gravel is where they spawn
   let run = Math.round(s[slot] * C.SALMON_GROW * (isWetYear(seed, year - C.SALMON_RETURN + 1) ? 1 - C.SALMON_FLOOD : 1));
   const invited = forest.fishInvite >= 0 && s.every(v => !v); // Salmon 2: an invite starts a run (not fills a gap) at once
@@ -133,6 +153,7 @@ export function yearSalmon(forest, soil, height, water, seed, year) {
   s[slot] = Math.min(run, room); s[4] = run;
   forest.gravel = run > 0 ? cells : [];
   forest.share = room > 0 ? Math.min(1, run / room) : 0;
+  forest.need = salmonNeed(water, soil, forest, way, run); // Build 108: the one thing missing, for the key's note
   if (run > 0) forest.fed = feedBanks(forest, soil, height, water, cells, forest.share); // kept through an empty autumn
   forest.fishRings = fishRings(forest, soil, height, water); // Salmon 2: once a year (see tools/ring-time.cjs)
   return run;

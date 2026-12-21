@@ -17,6 +17,7 @@
 //               with `rings` (the sites one could invite them to) and `invite` (the site invited, or −1).
 //               With them too the salmon (sim/salmon.js): `salmon` (the run), `gravel` (cells and ways, autumn only), `share`,
 //               and Salmon 2's `fishRings`, `fishInvite` (a cell or −1) and `fed` (the banks the last run fed).
+//               `need` (Build 108): the one thing a valley with no run misses ('way', 'soon', 'shade', 'mud' or '').
 //               `burn` (sim/fire.js) comes with any reply whose steps changed a fire or a scar, so a front can be watched.
 // Message out:  { type: 'base', height }          the start land (sim/terrain.js makeTerrain(seed)), once per 'base'.
 // The same messages drive the main-thread stand-in (ui/waterlink.js) where a Worker can't start.
@@ -57,7 +58,7 @@ export function makeWaterHost() {
         wet: sync ? forest.wet.slice() : null, beavers: sync ? forest.beavers.slice() : null, burn, seq,
         invite: forest.invite, rings: sync ? ringSites(forest, water, height) : null,
         salmon: sync ? forest.salmon.slice() : null, gravel: sync ? forest.gravel.slice() : null, share: forest.share,
-        fishRings: sync ? forest.fishRings.slice() : null, fishInvite: forest.fishInvite, fed: sync ? forest.fed.slice() : null };
+        fishRings: sync ? forest.fishRings.slice() : null, fishInvite: forest.fishInvite, need: forest.need || '', fed: sync ? forest.fed.slice() : null };
     }
     return null;
   };

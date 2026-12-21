@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.107';
+export const VERSION = '0.3.108';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -285,6 +285,10 @@ export const SALMON_FLOOD = 0.5;      // share of the eggs a wet spring scours
 export const SALMON_STRAY = 20;       // fish that stray in to a valley with gravel and no run ...
 export const SALMON_STRAY_CHANCE = 0.2; // ... with this chance a year
 export const SALMON_POND = 2;         // a beaver pond or a wetland on the run counts as this many gravel cells
+export const SALMON_MISS_STREAMS = 40; // Build 108 (D-287): fewer stream cells on the way: the need named is the way
+export const SALMON_NEED_GAP = 3;     // years at least between two "what's missing" notes (Claude-led UI) ...
+export const SALMON_NEED_AGAIN = 10;  // ... and before the same need is told again
+export const SALMON_NEED_FROM = 3;    // the first year a need note may show (the first-minute hints are done)
 export const SALMON_INK = 'rgba(172, 40, 28, 0.95)'; // chevrons: the survey's red ink (Claude-led look)
 export const SALMON_SPOT_PX = 16;     // at most one chevron in each square this many CSS px wide (Claude-led look)
 export const SALMON_PX = 5;           // a chevron's half-width, CSS px (Claude-led look)

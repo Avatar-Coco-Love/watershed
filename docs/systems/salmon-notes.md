@@ -1,6 +1,6 @@
 # Salmon: what's missing (spec, Design 105, D-287)
 
-Status: **Proposed**. Claude-led wording, UI and when it shows (D-284 gave the direction; the salmon rule itself is
+Status: **Proposed**, built in 0.3.108 (PR 108). Claude-led wording, UI and when it shows (D-284 gave the direction; the salmon rule itself is
 Confirmed in `salmon.md` and does not change). No names or story.
 
 ## Why

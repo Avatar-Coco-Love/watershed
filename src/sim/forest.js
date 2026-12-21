@@ -21,7 +21,7 @@ export function makeForest(size, saved = null) {
   const b = saved && saved.burn && saved.burn.length === n ? Uint8Array.from(saved.burn) : new Uint8Array(n); // sim/fire.js
   return { size, cover: f(saved && saved.cover), age: f(saved && saved.age), dead: f(saved && saved.dead), burn: b, wet: makeWet(n, saved && saved.wet),
     beavers: readBeavers(saved && saved.beavers, n), invite: readInvite(saved && saved.invite, n), rings: [], drowned: 0, // sim/beaver.js
-    salmon: readSalmon(saved && saved.salmon), gravel: [], share: 0, // sim/salmon.js
+    salmon: readSalmon(saved && saved.salmon), gravel: [], share: 0, need: '', // sim/salmon.js (need: Build 108, not saved)
     fishInvite: readInvite(saved && saved.fishInvite, n), fishRings: cellsOf(saved && saved.fishRings, n), fed: cellsOf(saved && saved.fed, n) }; // Salmon 2: the ring invited, the rings, the banks fed (kept from Audit 70)
 }
 const cellsOf = (a, n) => (Array.isArray(a) || ArrayBuffer.isView(a) ? Array.from(a).filter(c => Number.isInteger(c) && c >= 0 && c < n) : []);

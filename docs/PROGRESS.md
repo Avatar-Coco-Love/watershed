@@ -1,7 +1,7 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 107
-Version: 0.3.107
+PR counter: 108
+Version: 0.3.108
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). The owner's runs of 6 (D-010):
 62 to 67, 68 to 73 (D-124), 77 to 82 (D-251), 83 to 88 (D-259), 89 to 94 (D-269), each line in `ROADMAP.md` M3;
@@ -9,7 +9,7 @@ Design 95 (D-275): 96 the red rings cost less (D-276), 97 § sheets out of main.
 98 the Plant dab out of main.js (D-279), 99 the autosave saves less (D-280), 100 Audit (no bug; perf as 90), 101 tree ages past 255 kept, 102
 Today's valley (a daily seed), 103 `npm run touch` opens every menu step (D-283); Shared questions as recommended. The sixth run is done.
 From the owner's playtest of 0.3.103 (D-284, "build them now"): 104 a sheet's first time explains it, 105 Design
-(D-286 to D-288), 106 sea arrows, 107 layout move (built), then 108 salmon notes, 109 start valleys (fill the lakes, D-289).
+(D-286 to D-288), 106 sea arrows, 107 layout move, 108 salmon notes (built), then 109 start valleys (fill the lakes, D-289).
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -25,10 +25,11 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 108: salmon "what's missing" notes, one need now and then. Spec: `systems/salmon-notes.md` (D-287).
-Ready, Claude: wording and UI.
+Build 109: sea-reaching start valleys (fill the lakes on the way to the mouth). Spec: `systems/sea.md` (D-288,
+D-289; `SAVE_FORMAT` 14 keeps old valleys' start land). Ready: the owner picked the way; its numbers Shared.
 
 ## Waiting on the owner
+- **Play 0.3.108**: from Year 3, does an autumn note say what the salmon miss, and does doing it bring them?
 - **Play 0.3.106** (0.3.107 changes nothing you see): open Water a few decades in. Do the dark arrows show the way to the sea, and the pale ones read
   as ending in a lake? Calmer than before?
 - **Play 0.3.104** on a fresh look: open Water, Soil, Forest, Change once each. Does the note under the map say

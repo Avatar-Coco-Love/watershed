@@ -126,7 +126,7 @@ const putWater = sweeper.put; // copy a box of the water sheet to its canvas (a 
 const sheets = makeSheets({ terrain, image, land, landCtx, sheetCtx, waterSheet, ctx, link, shores, game, paintWater,
   water: () => water, sweeper: () => sweeper, fr: () => fr, gotBase: h => lapse.gotBase(h) }), { compose, landFade } = sheets;
 const hint = makeHint(game); // first-minute hints (ui/hint.js)
-const key = makeKey(game, hint, () => (forest.gravel && forest.gravel.length ? forest.salmon[4] : 0)); // the shown sheet's key, in the hint's place (ui/key.js); the run in autumn
+const key = makeKey(game, hint, () => (forest.gravel && forest.gravel.length ? forest.salmon[4] : 0), () => ({ need: forest.need, salmon: forest.salmon })); // the shown sheet's key, in the hint's place (ui/key.js); the run in autumn
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
 const cam = makeCamera();
