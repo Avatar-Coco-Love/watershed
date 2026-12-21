@@ -62,3 +62,9 @@ meadows (`systems/sea.md`; Build 109). The direction is Confirmed; the numbers (
 from the lake most land drains to) stay Shared and Proposed. Old saved valleys keep their land (`SAVE_FORMAT` 14).
 Not chosen: (b) cut a channel down the valley (5 of 32, deep gorges); (c) leave the land as it is and let the dark
 arrows and the salmon notes show the way.
+
+### D-290 The filled beds fall 5e-4 a cell, so 24 of 32 new valleys reach the sea (Shared: balance, Build 109; Q-049)
+Built as `sea.md` § Built: land 2, the lakes on the head's way and on the way of the lake most land drains to filled.
+The spec's second pass gave nothing (14 of 32 at Year 10); a steeper bed (`FILL_DROP` 5e-4, 2.5× the spec's) met the
+aim, 24 of 32, with 12% of the map raised (mean 0.10, about 2.5 contour lines). Proposed: the owner may pick another
+(Q-049). Not chosen: 2e-4 (14 of 32); 1e-3 (31 of 32, but 19% of the map raised, up to 12 contour lines).

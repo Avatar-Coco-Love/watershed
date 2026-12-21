@@ -41,8 +41,8 @@ async function run() {
   try { ({ chromium } = require('playwright')); } catch (_) { out.push({ name: 'playwright is available', ok: false, detail: 'npm i --no-save playwright' }); return out; }
   const srv = await serve(), browser = await chromium.launch();
   try {
-    // A format-4 save (before fire) of valley No. 3 with a pit dug in it, five years on.
-    const tv = makeTerrain(3), start = tv.height[128 * 256 + 128], clock = { ...makeClock(), seasons: 20 };
+    // A format-4 save (before fire) of valley No. 3 (made as land 1, as then) with a pit dug in it, five years on.
+    const tv = makeTerrain(3, 256, 1), start = tv.height[128 * 256 + 128], clock = { ...makeClock(), seasons: 20 };
     applyBrush(tv, 128, 128, 12, -0.08);
     const v4 = { ...JSON.parse(makeSave(tv, clock)), format: 4 }; delete v4.forest;
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

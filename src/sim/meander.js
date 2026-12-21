@@ -110,7 +110,7 @@ export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, c
         let bed = Infinity, qx = x, qy = y;
         for (let k = 0; k < 4 * reach; k++) { qx += DX[wi]; qy += DY[wi]; const q = qy * size + qx; bed = Math.min(bed, height[q] + dh[q]); if (q === p) break; }
         if (C.MEANDER_ALONG > 0) bed = Math.min(bed, height[a] + dh[a], height[b] + dh[b]); // Build 76: the bed up and down the river too
-        const e = (height[j] + dh[j] - (bed - C.MEANDER_POOL)) * scour * C.MEANDER_SHARE;
+        const e = (height[j] + dh[j] - Math.max(0, bed - C.MEANDER_POOL)) * scour * C.MEANDER_SHARE; // never below 0 (B-022)
         if (e > 0) {
           const bedSoil = soil ? Math.max(0, soil.depth[j] + Math.min(0, dh[j])) : Infinity, t = bedSoil >= e ? e : bedSoil + (e - bedSoil) * C.ROCK_WEAR;
           if (height[p] + dh[p] + r + t <= 1) { dh[j] -= t; dh[p] += t; moved += t; scoured += t; }

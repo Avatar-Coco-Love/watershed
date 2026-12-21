@@ -4,11 +4,11 @@
 import * as C from '../config.js';
 import { makeWaterHost } from '../sim/worker.js';
 
-// `start`: { size, seed, height, depth?, fx?, fy?, snow?, steps, soil?, forest? } (forest: the main thread's own trees, kept up to date). `onWater(reply)` gets each { steps, depth, flow, ... }.
+// `start`: { size, seed, land, height, depth?, fx?, fy?, snow?, steps, soil?, forest? } (forest: the main thread's own trees, kept up to date). `onWater(reply)` gets each { steps, depth, flow, ... }.
 export function makeWaterLink(start, onWater) {
   const link = { mode: 'worker', sent: start.steps, done: start.steps, busy: false, last: null, seq: 0 };
   let worker = null, host = null;
-  const init = s => ({ type: 'init', size: s.size, seed: start.seed || 0, height: s.height, depth: s.depth || null, fx: s.fx || null, fy: s.fy || null, snow: s.snow || null, steps: s.steps, soil: s.soil || null, forest: s.forest || null, seq: link.seq });
+  const init = s => ({ type: 'init', size: s.size, seed: start.seed || 0, land: start.land, height: s.height, depth: s.depth || null, fx: s.fx || null, fy: s.fy || null, snow: s.snow || null, steps: s.steps, soil: s.soil || null, forest: s.forest || null, seq: link.seq });
   function useMainThread() {
     if (worker) { try { worker.terminate(); } catch (_) { /* already gone */ } worker = null; }
     link.mode = 'main'; host = makeWaterHost();

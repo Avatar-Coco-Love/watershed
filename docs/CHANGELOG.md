@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.109 (2026-12-21)
+- **New valleys have a river that reaches the sea.** The lakes along the valley's way to the mouth start filled in,
+  as gently sloping meadows, so on most new valleys a river runs from the upper valley down to the sea. Salmon come
+  sooner (around Year 7) and in bigger runs. Your saved valley keeps its land as it is.
+- Fixed: a river bend could cut its bed below the lowest land.
+
 ## v0.3.108 (2026-12-21)
 - **Salmon tell you what they're missing.** From Year 3, while no salmon have come, an autumn note now and then
   names the one thing in the way: a river that runs to the sea, shade, clean gravel, or that the river is ready and

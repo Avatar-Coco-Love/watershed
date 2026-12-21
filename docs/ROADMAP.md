@@ -65,8 +65,9 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
   lines, cap 360; its Debt line moved word for word)
 - [x] Build 108: salmon "what's missing" notes, one need now and then (`systems/salmon-notes.md`; PR 108,
   `ui/needs.js`)
-- [ ] Build 109: sea-reaching start valleys (`systems/sea.md`; `SAVE_FORMAT` 14 keeps old valleys' start land).
-  Ready: the owner picked fill the lakes (Q-048 a, D-289); its numbers Shared
+- [x] Build 109: sea-reaching start valleys (`systems/sea.md`; `SAVE_FORMAT` 14 keeps old valleys' start land;
+  PR 109: 24 of 32 at Year 10, D-290, Q-049)
+- [ ] Audit 110 (the run from the owner's playtest of 0.3.103 is done after it)
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)

@@ -2,12 +2,14 @@
 
 Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localStorage), `src/ui/saver.js` (when). Decision: D-205.
 
-- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 13: seed, size, every height, the clock
+- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 14: seed, size, the land it was made as (`land`, 1 or 2: `systems/sea.md`, format 14), every height, the clock
   (seasons, speed, paused), the water (its step count and every depth, stored as √depth in 16 bits, and the snow lying the same way, or null;
   `systems/snowmelt.md`), the soil depth
   (the same way; `systems/soil.md`), the trees (cover in 8 bits and age, to the nearest year, in 16 bits since format 13, deadwood as soil;
   `systems/forest.md`) fires and scars (`burn`, 8 bits; `systems/fire.md`) and wetlands (`wet`, soaked years signed, 8 bits;
   `systems/wetlands.md`), and beaver colonies (`beavers`, 3 whole numbers each; `systems/beavers.md`). A 256² save is ~1.5 MB (with the flow, Audit 70, and 16-bit ages). The camera, the tool and the brush are not kept.
+- Format 13 (before Build 109) upgrades to 14 as land 1, so an old valley's Change sheet and time-lapse make its own
+  Year 1 again; a land that can't be read is 1.
 - Format 1 (before water, PR 4 to 6) upgrades to 2 with no water: the valley starts dry from the current season.
   Water that can't be read is dropped; the land still loads. Format 2 (before soil, PR 7 to 13) upgrades to 3 with no
   soil: it is laid on the land as on a new valley (so is soil that can't be read). Format 3 (before trees, PR 14 to 16)

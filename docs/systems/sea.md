@@ -43,6 +43,19 @@ become meadows; no gorges). It is not yet "every valley": half still end in a la
 pass more before it ships (Claude: code): fill the way from the lake most land drains to, as well as from the head,
 and ships when 24 of 32 seeds reach the sea at Year 10, or reports to the owner with the number it reached.
 
+## Built (Build 109, PR 109; D-290)
+`sim/terrain.js` § fill: `makeTerrain(seed, size, land)`, land 2 (`C.LAND`) for New valley, Today's valley and a link.
+The second pass (the way out of the one lake most land drains to, `FILL_LAKES` 1, its pit in the top 60%) added
+nothing on its own (idle, Year 10: 14 of 32 either way, `DROP` 2e-4). What reached the aim was the bed's fall:
+`FILL_DROP` 2e-4 → **5e-4** (Proposed, Q-049). `tools/sea-run.cjs --shapes land` (32 seeds):
+| `FILL_DROP` | Sea Y10 (idle) | Raised a valley | Mean | Most |
+| --- | --- | --- | --- | --- |
+| 2e-4 (spec) | 14 | 6,800 (10%) | 0.087 | 0.36 |
+| **5e-4 (built)** | **24** | 8,100 (12%) | 0.100 | 0.41 |
+| 1e-3 | 31 | 12,600 (19%) | 0.120 | 0.49 |
+Built, novice 60 years: sea at Year 10 / 30 / 60 **24 / 23 / 21** of 32 (today 2 / 3 / 5); first run median
+**Year 7** (today 11); run at Year 60 median **13,400** (today 6,072). Making land 2: ~55 ms in Node, once.
+
 ## Old valleys stay as they are (checked in the code)
 - A saved valley keeps every height (`sim/save.js`; `src/main.js` sets `terrain.height` from the save), so a saved
   valley's land never changes.

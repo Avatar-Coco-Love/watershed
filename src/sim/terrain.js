@@ -2,7 +2,7 @@
 import { rand01 } from './rng.js';
 import * as C from '../config.js';
 
-const SALT_NOISE = 101, SALT_VALLEY = 202;
+const SALT_NOISE = 101, SALT_VALLEY = 202; // fill draws nothing random
 
 // § value noise
 function smooth(t) { return t * t * (3 - 2 * t); }
@@ -16,14 +16,14 @@ function valueNoise(seed, octave, x, y, cell) {
 }
 
 // § heightmap
-// Returns { size, seed, height: Float32Array (0..1), row-major }.
-export function makeTerrain(seed, size = C.MAP_SIZE) {
+// Returns { size, seed, land, height: Float32Array (0..1), row-major }. `land` says how the start land is made (D-289,
+// systems/sea.md): 1 as up to 0.3.108, 2 the same with the lakes on the valley's way to the mouth filled (§ fill).
+// A saved valley keeps its land number, so its Change sheet and time-lapse make its own Year 1 again.
+export function makeTerrain(seed, size = C.MAP_SIZE, land = C.LAND) {
   const height = new Float32Array(size * size);
   // The valley line wanders down the map from top to bottom.
-  const p1 = rand01(seed, SALT_VALLEY, 1) * Math.PI * 2, p2 = rand01(seed, SALT_VALLEY, 2) * Math.PI * 2;
   for (let y = 0; y < size; y++) {
-    const t = y / size;
-    const centre = 0.5 + C.VALLEY_WANDER * (Math.sin(t * 5 + p1) * 0.7 + Math.sin(t * 11 + p2) * 0.3);
+    const t = y / size, centre = valleyCentre(seed, t);
     for (let x = 0; x < size; x++) {
       let h = 0, amp = 1, total = 0, cell = C.NOISE_BASE_CELLS;
       for (let o = 0; o < C.NOISE_OCTAVES; o++) {
@@ -37,7 +37,79 @@ export function makeTerrain(seed, size = C.MAP_SIZE) {
       height[y * size + x] = Math.min(1, Math.max(0, h * 0.85 + 0.25 - carve - t * 0.15));
     }
   }
-  return { size, seed, height };
+  if (land === 2) fillWay(height, size, seed);
+  return { size, seed, land: land === 2 ? 2 : 1, height };
+}
+// The valley line's x at t (0 the top row, 1 the bottom), as a share of the map.
+export function valleyCentre(seed, t) {
+  const p1 = rand01(seed, SALT_VALLEY, 1) * Math.PI * 2, p2 = rand01(seed, SALT_VALLEY, 2) * Math.PI * 2;
+  return 0.5 + C.VALLEY_WANDER * (Math.sin(t * 5 + p1) * 0.7 + Math.sin(t * 11 + p2) * 0.3);
+}
+
+// § fill (land 2; systems/sea.md, D-289). A priority flood from the mouth's row (the bottom edge) gives each cell its
+// way out (`from`) and its spill level (`fill`: FILL_DROP higher than the cell it drains to). From the valley's head
+// (the lowest cell near the valley line in the top rows), and from the lakes most land drains to, down each way out,
+// every lake the way runs through is filled to its spill level, so its bed becomes a meadow falling gently toward its
+// outlet and the water runs on to the mouth. Land is only ever raised; lakes off these ways stay.
+export function flood(h, size) {
+  const n = size * size, from = new Int32Array(n).fill(-1), fill = new Float32Array(n), done = new Uint8Array(n), order = new Int32Array(n);
+  const hk = new Float64Array(n), hi = new Int32Array(n); let len = 0, q = 0; // a binary heap of (level, cell)
+  const push = (i, k) => { let c = len++; while (c) { const p = (c - 1) >> 1; if (hk[p] <= k) break; hk[c] = hk[p]; hi[c] = hi[p]; c = p; } hk[c] = k; hi[c] = i; };
+  const pop = () => {
+    const top = hi[0], k = hk[--len], i = hi[len]; let c = 0;
+    for (;;) { const l = 2 * c + 1, r = l + 1; let m = l; if (l >= len) break; if (r < len && hk[r] < hk[l]) m = r; if (hk[m] >= k) break; hk[c] = hk[m]; hi[c] = hi[m]; c = m; }
+    hk[c] = k; hi[c] = i; return top;
+  };
+  for (let x = 0; x < size; x++) { const i = (size - 1) * size + x; done[i] = 1; fill[i] = h[i]; push(i, h[i]); }
+  while (len) {
+    const i = pop(), x = i % size, y = (i - x) / size, k = fill[i]; order[q++] = i;
+    for (let d = 0; d < 4; d++) {
+      const X = x + (d === 0 ? 1 : d === 1 ? -1 : 0), Y = y + (d === 2 ? 1 : d === 3 ? -1 : 0);
+      if (X < 0 || Y < 0 || X >= size || Y >= size) continue;
+      const j = Y * size + X; if (done[j]) continue;
+      done[j] = 1; from[j] = i; fill[j] = Math.max(h[j], k + C.FILL_DROP); push(j, fill[j]);
+    }
+  }
+  return { from, fill, order };
+}
+export function fillWay(h, size, seed) {
+  const n = size * size, { from, fill, order } = flood(h, size), before = h.slice(), seen = new Uint8Array(n), stack = [];
+  const low = i => fill[i] > before[i] + 1e-6; // a lake cell: below its spill level
+  const way = s => { for (let i = s; i >= 0 && !seen[i]; i = from[i]) { seen[i] = 1; stack.push(i); } };
+  let hd = -1; // the valley's head
+  for (let y = 0; y < Math.min(size, C.FILL_HEAD_ROWS); y++) {
+    const xs = Math.round(size * valleyCentre(seed, y / size)), r = Math.round(size * C.FILL_HEAD_REACH);
+    for (let x = Math.max(0, xs - r); x <= Math.min(size - 1, xs + r); x++) { const i = y * size + x; if (hd < 0 || h[i] < h[hd]) hd = i; }
+  }
+  if (hd >= 0) way(hd);
+  // The lakes most land drains to (each cell's water follows its way out): a lake is the cells below one spill
+  // level joined side by side; it gathers the most land any of its cells does. Up to FILL_LAKES of them, in the upper
+  // FILL_LAKE_ROWS of the map, from their lowest cell.
+  if (C.FILL_LAKES > 0) {
+    const acc = new Float32Array(n).fill(1);
+    for (let q = n - 1; q >= 0; q--) { const i = order[q]; if (from[i] >= 0) acc[from[i]] += acc[i]; }
+    const lake = new Int32Array(n).fill(-1), lakes = [];
+    for (let s = 0; s < n; s++) {
+      if (lake[s] >= 0 || !low(s)) continue;
+      const id = lakes.length, cells = [s]; lake[s] = id; let pit = s, gather = 0;
+      for (let k = 0; k < cells.length; k++) {
+        const i = cells[k], x = i % size, y = (i - x) / size; if (h[i] < h[pit]) pit = i; if (acc[i] > gather) gather = acc[i];
+        if (x + 1 < size && lake[i + 1] < 0 && low(i + 1)) { lake[i + 1] = id; cells.push(i + 1); }
+        if (x > 0 && lake[i - 1] < 0 && low(i - 1)) { lake[i - 1] = id; cells.push(i - 1); }
+        if (y + 1 < size && lake[i + size] < 0 && low(i + size)) { lake[i + size] = id; cells.push(i + size); }
+        if (y > 0 && lake[i - size] < 0 && low(i - size)) { lake[i - size] = id; cells.push(i - size); }
+      }
+      lakes.push({ pit, gather });
+    }
+    lakes.filter(l => l.pit < size * Math.floor(size * C.FILL_LAKE_ROWS)).sort((a, b) => b.gather - a.gather || a.pit - b.pit)
+      .slice(0, C.FILL_LAKES).forEach(l => way(l.pit));
+  }
+  while (stack.length) { // fill each lake a way runs into, all of it, to its spill level
+    const i = stack.pop(), x = i % size, y = (i - x) / size;
+    if (fill[i] > h[i]) h[i] = Math.min(1, fill[i]);
+    const go = j => { if (!seen[j] && low(j)) { seen[j] = 1; stack.push(j); } };
+    if (x + 1 < size) go(i + 1); if (x > 0) go(i - 1); if (y + 1 < size) go(i + size); if (y > 0) go(i - size);
+  }
 }
 
 // § brush: a soft round brush that raises (amount > 0) or lowers (amount < 0) the land.

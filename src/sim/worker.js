@@ -1,5 +1,5 @@
 // The simulation's own thread (D-207): water steps run here, off the thread that draws and listens to fingers.
-// Messages in:  { type: 'init', size, seed, height, depth?, fx?, fy?, snow?, steps?, seq?, soil?, forest? }  a valley (heights copied in; a
+// Messages in:  { type: 'init', size, seed, land?, height, depth?, fx?, fy?, snow?, steps?, seq?, soil?, forest? }  a valley (heights copied in; a
 //                                                   saved depth, season-long flow, snow (Snowmelt 1), step count, soil depth and trees; the seed picks the wet and dry years)
 //               { type: 'land', height, seq }       the land changed (after a brush stroke); seq counts the strokes sent
 //               { type: 'plant', dabs, seq }        a Plant stroke: dabs [x, y, radius, amount], planted as on the main thread
@@ -19,7 +19,7 @@
 //               and Salmon 2's `fishRings`, `fishInvite` (a cell or −1) and `fed` (the banks the last run fed).
 //               `need` (Build 108): the one thing a valley with no run misses ('way', 'soon', 'shade', 'mud' or '').
 //               `burn` (sim/fire.js) comes with any reply whose steps changed a fire or a scar, so a front can be watched.
-// Message out:  { type: 'base', height }          the start land (sim/terrain.js makeTerrain(seed)), once per 'base'.
+// Message out:  { type: 'base', height }          the start land (sim/terrain.js makeTerrain(seed, size, land)), once per 'base'.
 // The same messages drive the main-thread stand-in (ui/waterlink.js) where a Worker can't start.
 import * as C from '../config.js';
 import { makeWater, advanceWater, flowAt } from './water.js';
@@ -29,10 +29,10 @@ import { makeTerrain } from './terrain.js';
 import { ringSites } from './beaver.js';
 
 export function makeWaterHost() {
-  let height = null, water = null, soil = null, forest = null, seq = 0, burnSent = 0, size = 0, seed = 0;
+  let height = null, water = null, soil = null, forest = null, seq = 0, burnSent = 0, size = 0, seed = 0, land;
   return function handle(m) {
     if (m.type === 'init') {
-      size = m.size; seed = m.seed || 0; height = Float32Array.from(m.height); water = makeWater(m.size, m.seed || 0); seq = m.seq | 0;
+      size = m.size; seed = m.seed || 0; land = m.land; height = Float32Array.from(m.height); water = makeWater(m.size, m.seed || 0); seq = m.seq | 0;
       if (m.depth && m.depth.length === water.depth.length) water.depth.set(m.depth);
       // The saved season-long flow (Audit 70, B-018): rivers, gravel and dam sites read as before the load from its first step.
       if (m.fx && m.fy && m.fx.length === water.fx.length && m.fy.length === water.fy.length) { water.fx.set(m.fx); water.fy.set(m.fy); water.flowN = C.WATER_STEPS_PER_SEASON; }
@@ -43,7 +43,7 @@ export function makeWaterHost() {
     } else if (m.type === 'land' && height) { height.set(m.height); fitSoil(soil, height); seq = m.seq | 0; }
     else if (m.type === 'plant' && forest) { for (const d of m.dabs) plantDab(forest, soil.depth, water.depth, d[0], d[1], d[2], d[3]); seq = m.seq | 0; }
     else if (m.type === 'invite' && forest) { if (m.fish) forest.fishInvite = m.cell; else forest.invite = m.cell; seq = m.seq | 0; } // Beavers 2; Salmon 2 (fish)
-    else if (m.type === 'base' && size) return { type: 'base', height: makeTerrain(seed, size).height };
+    else if (m.type === 'base' && size) return { type: 'base', height: makeTerrain(seed, size, land).height };
     else if (m.type === 'steps' && water) {
       const t = performance.now(), from = water.steps;
       advanceWater(water, height, m.n, true, soil, forest);

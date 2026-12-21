@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.108';
+export const VERSION = '0.3.109';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -8,6 +8,14 @@ export const NOISE_BASE_CELLS = 64; // size of the coarsest noise cell, in map c
 export const VALLEY_DEPTH = 0.45;   // how deep the central valley is carved (0..1 of the height range)
 export const VALLEY_WIDTH = 0.22;   // half-width of the valley floor, as a share of the map
 export const VALLEY_WANDER = 0.12;  // how far the valley line meanders sideways
+// Sea-reaching start valleys (systems/sea.md, D-289; Shared, Proposed): new valleys are land 2, the lakes on the
+// valley's way to the mouth filled (sim/terrain.js § fill). A saved valley keeps the land it was made as (save `land`).
+export const LAND = 2;              // the land a new valley is made as (1: as up to 0.3.108)
+export const FILL_DROP = 5e-4;      // a filled lake bed falls this much a cell toward its outlet (2e-4 in the spec reached 14 of 32; Build 109)
+export const FILL_HEAD_ROWS = 8;    // the valley's head: the lowest cell in these top rows...
+export const FILL_HEAD_REACH = 0.047; // ...within this share of the map either side of the valley line
+export const FILL_LAKES = 1;        // and the ways out of this many lakes that the most land drains to, are filled
+export const FILL_LAKE_ROWS = 0.6;  // those lakes' lowest cell lies in this upper share of the map
 
 // § map drawing
 export const CONTOUR_STEP = 0.04;   // height between contour lines (0..1 range)
@@ -44,7 +52,7 @@ export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
-export const SAVE_FORMAT = 13;  // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers; 8: and an invite; 9: and the salmon run; 10: and a salmon invite; 11: and the flow, the red rings and the fed banks (Audit 70); 12: and the snow (Snowmelt 1); 13: tree ages in 16 bits (Build 101)
+export const SAVE_FORMAT = 14;  // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers; 8: and an invite; 9: and the salmon run; 10: and a salmon invite; 11: and the flow, the red rings and the fed banks (Audit 70); 12: and the snow (Snowmelt 1); 13: tree ages in 16 bits (Build 101); 14: and the land it was made as (Build 109)
 export const FLOW_SAVE_MAX = 0.05; // the strongest season-long flow a save keeps exactly (Audit 70; rivers reach ~0.011 at 256²)
 export const SAVE_KEY = 'watershed.valley';
 
