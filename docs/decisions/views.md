@@ -55,3 +55,10 @@ land for the Change sheet and the time-lapse. Build order (Claude-led): 106 sea 
 `src/main.js`), 108 salmon notes, 109 start valleys once Q-048 is answered. Not chosen: carving a channel (5 of 32,
 gorges up to 11 contour lines), a least-cut channel (5), a tilted floor (6), the biggest lake's way out (7), a
 steeper valley (3), less evaporation (10 at Year 30, and it changes every valley's water).
+
+### D-289 New valleys get a river to the sea by filling the lakes on the way (Owner, 2026-12-21; answers Q-048)
+The owner picked Q-048 (a): new valleys fill the lakes on the valley's way to the mouth, so their beds become
+meadows (`systems/sea.md`; Build 109). The direction is Confirmed; the numbers (the 24 of 32 aim, the second pass
+from the lake most land drains to) stay Shared and Proposed. Old saved valleys keep their land (`SAVE_FORMAT` 14).
+Not chosen: (b) cut a channel down the valley (5 of 32, deep gorges); (c) leave the land as it is and let the dark
+arrows and the salmon notes show the way.

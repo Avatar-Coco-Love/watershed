@@ -1,7 +1,8 @@
 # Sea-reaching start valleys (spec, Design 105, D-288; Shared: mechanics and balance)
 
 Status: the direction is the owner's (D-284: "every new valley starts with at least one river that reaches the
-mouth"). The way to do it is **Open** (Q-048); the recommendation below is **Proposed**. Code would sit in
+mouth"). The way to do it is **Confirmed**: fill the lakes (Q-048 a, D-289, owner 2026-12-21); its numbers stay
+Shared and **Proposed**. Code would sit in
 `src/sim/terrain.js` (pure). No names or story.
 
 ## Measured first (`tools/sea-run.cjs`, 256², the land as made today, D-202)
@@ -35,7 +36,7 @@ halved 10 (a balance change everywhere, Q-009). The contour step is 0.04: fill's
 - **Carve** cuts a gorge of up to 11 contour lines where the line crosses a ridge, and still fails where the valley
   floor sits at 0.
 
-## Recommendation (Proposed, Q-048 a)
+## The way: fill (Confirmed, Q-048 a, D-289; its numbers Proposed)
 **Fill** the lakes on the valley's way to the mouth: the only way that more than doubles the valleys with a river
 to the sea (2 → 16 of 32 at Year 10, 23 at Year 60) and the run (+73% at Year 60), with the gentlest look (lake beds
 become meadows; no gorges). It is not yet "every valley": half still end in a lake at Year 10. Build 109 tries one

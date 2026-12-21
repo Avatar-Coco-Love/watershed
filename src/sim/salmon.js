@@ -70,6 +70,14 @@ export function salmonWay(water, height, forest = null, open = C.OPEN_EDGES, lea
   return way;
 }
 
+// § to the sea (Build 106, systems/views.md § the sea arrows, D-286): the water that reaches the mouth, for the Water
+// sheet's arrows. The salmon way with no leap limit (water runs over a waterfall, fish do not) and no invite (an
+// invited ring is not water to the sea). `water` may lack `size` (the main thread's): it is passed in.
+export function seaWay(water, height, forest, size) {
+  const f = forest ? { wet: forest.wet, beavers: forest.beavers, fishInvite: -1 } : null;
+  return salmonWay({ ...water, size }, height, f, C.OPEN_EDGES, Infinity);
+}
+
 // § gravel: a reached stream cell (season-long flow over RIVER_FLOW, at most BEAVER_FLOW times it) whose silt laid this
 // year (`soil.siltYear`, sim/silt.js) is under SALMON_SILT, its soil under SALMON_SOIL (the bed is stones), and wood
 // within SALMON_SHADE cells summing SALMON_SHADE_WOOD (shade keeps it cool). Returns { cells: [cell, upstream way, ...],

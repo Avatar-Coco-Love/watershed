@@ -1,4 +1,4 @@
-# Reading the views: first-time plates (built) and the sea arrows (spec, Design 105)
+# Reading the views: first-time plates and the sea arrows (both built)
 
 Status: **Proposed**, Claude-led wording, UI and look (D-285, D-286). From the owner's playtest of 0.3.103 (D-284).
 The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys: `sea.md`.
@@ -10,7 +10,7 @@ The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys
   `hint.place`) holds one plain line on what the sheet shows and how to get back, for 12 s
   (`VIEW_INTRO_SECONDS`) or until the sheet changes; then the key, as before. Each sheet once, ever.
 - **Wording** (`ui/views.js` § wording; two lines at most at 320 px):
-  - Water: "Water view: arrows show which way the rivers run."
+  - Water: "Water view: arrows show which way the rivers run." (0.3.106: the sea arrows' wording, below)
   - Soil: "Soil view: brown is deep soil, pale is thin, grey is bare rock."
   - Forest: "Forest view: woods by age, pale young to dark old."
   - Change: "Change view: red is land worn away since Year 1, brown built up."
@@ -24,7 +24,7 @@ The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys
   the bar and the map, two lines at most under the map, no taps; a second visit and a reload show the key; 12 s on,
   the key; leaving a sheet ends its plate; a hint makes it wait; the hints again bring it back. Fails on 0.3.103.
 
-## The sea arrows (Build 106, spec in Design 105, D-286; Claude: look)
+## The sea arrows (Build 106, built in 0.3.106; spec in Design 105, D-286; Claude: look)
 - **Why:** on the Water sheet every river gets the same dark arrow, so the screen fills with ink and nothing says
   which water reaches the sea, the one thing salmon need first. Today, at Year 30, 60 of 64 valleys send half or
   more of their river cells into a lake with no way out (`sea.md`).
@@ -48,8 +48,10 @@ The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys
   down the main valley to the bottom edge; No. 2: 3 of 81, all by the bottom edge. The faded ones all but vanish on
   the blue lines, so the sheet reads calm, the way to the sea stands out and a lake's rivers read as going nowhere.
 - **Words** (two lines at most at 320 px; `ui/key.js`, `ui/views.js`): the Water key's note "dark arrows: to the sea ·
-  dashes: this year's high water" (autumn: "dark arrows: to the sea · dashes: high water · salmon: N"); the Water
-  plate "Water view: dark arrows run to the sea, pale ones end in a lake." then the way back as in Build 104.
+  dashes: high water" (autumn: "dark arrows: to the sea · salmon: N"); the Water plate "Water view: dark arrows run
+  to the sea, pale ones to a lake." then the way back as in Build 104. Built 0.3.106: the specced words took 3 lines
+  at 320 px (key, autumn key and plate), so "this year's" went, the run takes the dashes' place in autumn, and "end
+  in a lake" became "to a lake".
 - **Tests (`tests/arrows.test.cjs`):** a valley with a channel to the bottom edge and a closed basin: the channel's
   arrows strong, the basin's faded; a stroke that cuts the basin's rim turns them strong after the next water; a pan
   reuses the mask (not worked out again); an invited ring adds nothing; both wordings two lines at 320 px; one

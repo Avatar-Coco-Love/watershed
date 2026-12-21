@@ -8,7 +8,7 @@ import { loadFlag, saveFlag, dropFlag } from './store.js';
 
 // § wording (Claude-led; change any with one line). Two lines at most at 320 px (tests/views.test.cjs).
 export const WHAT = {
-  water: 'Water view: arrows show which way the rivers run.',
+  water: 'Water view: dark arrows run to the sea, pale ones to a lake.',
   soil: 'Soil view: brown is deep soil, pale is thin, grey is bare rock.',
   forest: 'Forest view: woods by age, pale young to dark old.',
   change: 'Change view: red is land worn away since Year 1, brown built up.',

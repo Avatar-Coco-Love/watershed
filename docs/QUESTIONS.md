@@ -47,11 +47,3 @@ calendar, but two friends on different continents can be on different valleys fo
 (a, recommended, built) one save, as now: Today's valley replaces your valley after the same confirm as New valley;
 (b) its own save beside your valley, so you can play today's and come back to yours (a menu row to switch, a bigger
 save on the phone).
-
-## Q-048 How should new valleys get a river to the sea? (Shared: mechanics and balance, Design 105, `systems/sea.md`)
-You asked that every new valley start with a river that reaches the mouth (D-284). Today 2 of 32 do by Year 10.
-Measured over 32 valleys: (a, recommended) fill the lakes on the valley's way to the sea, so their beds become
-meadows: 16 of 32 at Year 10 (23 by Year 60), salmon runs about 70% larger; Build 109 tries to get it to 24 of 32;
-(b) cut a channel down the valley: 5 of 32, and it leaves deep gorges; (c) leave the land as it is and let the dark
-arrows and the salmon notes show the way: salmon still come on every valley, on the short rivers by the bottom edge.
-Old saved valleys keep their land either way. This replaces Q-010 (PR 7), which asked the same before it was measured.
