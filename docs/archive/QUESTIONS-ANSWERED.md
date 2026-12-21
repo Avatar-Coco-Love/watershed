@@ -163,3 +163,12 @@ Snowmelt 1 lays snow on the heights and melts it through spring. (a, recommended
 later under a closed wood, so planting the heights keeps streams running longer into summer (a new link, trees →
 snow); (b) rain on snow: in a wet spring the melt comes all at once, a big flood below the peaks; (c) snowy and thin
 winters drawn from the seed, as wet and dry years are.
+
+<!-- Answered 2026-12-21 by the owner in chat: option (a), fill the lakes (Build 109). Decision D-289 (decisions/views.md). -->
+## Q-048 How should new valleys get a river to the sea? (Shared: mechanics and balance, Design 105, `systems/sea.md`)
+You asked that every new valley start with a river that reaches the mouth (D-284). Today 2 of 32 do by Year 10.
+Measured over 32 valleys: (a, recommended) fill the lakes on the valley's way to the sea, so their beds become
+meadows: 16 of 32 at Year 10 (23 by Year 60), salmon runs about 70% larger; Build 109 tries to get it to 24 of 32;
+(b) cut a channel down the valley: 5 of 32, and it leaves deep gorges; (c) leave the land as it is and let the dark
+arrows and the salmon notes show the way: salmon still come on every valley, on the short rivers by the bottom edge.
+Old saved valleys keep their land either way. This replaces Q-010 (PR 7), which asked the same before it was measured.

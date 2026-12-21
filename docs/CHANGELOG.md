@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.106 (2026-12-21)
+- **The Water view shows the way to the sea.** Arrows are dark where the river's water reaches the sea (the bottom
+  edge), the way salmon come in, and pale where it ends in a lake. The note under the map says so: "dark arrows: to
+  the sea". Lower a lake's rim and its arrows go dark once the water runs out.
+
 ## v0.3.105 (2026-12-21)
 - **Plans only; nothing you see changes.** Measured why salmon are hard: on most new valleys no river reaches the
   sea. Planned next: the Water view's arrows go dark where the water reaches the sea and pale where it ends in a lake;

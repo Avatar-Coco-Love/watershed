@@ -59,14 +59,14 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Design 105: specs for the sea arrows (`systems/views.md`, D-286), the salmon "what's missing" notes
   (`systems/salmon-notes.md`, D-287) and sea-reaching start valleys (`systems/sea.md`, D-288, Q-048), measured with
   `tools/sea-run.cjs` (PR 105). Build order (Claude-led pick, D-288):
-- [ ] Build 106: the sea arrows: strong ink on rivers whose water reaches the mouth, faded on those that end in a
-  lake (`systems/views.md` § the sea arrows). Ready, Claude: look
+- [x] Build 106: the sea arrows: strong ink on rivers whose water reaches the mouth, faded on those that end in a
+  lake (`systems/views.md` § the sea arrows; PR 106)
 - [ ] Build 107: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (`systems/upkeep.md`, was
   Build 104; main.js is 389 lines against the 390 cap). Ready, Claude: code (frees `src/main.js` for 108)
 - [ ] Build 108: salmon "what's missing" notes, one need now and then (`systems/salmon-notes.md`). Ready, Claude:
   wording and UI
 - [ ] Build 109: sea-reaching start valleys (`systems/sea.md`; `SAVE_FORMAT` 14 keeps old valleys' start land).
-  Shared: waits on Q-048 (the way to do it); if not answered by then, the next ready item goes first
+  Ready: the owner picked fill the lakes (Q-048 a, D-289); its numbers Shared
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)

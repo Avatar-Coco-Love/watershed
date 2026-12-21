@@ -18,9 +18,10 @@ export function makeSweep({ size: n, img, ctx, compose, damage, done }) {
     job: null, // the sweep under way: { row, sheet, water, soil, look, forest, height, base() }
     box: null, // its last band's box of changed cells (tests)
     shown: null, // the water last swept onto the sheet
+    forest: null, // and the trees it was painted with (the sea arrows read their wetlands and dams)
     drawn,
     // Start a sweep from the top. `job`: the sheet, its water, and what that sheet is painted from.
-    start(job) { sw.job = { row: 0, ...job }; sw.shown = job.water; },
+    start(job) { sw.job = { row: 0, ...job }; sw.shown = job.water; sw.forest = job.forest || null; },
     // Paint the whole sheet at once.
     finish() { while (sw.job) sw.band(n); },
     // One band of `rows` rows, its changed box copied to the canvas, composed and redrawn on screen.

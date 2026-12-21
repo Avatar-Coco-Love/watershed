@@ -1,7 +1,7 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 105
-Version: 0.3.105
+PR counter: 106
+Version: 0.3.106
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). The owner's runs of 6 (D-010):
 62 to 67, 68 to 73 (D-124), 77 to 82 (D-251), 83 to 88 (D-259), 89 to 94 (D-269), each line in `ROADMAP.md` M3;
@@ -9,7 +9,7 @@ Design 95 (D-275): 96 the red rings cost less (D-276), 97 § sheets out of main.
 98 the Plant dab out of main.js (D-279), 99 the autosave saves less (D-280), 100 Audit (no bug; perf as 90), 101 tree ages past 255 kept, 102
 Today's valley (a daily seed), 103 `npm run touch` opens every menu step (D-283); Shared questions as recommended. The sixth run is done.
 From the owner's playtest of 0.3.103 (D-284, "build them now"): 104 a sheet's first time explains it, 105 Design
-(D-286 to D-288), then 106 sea arrows, 107 layout move, 108 salmon notes, 109 start valleys (Q-048).
+(D-286 to D-288), 106 sea arrows (built), then 107 layout move, 108 salmon notes, 109 start valleys (fill the lakes, D-289).
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -25,16 +25,17 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 106: the sea arrows. Spec: `systems/views.md` § the sea arrows (D-286). Ready, Claude: look.
+Build 107: § layout and § start view move out of `src/main.js` into `src/ui/layout.js`. Spec: `systems/upkeep.md`
+(§ Build 104, now Build 107). Ready, Claude: code.
 
 ## Waiting on the owner
+- **Play 0.3.106:** open Water a few decades in. Do the dark arrows show the way to the sea, and the pale ones read
+  as ending in a lake? Calmer than before?
 - **Play 0.3.104** on a fresh look: open Water, Soil, Forest, Change once each. Does the note under the map say
   clearly what the arrows and colours are, and how to get back? (How to play → Show the first hints again resets it.)
 - **Play 0.3.98 to 0.3.103** at 10× (98, 100, 103 change nothing you see). Look for: Menu → Today's valley, the same
   valley for everyone today (102); fewer save pauses at 10× on a slow phone (99); woods past 255 years keep their age
   (101). Fun? Still open from 0.3.83 to 0.3.97: `archive/progress-waiting-2.md`.
-- **New:** how should new valleys get a river to the sea? Today 2 of 32 do; filling the lakes on the way gets 16
-  (Q-048, `systems/sea.md`). Build 109 waits on your pick; 106 to 108 go on meanwhile.
 - **No rush:** Today's valley turns at midnight UTC (Q-046) and replaces your one save (Q-047): keep both, or
   change either? A line of story on the Year-500 share picture? (Q-045; 0.3.87 has facts only.)
 - **Scenarios' story and goals** (Q-004) stay yours; the frame is set (no clock, D-252). Map: `systems/links.md`.

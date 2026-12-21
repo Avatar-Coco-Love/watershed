@@ -12,7 +12,7 @@ import { makeViews, introText } from './views.js';
 // § wording (Claude-led; change any with one line). Two lines at most at 320 px (tests/key.test.cjs).
 export const KEYS = {
   water: { name: 'Water', steps: [['Damp', WATER[0]], ['Pooled', WATER[1]], ['Deep', WATER[2]]],
-    note: 'arrows: flow · dashes: this year’s high water' },
+    note: 'dark arrows: to the sea · dashes: high water' },
   soil: { name: 'Soil', steps: [['Bare rock', SOIL[0]], ['Thin', SOIL[1]], ['Deep', SOIL[2]]], note: 'darker where wet' },
   forest: { name: 'Forest', steps: [['Young', GREENS[0]], ['Grown', GREENS[1]], ['Old', GREENS[2]]],
     note: 'brown hatch: deadwood · dark hatch: burned' },
@@ -31,7 +31,8 @@ export const NOTES = { beavers: 'Beavers have dammed a stream',
 export const swatchColour = c => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${c[3]})`;
 
 // Salmon 1: while the run's chevrons show (autumn), the Water sheet's note ends with the run, so no hidden number decides.
-export const salmonNote = (note, run) => `${note.replace('this year’s ', '')} · salmon: ${run}`;
+// Build 106: the run takes the dashes' place (all three do not fit two lines at 320 px; the other seasons name them).
+export const salmonNote = (note, run) => `${note.split(' · dashes')[0]} · salmon: ${run}`;
 // § wiring. sync() is called every frame and after layout; it touches the page only when the key or its spot changes.
 // `run()` gives the salmon run to show on the Water sheet, or 0 for none.
 export function makeKey(game, hint, run = () => 0) {
