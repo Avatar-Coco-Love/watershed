@@ -252,3 +252,5 @@ From Later:
 - [x] Build 101: tree ages beyond 255 years survive a save (PR 101, D-281, `SAVE_FORMAT` 13; its Debt line moved word for word)
 - [x] Build 102: Today's valley, a daily seed everyone shares (PR 102, D-282, `systems/today.md`; Q-046, Q-047 queued)
 - [x] Build 103: `npm run touch` also checks How to play and the confirm plate (PR 103, D-283; its Debt line moved word for word)
+- `src/main.js` is 389 lines, one under the `docs.test` soft cap (390): the next PR that grows it fails. The layout
+  move (Build 107) takes § layout out (`systems/upkeep.md`). Claude: code
