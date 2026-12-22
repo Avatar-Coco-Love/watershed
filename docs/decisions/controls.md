@@ -19,6 +19,7 @@ a quarter of its shore has trees, and halve where not. This widens D-125: before
 sea. Fish shapes stand in for the autumn chevrons and the fed banks' red dots. Numbers: Shared, Proposed. Claude-led: the
 fish, the notes' words, 24 stocks at most, fish following water that moves up to 6 cells. Not chosen: only rivers that
 reach the sea; fish that live anywhere, always; a soft green bank.
+Measured in Build 116 (`systems/stocked.md`): 6 of 8 bands held; the other two are asked (Q-056, Q-057). Numbers unchanged.
 
 ### D-296 Woods keep spreading, and trees can be cleared (Owner, 2026-12-22; answers Q-054 a; Build 114)
 Plant's second button turns Planting to Clearing (G; the right button or Shift does the other). Cleared trees are taken
