@@ -21,3 +21,8 @@ Audit 80 (3 runs, medians, work / gap):
 Audit 90 (2 runs, work / gap p95):
   10× 8.5–9.7 / 21.9–25.3, fire front 11.2–12.8 / 24.0–26.9, pinch 6.4–6.9 / 18.7–18.9, growing wood 12.8–14.6 / 27.8–29.6;
   Audit 80's build (2 runs): 10× 7.8–10.3 / 21.5–24.8, fire front 10.9–12.1 / 22.2–24.5, pinch 6.6–7.0 / 18.5–18.7.
+
+## Audit 100's perf line (moved word for word from `ROADMAP.md` Debt in Audit 110)
+Audit 100 (2 runs, work / gap p95):
+  10× 8.3–10.3 / 24.6–26.2, fire front 9.6–10.7 / 23.8–30.3, pinch 5.6–6.1 / 18.8–19.1, growing wood 10.8–13.0 / 24.6–31.1;
+  Audit 90's build (2 runs): 10× 10.5–11.0 / 24.4–24.9, fire front 11.4–13.4 / 24.6–28.1, pinch 5.7–6.0 / 18.2–18.6.

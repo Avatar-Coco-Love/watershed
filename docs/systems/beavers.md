@@ -36,7 +36,7 @@ Design 65's play and first measurements: `archive/beavers-design65.md` (valleys 
 - **Dam:** a short bar across the stream in the land's dark brown ink, 2 CSS px, with three small ticks on the
   downstream side (the survey sign for a weir), on every sheet. **Lodge:** a small filled half-disc (6 CSS px) in the
   pond just upstream, same ink. Drawn from the colony list, in the tree marks' pass, over the trees (no new layer).
-- **Arrival note:** a one-line plate in the hint's place for one season, "Beavers have dammed a stream", with no
+- **Arrival note:** a one-line plate in the hint's place for one season (5 s at least, B-024), "Beavers have dammed a stream", with no
   button (the sheet key's spot rule, `hint.place`). Widths checked at 320 px.
 - **Close sites** show a dotted ring (Beavers 2, below; Q-035).
 

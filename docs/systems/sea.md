@@ -55,6 +55,8 @@ nothing on its own (idle, Year 10: 14 of 32 either way, `DROP` 2e-4). What reach
 | 1e-3 | 31 | 12,600 (19%) | 0.120 | 0.49 |
 Built, novice 60 years: sea at Year 10 / 30 / 60 **24 / 23 / 21** of 32 (today 2 / 3 / 5); first run median
 **Year 7** (today 11); run at Year 60 median **13,400** (today 6,072). Making land 2: ~55 ms in Node, once.
+**Land 2 is fixed from 0.3.109 on** (Audit 110, D-291): saved valleys make their Year 1 again from the land number, so a
+changed `FILL_*` number (Q-049's answer too) ships as land 3 beside it; `land.test` pins land 2's bytes.
 
 ## Old valleys stay as they are (checked in the code)
 - A saved valley keeps every height (`sim/save.js`; `src/main.js` sets `terrain.height` from the save), so a saved

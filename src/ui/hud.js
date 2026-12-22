@@ -64,7 +64,7 @@ export function makeHud(game, onKeyBrush) {
     else if (b === sheetBtn) actions.nextSheet();
     else if (b === speedBtn) actions.nextSpeed();
   });
-  // One row or compact: called by layout() in main.js once the Menu button is placed. True if compact.
+  // One row or compact: called by layout() in ui/layout.js once the Menu button is placed. True if compact.
   // Still two rows (the narrowest phones, 320 px): the groups join into one plate, inked rules between them (Build 41).
   // Still two rows (the Invite tool, Build 67): Raise and Lower show as one button, the land tool in use; a tap on it
   // while it is chosen turns it to the other (keys R and L, and the right button or Shift, still work).

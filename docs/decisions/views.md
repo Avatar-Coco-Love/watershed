@@ -68,3 +68,10 @@ Built as `sea.md` § Built: land 2, the lakes on the head's way and on the way o
 The spec's second pass gave nothing (14 of 32 at Year 10); a steeper bed (`FILL_DROP` 5e-4, 2.5× the spec's) met the
 aim, 24 of 32, with 12% of the map raised (mean 0.10, about 2.5 contour lines). Proposed: the owner may pick another
 (Q-049). Not chosen: 2e-4 (14 of 32); 1e-3 (31 of 32, but 19% of the map raised, up to 12 contour lines).
+
+### D-291 Audit 110: a note stays 5 seconds at least; a new fill is a new land number (Claude: UI and code)
+A note in the key's plate lasted one season, 1 s at 10× (B-024). It now also stays `NOTE_SECONDS` (5 s of real time)
+once it shows; a newer note takes its place at once. And land 2 (D-289, D-290) is pinned byte for byte by `land.test`:
+a saved valley's Change sheet makes Year 1 again from its land number, so another `FILL_DROP` (Q-049) must be land 3.
+Not chosen: a queue of notes (old news by the time it shows); slowing the clock while a note shows (the player chose
+10×); saving the fill's numbers in each save (a land number says it already).

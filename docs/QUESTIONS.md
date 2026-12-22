@@ -47,6 +47,7 @@ calendar, but two friends on different continents can be on different valleys fo
 New valleys' filled lake beds fall toward their outlet. (a, recommended, built) 5e-4 a cell: 24 of 32 valleys have a
 river from the upper valley to the sea at Year 10; 12% of the map raised; (b) 1e-3: 31 of 32, but 19% raised, some
 spots by 12 contour lines (steep-looking meadows); (c) 2e-4, the spec's: gentlest, 14 of 32.
+Another answer changes only valleys started after it (land 3; saved ones keep theirs, D-291).
 
 ## Q-047 Today's valley: one save or its own? (Shared: mechanics, Build 102, `systems/today.md`)
 (a, recommended, built) one save, as now: Today's valley replaces your valley after the same confirm as New valley;

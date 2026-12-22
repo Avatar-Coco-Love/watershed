@@ -118,7 +118,7 @@ export function makeMenu(game, hooks) {
   }, true);
   window.addEventListener('keyup', e => { if (open) e.stopImmediatePropagation(); }, true);
 
-  // § place: just right of the title plate, level with it, or at the end of the tool bar. layout() in main.js tries both
+  // § place: just right of the title plate, level with it, or at the end of the tool bar. layout() in ui/layout.js tries both
   // and keeps the one that leaves the bigger map; the top needs room left for the clock plate's widest year.
   function place(where) {
     const t = $('title').getBoundingClientRect(), c = $('clock').getBoundingClientRect();

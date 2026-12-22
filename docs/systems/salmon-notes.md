@@ -28,6 +28,8 @@ to `BEAVER_FLOW` times it). Then, in order:
 Sent with the autumn reply as `need` (a word, or none once a run comes). Nothing saved; `SAVE_FORMAT` unchanged.
 
 ## When and where it shows (`ui/key.js` `tell`, the key's plate in the hint's place, any sheet, one season)
+- A season, and `NOTE_SECONDS` (5 s) at least, since a season is 1 s at 10× (Audit 110, B-024). Spring clears the need,
+  so each autumn tells its own, never last year's (B-023).
 - From Year 3 (the first-minute hints are done), until the valley's first run. After a run, only once no fish came
   for `SALMON_RETURN` (4) autumns in a row (a flood's empty year is not news).
 - At most one need note every 3 years; the same need again after 10. A need that changed (the way opened, so now

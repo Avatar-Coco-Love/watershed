@@ -67,7 +67,8 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
   `ui/needs.js`)
 - [x] Build 109: sea-reaching start valleys (`systems/sea.md`; `SAVE_FORMAT` 14 keeps old valleys' start land;
   PR 109: 24 of 32 at Year 10, D-290, Q-049)
-- [ ] Audit 110 (the run from the owner's playtest of 0.3.103 is done after it)
+- [x] Audit 110: PRs 101 to 109; the salmon note told last year's need (B-023), notes lasted 1 s at 10× (B-024); PR 110
+- [ ] Build 111: the goals' machinery, `src/sim/goals.js` (`systems/scenarios.md` § slices, 0). Needs nothing from the owner
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
@@ -75,10 +76,13 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
 - Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
-  has not grown its cost since (each audit against the last one's build, D-017). Audit 100 (2 runs, work / gap p95):
-  10× 8.3–10.3 / 24.6–26.2, fire front 9.6–10.7 / 23.8–30.3, pinch 5.6–6.1 / 18.8–19.1, growing wood 10.8–13.0 / 24.6–31.1;
-  Audit 90's build (2 runs): 10× 10.5–11.0 / 24.4–24.9, fire front 11.4–13.4 / 24.6–28.1, pinch 5.7–6.0 / 18.2–18.6.
+  has not grown its cost since (each audit against the last one's build, D-017). Audit 110 (2 runs, work / gap p95):
+  10× 9.0–9.3 / 23.8–23.9, water sheet 8.5–10.0 / 25.6–28.6, fire front 11.3–11.4 / 25.7–26.2, pinch 7.5–7.9 / 18.5–21.7,
+  growing wood 12.2–14.1 / 26.5–31.1; Audit 100's build (2 runs): 10× 9.5–10.9 / 24.2–26.7, water sheet 9.9–11.8 /
+  24.4–36.9, fire front 9.1–12.0 / 26.5–31.5, pinch 7.7–10.3 / 19.3–24.1, growing wood 13.8–15.2 / 29.3–32.4.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
+- A note told while a sheet's first-time plate shows can be missed at 10× (its season passes under the plate; at most
+  4 plates a player, Audit 110). Claude: UI
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
