@@ -8,6 +8,8 @@ export const HELP = {
   touch: { name: 'Touch', rows: [
     ['Hold a finger', 'to shape the land'],
     ['Raise, Lower or Plant', 'picks what it does'],
+    ['− and + over the bar', 'brush size; Plant at its smallest sets 1 tree'],
+    ['Gentle, Steady, Strong', 'how fast land rises or falls'],
     ['Invite, then a dotted ring', 'brown: beavers come · red: salmon come'],
     ['Two fingers', 'pinch to zoom, drag to move'],
   ],
@@ -32,6 +34,8 @@ export const HELP = {
     ['W, S, F, C', 'Water, Soil, Forest, Change sheets', ['w', 's', 'f', 'c']],
     ['Space', 'pause or play', [' ']],
     ['1, 2, 3', 'speeds 1×, 3×, 10×', ['1', '2', '3']],
+    ['[ and ]', 'brush size', ['[', ']']],
+    ['G', 'land speed: Gentle, Steady, Strong', ['g']],
     ['Arrows', 'move the brush', ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']],
     ['Enter or E', 'hold the brush down', ['Enter', 'e']],
     ['+ and −', 'zoom; 0 fits the valley', ['+', '-', '0']],

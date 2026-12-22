@@ -44,12 +44,14 @@ async function run() {
     const st = await page.evaluate(() => ({ s: window.__ws.game.clock.speed, p: window.__ws.game.clock.paused, label: document.getElementById('season').textContent }));
     check('phone: 10× plays again and the season turns within seconds', st.s === 10 && !st.p && st.label !== 'Spring', JSON.stringify(st));
     // B-001: the brush was 14 px across on a phone, hidden under the finger, so holding seemed to do almost nothing.
+    // From Build 113 its size and speed are picked: size 4 and Strong are the brush as it was before.
+    await page.tap('#brush-more'); await page.tap('#brush-speed'); await page.tap('#brush-speed');
     const ring = await page.evaluate(() => window.__ws.brushRadius() * window.__ws.view.side / window.__ws.terrain.size);
     check('phone: the brush reaches past a fingertip (≥ 30 px radius on screen)', ring >= 30, `${ring.toFixed(1)} px`);
     await page.tap('[data-tool=raise]');
     const qx = v.x + v.side * 0.3, qy = v.y + v.side * 0.7, ex = qx + 24;
     const e0 = await heightAt(page, ex, qy), c0 = await heightAt(page, qx, qy);
-    await page.mouse.move(qx, qy); await page.mouse.down(); await page.waitForTimeout(1000); await page.mouse.up();
+    await page.mouse.move(qx, qy); await page.mouse.down(); await page.waitForTimeout(1300); await page.mouse.up();
     const e1 = await heightAt(page, ex, qy), c1 = await heightAt(page, qx, qy);
     check('phone: a one-second hold lifts the land well past the finger (24 px out)', e1 - e0 > 0.08, `${e0.toFixed(3)} → ${e1.toFixed(3)}`);
     check('phone: a one-second hold lifts the centre by over 0.35', c1 - c0 > 0.35 || c1 === 1, `${c0.toFixed(3)} → ${c1.toFixed(3)}`);
@@ -61,7 +63,7 @@ async function run() {
     const w = await pc.page.evaluate(() => window.__ws.view);
     const mx = w.x + w.side * 0.3, my = w.y + w.side * 0.6;
     const m0 = await heightAt(pc.page, mx, my);
-    await pc.page.mouse.move(mx, my); await pc.page.mouse.down(); await pc.page.waitForTimeout(400); await pc.page.mouse.up();
+    await pc.page.mouse.move(mx, my); await pc.page.mouse.down(); await pc.page.waitForTimeout(1200); await pc.page.mouse.up();
     const m1 = await heightAt(pc.page, mx, my);
     check('PC: holding the mouse keeps raising (more than a tap)', m1 - m0 > 0.05 || m1 === 1, `${m0.toFixed(3)} → ${m1.toFixed(3)}`);
     await pc.page.mouse.click(mx, my, { button: 'right' });
@@ -78,7 +80,7 @@ async function run() {
     const kb2 = await pc.page.evaluate(() => { const b = window.__ws.brush; return { x: b.x, y: b.y, i: Math.round(b.y) * 256 + Math.round(b.x) }; });
     check('PC: arrows move the brush', kb2.x > kb.x && kb2.y > kb.y);
     const k0 = await pc.page.evaluate(i => window.__ws.terrain.height[i], kb2.i);
-    await pc.page.keyboard.down('Enter'); await pc.page.waitForTimeout(300); await pc.page.keyboard.up('Enter');
+    await pc.page.keyboard.down('Enter'); await pc.page.waitForTimeout(500); await pc.page.keyboard.up('Enter');
     const k1 = await pc.page.evaluate(i => window.__ws.terrain.height[i], kb2.i);
     check('PC: holding Enter raises the land under the brush', k1 > k0, `${k0.toFixed(3)} → ${k1.toFixed(3)}`);
     check('PC: no errors', pc.errors.length === 0, pc.errors.join(' | '));

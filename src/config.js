@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.112';
+export const VERSION = '0.3.113';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -33,17 +33,25 @@ export const WHEEL_REST_MS = 150;   // a wheel (or trackpad) that rests this lon
 export const WHEEL_ZOOM = 0.0015;   // zoom per wheel pixel (one notch of 100 px ≈ 1.16×)
 export const KEY_ZOOM = 1.5;        // + and − zoom by this much
 export const START_ZOOM_MAX = 1.6;   // a tall phone opens zoomed to fill the map's space, at most this much (D-107)
-export const START_SQUARE_SLACK = 0.15; // a box less than 15% taller than wide opens on the whole valley
+export const START_SQUARE_SLACK = 0.04; // a box less than 4% taller than wide opens on the whole valley
 export const PINCH_GRACE_MS = 250;  // a second finger this soon after the first takes the first touch's shaping back
 
 // § brush (terrain toy). Claude-led feel picks; change any with one line.
-// The brush keeps one size on screen, so it always shows past a fingertip; in cells it shrinks as you zoom in (B-001).
-export const BRUSH_SCREEN_PX = 36;  // CSS px from the centre to the soft edge (wider than a fingertip)
-export const BRUSH_MIN_CELLS = 4;   // zoomed right in, the brush is never smaller than this many cells
+// Each size keeps its reach on screen, in cells it shrinks as you zoom in (B-001). Sizes and speeds: D-294 (Shared).
+export const BRUSH_SIZES = [6, 12, 22, 36, 60]; // CSS px from the centre to the soft edge, size 1 to 5 (36: the one size before Build 113)
+export const BRUSH_SIZE_START = 2;  // a new player's size (from 0): size 3
+export const BRUSH_MIN_CELLS = 1.5; // zoomed right in, the brush is never smaller than this many cells
 export const BRUSH_MAX_CELLS = 28;  // zoomed out on a big screen, never larger than this
-export const BRUSH_RATE = 0.45;     // height per second at the centre while held (0..1 range)
+export const TREE_CELLS = 0.75;     // Plant's size 1: only the cell under the finger, one tree
+export const BRUSH_SPEEDS = [       // height at the centre (0..1 range; a contour line is CONTOUR_STEP): a tap, and a second held
+  { name: 'Gentle', tap: 0.01, rate: 0.06 }, { name: 'Steady', tap: 0.015, rate: 0.15 }, { name: 'Strong', tap: 0.025, rate: 0.45 }]; // Strong: the one speed before Build 113
+export const BRUSH_HOLD_MS = 250;   // a press this short, not moved, is a tap: no more than the tap's height
+export const BRUSH_DRAG_PX = 6;     // ... moved this far on screen it is a drag, and shapes at once
+export const BRUSH_PATH_MAX = 64;   // points shaped along one frame's drag at most
+export const BRUSH_KEY = 'watershed.brush'; // the sizes and speed chosen, beside the save
+export const BRUSH_SIDE_PX = 140;   // the size plate goes beside the map where there is this much room (its 130 and a margin), else over the bar
+export const BRUSH_RING_MIN_PX = 5; // the ring is never drawn smaller than this, so a fine brush still shows
 export const BRUSH_LINES_MS = 100; // while held, contour lines under the brush are redrawn this often, as 1-pixel drafts (D-218)
-export const BRUSH_TAP = 0.025;     // a single tap or click lifts this much at once
 export const CURSOR_STEP = 4;       // cells the keyboard brush moves per arrow press
 
 // § time (D-103). SEASON_SECONDS is a placeholder until Q-005 is answered.
@@ -206,8 +214,8 @@ export const DROUGHT_KILL = 0.3;
 export const DROUGHT_PATCH = 4;   // cells: a patch of this many on a side shares the draw, so stands die in patches (Claude-led)
 export const DROUGHT_SNAG = 2;    // a drought-killed stand stands dead: this many times a fallen stand's deadwood (fuel)
 // The Plant brush and the map's tree marks. Claude-led feel and look picks; change any with one line.
-export const PLANT_TAP = 0.5;       // a single tap plants this share of a sapling at the brush centre
-export const PLANT_RATE = 2;        // ... and holding plants this many saplings a second (a quarter second more to full)
+export const PLANT_FULL = 1000;     // a dab this strong plants full saplings right out to the ring's edge (Build 113)
+export const PLANT_RATE = 2;        // the balance bots' dab (tools/): the soft one the player had before Build 113
 export const FOREST_MARK_MIN = 0.1; // no tree marks below this cover
 export const FOREST_MARK_PX = 7;    // tree marks: about one spot in each square this many CSS px wide (5 to 10 px), at any zoom
 export const FOREST_MARK_STEP = 0.05; // a block's marks are redrawn once some cell's cover crosses a step this size

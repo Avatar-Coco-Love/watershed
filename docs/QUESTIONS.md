@@ -64,3 +64,16 @@ scenario must start with its Keeps already met. Nothing uses goals yet, so eithe
 You chose no clock against the player (D-252). (a, recommended, built) the goal is marked late but stays open: it can
 still tick, stamped with its year, and the scenario can still be completed; (b) it closes for good, and the scenario
 cannot be completed; (c) goals never carry a year.
+
+## Q-052 Salmon put where you want them (Shared: mechanics; from a player, Build 113)
+What should happen to salmon placed in a chosen water? (a, recommended) Invite works on any water: those in a river to
+the sea start a run; those in a closed lake live there as lake salmon while its water and shade are good; (b) only in
+rivers that reach the sea, and a tap elsewhere says what is missing; (c) they live anywhere, always.
+
+## Q-053 The red dots along the banks (Owner: look; from a player, Build 113)
+They mark banks the salmon fed. (a, recommended) none on the map: small fish in the water instead; (b) a soft green
+edge on fed banks; (c) red dots in autumn only.
+
+## Q-054 Do planted woods spread by themselves? (Shared: mechanics; from a player, Build 113)
+Today each wood seeds its edge every year. (a, recommended) keep it, and add a Clear tool to take trees away; (b) woods
+stay where planted; (c) a switch in the Menu.

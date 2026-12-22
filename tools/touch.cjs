@@ -25,7 +25,7 @@ const SIZES = [[390, 844, 1], [375, 667, 1], [360, 740, 1], [320, 568, 1], [568,
         const out = { small: [], off: [], overlap: [] };
         const btns = [...document.querySelectorAll('button')].filter(vis);
         for (const b of btns) { const r = b.getBoundingClientRect(); if (r.width < 44 || r.height < 44) out.small.push(b.id || b.textContent + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); if (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight) out.off.push(b.id || b.textContent); }
-        const boxes = { title: 'title', clock: 'clock', bar: 'bar', hint: 'hint', menu: 'menu-btn' };
+        const boxes = { title: 'title', clock: 'clock', bar: 'bar', hint: 'hint', menu: 'menu-btn', brush: 'brush' };
         const rs = Object.fromEntries(Object.entries(boxes).map(([k, id]) => [k, vis(document.getElementById(id)) ? document.getElementById(id).getBoundingClientRect() : null]));
         const v = window.__ws.view; rs.map = { left: v.x, top: v.y, right: v.x + v.side, bottom: v.y + v.side };
         const hit = (a, b) => a && b && a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;

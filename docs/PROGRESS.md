@@ -1,7 +1,7 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 112
-Version: 0.3.112
+PR counter: 113
+Version: 0.3.113
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). The owner's runs of 6 (D-010):
 62 to 67, 68 to 73 (D-124), 77 to 82 (D-251), 83 to 88 (D-259), 89 to 94 (D-269), each line in `ROADMAP.md` M3;
@@ -11,7 +11,7 @@ Today's valley (a daily seed), 103 `npm run touch` opens every menu step (D-283)
 From the owner's playtest of 0.3.103 (D-284, "build them now"): 104 a sheet's first time explains it, 105 Design
 (D-286 to D-288), 106 sea arrows, 107 layout move, 108 salmon notes, 109 start valleys (built: 24 of 32 reach the sea, D-290), 110 Audit
 (B-023, B-024 fixed; perf as 100), 111 the goals' machinery (D-292; nothing to see),
-112 notes wait for a first-time plate (D-293).
+112 notes wait for a first-time plate (D-293). 113 a finer brush, trees where you put them (D-294).
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -27,10 +27,11 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 113: Space always pauses, also right after a click on the bar or the menu (B-025; `systems/help.md`, last
-section; `src/ui/hud.js`, `src/ui/menu.js`). Needs nothing from the owner.
+Build 114: Space always pauses, also right after a click on the bar or the menu (B-025; `systems/help.md`, last
+section). If Q-052 to Q-054 are answered, they go first. Needs nothing from the owner.
 
 ## Waiting on the owner
+- **Your girlfriend's list:** play 0.3.113's brush plate. Q-052 salmon by hand, Q-053 the red dots, Q-054 woods that spread.
 - **Play 0.3.112** at 10×: can you read each note under the map before it goes (5 s)?
 - **Play 0.3.109**: Menu → New valley. Does a river run from the top to the sea, and salmon come by Year 10?
   Lake beds are meadows now: how steep (Q-049)? Your saved valley is unchanged.

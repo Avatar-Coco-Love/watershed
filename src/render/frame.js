@@ -56,7 +56,7 @@ export function makeFrame(o) {
     o.overlay();
     ctx.strokeStyle = '#3b3428'; ctx.lineWidth = 1.5; ctx.strokeRect(x - 0.5, y - 0.5, side + 1, side + 1);
     if (brush.visible) {
-      const k = side / terrain.size, cx = x + brush.x * k, cy = y + brush.y * k, r = o.brushRadius() * k;
+      const k = side / terrain.size, cx = x + brush.x * k, cy = y + brush.y * k, r = Math.max(C.BRUSH_RING_MIN_PX, o.brushRadius() * k);
       const lowering = (game.tool === 'lower') !== brush.invert;
       ctx.save();
       ctx.beginPath(); ctx.rect(x, y, side, side); ctx.clip();

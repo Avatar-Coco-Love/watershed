@@ -116,7 +116,7 @@ async function run() {
     check('? opens How to play too, and a paused clock stays paused after', k4.step === 'help' && !k5.open && k5.paused, JSON.stringify([k4, k5]));
     await page.evaluate(() => window.__ws.hud.actions.togglePause());
     // § every key named does something
-    const snap = () => page.evaluate(() => { const w = window.__ws; return JSON.stringify({ tool: w.game.tool, sheet: w.game.sheet,
+    const snap = () => page.evaluate(() => { const w = window.__ws; return JSON.stringify({ tool: w.game.tool, sheet: w.game.sheet, size: w.brushes.step, land: w.brushes.speed.name,
       paused: w.game.clock.paused, speed: w.game.clock.speed, zoom: w.cam.zoom, x: w.brush.x, y: w.brush.y, key: w.brush.key,
       open: w.menu.open, step: w.menu.step, muted: w.sound.muted }); });
     const named = HELP.keys.rows.flatMap(r => r[2]);

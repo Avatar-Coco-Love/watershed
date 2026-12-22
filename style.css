@@ -71,6 +71,20 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
 #bar.tight [data-tool="lower"], #bar.tight.lowering [data-tool="raise"] { display: none; }
 #bar.tight.lowering [data-tool="lower"] { display: block; }
 
+/* § brush plate (Build 113): size and speed, one row over the tool bar, or two rows beside the map (ui/layout.js) */
+#brush { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; display: flex; border: 1px solid var(--ink); background: var(--plate); }
+#brush.beside { left: auto; right: max(8px, env(safe-area-inset-right)); margin: 0; flex-direction: column; }
+#brush .sizes { display: flex; align-items: center; }
+#brush span { width: 52px; text-align: center; font-size: 14px; }
+#brush button { min-width: 44px; min-height: 44px; padding: 0; font: inherit; font-size: 20px; color: var(--ink); background: transparent; border: 0;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#brush button:disabled { opacity: 0.35; }
+#brush button:focus-visible { outline: 2px solid #7a3b1d; outline-offset: -4px; }
+#brush #brush-speed { width: 76px; font-size: 14px; border-left: 1px solid rgba(59, 52, 40, 0.35); }
+#brush.beside span { width: 40px; font-size: 13px; }
+#brush.beside #brush-speed { width: 100%; border-left: 0; border-top: 1px solid rgba(59, 52, 40, 0.35); }
+#brush.off, #brush .off { visibility: hidden; }
+
 /* § narrow screens: a tighter bar, so a short landscape phone (568 px) keeps all eleven buttons and Menu on one row */
 @media (max-width: 600px) {
   #bar { gap: 5px; padding-left: max(4px, env(safe-area-inset-left)); padding-right: max(4px, env(safe-area-inset-right)); }

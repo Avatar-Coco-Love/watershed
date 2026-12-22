@@ -4,7 +4,7 @@
 import * as C from '../config.js';
 import { viewOf, setFit, fitIn, startView } from './camera.js';
 
-export function makeLayout({ fr, cam, menu, hud, hint, key }) {
+export function makeLayout({ fr, cam, menu, hud, hint, key, brushes }) {
   // § layout: at zoom 1 the whole valley fits the space above the tool bar, on survey-paper margins (ui/camera.js)
   function layout(moved) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -15,12 +15,17 @@ export function makeLayout({ fr, cam, menu, hud, hint, key }) {
     for (const where of ['top', 'bar']) {
       if (!menu.place(where)) continue;
       hud.fitBar(); // one row, or the compact bar where it would wrap (D-113)
-      const barTop = document.getElementById('bar').getBoundingClientRect().top || h;
-      const side = Math.max(32, Math.min(w - 24, barTop - 24));
-      const fit = clearOfPlates({ x: (w - side) / 2, y: Math.max(12, (barTop - side) / 2), side }, w, barTop);
-      if (!best || fit.side > best.fit.side + 0.5) best = { where, fit, barTop };
+      const bar = document.getElementById('bar').getBoundingClientRect().top || h;
+      const fitOver = barTop => { const side = Math.max(32, Math.min(w - 24, barTop - 24));
+        return clearOfPlates({ x: (w - side) / 2, y: Math.max(12, (barTop - side) / 2), side }, w, barTop); };
+      // The brush plate (Build 113): right of the map where there is room, else a row over the bar, the map above both.
+      let barTop = bar, fit = fitOver(bar);
+      const beside = w - fit.x - fit.side >= C.BRUSH_SIDE_PX;
+      if (!beside) { barTop = bar - 46; fit = fitOver(barTop); }
+      if (!best || fit.side > best.fit.side + 0.5) best = { where, fit, barTop, bar, beside };
     }
     if (best.where !== 'bar') { menu.place(best.where); hud.fitBar(); }
+    brushes.place(best.beside, best.bar);
     const barTop = best.barTop, box = tallBox(best.fit, w, barTop);
     setFit(cam, box ? fitIn(box) : best.fit, box || undefined);
     if (!moved) startView(cam); // first load, New valley (a fresh page), or a resize before any pinch or pan
