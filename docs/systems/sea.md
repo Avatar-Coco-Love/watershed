@@ -73,3 +73,5 @@ changed `FILL_*` number (Q-049's answer too) ships as land 3 beside it; `land.te
 Land 1 is byte for byte today's; land 2 changes only raised lake cells on the head's way; a format-13 save loads as
 land 1 and its Change sheet at Year 1 is blank; the tool's count at Year 10 is written in the LOG; the same seed
 gives the same land.
+
+Next: the beds without their straight contour lines, `meadows.md` (Build 119).

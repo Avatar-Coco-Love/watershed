@@ -11,7 +11,7 @@ slopes upstream), cool shaded streams (woods on the banks) and pools to grow in 
 system already built feeds it (pillar 1), and a bare, eroding valley has none (pillar 3: plant now, fish in decades).
 Salmon come after beavers (D-112), so the ponds are there to help them.
 
-## Stocked (Build 114, D-295; `src/sim/stock.js`)
+## Stocked (Build 114, D-295; `src/sim/stock.js`; next: `stocked.md`)
 - Invite on any water puts 20 salmon in there: `forest.stocks`, [cell, fish, ...]. Each autumn, after the run: on its way with
   gravel they join it; elsewhere they grow (12 cells of water, trees on a quarter of the shore) or halve.
 - Drawn all year as fish (`forest.fishSpots`). The run's chevrons are fish too; fed banks are no longer drawn.

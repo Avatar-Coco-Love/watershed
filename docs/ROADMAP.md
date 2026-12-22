@@ -10,7 +10,7 @@ Done (PRs 1 to 6); its list moved word for word to `archive/roadmap-done.md` in 
 ## M1 Water (0.1.x): the first real system
 Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 until answered.
 - [x] Water 1: rain falls by season; water flows downhill and pools; rivers and lakes appear on their own; saved
-  (SAVE_FORMAT 2); driven by the clock in the Worker, drawn on the map (PR 7). Main river to the mouth ⏳ Q-010
+  (SAVE_FORMAT 2); driven by the clock in the Worker, drawn on the map (PR 7). Main river to the mouth: Build 109 (D-289)
 - [x] Water 2: the water overlay (depth in four steps, flow arrows) as a survey sheet; Water button and W key (PR 9)
 - [x] Rivers erode and deposit: fast water cuts its bed, slow water lays soil down; lakes silt up (PR 11,
   `systems/erosion.md`). Rate ⏳ Q-012, shaped land ⏳ Q-013
@@ -55,17 +55,17 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] PRs 75 to 97 (Design 75 to Build 97): moved word for word to `archive/roadmap-done.md` (the last in Build 98)
 - [x] PRs 98 to 103 (Build 98 to Build 103): moved word for word to `archive/roadmap-done.md` in Build 104
 - [x] PRs 104 to 107 (Build 104 to Build 107): moved word for word to `archive/roadmap-done.md` in Build 112
-- [x] Build 108: salmon "what's missing" notes, one need now and then (`systems/salmon-notes.md`; PR 108,
-  `ui/needs.js`)
-- [x] Build 109: sea-reaching start valleys (`systems/sea.md`; `SAVE_FORMAT` 14 keeps old valleys' start land;
-  PR 109: 24 of 32 at Year 10, D-290, Q-049)
-- [x] Audit 110: PRs 101 to 109; the salmon note told last year's need (B-023), notes lasted 1 s at 10× (B-024); PR 110
-- [x] Build 111: the goals' machinery, `src/sim/goals.js` (`systems/scenarios.md` § checking, D-292; PR 111)
-- [x] Build 112: a note waits for a sheet's first-time plate (`systems/views.md`, last section, D-293; PR 112)
+- [x] PRs 108 to 112 (Build 108 to Build 112): moved word for word to `archive/roadmap-done.md` in Design 115
 - [x] Build 114: Space always pauses, also after a click on the bar (B-025, `systems/help.md`, last section; PR 114)
 - The seventh run of 6 (D-297), PRs 114 to 119:
-- [ ] Design 115: picks 117 to 119. Needs nothing from the owner
-- [ ] Build 116: bots on the stocked salmon's numbers over many seeds (D-295, `systems/salmon.md`). Needs nothing from the owner
+- [x] Design 115: played 0.3.115 as a new player; picked and specced 116 to 119 (D-298). None needs the owner
+- [ ] Build 116: bots on the stocked salmon's numbers, 32 seeds (`systems/stocked.md`; D-295)
+- [ ] Build 117: every tap gets an answer: replies and news show over the first-minute hints (B-027), Plant says why
+  no tree took, Plant always starts on Planting (`systems/replies.md`)
+- [ ] Build 118: your salmon tell you how they fare: a true reply for each lake, news when they dwindle, fill the lake
+  or leave for the run, paler fish where it does not suit them (`systems/stocked.md`)
+- [ ] Build 119: meadows that look like land: the filled lake beds lose their straight 45° contour lines (land 3;
+  `systems/meadows.md`). Then Audit 120
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)

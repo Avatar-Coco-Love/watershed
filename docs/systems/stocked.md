@@ -1,0 +1,55 @@
+# Stocked salmon: the bots' questions (Build 116), and how your salmon fare (Build 118)
+
+The rule is the owner's (D-295; `salmon.md` § stocked). Its numbers (`STOCK_*`, `src/config.js`) are Shared and Proposed.
+**No range was approved, so none may change without the owner.** Specced in Design 115.
+
+## Build 116: measure the numbers (bots; nothing changes for the player unless a bug is found)
+A tool, `tools/stock-run.cjs`, on `tools/salmon-run.cjs`'s pattern: 256², land 2, **32 seeds, 30 years**, one table line
+a bot. First 8 seeds for a look, then the 32 once (some 10 minutes: in the background, nothing beside it).
+**Bots.** Each stocks what a player can see: drawn open water, picked by a seeded draw, from Year 3.
+- `none`: plants as the novice, never stocks. The base line.
+- `novice`: 5 random woods a year (as `salmon-run.cjs`), and one tap of Invite a year on any drawn water, till Year 12.
+- `keeper`: does what the reply says: stocks the 3 largest lakes in Year 3 and plants round their shores.
+- `bare`: stocks the same 3 lakes, plants nothing.
+- `flood`: 24 taps on one lake in Year 3, no trees: can stocking be forced?
+
+**Questions, and the result that would lead to a change.** Inside its band a number stays and D-295 gets "measured".
+| # | Question | Keep if | Else |
+| --- | --- | --- | --- |
+| 1 | Do salmon stay for a player who does as told? `keeper`'s stocks alive (or joined to the run) after 10 years | 70% or more | ask: `STOCK_SHADE`, `STOCK_CELLS` |
+| 2 | Does an unknowing player see some live and some go? `novice`, the same | 15 to 60% | ask |
+| 3 | Do bare lakes empty in "a few years"? `bare`, median years to none | 3 to 7 | ask: the halving |
+| 4 | How long from 20 fish to a full lake? median | 5 to 15 years | ask: `STOCK_GROW` |
+| 5 | How many drawn lakes are too small, or dry up within 10 years? | under a third | Build 118's words; ask `STOCK_CELLS` |
+| 6 | Does stocking replace the run's own path? `novice` against `none`: first run's median year, Year 30's run | at most 4 years sooner, at most 1.5× | ask: `STOCK_FISH` into the run |
+| 7 | Does `flood` beat `keeper` at Year 10? | no | ask: a cap a lake |
+| 8 | Is the reply true? "stockedRun" that joined within 5 years; "stockedLake" that stayed a lake's | 70% of each | Build 118's words (Claude) |
+
+Question 8 has a hint already: in No. 1 a shaded lake told "they stay if ..." sent its salmon to the run a year later.
+**When a band is missed:** try 2 or 3 values of that one number (`--set`), leave `config.js` as it is, and queue one
+question with the measured table, the recommended value first. The bands are Claude's, Proposed: they say when to ask, not what is right.
+**Allowed without the owner:** a bug, where the code does not do what D-295 says (with a test); the tool; words.
+Also note the cost of one autumn's `yearStocks` with 24 stocks at 256².
+
+## Build 118: your salmon tell you how they fare (Claude: wording, UI, look; the rule does not change)
+**Seen:** the reply is the same for a pond of 4 cells (it can never hold them) and a lake of 437. Then silence: 20, 10,
+5, 2, 1, none, with no word; or the lake's fish are gone because they joined the run, good news that looks like a loss.
+Pillar 2: no hidden number decides your fate; pillar 3: you should see why.
+- **One pure answer**, `stockState` in `sim/stock.js`, that `yearStocks` itself uses, so words and rule can't part:
+  `run` (on the way, gravel there), `soon` (on the way, no gravel yet), `small`, `bare`, `grows`, `full`.
+- **The reply says which,** and the count when some were there already:
+  - grows: "Salmon added: 20. This lake suits them, they will grow"
+  - bare: "Salmon added: 20. Plant trees along this shore or half go each year"
+  - small: "Salmon added: 20, but this water is too small to keep them"
+  - run and soon: today's "Salmon added: next autumn they run upstream if ..."
+- **News, once each a stock** (kept for the visit only), at most one an autumn, the first of:
+  - the first halving: "Salmon are dwindling in a lake: plant trees along its shore" (or "... it is too small")
+  - joined the run: "Your salmon left their lake to join the autumn run"
+  - full: "A lake is full of salmon"
+  It gives way to a first run, a red ring or beavers, and comes before a salmon need. Build 117's rules carry it.
+- **On the map:** fish in water that does not suit them are drawn paler, so you see which lake to plant.
+- Sent with the autumn reply; nothing saved, `SAVE_FORMAT` stays 15. If 116 left a question open, build on today's numbers.
+- **Tests:** each state by a hand-made lake; the state agrees with what `yearStocks` does next (many seeds); each note
+  once; paler fish where bare; the reply on a pond, a bare and a wooded lake by touch at 390×844; 320 px, two lines.
+- **Not chosen:** a number beside every lake (clutter; the map reads by marks); refusing a tap on a pond (D-295: any
+  water); a fish panel. What lake salmon give back to the valley is Q-055: Shared, not in this build.
