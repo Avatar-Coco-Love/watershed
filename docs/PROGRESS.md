@@ -1,7 +1,7 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 115
-Version: 0.3.116
+PR counter: 116
+Version: 0.3.117
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). Runs of 6 (D-010)
 up to PR 113: `ROADMAP.md` M3, `archive/progress-milestone.md`. From the owner's playtests: D-284 to D-296.
@@ -22,7 +22,7 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 116: bots (a novice among them) on the stocked salmon's numbers over 32 seeds (`systems/stocked.md`, D-295).
+Build 117: every tap gets an answer: replies and news show over the first-minute hints (B-027) (`systems/replies.md`).
 Needs nothing from the owner.
 
 ## Waiting on the owner
@@ -32,6 +32,8 @@ Needs nothing from the owner.
   Lake beds are meadows now: how steep (Q-049)? Your saved valley is unchanged.
 - Still open from 0.3.83 to 0.3.108 (first-time notes, dark arrows, salmon notes, Today's valley, fewer save pauses, old woods' ages): `archive/progress-waiting-2.md`.
 - **No rush, for scenarios:** a Keep not met at the start waits (Q-050); a passed year only marks a goal late (Q-051)?
+- **No rush, two salmon numbers:** should more of a careless player's salmon die out (Q-056)? Should stocking make the
+  river's run grow this much sooner (Q-057)? Both work as they are; I'd keep them.
 - **No rush:** what should salmon in a lake give back: feed its shore, as in a river (Q-055)?
 - **No rush:** Today's valley turns at midnight UTC (Q-046) and replaces your one save (Q-047): keep both, or
   change either? A line of story on the Year-500 share picture? (Q-045; 0.3.87 has facts only.)

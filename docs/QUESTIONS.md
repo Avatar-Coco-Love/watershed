@@ -70,3 +70,15 @@ Salmon in a river feed its banks, so woods there grow faster. Salmon you put in 
 though "everything is deeply connected" (D-126). (a, recommended) the same as in a river: a lake with many salmon feeds
 its shore, and the trees and soil there grow a little faster; (b) nothing: they are there to be looked after and seen;
 (c) a full lake sends salmon on into other water it reaches, so they spread by themselves. Nothing waits on this.
+
+## Q-056 Should more of a careless player's salmon die out? (Shared: balance, Build 116, D-295; `STOCK_SHADE`)
+Of the salmon a bot puts in at random, 79% are alive or in the run 10 years on; I had guessed 15 to 60% before measuring.
+Most live because they landed in a river to the sea, where they belong. The number to turn is how much of a lake's shore needs trees.
+(a, recommended) keep a quarter: those who plant the shore keep all of theirs, a bare lake still empties in 5 years; (b) 40%
+of the shore: 66% live, and planted lakes fill more slowly; (c) 60%: 60% live, but 1 in 5 also dies for a player who does as told.
+
+## Q-057 Should salmon you put in make the river's run grow this much sooner? (Shared: balance, Build 116, D-295; `STOCK_FISH`)
+A tap puts in 20. With ten taps in Years 3 to 12 the first run comes 1.5 years sooner, but Year 30's run is about 7
+times as large (2.8 times over four years together); I had set 1.5 times as the point to ask. The gravel still sets the most a
+river holds: stocking only gets there sooner. (a, recommended) keep 20: the help is what the tap is for, and even 2 fish a
+tap left Year 30 at 2.1 times; (b) 10: 6.9 times (2.2 over four years); (c) 5: 5.2 times (1.5), but a tap then shows hardly any fish.

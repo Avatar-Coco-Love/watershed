@@ -59,7 +59,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Build 114: Space always pauses, also after a click on the bar (B-025, `systems/help.md`, last section; PR 114)
 - The seventh run of 6 (D-297), PRs 114 to 119:
 - [x] Design 115: played 0.3.115 as a new player; picked and specced 116 to 119 (D-298). None needs the owner
-- [ ] Build 116: bots on the stocked salmon's numbers, 32 seeds (`systems/stocked.md`; D-295)
+- [x] Build 116: bots on the stocked salmon's numbers, 32 seeds (`systems/stocked.md`; D-295)
 - [ ] Build 117: every tap gets an answer: replies and news show over the first-minute hints (B-027), Plant says why
   no tree took, Plant always starts on Planting (`systems/replies.md`)
 - [ ] Build 118: your salmon tell you how they fare: a true reply for each lake, news when they dwindle, fill the lake

@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.117 (2026-12-22)
+- **Measured; nothing you see changes.** Five test players put salmon into 32 valleys for 30 years. Plant a lake's shore and
+  its salmon stay; leave it bare and they are gone in about 5 years. Salmon put in a river to the sea nearly always join the run.
+
 ## v0.3.116 (2026-12-22)
 - **Plans only; nothing you see changes.** We played as a newcomer and chose what to fix next: every tap gets an
   answer (Invite stays silent while the first hints show), the salmon you put in tell you how they fare, and the
