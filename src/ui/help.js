@@ -69,7 +69,7 @@ export function fillHelp(box, coarse = coarsePointer(), compact = barCompact()) 
   const p = document.createElement('p'); p.className = 'help-goal'; p.textContent = HELP.goal; box.appendChild(p);
 }
 
-// § follow (Build 92, D-272): a phone turned while How to play shows folds or opens the bar (layout() in main.js runs
+// § follow (Build 92, D-272): a phone turned while How to play shows folds or opens the bar (layout() in ui/layout.js runs
 // fitBar on resize); the rows follow at once, not at the next opening. `shown()` says whether the page is up. A pointer
 // that changes (a mouse plugged into a tablet) is followed the same way. The plate keeps its scroll and focus.
 export function followHelp(box, shown) {

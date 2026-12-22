@@ -101,6 +101,10 @@ async function run() {
     check('the run comes at the start of autumn, its chevrons with it', before === 0 && v.forest.salmon[4] === 5 * C.SALMON_GROW && v.forest.gravel.length > 0, `${before} → ${v.forest.salmon[4]}, ${v.forest.gravel.length / 2} gravel`);
     W.advanceWater(v.water, v.height, SS, false, soil, v.forest);
     check('winter clears the chevrons; the run is kept', v.forest.gravel.length === 0 && v.forest.salmon[4] === 5 * C.SALMON_GROW);
+    // Audit 110 (B-023): a need named last autumn was told again on the next autumn's first frame, before its own came.
+    v.forest.need = 'shade'; W.advanceWater(v.water, v.height, SS - 1, false, soil, v.forest);
+    const winter = v.forest.need; W.advanceWater(v.water, v.height, 1, false, soil, v.forest);
+    check('a salmon need lasts to the end of winter; spring clears it', winter === 'shade' && v.forest.need === '', `${winter} → "${v.forest.need}"`);
     check('the year\'s silt is counted for the gravel (soil.siltYear)', soil.siltYear instanceof Float32Array && soil.siltYear.length === N * N);
   }
   // § the Worker sends the run with the trees, each season

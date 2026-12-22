@@ -16,6 +16,11 @@ async function run() {
   const got = [[1, 256], [7, 64], [12345, 256]].map(([s, n]) => hash(makeTerrain(s, n, 1).height)).join();
   check('land 1 is byte for byte the land made up to 0.3.108', got === '2331269473,1105007295,2687013787', got);
 
+  // Audit 110: land 2 is pinned too. A saved valley's Year 1 (Change sheet, time-lapse) is made again from its land
+  // number, so a changed FILL_* number (or fill) needs a new land number, or saved valleys show land that never moved.
+  const got2 = [[1, 256], [7, 64], [12345, 256]].map(([s, n]) => hash(makeTerrain(s, n, 2).height)).join();
+  check('land 2 is byte for byte the land 0.3.109 made (a new fill is a new land number)', got2 === '939049145,3721065268,814221831', got2);
+
   // § land 2: only raised, only lake cells of land 1, and the head's way runs to the mouth without a lake
   check('new valleys are land 2', C.LAND === 2 && makeTerrain(3, 64).land === 2 && makeTerrain(3, 64, 1).land === 1);
   const a = makeTerrain(11, 64, 2), b = makeTerrain(11, 64, 2);

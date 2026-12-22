@@ -19,7 +19,8 @@ export const KEYS = {
     note: 'brown hatch: deadwood · dark hatch: burned' },
   change: { name: 'Change since Year 1', steps: [['Lost', LOST[1]], ['Gained', GAINED[1]]], note: 'darker: more' },
 };
-// A note (Beavers 1, systems/beavers.md § look): one line in the key's place for one season, on any sheet, then the key.
+// A note (Beavers 1, systems/beavers.md § look): one line in the key's place for one season
+// (NOTE_SECONDS at least, B-024: at 10× a season is a second), on any sheet, then the key.
 export const NOTES = { beavers: 'Beavers have dammed a stream',
   // Beavers 2: leaving, and the Invite tool (ui/invite.js).
   left: 'Beavers have left their pond', invited: 'Invited: beavers come next spring',
@@ -51,12 +52,14 @@ export function makeKey(game, hint, run = () => 0, fish = () => null) {
     note.textContent = k.note; note.hidden = !k.note;
     el.firstElementChild.replaceChildren(head, note);
   }
-  let note = null, noteUntil = 0, intro = null; // intro: a sheet's first-time plate (ui/views.js), { sheet, text, until }
+  let note = null, noteUntil = 0, noteFrom = null, intro = null; // noteFrom: when the note first showed (null: not yet)
+  // intro: a sheet's first-time plate (ui/views.js), { sheet, text, until }
   const needs = makeNeeds(), views = makeViews(), bar = document.getElementById('bar');
   const coarse = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  const setNote = text => { note = text; noteUntil = game.clock.seasons + 1; noteFrom = null; };
   function sync() {
-    if (note && !(game.clock.seasons < noteUntil)) note = null;
     const spot = hint.spot, room = !!spot && !hint.showing, now = performance.now();
+    if (note && !(game.clock.seasons < noteUntil) && !(noteFrom !== null && now - noteFrom < C.NOTE_SECONDS * 1000)) note = null;
     if (intro && (intro.sheet !== game.sheet || now >= intro.until)) intro = null;
     if (!intro && room && KEYS[game.sheet] && !views.seen(game.sheet)) { // first time on this sheet, and the plate can show
       views.mark(game.sheet);
@@ -64,10 +67,11 @@ export function makeKey(game, hint, run = () => 0, fish = () => null) {
     }
     const f = fish(), whole = Math.floor(game.clock.seasons + 1e-9); // Build 108: a salmon need, when nothing else holds the plate
     if (f) { const w = needs.pick({ year: Math.floor(whole / 4) + 1, season: whole % 4, need: f.need, salmon: f.salmon, busy: !room || !!note || !!intro });
-      if (w) { note = NEEDS[w]; noteUntil = game.clock.seasons + 1; } }
+      if (w) setNote(NEEDS[w]); }
     const runs = !intro && !note && game.sheet === 'water' ? run() : 0, says = intro ? intro.text : note;
     const k = says ? { name: says, steps: [], note: '' } : runs ? { ...KEYS.water, note: salmonNote(KEYS.water.note, runs) } : KEYS[game.sheet];
     const on = !!k && room;
+    if (on && note && !intro && noteFrom === null) noteFrom = now;
     const id = on ? `${says ? 'note ' + says : game.sheet} ${runs} ${spot.x} ${spot.y} ${spot.w}` : '';
     if (id === shown) return;
     shown = id; el.hidden = !on;
@@ -75,8 +79,9 @@ export function makeKey(game, hint, run = () => 0, fish = () => null) {
     build(k);
     Object.assign(el.style, { left: spot.x + 'px', top: spot.y + 'px', width: spot.w + 'px' });
   }
-  // Show NOTES[which] (or a salmon need, NEEDS[which]) from now until a season has passed on the clock.
-  function tell(which) { note = NOTES[which] || NEEDS[which]; noteUntil = game.clock.seasons + 1; sync(); }
+  // Show NOTES[which] (or a salmon need, NEEDS[which]) from now until a season has passed on the clock
+  // and it has been up for NOTE_SECONDS; a newer note takes its place at once.
+  function tell(which) { setNote(NOTES[which] || NEEDS[which]); sync(); }
   // again(): How to play's "Show the first hints again" brings the sheets' first-time plates back too.
   function again() { views.again(); intro = null; sync(); }
   return { sync, tell, again, needs, get note() { return note; }, get intro() { return intro && intro.sheet; },

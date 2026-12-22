@@ -82,8 +82,13 @@ async function run() {
         const n2 = await key(page);
         check(`${label}: the "${w}" note shows clear of the bar and the map, its words inside${n2.below ? ', in two lines at most' : ''}`, !n2.hidden && n2.clear && n2.inside && (!n2.below || n2.lines <= 2), JSON.stringify(n2));
       }
+      // Audit 110 (B-024): a season is a second at 10×, too short to read, so a note stays NOTE_SECONDS at least.
       await page.evaluate(() => { window.__ws.game.clock.seasons += 1.01; }); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
-      check(`${label}: a season on the note goes`, (await key(page)).hidden);
+      check(`${label}: a season on, a note just shown can still be read`, !(await key(page)).hidden);
+      await page.evaluate(async () => { // NOTE_SECONDS later, by the page's own clock moved on
+        const C = await import('./src/config.js'), real = performance.now;
+        performance.now = () => real.call(performance) + C.NOTE_SECONDS * 1000; window.__ws.key.sync(); performance.now = real; });
+      check(`${label}: a season and NOTE_SECONDS on the note goes`, (await key(page)).hidden);
       // Build 108: in autumn from Year 3, with no fish, the valley's need takes the plate for a season (ui/needs.js).
       const nd = await page.evaluate(async () => {
         const w = window.__ws, { NEEDS } = await import('./src/ui/needs.js'); w.game.clock.paused = true;

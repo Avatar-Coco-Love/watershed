@@ -38,3 +38,8 @@ Moved word for word from PROGRESS.md in Build 103:
   follow (92); on a PC, the wheel and a middle-button drag slide smoothly (94). Fun? Too subtle?
 - Still open from 0.3.83 to 0.3.88: white lingering under woods in late spring (84); snow gone early in a wet year
   (86); Time-lapse and Share (87); tap a mark on its bar: does the line say what happened? (88)
+
+Moved word for word from `PROGRESS.md` in Audit 110:
+- **Play 0.3.98 to 0.3.103** at 10× (98, 100, 103 change nothing you see). Look for: Menu → Today's valley, the same
+  valley for everyone today (102); fewer save pauses at 10× on a slow phone (99); woods past 255 years keep their age
+  (101). Fun? Still open from 0.3.83 to 0.3.97: `archive/progress-waiting-2.md`.

@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.110 (2026-12-22)
+- **Notes stay long enough to read.** At 10× a note under the map (salmon, beavers, red rings) was gone in a second.
+  It now stays at least 5 seconds.
+- Fixed: the autumn note could name what the salmon missed last year, not what they miss now.
+
 ## v0.3.109 (2026-12-21)
 - **New valleys have a river that reaches the sea.** The lakes along the valley's way to the mouth start filled in,
   as gently sloping meadows, so on most new valleys a river runs from the upper valley down to the sea. Salmon come

@@ -98,7 +98,7 @@ export function advanceWater(water, height, n, erode = false, soil = null, fores
       ageScars(forest);
       yearWet(forest); // three soaked years make a wetland, three dry ones undo it
       if (erode) yearBeavers(forest, soil, height, water, water.seed, yearOfStep(water.steps) - 1); // colonies come and keep their dams (sim/beaver.js)
-      soil.siltYear.fill(0);
+      soil.siltYear.fill(0); forest.need = ''; // last autumn's salmon need is over: the next autumn names its own (B-023)
     }
     if (soil && forest && water.steps % (4 * C.WATER_STEPS_PER_SEASON) === 2 * C.WATER_STEPS_PER_SEASON) yearSalmon(forest, soil, height, water, water.seed, yearOfStep(water.steps));
     if (forest && water.steps % (4 * C.WATER_STEPS_PER_SEASON) === 3 * C.WATER_STEPS_PER_SEASON && forest.gravel && forest.gravel.length) forest.gravel = [];

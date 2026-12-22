@@ -43,7 +43,7 @@ an extra copy of the layers).
 ## Checking (pure, testable)
 `src/sim/goals.js`: `stepGoals(goals, state, readings, year)` returns the new state; no DOM, no randomness, so a bot
 can play a scenario headless and tests can drive it season by season. State per goal: ticked year, held years,
-broken year. Saved with the valley: `SAVE_FORMAT` 12 adds `scenario: { id, state }` (an upgrade step from 11 adds
+broken year. Saved with the valley: the next `SAVE_FORMAT` (15 as of Audit 110) adds `scenario: { id, state }` (an upgrade step from the one before adds
 `scenario: null`; a free valley stays free).
 
 ## Look (Claude-led, within D-101)
@@ -54,9 +54,16 @@ broken year. Saved with the valley: `SAVE_FORMAT` 12 adds `scenario: { id, state
 - **Completed screen:** the year, each goal's stamp, and a before/after picture drawn in code (the start sheet
   beside the sheet now, both from the saved start recipe and the live map), with Share and Keep playing.
 
-## Slices (each one Build; all wait on Q-004 for content; the frame is Confirmed, D-252)
-1. **Scenarios 1:** `scenarios.js` with the owner's first scenario, start recipes, `goals.js`, the goal card, the save
-   (format 12). Playable: start it from the Menu, watch goals tick.
+## Slices (each one Build; all wait on Q-004 for content but slice 0; the frame is Confirmed, D-252)
+0. **Goals' machinery (Build 111; needs nothing from the owner):** `src/sim/goals.js` alone, pure, plus
+   `tests/goals.test.cjs`. `makeGoals(goals)` gives a fresh state, `stepGoals(goals, state, readings, year)` the next one
+   (called once a season; the state passed in is not changed), `goalsDone(goals, state)` whether every Reach and Hold
+   has ticked and which Keeps broke. A goal whose reading is missing waits: it neither ticks nor breaks. Tests: each kind,
+   ≥ and ≤, a Hold that empties and fills again, a tick that stays, a Keep broken once for good, `by`, a state that
+   survives JSON, and one made-up goal list run on a real headless valley. The test's goals are plain test data
+   ("woods ≥ 0.3"), not content. No screen, no save, nothing the player sees yet.
+1. **Scenarios 1:** `scenarios.js` with the owner's first scenario, start recipes, the goal card, the save
+   (the next format). Playable: start it from the Menu, watch goals tick.
 2. **Scenarios 2:** the scenario list, done marks, the completed screen with the before/after picture.
 3. **Scenarios 3:** more scenarios as the owner writes them; a daily seed (Later, pillar 7).
 
