@@ -57,11 +57,11 @@ export function makeFrame(o) {
     ctx.strokeStyle = '#3b3428'; ctx.lineWidth = 1.5; ctx.strokeRect(x - 0.5, y - 0.5, side + 1, side + 1);
     if (brush.visible) {
       const k = side / terrain.size, cx = x + brush.x * k, cy = y + brush.y * k, r = Math.max(C.BRUSH_RING_MIN_PX, o.brushRadius() * k);
-      const lowering = (game.tool === 'lower') !== brush.invert;
+      const lowering = game.tool === 'plant' || (game.tool === 'lower') !== brush.invert;
       ctx.save();
       ctx.beginPath(); ctx.rect(x, y, side, side); ctx.clip();
       ctx.strokeStyle = 'rgba(59, 52, 40, 0.8)'; ctx.lineWidth = 1.5;
-      if (game.tool === 'plant') drawPlantRing(ctx, cx, cy, r, o.takesAt);
+      if (game.tool === 'plant' && !o.clearing()) drawPlantRing(ctx, cx, cy, r, o.takesAt);
       else if (game.tool === 'invite') drawInviteRing(ctx, cx, cy); // Beavers 2: the reach of a tap, a lodge at its centre
       else {
         ctx.setLineDash(lowering ? [4, 4] : []);

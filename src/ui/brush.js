@@ -45,25 +45,28 @@ export function makeBrushPlate(game, changed) {
   const less = document.getElementById('brush-less'), more = document.getElementById('brush-more');
   const now = readBrush(loadFlag(C.BRUSH_KEY));
   const slot = () => game.tool === 'plant' ? 'plant' : 'land';
-  let shown = '';
+  let shown = '', clear = false; // Plant's second button: planting, or clearing trees (Build 114); never remembered
   const p = {
     get step() { return now[slot()]; },
+    get clearing() { return clear; },
     get speed() { return C.BRUSH_SPEEDS[now.speed]; },
     radius: k => radiusCells(game.tool, now[slot()], k),
     set(what, v) {
-      if (what === 'speed') now.speed = v % C.BRUSH_SPEEDS.length;
+      if (what === 'clear') clear = v;
+      else if (what === 'speed') now.speed = v % C.BRUSH_SPEEDS.length;
       else now[slot()] = Math.min(C.BRUSH_SIZES.length - 1, Math.max(0, v));
       saveFlag(C.BRUSH_KEY, JSON.stringify(now)); p.sync(); changed();
     },
     // Every frame: written only when something changed. Invite has no brush: the plate hides but keeps its place.
     sync() {
-      const s = now[slot()], key = game.tool + s + now.speed;
+      const s = now[slot()], key = game.tool + s + now.speed + clear, plant = slot() === 'plant';
       if (key === shown) return;
       shown = key;
       el.classList.toggle('off', game.tool === 'invite');
-      label.textContent = slot() === 'plant' && s === 0 ? '1 tree' : 'Size ' + (s + 1);
+      label.textContent = plant && s === 0 && !clear ? '1 tree' : 'Size ' + (s + 1);
       less.disabled = s === 0; more.disabled = s === C.BRUSH_SIZES.length - 1;
-      speed.textContent = p.speed.name; speed.classList.toggle('off', slot() === 'plant');
+      speed.textContent = plant ? (clear ? 'Clearing' : 'Planting') : p.speed.name; speed.classList.toggle('ink', plant && clear);
+      speed.title = plant ? 'Plant trees or clear them away (G)' : 'How fast land rises or falls (G)';
     },
     // ui/layout.js: beside the map, two rows at the right; or one row over the tool bar, whose top is `barTop`.
     place(beside, barTop) {
@@ -71,15 +74,16 @@ export function makeBrushPlate(game, changed) {
       el.style.bottom = window.innerHeight - barTop + (beside ? 12 : 0) + 'px';
     },
   };
+  const second = () => slot() === 'plant' ? p.set('clear', !clear) : p.set('speed', now.speed + 1);
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b === speed) p.set('speed', now.speed + 1); else p.set('size', p.step + (b === more ? 1 : -1));
+    if (b === speed) second(); else p.set('size', p.step + (b === more ? 1 : -1));
     if (e.detail) b.blur(); // a tap or click never leaves Space or Enter on this button
   });
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || game.tool === 'invite') return;
     if (e.key === '[' || e.key === ']') p.set('size', p.step + (e.key === ']' ? 1 : -1));
-    else if ((e.key === 'g' || e.key === 'G') && slot() === 'land') p.set('speed', now.speed + 1);
+    else if (e.key === 'g' || e.key === 'G') second();
     else return;
     e.preventDefault();
   });

@@ -83,7 +83,8 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
 #brush #brush-speed { width: 76px; font-size: 14px; border-left: 1px solid rgba(59, 52, 40, 0.35); }
 #brush.beside span { width: 40px; font-size: 13px; }
 #brush.beside #brush-speed { width: 100%; border-left: 0; border-top: 1px solid rgba(59, 52, 40, 0.35); }
-#brush.off, #brush .off { visibility: hidden; }
+#brush #brush-speed.ink { background: var(--ink); color: var(--paper); }
+#brush.off { visibility: hidden; }
 
 /* § narrow screens: a tighter bar, so a short landscape phone (568 px) keeps all eleven buttons and Menu on one row */
 @media (max-width: 600px) {

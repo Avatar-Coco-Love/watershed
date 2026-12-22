@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.113';
+export const VERSION = '0.3.114';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -60,7 +60,7 @@ export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
-export const SAVE_FORMAT = 14;  // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers; 8: and an invite; 9: and the salmon run; 10: and a salmon invite; 11: and the flow, the red rings and the fed banks (Audit 70); 12: and the snow (Snowmelt 1); 13: tree ages in 16 bits (Build 101); 14: and the land it was made as (Build 109)
+export const SAVE_FORMAT = 15;  // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers; 8: and an invite; 9: and the salmon run; 10: and a salmon invite; 11: and the flow, the red rings and the fed banks (Audit 70); 12: and the snow (Snowmelt 1); 13: tree ages in 16 bits (Build 101); 14: and the land it was made as (Build 109); 15: and the salmon put in by hand (Build 114)
 export const FLOW_SAVE_MAX = 0.05; // the strongest season-long flow a save keeps exactly (Audit 70; rivers reach ~0.011 at 256²)
 export const SAVE_KEY = 'watershed.valley';
 
@@ -215,6 +215,7 @@ export const DROUGHT_PATCH = 4;   // cells: a patch of this many on a side share
 export const DROUGHT_SNAG = 2;    // a drought-killed stand stands dead: this many times a fallen stand's deadwood (fuel)
 // The Plant brush and the map's tree marks. Claude-led feel and look picks; change any with one line.
 export const PLANT_FULL = 1000;     // a dab this strong plants full saplings right out to the ring's edge (Build 113)
+export const CLEAR_PX = 7;           // Clear reaches at least this far on screen, so a tap on one tree's mark takes it
 export const PLANT_RATE = 2;        // the balance bots' dab (tools/): the soft one the player had before Build 113
 export const FOREST_MARK_MIN = 0.1; // no tree marks below this cover
 export const FOREST_MARK_PX = 7;    // tree marks: about one spot in each square this many CSS px wide (5 to 10 px), at any zoom
@@ -323,8 +324,19 @@ export const SALMON_RING_APART = 10;  // ... each this many cells from the other
 export const SALMON_FEED_R = 2;       // banks fed: cells within this of the spawning gravel (not under water)
 export const SALMON_FEED_SOIL = 0.0002; // soil a fed bank gains a year at a full run (40 years: thin to deep)
 export const SALMON_FEED_GROW = 0.1;  // a fed wood grows this × cover × (1 − cover) more a year at a full run (about +45%)
+// Stocked salmon (Build 114, D-295, sim/stock.js): put in any water with Invite. Numbers Proposed (Shared: balance).
+export const STOCK_FISH = 20;         // salmon a tap puts in
+export const STOCK_MAX = 24;          // places with their own fish at most: past it, the oldest goes
+export const STOCK_SEEK = 6;          // cells: water that moves this far or less, they follow
+export const STOCK_CELLS = 12;        // a lake suits them with this many cells of water ...
+export const STOCK_SHADE = 0.25;      // ... and trees on this share of its shore; else half are gone each year
+export const STOCK_GROW = 1.5;        // a year where it suits, up to STOCK_PER_CELL a cell
+export const STOCK_PER_CELL = 0.5;
+export const STOCK_MARKS = 10;        // fish drawn in one lake at most ... (Claude-led look)
+export const STOCK_APART = 5;         // ... this many cells apart (Claude-led look)
+export const STOCK_TAP_PX = 14;       // a tap this near water counts as on it
+export const FISH_INK = '#b5533c';    // the fish, salmon red-brown (Claude-led look)
 export const SALMON_RING_PX = 13;     // a salmon ring's radius, CSS px (Claude-led look)
-export const SALMON_FED_PX = 9;       // fed banks: at most one dot in each square this many CSS px wide (Claude-led look)
 // § water drawing. Claude-led look picks; change any with one line.
 export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map
 export const WATER_DEEP = 0.04;  // this deep or more is drawn at the full lake wash

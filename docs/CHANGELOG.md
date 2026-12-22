@@ -2,6 +2,15 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.114 (2026-12-22)
+- **Put salmon where you want them.** Choose Invite, then tap any lake or river: 20 salmon go in there. In a lake with
+  trees on its shore they stay and grow; on a bare shore they dwindle over a few years, time to plant. In a river to the
+  sea they join the autumn run once there is clean, shaded gravel. Rings work as before.
+- **Fish, not red dots.** Salmon now show as small fish in the water. The red dots along the banks are gone; those banks
+  still grow faster.
+- **Clear trees.** With Plant chosen, the button beside the size turns from Planting to Clearing. On a computer, G or
+  the right mouse button.
+
 ## v0.3.113 (2026-12-22)
 - **A brush you can aim.** A new plate by the tools sets the brush: − and + for five sizes, from a small point to a
   broad hill, and a button for how fast land moves: **Gentle** (the new start), **Steady** or **Strong** (as it was).
@@ -107,8 +116,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **How to play follows a turned phone.** With How to play open, turn the phone: the lines about the bar's buttons
   now change at once to match the bar you see (one sheet button and one speed button upright; every sheet and speed
   sideways). Before, they changed only when the page was opened again.
-
-## v0.3.91 (2026-12-16)
-- **Snowy and thin winters.** Some winters are snowy: the white reaches far down the slopes, and the streams below
-  run fuller into summer. Some are thin: only the peaks go white and the rain runs off at once. The clock plate says
-  **Snowy winter** or **Thin winter** while it lasts. About one winter in eight each way, from Year 4.

@@ -1,10 +1,11 @@
 // Save and load one valley (D-205): pure, no DOM. A save is a JSON string; storage lives in src/ui/store.js.
 import * as C from '../config.js';
 import { readBeavers, readInvite } from './beaver.js';
+import { readStocks } from './stock.js';
 import { readSalmon } from './salmon.js';
 
-// § shape (SAVE_FORMAT 14)
-// { format: 14, version, seed, size, land: how its start land was made (1 or 2, sim/terrain.js), heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
+// § shape (SAVE_FORMAT 15)
+// { format: 15, version, seed, size, land: how its start land was made (1 or 2, sim/terrain.js), heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
 //   water: { steps, depth: base64 of Uint16 little-endian (√depth × 65535),
 //            fx, fy: the season-long flow east and south, as heights of (1 + sign × √(|flow| / FLOW_SAVE_MAX)) / 2, or null,
 //            snow: the snow lying on each cell (sim/snow.js), as depth, or null when none lies } or null,
@@ -16,7 +17,8 @@ import { readSalmon } from './salmon.js';
 //             invite: the site invited for next spring, a cell or −1 (sim/beaver.js),
 //             salmon: [spawners at year % 4 for the last 4 years, this year's run] (sim/salmon.js: 5 whole numbers),
 //             fishInvite: the salmon ring invited, a cell or −1 (sim/salmon.js, Salmon 2),
-//             fishRings: the red rings, cells, and fed: base64 of one bit a cell, the banks the last run fed (Audit 70) } or null }
+//             fishRings: the red rings, cells, and fed: base64 of one bit a cell, the banks the last run fed (Audit 70),
+//             stocks: salmon put in by hand, [cell, fish, ...] (sim/stock.js, Build 114) } or null }
 // Depth is stored as its square root, so a thin film keeps fine steps and a deep lake still fits.
 
 // § upgrades: UPGRADES[n] turns a format-n save into format n+1.
@@ -51,6 +53,8 @@ export const UPGRADES = {
   // 13 → 14: new valleys start with the lakes on the way to the mouth filled (land 2, Build 109, D-289). An old valley
   // was made as land 1, so its Change sheet and time-lapse make its own Year 1 again, not a filled one.
   13: s => ({ ...s, format: 14, land: 1 }),
+  // 14 → 15: salmon put in by hand are kept (Build 114); an old valley has none.
+  14: s => ({ ...s, format: 15, forest: s.forest ? { ...s.forest, stocks: [] } : null }),
 };
 function age8to16(b64, n) {
   try {
@@ -121,7 +125,7 @@ export function* saveSteps(terrain, clock, water = null, soil = null, forest = n
   const f = forest ? { cover: forest.cover.slice(), age: forest.age.slice(), dead: forest.dead.slice(), burn: forest.burn ? forest.burn.slice() : new Uint8Array(forest.cover.length),
     wet: forest.wet ? forest.wet.slice() : new Int8Array(forest.cover.length), beavers: forest.beavers ? forest.beavers.slice() : [], invite: forest.invite >= 0 ? forest.invite : -1,
     salmon: readSalmon(forest.salmon), fishInvite: forest.fishInvite >= 0 ? forest.fishInvite : -1,
-    fishRings: (forest.fishRings || []).slice(), fed: (forest.fed || []).slice() } : null;
+    fishRings: (forest.fishRings || []).slice(), fed: (forest.fed || []).slice(), stocks: (forest.stocks || []).slice() } : null;
   const head = { format: C.SAVE_FORMAT, version: C.VERSION, seed: terrain.seed, size: terrain.size, land: terrain.land === 2 ? 2 : 1 }, height = terrain.height.slice();
   const cl = { seasons: clock.seasons, speed: clock.speed, paused: clock.paused }, so = soil ? soil.slice() : null;
   yield;
@@ -133,7 +137,7 @@ export function* saveSteps(terrain, clock, water = null, soil = null, forest = n
   const snow = w && w.snow ? yield* b16(w.snow, Math.sqrt) : null;
   const soilText = so ? yield* b16(so, Math.sqrt) : null;
   let trees = null;
-  if (f) trees = { cover: yield* b8(f.cover, c => c * 255), age: yield* b16(f.age, ageUp), dead: yield* b16(f.dead, Math.sqrt), burn: yield* b8(f.burn, v => v), wet: yield* b8(f.wet, v => v & 255), beavers: f.beavers, invite: f.invite, salmon: f.salmon, fishInvite: f.fishInvite, fishRings: f.fishRings, fed: bits(f.fed, f.cover.length) };
+  if (f) trees = { cover: yield* b8(f.cover, c => c * 255), age: yield* b16(f.age, ageUp), dead: yield* b16(f.dead, Math.sqrt), burn: yield* b8(f.burn, v => v), wet: yield* b8(f.wet, v => v & 255), beavers: f.beavers, invite: f.invite, salmon: f.salmon, fishInvite: f.fishInvite, fishRings: f.fishRings, fed: bits(f.fed, f.cover.length), stocks: f.stocks };
   const text = JSON.stringify({ ...head, heights, clock: cl, water: w ? { steps: w.steps, depth, fx, fy, snow } : null, soil: soilText, forest: trees });
   yield; // the caller writes it in a slice of its own
   return text;
@@ -204,7 +208,7 @@ export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
       // Colonies that can't be read are dropped one by one (sim/beaver.js readBeavers); their dams are land, kept. A run
       // that can't be read is none (sim/salmon.js readSalmon).
       if (cover && age && dead) forest = { cover, age, dead, burn: burn || new Uint8Array(size * size), wet: wet || new Int8Array(size * size), beavers: readBeavers(f.beavers, size * size), invite: readInvite(f.invite, size * size), salmon: readSalmon(f.salmon), fishInvite: readInvite(f.fishInvite, size * size),
-        fishRings: readCells(f.fishRings, size * size), fed: fedOf(f.fed, size * size) };
+        fishRings: readCells(f.fishRings, size * size), fed: fedOf(f.fed, size * size), stocks: readStocks(f.stocks, size * size) };
     } catch (_) { forest = null; }
   }
   const land = s.land === 2 ? 2 : 1; // a land number that can't be read is the old land (only Year 1 is made from it)

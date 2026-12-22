@@ -44,6 +44,7 @@ export function makeTreeWork(forest, size, { onScreen, relines, marks = null, ar
       if (r.rings) tw.rings(r.rings, r.invite);
       if (r.salmon) tw.salmon(r.salmon, r.gravel || [], r.share || 0, r.fed || []);
       if (r.fishRings) tw.fishRings(r.fishRings, r.fishInvite);
+      if (r.stocks) tw.stocks(r.stocks, r.fishSpots || []);
       if (typeof r.need === 'string') forest.need = r.need; // Build 108: the salmon's missing need (ui/needs.js)
       const now = marksOf(forest);
       tw.add(changedBoxes(tw.drawn, now, n, CH, 0.5).map(b => ({ ...b, trees: true }))); tw.drawn = now;
@@ -73,15 +74,20 @@ export function makeTreeWork(forest, size, { onScreen, relines, marks = null, ar
     // Salmon 1: the run as the Worker has it (sim/salmon.js). The blocks under the chevrons that came or went are
     // relined (a chevron reaches SALMON_PX past its cell, ~4 cells at the widest view); a valley that had no run at all
     // and now has one is told to `ran`.
-    // Salmon 2: `fed`, the banks the run fed (cells), relined where they came or went.
+    // Salmon 2: `fed`, the banks the run fed (cells): not drawn since Build 114.
     salmon(list, gravel, share, fed = []) {
       const was = forest.salmon || [0, 0, 0, 0, 0], old = forest.gravel || [], oldFed = forest.fed || [];
       forest.salmon = list; forest.gravel = gravel; forest.share = share; forest.fed = fed;
       // Only what changed is relined: the Worker sends the same banks every season (B-019, Audit 70: ~176 blocks a season).
       if (!same(old, gravel)) tw.add(tw.blocks([old, gravel], 4));
-      if (!same(oldFed, fed)) tw.add(tw.blocks([pairs(oldFed), pairs(fed)], 2));
       if (ran && list[4] > 0 && was.every(v => !v)) ran();
       else if (fedBanks && fed.length && !tw.fedTold && !same(oldFed, fed)) { tw.fedTold = true; fedBanks(); } // once a session, not with the first run's note
+    },
+    // Build 114: the salmon put in by hand, and where they show; relined where a fish came or went.
+    stocks(list, spots) {
+      const old = forest.fishSpots || [], had = new Set(old), on = new Set(spots);
+      forest.stocks = list; forest.fishSpots = spots;
+      tw.add(tw.blocks([pairs([...old.filter(c => !on.has(c)), ...spots.filter(c => !had.has(c))])], 8), true);
     },
     // Salmon 2: the red rings (where the run nearly reaches gravel) and the one invited (or −1); a ring that came, went
     // or changed is relined.

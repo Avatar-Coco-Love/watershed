@@ -6,6 +6,7 @@ import * as C from '../config.js';
 import { hash32 } from './rng.js';
 import { isWet } from './wetland.js';
 import { woodNear, damCells, belowDam } from './beaver.js';
+import { yearStocks } from './stock.js';
 import { isWetYear } from './weather.js';
 
 const SALT_STRAY = 1001;
@@ -150,6 +151,7 @@ export function yearSalmon(forest, soil, height, water, seed, year) {
   let run = Math.round(s[slot] * C.SALMON_GROW * (isWetYear(seed, year - C.SALMON_RETURN + 1) ? 1 - C.SALMON_FLOOD : 1));
   const invited = forest.fishInvite >= 0 && s.every(v => !v); // Salmon 2: an invite starts a run (not fills a gap) at once
   if (run === 0 && room > 0 && (invited || hash32(seed, SALT_STRAY, year) / 4294967296 < C.SALMON_STRAY_CHANCE)) run = C.SALMON_STRAY;
+  run += yearStocks(forest, water, way, room); // salmon the player put in the run's own water (Build 114)
   s[slot] = Math.min(run, room); s[4] = run;
   forest.gravel = run > 0 ? cells : [];
   forest.share = room > 0 ? Math.min(1, run / room) : 0;

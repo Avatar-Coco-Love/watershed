@@ -44,3 +44,10 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Fixed (B-026):** `lapse3.test`'s "Forest is greener than Water" failed at random, on 0.3.112 too: no wood in its
   valley, so it compared two pale lands. It plants woods now; 6 of 6 runs pass, 3 at a time. B-025 waits a PR.
 - **Questions:** Q-052 (salmon placed by hand), Q-053 (the red dots), Q-054 (planted woods that spread).
+
+## PR 113, second part · v0.3.114 · Build: salmon put in by hand, fish for dots, Clear (2026-12-22)
+- **What:** the owner's answers to Q-052 to Q-054 (D-295, D-296). In the same PR as 0.3.113, whose merge was waiting.
+- **Observed:** 390×844, Year 3: fish read clearly on lakes, streams and snow, at one a 16 px square.
+- **Tests:** new `stock.test`; `salmon`, `salmon2`, `key` and `views` follow the fish and the new notes. `SAVE_FORMAT` 15.
+- **Not measured:** the stocks' numbers over many seeds with bots. `perf` was not run again.
+- **Picks (Claude-led):** D-295 and D-296 list them. `inviteNone` stays in `NOTES`, no longer told.

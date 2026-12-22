@@ -77,7 +77,7 @@ async function run() {
       check(`${label}: the beavers' note shows on the map, clear of the bar and the map, its words inside`, !nt.hidden && nt.text === 'Beavers have dammed a stream' && nt.clear && nt.inside, JSON.stringify(nt));
       if (nt.below) check(`${label}: the note takes two lines at most`, nt.lines <= 2, `${nt.lines} lines`);
       // Beavers 2: the leaving note and the Invite tool's notes fit the same plate.
-      for (const w of ['left', 'invited', 'inviteMiss', 'inviteNone', 'salmon', 'fishRing', 'fishInvited', 'fed', 'way', 'shade', 'mud', 'soon']) { // Salmon 1 and 2's notes too; Build 108's needs
+      for (const w of ['left', 'invited', 'inviteMiss', 'stockedRun', 'stockedLake', 'salmon', 'fishRing', 'fishInvited', 'fed', 'way', 'shade', 'mud', 'soon']) { // Salmon 1 and 2's notes too; Build 108's needs
         await page.evaluate(w => window.__ws.key.tell(w), w); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
         const n2 = await key(page);
         check(`${label}: the "${w}" note shows clear of the bar and the map, its words inside${n2.below ? ', in two lines at most' : ''}`, !n2.hidden && n2.clear && n2.inside && (!n2.below || n2.lines <= 2), JSON.stringify(n2));

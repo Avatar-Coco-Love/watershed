@@ -1,10 +1,10 @@
-// Salmon chevrons (systems/salmon.md § look, Salmon 1; Claude-led look). In autumn, on the gravel the run reached, small
-// chevrons pointing upstream in the survey's red ink, on every sheet, drawn in the tree marks' pass (render/forest.js).
+// The salmon on the map (systems/salmon.md § look; Build 114: drawn as fish, where chevrons and red dots were). In autumn,
+// on the gravel the run reached, fish heading upstream, on every sheet, drawn in the tree marks' pass (render/forest.js).
 // Pure but for the canvas it is handed: tests run chevronMarks headless.
 import * as C from '../config.js';
 import { hash32 } from '../sim/rng.js';
 
-const SALT_SPOT = 1002;
+const SALT_SPOT = 1002, SALT_TURN = 1004;
 // § marks: at most one chevron in each square of the map SALMON_SPOT_PX wide on screen (at any zoom), on the first
 // gravel cell in it. Of those squares, a share shows: the square root of the run's share of its gravel (a run that
 // fills it shows them all), and never fewer than SALMON_MIN_MARKS, so a first run of a few fish still shows. The
@@ -29,20 +29,11 @@ export function chevronMarks(forest, view, size = forest.size) {
   }
   return out;
 }
-// § drawing, in the screen box: each chevron a "<" opening downstream, its point upstream (about 60°), 8 px long, over a
-// pale paper edge so it reads on water and woods alike. Returns the chevrons drawn.
+// § drawing, in the screen box: each as a fish (§ a fish). Returns how many were drawn.
 export function drawChevrons(ctx, forest, view, x0, y0, x1, y1) {
   const W = C.SALMON_PX, pad = W + 3, marks = chevronMarks(forest, view).filter(m => m.x >= x0 - pad && m.x <= x1 + pad && m.y >= y0 - pad && m.y <= y1 + pad);
   if (!marks.length) return 0;
-  ctx.beginPath();
-  for (const m of marks) {
-    const px = -m.uy, py = m.ux, tx = m.x + m.ux * W * 0.8, ty = m.y + m.uy * W * 0.8, bx = m.x - m.ux * W * 0.8, by = m.y - m.uy * W * 0.8, a = W * 0.9;
-    ctx.moveTo(bx + px * a, by + py * a); ctx.lineTo(tx, ty); ctx.lineTo(bx - px * a, by - py * a);
-  }
-  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-  ctx.strokeStyle = 'rgba(246, 240, 226, 0.85)'; ctx.lineWidth = 4; ctx.stroke();
-  ctx.strokeStyle = C.SALMON_INK; ctx.lineWidth = 2; ctx.stroke();
-  ctx.lineJoin = 'miter'; ctx.lineCap = 'butt';
+  drawFish(ctx, marks);
   return marks.length;
 }
 // § red rings (Salmon 2, Claude-led look): where the run nearly reaches gravel, a dotted circle SALMON_RING_PX round
@@ -67,28 +58,31 @@ export function drawFishRings(ctx, forest, view, x0, y0, x1, y1) {
   ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
   return marks.length;
 }
-// § fed banks (Salmon 2, Claude-led look): the banks the last run fed, small red dots over a pale edge, at most one in
-// each SALMON_FED_PX square on screen (the first fed cell in it), so a fed stream reads as a dotted red border all
-// year. Returns the dots' centres in CSS px.
-export function fedMarks(forest, view, size = forest.size) {
-  const f = forest.fed, out = [];
-  if (!f || !f.length) return out;
-  const k = view.side / size, s = Math.max(1, C.SALMON_FED_PX / k), taken = new Set();
-  for (const c of f) {
-    const x = c % size, y = (c - x) / size, key = Math.floor(y / s) * 65536 + Math.floor(x / s);
+// § stocked fish (Build 114): salmon put in by hand, all year, at the cells `forest.fishSpots` (sim/stock.js), each
+// turned its own fixed way; at most one in each square SALMON_SPOT_PX wide on screen.
+export function stockMarks(forest, view, size = forest.size) {
+  const k = view.side / size, taken = new Set(), out = [];
+  for (const c of forest.fishSpots || []) {
+    const x = view.x + (c % size + 0.5) * k, y = view.y + (Math.floor(c / size) + 0.5) * k, key = Math.floor((y - view.y) / C.SALMON_SPOT_PX) * 65536 + Math.floor((x - view.x) / C.SALMON_SPOT_PX);
     if (taken.has(key)) continue;
-    taken.add(key); out.push({ x: view.x + (x + 0.5) * k, y: view.y + (y + 0.5) * k });
+    taken.add(key); const a = (hash32(SALT_TURN, c) / 4294967296 - 0.5) * 1.2, left = hash32(SALT_TURN, c, 1) & 1;
+    out.push({ x, y, ux: Math.cos(a) * (left ? -1 : 1), uy: Math.sin(a) });
   }
   return out;
 }
-export function drawFed(ctx, forest, view, x0, y0, x1, y1) {
-  const dots = fedMarks(forest, view).filter(d => d.x >= x0 - 3 && d.x <= x1 + 3 && d.y >= y0 - 3 && d.y <= y1 + 3);
-  if (!dots.length) return 0;
-  ctx.fillStyle = 'rgba(246, 240, 226, 0.8)'; ctx.beginPath();
-  for (const d of dots) { ctx.moveTo(d.x + 2.6, d.y); ctx.arc(d.x, d.y, 2.6, 0, Math.PI * 2); }
-  ctx.fill();
-  ctx.fillStyle = C.SALMON_INK; ctx.beginPath();
-  for (const d of dots) { ctx.moveTo(d.x + 1.6, d.y); ctx.arc(d.x, d.y, 1.6, 0, Math.PI * 2); }
-  ctx.fill();
-  return dots.length;
+export function drawStocks(ctx, forest, view, x0, y0, x1, y1) {
+  const marks = stockMarks(forest, view).filter(m => m.x >= x0 - 12 && m.x <= x1 + 12 && m.y >= y0 - 12 && m.y <= y1 + 12);
+  if (marks.length) drawFish(ctx, marks);
+  return marks.length;
+}
+// § a fish: a leaf-shaped body and a forked tail, heading (ux, uy), over a pale edge so it reads on water and woods.
+function drawFish(ctx, marks) {
+  ctx.beginPath();
+  for (const { x, y, ux, uy } of marks) {
+    const p = (f, s) => [x + ux * f - uy * s, y + uy * f + ux * s]; // f along the fish, s to its side
+    ctx.moveTo(...p(6, 0)); ctx.quadraticCurveTo(...p(1.5, 4), ...p(-3.5, 0.6)); ctx.lineTo(...p(-6.5, 2.8)); ctx.lineTo(...p(-5.4, 0));
+    ctx.lineTo(...p(-6.5, -2.8)); ctx.lineTo(...p(-3.5, -0.6)); ctx.quadraticCurveTo(...p(1.5, -4), ...p(6, 0)); ctx.closePath();
+  }
+  ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(246, 240, 226, 0.9)'; ctx.lineWidth = 2.4; ctx.stroke(); ctx.lineJoin = 'miter';
+  ctx.fillStyle = C.FISH_INK; ctx.fill();
 }

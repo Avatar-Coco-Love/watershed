@@ -24,14 +24,16 @@ export const KEYS = {
 export const NOTES = { beavers: 'Beavers have dammed a stream',
   // Beavers 2: leaving, and the Invite tool (ui/invite.js).
   left: 'Beavers have left their pond', invited: 'Invited: beavers come next spring',
-  inviteMiss: 'Tap a dotted ring to invite beavers (brown) or salmon (red)', inviteNone: 'No stream is close yet: plant woods by a gentle stream',
+  inviteMiss: 'Tap a lake or river to add salmon, or a brown ring to invite beavers', 
+  stockedRun: 'Salmon added: next autumn they run upstream if there is clean, shaded gravel',
+  stockedLake: 'Salmon added: they stay if this lake keeps its water and has trees on its shore',
   // Salmon 1 (systems/salmon.md § look): a valley's first run.
   salmon: 'Salmon are running up the river',
   // Salmon 2: the red rings, inviting salmon, and the banks they feed.
   fishRing: 'Red ring: salmon nearly reach clean gravel. Invite them there, or dig a way with Lower',
-  fishInvited: 'Invited: salmon climb here from next autumn', fed: 'Salmon feed the banks: red dots, woods grow faster' };
+  fishInvited: 'Invited: salmon climb here from next autumn', fed: 'Salmon feed the banks: woods there grow faster' };
 // Replies to the player's own tap: these show at once, even over a sheet's first-time plate (Build 112).
-const REPLIES = ['invited', 'fishInvited', 'inviteMiss', 'inviteNone'];
+const REPLIES = ['invited', 'fishInvited', 'inviteMiss', 'stockedRun', 'stockedLake'];
 export const swatchColour = c => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${c[3]})`;
 
 // Salmon 1: while the run's chevrons show (autumn), the Water sheet's note ends with the run, so no hidden number decides.

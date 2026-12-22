@@ -8,6 +8,7 @@ import { hashStart, hashMore } from './rng.js';
 import { makeWet, isWet } from './wetland.js';
 import { readBeavers, readInvite } from './beaver.js';
 import { readSalmon } from './salmon.js';
+import { readStocks } from './stock.js';
 
 const SALT_SPREAD = 801, SALT_DIE = 802, SALT_DROUGHT = 803;
 
@@ -22,7 +23,8 @@ export function makeForest(size, saved = null) {
   return { size, cover: f(saved && saved.cover), age: f(saved && saved.age), dead: f(saved && saved.dead), burn: b, wet: makeWet(n, saved && saved.wet),
     beavers: readBeavers(saved && saved.beavers, n), invite: readInvite(saved && saved.invite, n), rings: [], drowned: 0, // sim/beaver.js
     salmon: readSalmon(saved && saved.salmon), gravel: [], share: 0, need: '', // sim/salmon.js (need: Build 108, not saved)
-    fishInvite: readInvite(saved && saved.fishInvite, n), fishRings: cellsOf(saved && saved.fishRings, n), fed: cellsOf(saved && saved.fed, n) }; // Salmon 2: the ring invited, the rings, the banks fed (kept from Audit 70)
+    fishInvite: readInvite(saved && saved.fishInvite, n), fishRings: cellsOf(saved && saved.fishRings, n), fed: cellsOf(saved && saved.fed, n),
+    stocks: readStocks(saved && saved.stocks, n), fishSpots: [] }; // // Salmon 2: the ring invited, the rings, the banks fed (kept from Audit 70)
 }
 const cellsOf = (a, n) => (Array.isArray(a) || ArrayBuffer.isView(a) ? Array.from(a).filter(c => Number.isInteger(c) && c >= 0 && c < n) : []);
 // Water this deep or more is open water: saplings won't take there and grown trees drown.
@@ -32,17 +34,24 @@ export const canTake = (soil, water, i, wet = null) => soil[i] >= C.SOIL_BARE &&
 
 // § planting (Q-018 a placeholder): a soft round brush, like the land brush. Each dab raises cover by `amount` × a
 // sapling at the centre (fading to nothing at the edge), never past FOREST_SAPLING; the new growth is age 0,
-// so a cell's age is the cover-weighted mix. Returns the changed cell box, or null.
+// so a cell's age is the cover-weighted mix. A negative amount clears (Build 114): every tree in the ring is taken away,
+// leaving no deadwood. Returns the changed cell box, or null.
 const smooth = t => t * t * (3 - 2 * t);
 export function plantDab(forest, soil, water, cx, cy, radius, amount) {
   const { size, cover, age } = forest;
   const x0 = Math.max(0, Math.ceil(cx - radius)), x1 = Math.min(size - 1, Math.floor(cx + radius));
   const y0 = Math.max(0, Math.ceil(cy - radius)), y1 = Math.min(size - 1, Math.floor(cy + radius));
-  if (x0 > x1 || y0 > y1 || !(amount > 0)) return null;
+  if (x0 > x1 || y0 > y1 || !amount) return null;
   let box = null;
   for (let y = y0; y <= y1; y++) {
     for (let x = x0; x <= x1; x++) {
       const d = Math.hypot(x - cx, y - cy) / radius, i = y * size + x, c = cover[i];
+      if (amount < 0) {
+        if (d >= 1 || !(c > 0)) continue;
+        cover[i] = 0; age[i] = 0;
+        box = box ? { x0: Math.min(box.x0, x), y0: Math.min(box.y0, y), x1: Math.max(box.x1, x), y1: Math.max(box.y1, y) } : { x0: x, y0: y, x1: x, y1: y };
+        continue;
+      }
       if (d >= 1 || c >= C.FOREST_SAPLING || !canTake(soil, water, i, forest.wet)) continue;
       const add = Math.min(C.FOREST_SAPLING - c, C.FOREST_SAPLING * amount * (1 - smooth(d)));
       if (!(add > 0)) continue;
