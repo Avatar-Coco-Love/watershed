@@ -72,7 +72,7 @@ The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys
   4. A newer note takes a waiting one's place, as now. Leaving the sheet ends the plate, and a waiting note shows then
      (unless the next sheet's own first-time plate comes up: it waits for that one too, by rule 2). A note
      cut short by a new plate before it had its `NOTE_SECONDS` waits again.
-  5. Unchanged: a first-minute hint wins over both, and a note told under a hint still ends with its season; a
+  5. (Build 117 changes the first half: `replies.md`.) Unchanged: a first-minute hint wins over both, and a note told under a hint still ends with its season; a
      salmon need is not picked while the plate or a note is up (`busy`).
 - **Tests:** `tests/views.test.cjs` § notes wait: every rule by a clock moved by hand, then live at 10× with a pause, 3×
   and a hidden page. Fails on 0.3.111 (the note never shows).

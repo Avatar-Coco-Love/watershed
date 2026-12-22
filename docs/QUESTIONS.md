@@ -64,3 +64,9 @@ scenario must start with its Keeps already met. Nothing uses goals yet, so eithe
 You chose no clock against the player (D-252). (a, recommended, built) the goal is marked late but stays open: it can
 still tick, stamped with its year, and the scenario can still be completed; (b) it closes for good, and the scenario
 cannot be completed; (c) goals never carry a year.
+
+## Q-055 What do salmon in a lake give back? (Shared: mechanics, Design 115, D-295)
+Salmon in a river feed its banks, so woods there grow faster. Salmon you put in a lake do nothing for the valley yet,
+though "everything is deeply connected" (D-126). (a, recommended) the same as in a river: a lake with many salmon feeds
+its shore, and the trees and soil there grow a little faster; (b) nothing: they are there to be looked after and seen;
+(c) a full lake sends salmon on into other water it reaches, so they spread by themselves. Nothing waits on this.

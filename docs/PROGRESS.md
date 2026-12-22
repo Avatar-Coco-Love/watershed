@@ -1,18 +1,12 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 114
-Version: 0.3.115
+PR counter: 115
+Version: 0.3.116
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
-everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). The owner's runs of 6 (D-010):
-62 to 67, 68 to 73 (D-124), 77 to 82 (D-251), 83 to 88 (D-259), 89 to 94 (D-269), each line in `ROADMAP.md` M3;
-Design 95 (D-275): 96 the red rings cost less (D-276), 97 § sheets out of main.js (D-277). Sixth run of 6 (D-278):
-98 the Plant dab out of main.js (D-279), 99 the autosave saves less (D-280), 100 Audit (no bug; perf as 90), 101 tree ages past 255 kept, 102
-Today's valley (a daily seed), 103 `npm run touch` opens every menu step (D-283); Shared questions as recommended. The sixth run is done.
-From the owner's playtest of 0.3.103 (D-284, "build them now"): 104 a sheet's first time explains it, 105 Design
-(D-286 to D-288), 106 sea arrows, 107 layout move, 108 salmon notes, 109 start valleys (built: 24 of 32 reach the sea, D-290), 110 Audit
-(B-023, B-024 fixed; perf as 100), 111 the goals' machinery (D-292; nothing to see),
-112 notes wait for a first-time plate (D-293). 113 a finer brush, trees where you put them (D-294), salmon by hand, Clear (D-295, D-296).
-Seventh run of 6 (D-297): 114 Space always pauses (B-025), 115 Design (picks 117 to 119), 116 salmon bots.
+everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). Runs of 6 (D-010)
+up to PR 113: `ROADMAP.md` M3, `archive/progress-milestone.md`. From the owner's playtests: D-284 to D-296.
+Seventh run of 6 (D-297): 114 Space always pauses (B-025), 115 Design (D-298), 116 salmon bots,
+117 every tap gets an answer, 118 how your salmon fare, 119 meadows that look like land; then Audit 120.
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -28,7 +22,7 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Design 115: pick and spec 117 to 119 (D-297; `ROADMAP.md`). Then Build 116, bots on the stocked salmon (D-295).
+Build 116: bots (a novice among them) on the stocked salmon's numbers over 32 seeds (`systems/stocked.md`, D-295).
 Needs nothing from the owner.
 
 ## Waiting on the owner
@@ -38,6 +32,7 @@ Needs nothing from the owner.
   Lake beds are meadows now: how steep (Q-049)? Your saved valley is unchanged.
 - Still open from 0.3.83 to 0.3.108 (first-time notes, dark arrows, salmon notes, Today's valley, fewer save pauses, old woods' ages): `archive/progress-waiting-2.md`.
 - **No rush, for scenarios:** a Keep not met at the start waits (Q-050); a passed year only marks a goal late (Q-051)?
+- **No rush:** what should salmon in a lake give back: feed its shore, as in a river (Q-055)?
 - **No rush:** Today's valley turns at midnight UTC (Q-046) and replaces your one save (Q-047): keep both, or
   change either? A line of story on the Year-500 share picture? (Q-045; 0.3.87 has facts only.)
 - **Scenarios' story and goals** (Q-004) stay yours; the frame is set (no clock, D-252). Map: `systems/links.md`.

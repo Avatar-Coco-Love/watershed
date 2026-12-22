@@ -3,21 +3,18 @@
 The owner's decisions for the run that closes the open loops (`systems/links.md`) and starts Snowmelt; newest first.
 Split from `life.md` (at its cap) in Build 77. Claude's code picks for each link go beside it here.
 
+### D-298 Design 115's picks: 117 replies, 118 how your salmon fare, 119 meadows that look like land (Claude, 2026-12-22; D-297)
+Played as a new player, 390×844 and 1280×800 (`LOG.md` PR 115). The three worst things seen, each Claude-led (wording,
+UI, a fault), each one PR, none changing a number that changes play beyond what D-290 measured: `systems/replies.md`,
+`systems/stocked.md`, `systems/meadows.md`. 116's bands say when to ask; no `STOCK_*` number changes without the owner.
+Not chosen: lake salmon that feed the shore (new mechanics: asked, Q-055); an undo button (mechanics; Lower and Clear
+already undo); a tap that tells what lies there (a new tool; the sheets do it); a longer first-minute guide (the
+hints already last to Year 16 at 10×); finer brush sizes (sizes and speeds read well); streams that curve on the meadow (the water's 4 ways, a costly change).
+
 ### D-297 A seventh run of 6: Space, Design 115, bots on the stocked salmon, and three Design 115 picks (owner, 2026-12-22; D-010)
 The owner said "go ahead with 6 PRs" and named no items, so Claude picks them: 114 Space always pauses (B-025); 115
 Design, which picks 117 to 119; 116 bots on the stocked salmon's numbers over many seeds (D-295). The owner can change
 any with one line. Unlike D-259, D-269 and D-278, nothing here approves Shared questions ahead: each is asked in `QUESTIONS.md`.
-
-### D-278 A sixth run of 6: the Plant dab out, the autosave, Audit 100, tree ages, Today's valley, touch plates (owner, 2026-12-17; D-010, D-269)
-The owner asked for a sixth run of 6 PRs without naming items: 98 the Plant dab out of main.js (Debt); 99 the
-autosave saves only when something changed and less often at 10× (Debt, Claude: code; measure the storage write
-before and after); 100 Audit; 101 tree ages beyond 255 years survive a save (Debt; `SAVE_FORMAT` bump with an upgrade
-step and its test); 102 Today's valley, a daily seed everyone shares (Later, "Daily seeded scenario"; a seed from
-the date, no goals or story; Shared mechanics take the recommended option and the question is queued, as in D-269);
-103 `npm run touch` also checks How to play and the confirm plate (Debt, Claude: tools). Items picked by Claude; the
-owner can change any with one line. As in D-269, every Shared question in PRs 98 to 103 takes its recommended option.
-Not chosen for this run: Scenarios (their story and goals wait on the owner, Q-004); the frames-at-10× Debt (check
-on a real phone first); the closed side edges (wait on Q-007).
 
 ### D-269 A fifth run of 6: Time-lapse 3, Audit 90, snowy and thin winters, two Debts, the bends' cause (owner, 2026-12-16; D-010, D-259)
 The owner asked for a fifth run of 6 PRs without naming items: 89 Time-lapse 3; 90 Audit; 91 Snowy and thin winters

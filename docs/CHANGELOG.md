@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.116 (2026-12-22)
+- **Plans only; nothing you see changes.** We played as a newcomer and chose what to fix next: every tap gets an
+  answer (Invite stays silent while the first hints show), the salmon you put in tell you how they fare, and the
+  meadows on new valleys lose their ruler-straight contour lines.
+
 ## v0.3.115 (2026-12-22)
 - **Space always pauses.** On a computer, after a click on a button in the bar, Space pressed that button again; after
   Menu → Continue it opened the menu. Now Space pauses or plays, whatever you clicked last, and Enter holds the brush.
@@ -102,17 +107,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **Autumn's salmon work is lighter.** Each autumn the game works out where red rings could go; that now takes a third
   to half the time it did (the rings are exactly the same). On a slow phone at 10× the water should no longer pause a
   beat as autumn starts.
-
-## v0.3.95 (2026-12-16)
-- **Nothing you see changes.** A planning step: the next two versions make each autumn's salmon work lighter (so the
-  water should not pause a beat on a slow phone at 10×) and tidy the code to make room for Scenarios.
-
-## v0.3.94 (2026-12-16)
-- **On a PC, the wheel and a mouse pan glide.** Zooming with the mouse wheel (or a trackpad) and dragging the map with
-  the middle button (or Alt + drag) now slide the map as smoothly as a pinch on a phone: the picture moves at once and
-  the contour lines sharpen a moment after you stop. Before, the map was redrawn on every notch and could stutter.
-
-## v0.3.93 (2026-12-16)
-- **Nothing you see changes.** We looked into why river bends seemed to stop moving after Year 100. They don't:
-  measured 25 years at a time they keep swinging about as fast as early on (the old count stopped growing once a
-  river had moved a full width). Bends play as before.

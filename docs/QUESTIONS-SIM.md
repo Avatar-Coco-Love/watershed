@@ -19,14 +19,6 @@ About 200 hollows in each valley could hold water; filled, they would cover abou
 water in spring, mostly in a few big basins; (b) a land of lakes: most hollows fill (about 10 to 15% water);
 (c) almost dry: only the river and one or two lakes, so every pond the player makes stands out.
 
-## Q-010 Should the main river run through to the mouth? (Shared: mechanics, PR 7)
-With few lakes (Q-009 a), deep hollows on the valley floor never fill to their rims, so on most seeds the river ends
-in a chain of lakes and only 2 to 11% of the rain leaves by the mouth (filling every hollow would take 3 to 10 years
-of rain and drown a fifth of the land). (a, recommended) when a valley is made, cut a gentle river line down the
-valley floor so the main river always finds the mouth (new valleys only; saved ones keep their land); (b) more water
-(Q-009 b), so the hollows fill and spill; (c) keep it: the chain of lakes is the valley's character, and digging the
-river out is the player's first job. Measured and asked again as Q-048 (Design 105, `systems/sea.md`).
-
 ## Q-012 How fast do rivers wear the land? (Shared: balance, PR 11)
 (a, recommended) over decades: the river's bed lowers about one contour line in 30 years, two in 100, and lakes slowly
 silt up, so a player sees the map change within one sitting at 10×; (b) slowly, over a century or more (a third as fast:

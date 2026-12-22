@@ -267,3 +267,12 @@ From Later:
   lines, cap 360; its Debt line moved word for word)
 - A note told while a sheet's first-time plate shows can be missed at 10× (Audit 110): Build 112. Claude: UI
 - B-025: after a mouse click on a bar button, Space presses it again instead of pausing (Build 112). Claude: UI
+
+## Moved in Design 115 (word for word from ROADMAP M3)
+- [x] Build 108: salmon "what's missing" notes, one need now and then (`systems/salmon-notes.md`; PR 108,
+  `ui/needs.js`)
+- [x] Build 109: sea-reaching start valleys (`systems/sea.md`; `SAVE_FORMAT` 14 keeps old valleys' start land;
+  PR 109: 24 of 32 at Year 10, D-290, Q-049)
+- [x] Audit 110: PRs 101 to 109; the salmon note told last year's need (B-023), notes lasted 1 s at 10× (B-024); PR 110
+- [x] Build 111: the goals' machinery, `src/sim/goals.js` (`systems/scenarios.md` § checking, D-292; PR 111)
+- [x] Build 112: a note waits for a sheet's first-time plate (`systems/views.md`, last section, D-293; PR 112)
