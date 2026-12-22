@@ -43,7 +43,7 @@ No system calls another. Each reads and writes a few shared layers, and the link
 | water, soil, trees → salmon | the way up from the mouth; gravel needs a stream, a stony bed, no fresh silt, shade |
 | floods → salmon | a wet spring scours half the eggs and silt spoils gravel for the year |
 | beavers, wetland → salmon | each pond or marsh patch on the run rears young (`salmon.js`) |
-| salmon → soil, trees | the spawned-out run feeds the banks: deeper soil, thicker woods (`salmon.js`); salmon put in a lake feed its shore the same way (Build 119) |
+| salmon → soil, trees | the spawned-out run feeds the banks: deeper soil, thicker woods (`salmon.js`); salmon put in a lake feed the trees on its shore, not the soil (Build 119, D-303) |
 | player → all | raise and lower move rock; plant thickens cover; invite asks for beavers or salmon |
 
 ## Loops that already close (each is a cycle in the table)

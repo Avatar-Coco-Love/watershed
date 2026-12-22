@@ -170,8 +170,9 @@ export function yearSalmon(forest, soil, height, water, seed, year) {
 // § feeding the land (Salmon 2, Proposed): the spawned-out fish feed the banks within SALMON_FEED_R cells of the
 // gravel they spawned on (cells not under water nor streams themselves): soil SALMON_FEED_SOIL deeper (the land rises
 // with it, as with deadwood that rots) and woods SALMON_FEED_GROW × cover × (1 − cover) thicker, each by the run's share
-// of its gravel. Returns the cells fed. `cells`: every `step`th entry is a cell; `fed`: cells marked in it are passed over.
-export function feedBanks(forest, soil, height, water, cells, share, step = 2, fed = new Uint8Array(water.size * water.size)) {
+// of its gravel. Returns the cells fed. `cells`: every `step`th entry is a cell; `fed`: cells marked in it are
+// passed over; `land` false: the trees only, no soil (a lake's shore, D-303).
+export function feedBanks(forest, soil, height, water, cells, share, step = 2, fed = new Uint8Array(water.size * water.size), land = true) {
   const { size, depth } = water, out = [], R = C.SALMON_FEED_R, r2 = C.RIVER_FLOW * C.RIVER_FLOW;
   const ds = C.SALMON_FEED_SOIL * share, grow = C.SALMON_FEED_GROW * share, cover = forest.cover;
   for (let q = 0; q < cells.length; q += step) {
@@ -183,21 +184,20 @@ export function feedBanks(forest, soil, height, water, cells, share, step = 2, f
     }
   }
   for (const i of out) {
-    const h = Math.fround(height[i] + ds);
-    if (h <= 1) { soil.depth[i] += h - height[i]; height[i] = h; }
+    if (land) { const h = Math.fround(height[i] + ds); if (h <= 1) { soil.depth[i] += h - height[i]; height[i] = h; } }
     const k = cover[i]; if (k > 0) cover[i] = Math.min(1, k + grow * k * (1 - k));
   }
   return out;
 }
-// The salmon put in a lake feed its shore the same way (Build 119, D-299; systems/stocked.md): the lake's water in the
-// gravel's place, its share the fish it has of the most it holds. What the run fed this autumn (`ran`) is not fed again,
+// The salmon put in a lake feed the trees on its shore the same way, but not the soil, which would slowly fill the lake
+// (Build 119, D-299, D-303; systems/stocked.md): the lake's water in the gravel's place, its share the fish it has of the most it holds. What the run fed this autumn (`ran`) is not fed again,
 // nor any cell twice; `forest.fed` stays the run's. A lake just full that feeds woods says so in its news. Returns the cells fed.
 export function feedLakes(forest, soil, height, water, lakes, ran) {
   const fed = new Uint8Array(water.size * water.size), out = []; let woods = false;
   for (const i of ran) fed[i] = 1;
   for (const l of lakes) for (const i of l.cells) fed[i] = 1; // the lake's own water and marsh
   for (const { cells, share, filled } of lakes) {
-    const shore = feedBanks(forest, soil, height, water, cells, share, 1, fed);
+    const shore = feedBanks(forest, soil, height, water, cells, share, 1, fed, false);
     if (filled && shore.some(i => forest.cover[i] >= C.FOREST_MARK_MIN)) woods = true;
     for (const i of shore) out.push(i);
   }

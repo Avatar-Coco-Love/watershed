@@ -321,7 +321,7 @@ export const SALMON_RING_TRY = 12;    // sites tried as if invited, the most gra
 export const SALMON_RING_GAIN = 6;    // ... a ring where an invite would win this many gravel cells or more
 export const SALMON_RINGS = 3;        // red rings at most, the most gravel won first ...
 export const SALMON_RING_APART = 10;  // ... each this many cells from the others
-export const SALMON_FEED_R = 2;       // banks fed: cells within this of the spawning gravel (not under water), or of a lake with salmon put in (Build 119)
+export const SALMON_FEED_R = 2;       // banks fed: cells within this of the spawning gravel (not under water), or of a lake with salmon put in (its trees only, D-303)
 export const SALMON_FEED_SOIL = 0.0002; // soil a fed bank gains a year at a full run (40 years: thin to deep)
 export const SALMON_FEED_GROW = 0.1;  // a fed wood grows this × cover × (1 − cover) more a year at a full run (about +45%)
 // Stocked salmon (Build 114, D-295, sim/stock.js): put in any water with Invite. Numbers Proposed (Shared: balance).

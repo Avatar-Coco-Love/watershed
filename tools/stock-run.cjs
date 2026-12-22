@@ -10,7 +10,7 @@
 //   node tools/stock-run.cjs --from 1 --seeds 11 --out a.json & node tools/stock-run.cjs --from 12 --seeds 11 --out b.json & ...
 //   node tools/stock-run.cjs --merge a.json,b.json,c.json
 // Also `--years 30 --size 256 --bots none,novice,keeper,bare,flood`; `--set NAME=v[,NAME=v]` tries config numbers;
-// `--cost` times one autumn's yearStocks with 24 stocks, and feeding their shores (run it with nothing beside it).
+// `--cost` times one autumn's yearStocks with 24 stocks, and feeding the trees on their shores (run it with nothing beside it).
 // `--against DIR` (Build 119) runs each valley on the build in DIR (a git worktree) and then here with the same taps and
 // planting, cell for cell, and prints the two side by side; `--merge` merges its files too.
 const crypto = require('crypto'), os = require('os'), fs = require('fs'), path = require('path');

@@ -1,7 +1,7 @@
 # Stocked salmon: measured (Build 116), how they fare (Build 118), and the shore they feed (Build 119)
 
-The rule is the owner's (D-295; `salmon.md` § stocked). Its numbers (`STOCK_*`, `src/config.js`) are Shared and Proposed.
-**No range was approved, so none may change without the owner.** Specs of 116, 118 and 119: `archive/stocked-specs116-118.md`.
+The rule is the owner's (D-295; `salmon.md` § stocked). Its numbers (`STOCK_*`, `src/config.js`) are Shared: `STOCK_SHADE` 0.25
+and `STOCK_FISH` 20 are Confirmed (D-304), the rest Proposed. **None may change without the owner.** Specs of 116, 118 and 119: `archive/stocked-specs116-118.md`.
 
 ## Measured
 `tools/stock-run.cjs`, bots: `none` never stocks; `novice` plants 5 random woods and taps Invite on any drawn water once a
@@ -15,11 +15,11 @@ dried within 10 years (under a third); 6 `novice` against `none`, first run (at 
 | # | Result | Band |
 | --- | --- | --- |
 | 1 | `keeper` 100% after 10 years (96 of 96: 77 in a lake, 19 joined the run) | in |
-| 2 | `novice` **79%** (252 of 320: 183 joined, 69 in a lake). Told "run": 126 of 129; told "lake": 126 of 191 | **missed**, Q-056 |
+| 2 | `novice` **79%** (252 of 320: 183 joined, 69 in a lake). Told "run": 126 of 129; told "lake": 126 of 191 | **missed**, kept (D-304) |
 | 3 | `bare` 5 years (88 of 96 taps; the other 8 took 6) | in |
 | 4 | 7 years (`keeper`, 76 of 77 filled); `novice` 12, on shores it never planted on purpose | in |
 | 5 | 26% of 1,630 lakes (430 small, 1 dried); 22% of those of 4 cells or more | in |
-| 6 | First run Year 5 against 6.5: in. Year 30's run 4,860 against 702: **6.9×** (seed by seed 1.08×) | **missed**, Q-057 |
+| 6 | First run Year 5 against 6.5: in. Year 30's run 4,860 against 702: **6.9×** (seed by seed 1.08×) | **missed**, kept (D-304) |
 | 7 | No: 1 salmon against 511 (medians); more on 0 of 32 valleys | in |
 | 8 | "Run" joined 93% (128 of 137); "lake" stayed 84% (315 of 375; `novice` alone 75%) | in |
 
@@ -52,34 +52,35 @@ One autumn's `yearStocks` with 24 stocks in 24 waters: median 0.7 to 1.2 ms, p95
 - **Paler fish** (`FISH_PALE`) where they would halve next autumn (`forest.fishPale`); a loaded valley shows them at once.
 - Tests: `tests/stock2.test.cjs`.
 
-## Built, held before merge (Build 119, D-299, D-302): lake salmon feed the shore trees
-**Confirmed:** the same feeding as a river's run gives its banks. No new number. **Open: Q-058**, as the fed lakes shrink.
+## Built (Build 119, D-299, D-302, D-303): lake salmon feed the shore trees
+**Confirmed:** the trees only, not the soil (D-303). They grow as a run makes its banks' trees grow. No new number.
 - **The rule:** `feedLakes` (`sim/salmon.js`), once an autumn after the run's own feeding, calls `feedBanks` with the lake's
-  water in the gravel's place: land within `SALMON_FEED_R` of it gains soil and its trees grow, each × fish ÷ the most the
-  lake holds (`yearStocks` hands over each water that suits its salmon, after the year's change).
+  water in the gravel's place and no soil: trees within `SALMON_FEED_R` of it gain `SALMON_FEED_GROW` × c(1 − c) × fish ÷ the most
+  the lake holds (`yearStocks` hands over each water that suits its salmon, after the year's change).
 - Bare or small water, and salmon that joined the run, feed nothing. The lake's own water and marsh, and what the run fed this
   autumn, are passed over; no cell is fed twice. `forest.fed` stays the run's. Nothing saved; `SAVE_FORMAT` stays 15.
 - **News**, once a stock: "The salmon you added now fill their lake and feed its woods" (`stockFeeds`), in place of "now fill their
   lake" (`stockFull`, kept for a lake whose woods the run feeds already). No new mark on the map.
 - Tests: `tests/stockfeed.test.cjs`; the note at 320 px: `tests/key.test.cjs`.
 
-### Measured (`tools/stock-run.cjs --against <a worktree of 0.3.119>`: the same taps and planting, cell for cell, off and on)
+### Measured, as shipped (`tools/stock-run.cjs --against <a worktree of 0.3.119>`: the same taps and planting, off and on)
 | Band (set before; none moved) | Off → on | |
 | --- | --- | --- |
-| `keeper`: cover within 2 cells of its lakes: more, at most 1.5× | Year 10 1.14×, Year 30 1.19×; more on 32 of 32 | in |
+| `keeper`: cover within 2 cells of its lakes: more, at most 1.5× | Year 10 1.13×, Year 30 1.17× (more on 32, then 29 of 32) | in |
 | `none`, `bare`: identical to the last bit | 32 of 32 each; no lake of `bare` ever suited them | in |
-| The valley's woods, `novice`: within 2% | Year 10 +0.1%, Year 30 +0.4% (`keeper`, which plants less: +5%) | in |
-| A fed lake's cells after 100 years: 95% or more | 8 seeds: **52%** all together, lake by lake 101%; see below | **missed** |
+| The valley's woods, `novice`: within 2% | Year 10 +0.1%, Year 30 +0.4% | in |
+| A fed lake's cells after 100 years: 95% or more | 8 seeds: **66%** all together (control 62%), lake by lake 95% | **missed**, by chance |
 | `keeper`'s stocks alive after 10 years: within 5 points | 100% and 100% (`novice` 79% and 78%) | in |
-| `keeper`'s run in Year 30: within 10% | medians 20 and 40; all together **1.35×** (nearly all seed 14's; four years 1.12×) | **missed**, up |
-| One autumn, 24 stocks: under 2 ms more | feeding: median 0.6 to 1.1 ms, p95 at most 1.8 (seeds 1 to 3, Node, alone) | in |
+| `keeper`'s run in Year 30: within 10% | medians 20 and 20; all together 1.02× (four years 1.04×) | in |
+| One autumn, 24 stocks: under 2 ms more | feeding: median 0.6 to 0.7 ms, p95 at most 1.3 (seeds 1 to 3, Node, alone) | in |
 
-The Year 100 total swings: one river joining a lake is thousands of cells. So `keeper` ran again on 24 seeds beside two
-others: trees fed but no soil, and a control (no feeding, every 97th cell of the start land 0.00001 higher). Years 70 to 100, against off:
-| | Lake cells: all together, lake by lake | Lakes smaller, larger | Drawn water in them | Cover by the lakes | Run, Years 81 to 100 |
-| --- | --- | --- | --- | --- | --- |
-| **Fed as in a river** (built) | 0.86×, **0.90×** | **29, 12** | 0.93×, 0.96× | 1.09× | 1.06× |
-| Trees only, no soil | 1.00×, 1.04× | 19, 22 | 0.98×, 1.00× | 1.06× | 1.06× |
-| Control | 0.97×, 1.00× | 20, 16 | 0.98×, 1.00× | 1.03× | 1.04× |
+The Year 100 total can't tell feeding from chance: one river joining a lake is thousands of cells. So `keeper`, 24 seeds, 100 years, beside a
+control (no feeding, every 97th cell of the start land 0.00001 higher). Years 70 to 100, against off:
+| | Lake cells: all together, lake by lake | Lakes smaller, larger | Cover by the lakes | Run, Years 81 to 100 |
+| --- | --- | --- | --- | --- |
+| **Trees only** (shipped) | 1.00×, 1.04× | 19, 22 | 1.06× | 1.06× |
+| Soil too, as a river (tried, D-303) | 0.86×, 0.90× | 29, 12 | 1.09× | 1.06× |
+| Control | 0.97×, 1.00× | 20, 16 | 1.03× | 1.04× |
 
-So the soil does it: from about Year 50 a fed lake is a tenth smaller. The valley's drawn water as a whole does not fall (1.01×), nor does the run.
+By 30 years the soil version's lakes had not shrunk yet: only the long run showed it. The shipped code matches the version measured here
+bit for bit (6 of the 24 seeds run again).

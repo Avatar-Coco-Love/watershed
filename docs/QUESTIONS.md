@@ -64,27 +64,3 @@ scenario must start with its Keeps already met. Nothing uses goals yet, so eithe
 You chose no clock against the player (D-252). (a, recommended, built) the goal is marked late but stays open: it can
 still tick, stamped with its year, and the scenario can still be completed; (b) it closes for good, and the scenario
 cannot be completed; (c) goals never carry a year.
-
-## Q-056 Should more of a careless player's salmon die out? (Shared: balance, Build 116, D-295; `STOCK_SHADE`)
-Of the salmon a bot puts in at random, 79% are alive or in the run 10 years on; I had guessed 15 to 60% before measuring.
-Most live because they landed in a river to the sea, where they belong. The number to turn is how much of a lake's shore needs trees.
-(a, recommended) keep a quarter: those who plant the shore keep all of theirs, a bare lake still empties in 5 years; (b) 40%
-of the shore: 66% live, and planted lakes fill more slowly; (c) 60%: 60% live, but 1 in 5 also dies for a player who does as told.
-
-## Q-057 Should salmon you put in make the river's run grow this much sooner? (Shared: balance, Build 116, D-295; `STOCK_FISH`)
-A tap puts in 20. With ten taps in Years 3 to 12 the first run comes 1.5 years sooner, but Year 30's run is about 7
-times as large (2.8 times over four years together); I had set 1.5 times as the point to ask. The gravel still sets the most a
-river holds: stocking only gets there sooner. (a, recommended) keep 20: the help is what the tap is for, and even 2 fish a
-tap left Year 30 at 2.1 times; (b) 10: 6.9 times (2.2 over four years); (c) 5: 5.2 times (1.5), but a tap then shows hardly any fish.
-
-## Q-058 Should lake salmon feed the soil of their shore, or only its trees? (Shared: balance, Build 119, D-299)
-You chose the same feeding as in a river: a little soil and faster trees. Built and measured: the woods by those lakes are
-19% thicker by Year 30. But the soil slowly raises the shore, and the lakes shrink:
-| Years 70 to 100 | Lake size (middle lake) | Woods by the lakes |
-| --- | --- | --- |
-| Soil and trees, as in a river | 10% smaller | 9% thicker |
-| Trees only | no smaller | 6% thicker |
-
-(a, recommended) trees only: nearly all of the gain (16% by Year 30) and the lakes keep their size; (b) soil and trees, as built: lakes
-filling in over centuries is true to nature, but a full, cared-for lake would slowly lose its own water; (c) no feeding by lakes.
-The river's run in Year 30 was also over the line I had set (1.35 times; one valley of 32 made nearly all of it). I'd change nothing for that.
