@@ -1,12 +1,12 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 116
-Version: 0.3.117
+PR counter: 117
+Version: 0.3.118
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). Runs of 6 (D-010)
 up to PR 113: `ROADMAP.md` M3, `archive/progress-milestone.md`. From the owner's playtests: D-284 to D-296.
 Seventh run of 6 (D-297): 114 Space always pauses (B-025), 115 Design (D-298), 116 salmon bots,
-117 every tap gets an answer, 118 how your salmon fare, 119 meadows that look like land; then Audit 120.
+117 every tap gets an answer, 118 how your salmon fare, 119 lake salmon feed the shore (D-299); then Audit 120, 121 meadows that look like land.
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -22,7 +22,7 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 117: every tap gets an answer: replies and news show over the first-minute hints (B-027) (`systems/replies.md`).
+Build 118: your salmon tell you how they fare: a true reply for each lake, news when they dwindle (`systems/stocked.md`).
 Needs nothing from the owner.
 
 ## Waiting on the owner
@@ -34,7 +34,6 @@ Needs nothing from the owner.
 - **No rush, for scenarios:** a Keep not met at the start waits (Q-050); a passed year only marks a goal late (Q-051)?
 - **No rush, two salmon numbers:** should more of a careless player's salmon die out (Q-056)? Should stocking make the
   river's run grow this much sooner (Q-057)? Both work as they are; I'd keep them.
-- **No rush:** what should salmon in a lake give back: feed its shore, as in a river (Q-055)?
 - **No rush:** Today's valley turns at midnight UTC (Q-046) and replaces your one save (Q-047): keep both, or
   change either? A line of story on the Year-500 share picture? (Q-045; 0.3.87 has facts only.)
 - **Scenarios' story and goals** (Q-004) stay yours; the frame is set (no clock, D-252). Map: `systems/links.md`.

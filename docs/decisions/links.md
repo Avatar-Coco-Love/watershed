@@ -10,6 +10,7 @@ UI, a fault), each one PR, none changing a number that changes play beyond what 
 Not chosen: lake salmon that feed the shore (new mechanics: asked, Q-055); an undo button (mechanics; Lower and Clear
 already undo); a tap that tells what lies there (a new tool; the sheets do it); a longer first-minute guide (the
 hints already last to Year 16 at 10×); finer brush sizes (sizes and speeds read well); streams that curve on the meadow (the water's 4 ways, a costly change).
+**Superseded in part by D-299** (`controls.md`): the owner answered Q-055, so lake salmon feeding the shore is Build 119 and the meadows are Build 121.
 
 ### D-297 A seventh run of 6: Space, Design 115, bots on the stocked salmon, and three Design 115 picks (owner, 2026-12-22; D-010)
 The owner said "go ahead with 6 PRs" and named no items, so Claude picks them: 114 Space always pauses (B-025); 115

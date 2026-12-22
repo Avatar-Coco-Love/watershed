@@ -59,7 +59,7 @@ and "where did the wet year's water go?". D-101 already names an erosion sheet a
   - **Change since Year 1:** Lost · Gained (the middle step of each), then "darker: more".
   Paper plate with a dotted border like the hint, italic serif, at most two lines at 320 px; no button, no tap target
   (it takes no pointer events, so a stroke under it still reaches the map where it overlaps).
-- **Rules:** the hint wins: while a hint shows, the key waits, and appears when the hint goes. Map shows no key.
+- **Rules:** the hint wins (but for replies and due news, `replies.md`): while a hint shows, the key waits, and appears when the hint goes. Map shows no key.
   Switching sheets swaps the key in the same frame as the button's label. Wording and swatch size Claude-led.
 - **Not chosen:** a key drawn on the canvas (it would pan and zoom with the map); a "?" button per sheet (one more
   target in a full bar); a key only the first time a sheet opens (the band is empty anyway, and players forget).

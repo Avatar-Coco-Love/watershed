@@ -76,4 +76,8 @@ Pillar 2: no hidden number decides your fate; pillar 3: you should see why.
 - **Tests:** each state by a hand-made lake; the state agrees with what `yearStocks` does next (many seeds); each note
   once; paler fish where bare; the reply on a pond, a bare and a wooded lake by touch at 390×844; 320 px, two lines.
 - **Not chosen:** a number beside every lake (clutter; the map reads by marks); refusing a tap on a pond (D-295: any
-  water); a fish panel. What lake salmon give back to the valley is Q-055: Shared, not in this build.
+  water); a fish panel. What lake salmon give back: Build 119, below.
+
+## Build 119: lake salmon feed the shore trees (Owner, D-299; answers Q-055 a)
+Confirmed: a lake with many salmon feeds the trees on its shore, the same feeding as a river's run gives its banks
+(`salmon.md`; `forest.fed`). Any new number is Shared, Proposed. The rest is specced in that Build.

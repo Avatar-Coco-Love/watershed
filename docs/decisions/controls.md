@@ -25,3 +25,15 @@ Measured in Build 116 (`systems/stocked.md`): 6 of 8 bands held; the other two a
 Plant's second button turns Planting to Clearing (G; the right button or Shift does the other). Cleared trees are taken
 away: no deadwood, so no fuel and no soil. Clear reaches 7 px at least, so a tap on one tree's mark takes it. Not
 chosen: woods that stay put; a switch in the Menu.
+
+### D-299 Lake salmon feed the trees on their shore, as in a river (Owner, 2026-12-22; answers Q-055 a; Build 119)
+In the owner's words: "yes, lake salmon should feed the shore trees". Confirmed: the direction, the same feeding as a
+river's run gives its banks (`salmon.md`). Any new number (how many fish it takes, how far it reaches) is Shared, Proposed.
+Order (Claude; supersedes D-298's 119): 118 how your salmon fare, 119 this, Audit 120, the meadows (`systems/meadows.md`)
+as Build 121. Not chosen: (b) nothing, they are only looked after and seen; (c) a full lake sends salmon on into other water.
+
+### D-300 Replies stand over the first-minute hints; news waits its turn (Claude: UI and wording, Build 117; B-027)
+`systems/replies.md`: a reply shows at once for 5 s of real time, the hint's own time standing still; news shows once a
+hint has been up 5 s, after the first stroke; Plant and Clear say why nothing happened; choosing Plant starts on Planting.
+Changes D-293: news no longer cuts a reply short, it follows it. Not chosen: a reply that lasts a season (while paused it
+would stay up after you had moved on); dropping the news a reply replaces (it is told only once).

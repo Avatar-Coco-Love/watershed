@@ -2,6 +2,14 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.118 (2026-12-22)
+- **Every tap gets an answer.** While the first hints showed, Invite put salmon in, or did nothing, without a word. Its
+  answer now shows at once, and the hint then comes back. News ("Beavers have dammed a stream") waits its turn behind a
+  hint instead of being lost.
+- **Plant says why no tree took:** water or marsh, bare rock, or ground already full. Clearing says so where there are no trees.
+- **Choosing Plant always starts on Planting,** so Clearing no longer waits behind another tool to surprise you.
+- Once the years run faster, the second hint only says what is left to do. An answer stays 5 seconds, also while paused.
+
 ## v0.3.117 (2026-12-22)
 - **Measured; nothing you see changes.** Five test players put salmon into 32 valleys for 30 years. Plant a lake's shore and
   its salmon stay; leave it bare and they are gone in about 5 years. Salmon put in a river to the sea nearly always join the run.
@@ -98,16 +106,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 ## v0.3.99 (2026-12-17)
 - **Fewer pauses to save.** At 10× the valley is saved every 15 seconds instead of every 5, and a key or button that
   changes nothing no longer saves it again. Hiding or closing the page still keeps everything.
-
-## v0.3.98 (2026-12-17)
-- **Nothing you see changes.** The Plant tool's code moved to its own file, making room for what comes next. Planting,
-  the Plant ring (dashed where saplings won't take) and the Forest sheet's saplings work as before.
-
-## v0.3.97 (2026-12-16)
-- **Nothing you see changes.** The code that switches the sheets (Map, Water, Soil, Forest, Change) moved to its own
-  file, making room for Scenarios.
-
-## v0.3.96 (2026-12-16)
-- **Autumn's salmon work is lighter.** Each autumn the game works out where red rings could go; that now takes a third
-  to half the time it did (the rings are exactly the same). On a slow phone at 10× the water should no longer pause a
-  beat as autumn starts.

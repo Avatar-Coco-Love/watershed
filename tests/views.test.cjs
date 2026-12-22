@@ -130,7 +130,8 @@ async function notesWait(browser, load, key, check) {
   await on(8.5); await says('for the time it had left', 'Water view: ');
   await on(0.6); await says('and no longer', 'Water', k => k.swatches === 3);
   await press('s'); await on(1); await tell('inviteMiss'); await on(1); await tell('beavers');
-  await says('a note told on a reply over the plate waits for the plate', 'Soil view: ');
+  await says('news does not cut a reply short (Build 117)', MISS);
+  await on(4.1); await says('told on a reply over the plate, it then waits for the plate', 'Soil view: ');
   await on(4.1); await says('and shows once the plate has had its 5 s', DAM);
 
   // Leaving the sheet shows the waiting note; the next sheet's own first plate makes it wait again.
