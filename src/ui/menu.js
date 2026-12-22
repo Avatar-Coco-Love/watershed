@@ -35,7 +35,7 @@ export function makeMenu(game, hooks) {
   const btn = $('menu-btn'), root = $('menu'), main = $('menu-main'), confirm = $('menu-confirm');
   const ask = $('menu-ask'), go = $('menu-go'), help = $('menu-help'), plate = root.querySelector('.menu-plate');
   const today = $('menu-today');
-  let open = false, step = 'main', wasPaused = false, linkSeed = 0, dayAsked = 0;
+  let open = false, step = 'main', wasPaused = false, linkSeed = 0, dayAsked = 0, byKey = false;
   $('menu-version').textContent = 'v' + C.VERSION;
   followHelp($('help-list'), () => open && step === 'help'); // a phone turned while it shows (Build 92)
 
@@ -61,38 +61,42 @@ export function makeMenu(game, hooks) {
     go.textContent = to === 'link' ? 'Start No. ' + linkSeed : to === 'today' ? 'Today\'s valley' : 'New valley';
     $('menu-keep').focus();
   }
-  function openMenu(to = 'main') {
+  function openMenu(to = 'main', key = false) {
     if (!open) {
-      open = true; wasPaused = game.clock.paused; game.clock.paused = true; hooks.hud.sync();
+      open = true; byKey = key; wasPaused = game.clock.paused; game.clock.paused = true; hooks.hud.sync();
       root.hidden = false; btn.setAttribute('aria-expanded', 'true');
       hooks.opened();
     }
     show(to);
   }
-  function close() {
+  // The keyboard gets its place back on the Menu button; a tap or click anywhere on the way leaves no button focused,
+  // so the next Space pauses (B-025). `e` is the click that closes, if one does; a key's click has detail 0.
+  function close(e) {
     if (!open) return;
     open = false; root.hidden = true; btn.setAttribute('aria-expanded', 'false');
     game.clock.paused = wasPaused; hooks.hud.sync();
     if (step === 'link') hooks.kept();
-    step = 'main'; btn.focus({ preventScroll: true });
+    step = 'main';
+    if (byKey && !(e && e.detail)) btn.focus({ preventScroll: true });
+    else if (document.activeElement) document.activeElement.blur();
   }
   // Esc, M, Keep this one, Back and a tap outside: one step back (the confirm and help steps go back to the menu; a
   // link's confirm and the menu itself close).
-  function back() {
-    if (step === 'confirm') show('main'); else if (step === 'today') show('main', 'menu-today'); else if (step === 'help') show('main', 'menu-help-btn'); else close();
+  function back(e) {
+    if (step === 'confirm') show('main'); else if (step === 'today') show('main', 'menu-today'); else if (step === 'help') show('main', 'menu-help-btn'); else close(e);
   }
 
   // § buttons (touch, mouse, and Enter or Space on a focused button)
-  btn.addEventListener('click', () => open ? close() : openMenu());
+  btn.addEventListener('click', e => open ? close(e) : openMenu('main', !e.detail));
   $('menu-continue').addEventListener('click', close);
   $('menu-new').addEventListener('click', () => show('confirm'));
   today.addEventListener('click', () => show('today'));
   $('menu-keep').addEventListener('click', back);
   $('menu-help-btn').addEventListener('click', () => show('help'));
   $('help-back').addEventListener('click', back);
-  $('help-hints').addEventListener('click', () => { if (hooks.hintsAgain) hooks.hintsAgain(); close(); });
+  $('help-hints').addEventListener('click', e => { if (hooks.hintsAgain) hooks.hintsAgain(); close(e); });
   go.addEventListener('click', () => hooks.start(step === 'link' ? linkSeed : step === 'today' ? dayAsked : newSeed(game.seed)));
-  root.addEventListener('click', e => { if (e.target === root) close(); });
+  root.addEventListener('click', e => { if (e.target === root) close(e); });
   root.addEventListener('pointerdown', e => e.stopPropagation());
   btn.addEventListener('pointerdown', e => e.stopPropagation());
 
@@ -103,7 +107,7 @@ export function makeMenu(game, hooks) {
     const k = e.key, plain = !e.ctrlKey && !e.metaKey && !e.altKey;
     const toggle = plain && (k === 'Escape' || k === 'm' || k === 'M'), helpKey = plain && (k === 'h' || k === 'H' || k === '?');
     if (!open) {
-      if (toggle || helpKey) { e.preventDefault(); e.stopImmediatePropagation(); openMenu(helpKey ? 'help' : 'main'); }
+      if (toggle || helpKey) { e.preventDefault(); e.stopImmediatePropagation(); openMenu(helpKey ? 'help' : 'main', true); }
       return;
     }
     e.stopImmediatePropagation();

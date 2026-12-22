@@ -21,7 +21,8 @@ place. Nothing else changes: the hints and the controls.
   title plate; into the bar's first row only at 320 px" (Design 15 measured 65 px at 390, before the clock grows).
 - **Closes:** Continue, Esc, M, or a tap on the dimmed map around the plate. The menu is modal: while it is open the
   map takes no strokes, pinches or brush keys, and Tab moves only between the menu's buttons.
-- Focus goes to Continue on opening and back to the Menu button on closing, so the keyboard alone reaches all of it.
+- Focus goes to Continue on opening and back to the Menu button when opened and closed by keyboard, so the
+  keyboard alone reaches all of it; a click or tap leaves no button focused, so Space pauses (B-025, `help.md`).
 
 ## § what it holds now (Build 16)
 A plate in the style of the title and clock plates (paper, ink border, serif), centred, at most 320 px wide; the map
