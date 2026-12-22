@@ -43,3 +43,10 @@ Moved word for word from `PROGRESS.md` in Audit 110:
 - **Play 0.3.98 to 0.3.103** at 10× (98, 100, 103 change nothing you see). Look for: Menu → Today's valley, the same
   valley for everyone today (102); fewer save pauses at 10× on a slow phone (99); woods past 255 years keep their age
   (101). Fun? Still open from 0.3.83 to 0.3.97: `archive/progress-waiting-2.md`.
+
+Moved word for word in PR 111:
+
+- **Play 0.3.106** (0.3.107 changes nothing you see): open Water a few decades in. Do the dark arrows show the way to the sea, and the pale ones read
+  as ending in a lake? Calmer than before?
+- **Play 0.3.104** on a fresh look: open Water, Soil, Forest, Change once each. Does the note under the map say
+  clearly what the arrows and colours are, and how to get back? (How to play → Show the first hints again resets it.)

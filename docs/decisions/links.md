@@ -69,10 +69,12 @@ offers Share or Keep playing (Q-043 a). Not chosen: Q-042 (b) or (c) first; Q-04
 
 D-254 and D-255: `archive/decisions-links-254-255.md` (moved word for word in Build 89).
 
-### D-251 A run of 6: Build 77, Links 1 and 2, Audit 80, Links 3, Snowmelt 1 (owner, 2026-12-15; D-010, D-018)
-The owner: "Keep expanding the game however you see fit. I will take all of your recommendations for now. Go ahead
-with 6 PRs." The run: 77 Build, tree marks keep up at 10× (Debt); 78 Links 1, woods soak the rain; 79 Links 2,
-floods scour the beds; 80 Audit; 81 Links 3, a long drought thins young woods, with Q-023's recommended option; 82
-Snowmelt 1 (from Later: a short Proposed spec in `systems/` and the first playable slice). As in D-018, every Shared
-question raised in PRs 77 to 82 takes its recommended option. Not covered: owner-led areas (names, story, look) and
-scenario content (Q-004). Not chosen: Scenarios 1 in this run (its content waits on Q-004); a year-500 time-lapse.
+D-251: `archive/decisions-links-251.md` (moved word for word in Build 111).
+
+### D-292 How goals are checked where the spec was silent (Claude: code; two parts Shared, Proposed: Q-050, Q-051)
+`src/sim/goals.js` (Build 111). The year passed in carries its season as quarters, and a Hold adds up the time between
+two looks that both found it met: calling twice in a season adds nothing, a skipped season is counted, and time
+without a reading is not. A reading that is missing or not a finite number makes its goal wait. A Keep not met yet
+waits and holds the end back (Q-050 a); a passed `by` marks the goal late, still open (Q-051 a). Bad goal data throws.
+Not chosen: counting looks as quarter years (a repeated call would fill the bar, a skipped one lose time); whole years
+only (a Hold begun in winter would gain up to three seasons); reading a missing number as 0 (it would tick every ≤ goal).

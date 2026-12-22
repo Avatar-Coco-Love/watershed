@@ -16,14 +16,17 @@ connected valley, never by one tool.
 - `id` and the owner's `title` and `story` (one or two sentences);
 - `start`: a valley `seed` and a **start recipe** built from what the sim already has: soil depth scaled (a worn
   valley), trees cleared or planted in given places, a dam or a colony placed, the year to start on;
-- `goals`: a list of { `kind`, `reading`, `op` (≥ or ≤), `value`, `span` (Hold only), `by` (optional year) };
+- `goals`: a list of { `kind` (`reach`, `hold`, `keep`), `reading`, `op` (`>=` or `<=`), `value`, `span` (Hold only,
+  years), `by` (Reach and Hold, optional whole year) };
 - optional `years`: a span the story names; no clock runs against the player (D-252).
 
 ## Goal kinds (Proposed, D-126)
 - **Reach:** ticks the moment the reading meets the value; stamped with the year. Stays ticked.
 - **Hold:** must stay met for `span` years; a bar fills while it holds and empties when it fails; full = ticked.
-- **Keep:** met from the start; breaks the first time it fails (crossed out, the year noted). The rest can still be done.
-A scenario is complete when every Reach and Hold has ticked and no Keep has broken (a broken Keep marks the
+- **Keep:** begins the first time it is met (Q-050); from then on breaks the first time it fails (crossed out, the year
+  noted). The rest can still be done.
+- **By:** all of year `by` is in time; after it the goal is marked late but can still tick (Q-051, D-252).
+A scenario is complete when every Reach and Hold has ticked and every Keep has begun (a broken Keep marks the
 completed screen, it does not end the game: pillar 5, calm to hold).
 
 ## Readings a goal can use (all exist today; no new sim)
@@ -41,9 +44,14 @@ Each is read once a season; Scenarios 1 sends the few numbers the Worker does no
 an extra copy of the layers).
 
 ## Checking (pure, testable)
-`src/sim/goals.js`: `stepGoals(goals, state, readings, year)` returns the new state; no DOM, no randomness, so a bot
-can play a scenario headless and tests can drive it season by season. State per goal: ticked year, held years,
-broken year. Saved with the valley: the next `SAVE_FORMAT` (15 as of Audit 110) adds `scenario: { id, state }` (an upgrade step from the one before adds
+Built in 0.3.111 (D-292), `src/sim/goals.js`; no DOM, no randomness, so a bot can play a scenario headless:
+- `makeGoals(goals)`: a fresh state (throws on a slip in the data, `goalFault`), one plain object a goal: `ticked` and
+  `broken` (years or null), `held` (years), `seen`, `begun`, `late`.
+- `stepGoals(goals, state, readings, goalYear(clock.seasons))`: the next state, once a season. `readings` is a plain
+  { name: number }. Calling twice or skipping seasons does no harm; a missing or non-finite reading waits.
+- `goalsDone(goals, state)`: { `done`, `broken` (places in the list) }. A Keep can still break after `done` if stepping
+  goes on, so Scenarios 1 keeps the state as it was when `done` first came.
+Saved with the valley: the next `SAVE_FORMAT` (15 as of Audit 110) adds `scenario: { id, state }` (an upgrade step from the one before adds
 `scenario: null`; a free valley stays free).
 
 ## Look (Claude-led, within D-101)
@@ -55,13 +63,7 @@ broken year. Saved with the valley: the next `SAVE_FORMAT` (15 as of Audit 110) 
   beside the sheet now, both from the saved start recipe and the live map), with Share and Keep playing.
 
 ## Slices (each one Build; all wait on Q-004 for content but slice 0; the frame is Confirmed, D-252)
-0. **Goals' machinery (Build 111; needs nothing from the owner):** `src/sim/goals.js` alone, pure, plus
-   `tests/goals.test.cjs`. `makeGoals(goals)` gives a fresh state, `stepGoals(goals, state, readings, year)` the next one
-   (called once a season; the state passed in is not changed), `goalsDone(goals, state)` whether every Reach and Hold
-   has ticked and which Keeps broke. A goal whose reading is missing waits: it neither ticks nor breaks. Tests: each kind,
-   ≥ and ≤, a Hold that empties and fills again, a tick that stays, a Keep broken once for good, `by`, a state that
-   survives JSON, and one made-up goal list run on a real headless valley. The test's goals are plain test data
-   ("woods ≥ 0.3"), not content. No screen, no save, nothing the player sees yet.
+0. **Goals' machinery:** built in 0.3.111 (Build 111; § checking).
 1. **Scenarios 1:** `scenarios.js` with the owner's first scenario, start recipes, the goal card, the save
    (the next format). Playable: start it from the Menu, watch goals tick.
 2. **Scenarios 2:** the scenario list, done marks, the completed screen with the before/after picture.

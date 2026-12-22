@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.111 (2026-12-22)
+- **Nothing you see changes.** Behind the scenes, the game can now keep score of a valley's goals: reach something
+  once, hold it for years, or never let it slip. The scenarios that will use it are still to be written.
+
 ## v0.3.110 (2026-12-22)
 - **Notes stay long enough to read.** At 10× a note under the map (salmon, beavers, red rings) was gone in a second.
   It now stays at least 5 seconds.
@@ -109,9 +113,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
   began, and taller ones for a big fire (red), your valley's first beaver dam (brown) and its first salmon run
   (grey). Tap a mark to jump there: the line under the picture says what happened ("Year 212 · a wet year"). On a
   keyboard, Shift+← → go mark to mark. The share picture's strip now prefers years with a fire, a dam or a run.
-
-## v0.3.87 (2026-12-15)
-- **Time-lapse.** Every 10 years your valley is quietly noted. Menu → **Time-lapse** plays it from Year 1 to now in a
-  few seconds: lakes fill, woods creep and burn back, rivers wander. Drag the bar to any year. At Year 500 it opens by
-  itself, once, and plays; the valley carries on after.
-- **Share** makes one picture: your valley now, large, with five of its years underneath, to post or save.
