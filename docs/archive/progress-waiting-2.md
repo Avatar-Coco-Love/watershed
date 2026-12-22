@@ -50,3 +50,7 @@ Moved word for word in PR 111:
   as ending in a lake? Calmer than before?
 - **Play 0.3.104** on a fresh look: open Water, Soil, Forest, Change once each. Does the note under the map say
   clearly what the arrows and colours are, and how to get back? (How to play → Show the first hints again resets it.)
+
+Moved word for word in PR 112:
+
+- **Play 0.3.108**: from Year 3, does an autumn note say what the salmon miss, and does doing it bring them?

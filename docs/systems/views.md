@@ -1,4 +1,4 @@
-# Reading the views: first-time plates, the sea arrows (built), notes that wait (Build 112)
+# Reading the views: first-time plates, the sea arrows (built), notes that wait (all built)
 
 Status: **Proposed**, Claude-led wording, UI and look (D-285, D-286). From the owner's playtest of 0.3.103 (D-284).
 The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys: `sea.md`.
@@ -18,7 +18,7 @@ The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys
     sheet shown): "Tap Water until it says Map."; on Change "Tap Change for the map." Full bar by touch: "Tap Water
     again for the map."; with a mouse: "Tap Water again (or W) for the map."
 - **Rules:** takes no taps (the key's plate has no pointer events); a first-minute hint wins and the plate waits,
-  unspent; it wins over a beavers or salmon note for its 12 s. Kept under `watershed.views` (try/catch, not the save);
+  unspent; a beavers or salmon note waits for it (last section). Kept under `watershed.views` (try/catch, not the save);
   "Show the first hints again" (`help.md`) forgets it. With no storage each plate shows once per visit.
 - **Tests (`tests/views.test.cjs`):** at 5 sizes each sheet's first visit shows its plate worded for the bar, clear of
   the bar and the map, two lines at most under the map, no taps; a second visit and a reload show the key; 12 s on,
@@ -57,7 +57,7 @@ The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys
   reuses the mask (not worked out again); an invited ring adds nothing; both wordings two lines at 320 px; one
   screenshot at 390×844. Fails on 0.3.105 (no `sea` on an arrow).
 
-## A note waits for the first-time plate (Build 112, spec; Claude: UI, change any with one line)
+## A note waits for the first-time plate (Build 112, built in 0.3.112, D-293; Claude: UI)
 - **Why:** a first-time plate holds the key's spot for 12 s. A note told meanwhile ("Beavers have dammed a stream",
   the first salmon) lasts one season from when it was told, 1 s at 10×, so it can end unseen (Audit 110).
 - **Where:** `src/ui/key.js` `sync()` and `tell()` only. No new storage, no save change, no new words.
@@ -68,11 +68,11 @@ The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys
      `VIEW_INTRO_SECONDS` (12 s); it counts as seen. So a note is at most 5 s late.
   3. A reply to the player's own tap (`invited`, `fishInvited`, `inviteMiss`, `inviteNone`) shows at once over the
      plate; the plate then comes back for the time it had left, if its sheet still shows.
+     A reply never waits itself: a plate that comes up later goes over it.
   4. A newer note takes a waiting one's place, as now. Leaving the sheet ends the plate, and a waiting note shows then
-     (unless the next sheet's own first-time plate comes up: it waits for that one too, by rule 2).
+     (unless the next sheet's own first-time plate comes up: it waits for that one too, by rule 2). A note
+     cut short by a new plate before it had its `NOTE_SECONDS` waits again.
   5. Unchanged: a first-minute hint wins over both, and a note told under a hint still ends with its season; a
      salmon need is not picked while the plate or a note is up (`busy`).
-- **Tests (`tests/views.test.cjs` or `key.test.cjs`, the page's own clock moved on as B-024's test does):** at 10×, open a
-  sheet for the first time, `key.tell('beavers')`, 2 seasons on: the plate still shows; at 5 s the note shows, and is
-  still there 4 s later; then the key. With no note the plate keeps its 12 s. `tell('inviteMiss')` shows at once and the
-  plate comes back. Leaving the sheet shows the note. Must fail on 0.3.111 (the note never shows). One screenshot at 390×844.
+- **Tests:** `tests/views.test.cjs` § notes wait: every rule by a clock moved by hand, then live at 10× with a pause, 3×
+  and a hidden page. Fails on 0.3.111 (the note never shows).

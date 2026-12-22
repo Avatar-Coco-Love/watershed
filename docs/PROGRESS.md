@@ -1,7 +1,7 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 111
-Version: 0.3.111
+PR counter: 112
+Version: 0.3.112
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). The owner's runs of 6 (D-010):
 62 to 67, 68 to 73 (D-124), 77 to 82 (D-251), 83 to 88 (D-259), 89 to 94 (D-269), each line in `ROADMAP.md` M3;
@@ -10,7 +10,8 @@ Design 95 (D-275): 96 the red rings cost less (D-276), 97 § sheets out of main.
 Today's valley (a daily seed), 103 `npm run touch` opens every menu step (D-283); Shared questions as recommended. The sixth run is done.
 From the owner's playtest of 0.3.103 (D-284, "build them now"): 104 a sheet's first time explains it, 105 Design
 (D-286 to D-288), 106 sea arrows, 107 layout move, 108 salmon notes, 109 start valleys (built: 24 of 32 reach the sea, D-290), 110 Audit
-(B-023, B-024 fixed; perf as 100), 111 the goals' machinery (D-292; nothing to see).
+(B-023, B-024 fixed; perf as 100), 111 the goals' machinery (D-292; nothing to see),
+112 notes wait for a first-time plate (D-293).
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -26,15 +27,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 112: a note told while a sheet's first-time plate shows waits its turn, so it is never missed at 10×
-(`systems/views.md`, last section; `src/ui/key.js`). Needs nothing from the owner.
+Build 113: Space always pauses, also right after a click on the bar or the menu (B-025; `systems/help.md`, last
+section; `src/ui/hud.js`, `src/ui/menu.js`). Needs nothing from the owner.
 
 ## Waiting on the owner
-- **Play 0.3.110** at 10×: can you read each note under the map before it goes (5 s)?
+- **Play 0.3.112** at 10×: can you read each note under the map before it goes (5 s)?
 - **Play 0.3.109**: Menu → New valley. Does a river run from the top to the sea, and salmon come by Year 10?
   Lake beds are meadows now: how steep (Q-049)? Your saved valley is unchanged.
-- **Play 0.3.108**: from Year 3, does an autumn note say what the salmon miss, and does doing it bring them?
-- Still open from 0.3.83 to 0.3.106 (first-time notes, dark arrows, Today's valley, fewer save pauses, old woods' ages): `archive/progress-waiting-2.md`.
+- Still open from 0.3.83 to 0.3.108 (first-time notes, dark arrows, salmon notes, Today's valley, fewer save pauses, old woods' ages): `archive/progress-waiting-2.md`.
 - **No rush, for scenarios:** a Keep not met at the start waits (Q-050); a passed year only marks a goal late (Q-051)?
 - **No rush:** Today's valley turns at midnight UTC (Q-046) and replaces your one save (Q-047): keep both, or
   change either? A line of story on the Year-500 share picture? (Q-045; 0.3.87 has facts only.)
