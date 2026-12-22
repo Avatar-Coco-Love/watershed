@@ -1,4 +1,4 @@
-# Reading the views: first-time plates and the sea arrows (both built)
+# Reading the views: first-time plates, the sea arrows (built), notes that wait (Build 112)
 
 Status: **Proposed**, Claude-led wording, UI and look (D-285, D-286). From the owner's playtest of 0.3.103 (D-284).
 The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys: `sea.md`.
@@ -56,3 +56,23 @@ The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys
   arrows strong, the basin's faded; a stroke that cuts the basin's rim turns them strong after the next water; a pan
   reuses the mask (not worked out again); an invited ring adds nothing; both wordings two lines at 320 px; one
   screenshot at 390×844. Fails on 0.3.105 (no `sea` on an arrow).
+
+## A note waits for the first-time plate (Build 112, spec; Claude: UI, change any with one line)
+- **Why:** a first-time plate holds the key's spot for 12 s. A note told meanwhile ("Beavers have dammed a stream",
+  the first salmon) lasts one season from when it was told, 1 s at 10×, so it can end unseen (Audit 110).
+- **Where:** `src/ui/key.js` `sync()` and `tell()` only. No new storage, no save change, no new words.
+- **Rules:**
+  1. A note told while a first-time plate shows waits: it does not end before it has shown. Its season and its
+     `NOTE_SECONDS` both start when it first shows (`noteUntil` is set again then).
+  2. While a note waits, the plate gives way once it has been up `NOTE_SECONDS` (5 s) in place of
+     `VIEW_INTRO_SECONDS` (12 s); it counts as seen. So a note is at most 5 s late.
+  3. A reply to the player's own tap (`invited`, `fishInvited`, `inviteMiss`, `inviteNone`) shows at once over the
+     plate; the plate then comes back for the time it had left, if its sheet still shows.
+  4. A newer note takes a waiting one's place, as now. Leaving the sheet ends the plate, and a waiting note shows then
+     (unless the next sheet's own first-time plate comes up: it waits for that one too, by rule 2).
+  5. Unchanged: a first-minute hint wins over both, and a note told under a hint still ends with its season; a
+     salmon need is not picked while the plate or a note is up (`busy`).
+- **Tests (`tests/views.test.cjs` or `key.test.cjs`, the page's own clock moved on as B-024's test does):** at 10×, open a
+  sheet for the first time, `key.tell('beavers')`, 2 seasons on: the plate still shows; at 5 s the note shows, and is
+  still there 4 s later; then the key. With no note the plate keeps its 12 s. `tell('inviteMiss')` shows at once and the
+  plate comes back. Leaving the sheet shows the note. Must fail on 0.3.111 (the note never shows). One screenshot at 390×844.

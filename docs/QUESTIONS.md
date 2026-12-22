@@ -53,3 +53,14 @@ Another answer changes only valleys started after it (land 3; saved ones keep th
 (a, recommended, built) one save, as now: Today's valley replaces your valley after the same confirm as New valley;
 (b) its own save beside your valley, so you can play today's and come back to yours (a menu row to switch, a bigger
 save on the phone).
+
+## Q-050 A Keep that is not met at the very start? (Shared: mechanics, Build 111, `systems/scenarios.md`, D-292)
+A Keep is a goal like "never let bare rock pass a fifth". What if the valley starts on the wrong side of it (rivers, for
+one, take a few seasons to fill)? (a, recommended, built) it waits: it begins the first time it is met and can break only
+from then on, and the scenario is not complete until it has begun; (b) it breaks in the first season, so every
+scenario must start with its Keeps already met. Nothing uses goals yet, so either is free to change.
+
+## Q-051 A goal with a year on it ("by Year 100"), and the year passes? (Shared: mechanics, Build 111, D-292)
+You chose no clock against the player (D-252). (a, recommended, built) the goal is marked late but stays open: it can
+still tick, stamped with its year, and the scenario can still be completed; (b) it closes for good, and the scenario
+cannot be completed; (c) goals never carry a year.
