@@ -281,3 +281,9 @@ From Later:
 - [x] Build 114: Space always pauses, also after a click on the bar (B-025, `systems/help.md`, last section; PR 114)
 - [x] Design 115: played 0.3.115 as a new player; picked and specced 116 to 119 (D-298). None needs the owner
 - [x] Build 116: bots on the stocked salmon's numbers, 32 seeds (`systems/stocked.md`; D-295)
+
+## Moved in Build 119 (word for word from ROADMAP M3)
+- [x] Build 117: every tap gets an answer: replies and news show over the first-minute hints (B-027), Plant says why
+  no tree took, Plant always starts on Planting (`systems/replies.md`, D-300; PR 117)
+- [x] Build 118: your salmon tell you how they fare: a true reply for each lake, news when they dwindle, fill the lake
+  or leave for the run, paler fish where it does not suit them (`systems/stocked.md`, D-301; PR 118)

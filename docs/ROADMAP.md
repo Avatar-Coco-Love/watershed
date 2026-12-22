@@ -57,13 +57,11 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] PRs 104 to 107 (Build 104 to Build 107): moved word for word to `archive/roadmap-done.md` in Build 112
 - [x] PRs 108 to 112 (Build 108 to Build 112): moved word for word to `archive/roadmap-done.md` in Design 115
 - [x] PRs 114 to 116 (Build 114 to Build 116): moved word for word to `archive/roadmap-done.md` in Build 117
-- The seventh run of 6 (D-297), PRs 114 to 119:
-- [x] Build 117: every tap gets an answer: replies and news show over the first-minute hints (B-027), Plant says why
-  no tree took, Plant always starts on Planting (`systems/replies.md`, D-300; PR 117)
-- [x] Build 118: your salmon tell you how they fare: a true reply for each lake, news when they dwindle, fill the lake
-  or leave for the run, paler fish where it does not suit them (`systems/stocked.md`, D-301; PR 118)
-- [ ] Build 119: lake salmon feed the trees on their shore, as a river's run feeds its banks (D-299; `systems/stocked.md`, last
-  section). Then Audit 120
+- The seventh run of 6 (D-297), PRs 114 to 119 (done):
+- [x] PRs 117 and 118: moved word for word to `archive/roadmap-done.md` in Build 119
+- [x] Build 119: lake salmon feed the trees on their shore, not the soil, which shrank the lakes (D-299, D-303;
+  `systems/stocked.md`, last section; PR 119). The run is done
+- [ ] Audit 120: PRs 111 to 119. Start with the first two items under Debt
 - After the run (was Build 119, D-298; moved by D-299):
 - [ ] Build 121: meadows that look like land: the filled lake beds lose their straight 45° contour lines (land 3;
   `systems/meadows.md`)
@@ -73,6 +71,9 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
+- **For Audit 120:** placing the fish (`stockSpots`) takes 11 to 33 ms with all 24 stocks in (LOG PR 118), and it runs on
+  the main thread at each tap that puts salmon in: a dropped frame or two on a phone. Once a season it runs in the Worker. Claude: code
+- **For Audit 120:** `npm run perf` has no scene with stocked fish, so drawing them has never been measured. Claude: tools
 - Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
   has not grown its cost since (each audit against the last one's build, D-017). Audit 110 (2 runs, work / gap p95):
   10× 9.0–9.3 / 23.8–23.9, water sheet 8.5–10.0 / 25.6–28.6, fire front 11.3–11.4 / 25.7–26.2, pinch 7.5–7.9 / 18.5–21.7,

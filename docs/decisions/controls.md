@@ -19,7 +19,7 @@ a quarter of its shore has trees, and halve where not. This widens D-125: before
 sea. Fish shapes stand in for the autumn chevrons and the fed banks' red dots. Numbers: Shared, Proposed. Claude-led: the
 fish, the notes' words, 24 stocks at most, fish following water that moves up to 6 cells. Not chosen: only rivers that
 reach the sea; fish that live anywhere, always; a soft green bank.
-Measured in Build 116 (`systems/stocked.md`): 6 of 8 bands held; the other two are asked (Q-056, Q-057). Numbers unchanged.
+Measured in Build 116 (`systems/stocked.md`): 6 of 8 bands held; the other two are asked (Q-056, Q-057). Numbers unchanged. Answered: they stay (D-304).
 
 ### D-296 Woods keep spreading, and trees can be cleared (Owner, 2026-12-22; answers Q-054 a; Build 114)
 Plant's second button turns Planting to Clearing (G; the right button or Shift does the other). Cleared trees are taken
@@ -31,6 +31,7 @@ In the owner's words: "yes, lake salmon should feed the shore trees". Confirmed:
 river's run gives its banks (`salmon.md`). Any new number (how many fish it takes, how far it reaches) is Shared, Proposed.
 Order (Claude; supersedes D-298's 119): 118 how your salmon fare, 119 this, Audit 120, the meadows (`systems/meadows.md`)
 as Build 121. Not chosen: (b) nothing, they are only looked after and seen; (c) a full lake sends salmon on into other water.
+**Amended by D-303:** a lake feeds the trees only, not the soil.
 
 ### D-300 Replies stand over the first-minute hints; news waits its turn (Claude: UI and wording, Build 117; B-027)
 `systems/replies.md`: a reply shows at once for 5 s of real time, the hint's own time standing still; news shows once a
@@ -43,3 +44,19 @@ One answer, `stockState`, serves the yearly rule, the reply to a tap, the news a
 disagree (`systems/stocked.md`). The rule and its numbers are D-295's, unchanged. News, one an autumn, each kind once a
 stock a visit, waits behind any other note. Not chosen: a number beside every lake (clutter); refusing a tap on a pond
 (D-295: any water); a fish panel; news remembered in the save (hearing it again on a later visit helps).
+
+### D-302 How a lake feeds its shore: the river's rule, unchanged; the merge waits on Q-058 (Claude: code and wording, Build 119; D-299)
+`feedBanks` serves both; the share is fish ÷ the most the lake holds, so no new number. Claude's picks: the lake's own marsh is
+water, so not fed; where two lakes share a bank, the older stock's feeds it; "filled" and "filled and feeds" count as one piece
+of news. Measured (`systems/stocked.md`): the soil half makes fed lakes about a tenth smaller over 100 years, so it was not shipped unasked.
+Not chosen: moving the band after the numbers; dropping the soil without asking (D-299 says the same feeding as a river).
+**Superseded in part by D-303:** the soil half is out, and the merge no longer waits.
+
+### D-303 Lake salmon feed the trees on their shore, not its soil (Owner, 2026-12-22; answers Q-058 a; amends D-299)
+In the owner's words, picking: "Trees only (Recommended)". The soil half made a fed lake a tenth smaller by Years 70 to 100; without it
+fed lakes fare as the control's do (`systems/stocked.md`). A river's run still feeds soil and trees, as before. Not chosen: (b) soil and trees;
+(c) no feeding by lakes.
+
+### D-304 The stocked salmon's two numbers stay (Owner, 2026-12-22; answers Q-056 a and Q-057 a)
+`STOCK_SHADE` stays 0.25 ("Keep it") and `STOCK_FISH` stays 20 ("Keep 20"): both Confirmed. A careless player's salmon mostly
+live (79%), and stocking brings a bigger run sooner; the gravel still caps it. Not chosen: trees on 40% or 60% of the shore; 10 or 5 fish a tap.

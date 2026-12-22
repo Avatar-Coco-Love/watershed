@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.120 (2026-12-22)
+- **Lake salmon feed the woods on their shore.** Salmon you put in a lake that suits them now help the trees beside it grow,
+  as the autumn run does along a river: the more fish, the more they help, most of all in a full lake.
+  The soil stays as it is, so the lake keeps its size.
+- **You hear of it** once, when the salmon you added fill their lake.
+
 ## v0.3.119 (2026-12-22)
 - **Your salmon tell you how they fare.** Put salmon in and the answer is about that very water: it suits them, it needs
   trees on a quarter of its shore, it is too small, it is full, or they will run upstream. Tap again and it says how many live there.
@@ -95,8 +101,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 ## v0.3.103 (2026-12-17)
 - **Behind the scenes.** The layout check now opens How to play and every "are you sure?" plate (New valley, Today's
   valley, a shared link) on 7 screen sizes. All were fine; nothing you see changes.
-
-## v0.3.102 (2026-12-17)
-- **Today's valley.** Menu → Today's valley starts the day's survey sheet: the same valley for everyone who plays
-  today, a new one each day at midnight UTC (morning in Asia, evening the day before in the Americas). It asks first,
-  as New valley does, since it replaces the valley you have. On today's valley the menu says so.

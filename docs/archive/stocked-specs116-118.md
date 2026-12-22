@@ -50,3 +50,32 @@ Pillar 2: no hidden number decides your fate; pillar 3: you should see why.
   once; paler fish where bare; the reply on a pond, a bare and a wooded lake by touch at 390×844; 320 px, two lines.
 - **Not chosen:** a number beside every lake (clutter; the map reads by marks); refusing a tap on a pond (D-295: any
   water); a fish panel. What lake salmon give back: Build 119, below.
+
+# The spec of Build 119 (moved word for word from `systems/stocked.md` in Build 119)
+
+## Build 119: lake salmon feed the shore trees (Owner, D-299; answers Q-055 a)
+**Confirmed:** a lake with many salmon feeds the trees on its shore, the same feeding as a river's run gives its banks.
+The rest is Proposed. No new number is needed; one that turns out to be is Shared: ask.
+- **The rule, reused:** `feedBanks` (`sim/salmon.js`) with the lake's water cells in the gravel's place: land within
+  `SALMON_FEED_R` (2) of the water gains `SALMON_FEED_SOIL` × share of soil, its trees `SALMON_FEED_GROW` × share × c(1 − c) of cover.
+  The share, for a river the run's part of its gravel, is here fish ÷ `cap` (the most the lake holds): few fish feed a
+  little, a full lake as a full run. So "many" needs no threshold.
+- **What counts:** a stock's water after the year's change (`yearStocks`), if it `suits` them and they did not join the
+  run (the run feeds its own banks). Water where they dwindle feeds nothing. Once an autumn, each body of water once.
+- **Never twice:** a cell the run fed this autumn is not fed again by a lake. Keep `forest.fed` the run's (its note and
+  save read it). Nothing saved: worked out each autumn, `SAVE_FORMAT` stays 15.
+- **Seen:** shore woods close sooner, on the map and the Forest sheet. One new piece of news, last in line, once a stock,
+  the first autumn the lake is full: "The salmon you added now fill their lake and feed its woods" (in place of "now fill their
+  lake"). If no woods are near, today's words. No new mark: fed banks are not drawn (D-295).
+- **Measure against today's woods** (`tools/stock-run.cjs`, 32 seeds, 30 years, 256², `keeper`, `bare`, `novice`, `none`; then 8
+  seeds, 100 years): the same seeds and taps with the feeding off (0.3.119) and on. Bands (Claude's, Proposed; outside: ask):
+  | What | Keep if |
+  | --- | --- |
+  | `keeper`: mean cover within 2 cells of its lakes, Years 10 and 30 | more than off, at most 1.5× |
+  | `none` and `bare` | identical to off, to the last bit (`bare`: while no lake suits) |
+  | the whole valley's woods, `novice` | within 2% |
+  | a fed lake's cells after 100 years (the shore rises with its soil) | at least 95% of off |
+  | `keeper`'s stocks alive after 10 years; Year 30's run | within 5 points; within 10% |
+  | one autumn's cost, 24 stocks | under 2 ms more in the Worker |
+- **Tests:** a full lake's shore gains exactly what a full run's bank does; half full, half; bare, small and joined feed
+  nothing; a cell by both is fed once; no stocks, no change over 30 years; the note, once, two lines at 320 px.
