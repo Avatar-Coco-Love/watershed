@@ -45,21 +45,23 @@ export function makeBrushPlate(game, changed) {
   const less = document.getElementById('brush-less'), more = document.getElementById('brush-more');
   const now = readBrush(loadFlag(C.BRUSH_KEY));
   const slot = () => game.tool === 'plant' ? 'plant' : 'land';
-  let shown = '', clear = false; // Plant's second button: planting, or clearing trees (Build 114); never remembered
+  let shown = '';
+  // game.clearing: Plant's second button, planting or clearing trees (Build 114). Never remembered; choosing any tool,
+  // Plant too, turns it off (ui/hud.js, Build 117).
   const p = {
     get step() { return now[slot()]; },
-    get clearing() { return clear; },
+    get clearing() { return !!game.clearing; },
     get speed() { return C.BRUSH_SPEEDS[now.speed]; },
     radius: k => radiusCells(game.tool, now[slot()], k),
     set(what, v) {
-      if (what === 'clear') clear = v;
+      if (what === 'clear') game.clearing = v;
       else if (what === 'speed') now.speed = v % C.BRUSH_SPEEDS.length;
       else now[slot()] = Math.min(C.BRUSH_SIZES.length - 1, Math.max(0, v));
       saveFlag(C.BRUSH_KEY, JSON.stringify(now)); p.sync(); changed();
     },
     // Every frame: written only when something changed. Invite has no brush: the plate hides but keeps its place.
     sync() {
-      const s = now[slot()], key = game.tool + s + now.speed + clear, plant = slot() === 'plant';
+      const s = now[slot()], clear = p.clearing, key = game.tool + s + now.speed + clear, plant = slot() === 'plant';
       if (key === shown) return;
       shown = key;
       el.classList.toggle('off', game.tool === 'invite');
@@ -74,7 +76,7 @@ export function makeBrushPlate(game, changed) {
       el.style.bottom = window.innerHeight - barTop + (beside ? 12 : 0) + 'px';
     },
   };
-  const second = () => slot() === 'plant' ? p.set('clear', !clear) : p.set('speed', now.speed + 1);
+  const second = () => slot() === 'plant' ? p.set('clear', !p.clearing) : p.set('speed', now.speed + 1);
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b === speed) second(); else p.set('size', p.step + (b === more ? 1 : -1));

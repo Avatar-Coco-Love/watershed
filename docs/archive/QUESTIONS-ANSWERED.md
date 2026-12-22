@@ -210,3 +210,11 @@ Fire 2 balance runs (0.2.31, `fire.md` § measured): over 300 years a century bu
 both toward (a): more strikes (`FIRE_STRIKES` 2 → 4–6) with a lower `FIRE_SPREAD` (1.4 → ~1.1). Owner's call.
 Design 35 measured that pair: it shrinks the burned share further (2–8%). The choice is now Q-027.
 The owner picked Q-027 (a) (D-111): 10 strikes at spread 1.4, built in 0.2.36; numbers in `fire.md` § measured.
+
+## Q-055 What do salmon in a lake give back? (Shared: mechanics, Design 115, D-295)
+Salmon in a river feed its banks, so woods there grow faster. Salmon you put in a lake do nothing for the valley yet,
+though "everything is deeply connected" (D-126). (a, recommended) the same as in a river: a lake with many salmon feeds
+its shore, and the trees and soil there grow a little faster; (b) nothing: they are there to be looked after and seen;
+(c) a full lake sends salmon on into other water it reaches, so they spread by themselves. Nothing waits on this.
+
+Q-055 answered (a) by the owner, 2026-12-22: D-299.

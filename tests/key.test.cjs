@@ -77,10 +77,13 @@ async function run() {
       check(`${label}: the beavers' note shows on the map, clear of the bar and the map, its words inside`, !nt.hidden && nt.text === 'Beavers have dammed a stream' && nt.clear && nt.inside, JSON.stringify(nt));
       if (nt.below) check(`${label}: the note takes two lines at most`, nt.lines <= 2, `${nt.lines} lines`);
       // Beavers 2: the leaving note and the Invite tool's notes fit the same plate.
-      for (const w of ['left', 'invited', 'inviteMiss', 'stockedRun', 'stockedLake', 'salmon', 'fishRing', 'fishInvited', 'fed', 'way', 'shade', 'mud', 'soon']) { // Salmon 1 and 2's notes too; Build 108's needs
-        await page.evaluate(w => window.__ws.key.tell(w), w); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
+      for (const w of ['left', 'invited', 'inviteMiss', 'stockedRun', 'stockedLake', 'salmon', 'fishRing', 'fishInvited', 'plantWater', 'plantRock', 'plantFull', 'plantClear', 'fed', 'way', 'shade', 'mud', 'soon']) { // Salmon 1 and 2's notes too; Build 108's needs; Build 117's replies
+        const want = await page.evaluate(async w => { // the last reply has had its time (news does not cut it short)
+          const C = await import('./src/config.js'), real = performance.now;
+          performance.now = () => real.call(performance) + C.NOTE_SECONDS * 1000; window.__ws.key.sync(); performance.now = real;
+          window.__ws.key.tell(w); return (await import('./src/ui/key.js')).NOTES[w] || (await import('./src/ui/needs.js')).NEEDS[w]; }, w); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
         const n2 = await key(page);
-        check(`${label}: the "${w}" note shows clear of the bar and the map, its words inside${n2.below ? ', in two lines at most' : ''}`, !n2.hidden && n2.clear && n2.inside && (!n2.below || n2.lines <= 2), JSON.stringify(n2));
+        check(`${label}: the "${w}" note shows clear of the bar and the map, its words inside${n2.below ? ', in two lines at most' : ''}`, !n2.hidden && n2.text === want && n2.clear && n2.inside && (!n2.below || n2.lines <= 2), JSON.stringify(n2));
       }
       // Audit 110 (B-024): a season is a second at 10×, too short to read, so a note stays NOTE_SECONDS at least.
       await page.evaluate(() => { window.__ws.game.clock.seasons += 1.01; }); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));

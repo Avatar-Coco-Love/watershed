@@ -1,6 +1,7 @@
 // The sheet key (Build 56, systems/sheets.md § the sheet key, D-117): while a sheet other than Map is shown and no
 // first-minute hint is up, one plate in the hint's place names the sheet and its steps, each as a small swatch of the
-// sheet's own colour (read from the render palettes, never copied). The hint wins: the key waits while one shows.
+// sheet's own colour (read from the render palettes, never copied). The hint wins: the key waits while one shows; only a
+// reply to a tap, or news once the hint has been up a while, stands in its place (Build 117, systems/replies.md).
 // No button, no tap target: the plate takes no pointer events, so a stroke under it still reaches the map.
 import { STEPS as WATER } from '../render/water.js';
 import { STEPS as SOIL } from '../render/soil.js';
@@ -31,9 +32,14 @@ export const NOTES = { beavers: 'Beavers have dammed a stream',
   salmon: 'Salmon are running up the river',
   // Salmon 2: the red rings, inviting salmon, and the banks they feed.
   fishRing: 'Red ring: salmon nearly reach clean gravel. Invite them there, or dig a way with Lower',
-  fishInvited: 'Invited: salmon climb here from next autumn', fed: 'Salmon feed the banks: woods there grow faster' };
-// Replies to the player's own tap: these show at once, even over a sheet's first-time plate (Build 112).
-const REPLIES = ['invited', 'fishInvited', 'inviteMiss', 'stockedRun', 'stockedLake'];
+  fishInvited: 'Invited: salmon climb here from next autumn',
+  // Build 117: a Plant stroke that took nowhere (ui/plant.js miss).
+  plantWater: 'No tree takes root in water or marsh. Try drier ground beside it',
+  plantRock: 'No tree takes root on bare rock. The Soil view shows where soil is',
+  plantFull: 'This ground is full of trees already', plantClear: 'No trees here to clear', fed: 'Salmon feed the banks: woods there grow faster' };
+// Replies to the player's own tap: these show at once, for NOTE_SECONDS, even over a sheet's first-time plate (Build 112) or a
+// first-minute hint (Build 117).
+export const REPLIES = ['invited', 'fishInvited', 'inviteMiss', 'stockedRun', 'stockedLake', 'plantWater', 'plantRock', 'plantFull', 'plantClear'];
 export const swatchColour = c => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${c[3]})`;
 
 // Salmon 1: while the run's chevrons show (autumn), the Water sheet's note ends with the run, so no hidden number decides.
@@ -61,31 +67,54 @@ export function makeKey(game, hint, run = () => 0, fish = () => null) {
   // Build 112 (systems/views.md, last section): waits: the note waits for the plate; reply: it answers a tap, so it never
   // waits; over: when a reply went up over the plate, whose time stands still meanwhile (null: none is).
   let waits = false, reply = false, over = null;
+  // Build 117 (systems/replies.md): cover: the note stands in a first-minute hint's place; held: news told while a reply
+  // is up, or cut short by one: it is told again when the reply ends.
+  let cover = false, held = null;
   const needs = makeNeeds(), views = makeViews(), bar = document.getElementById('bar');
   const coarse = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   function uncover(now) { if (over !== null && intro) { intro.from += now - over; intro.until += now - over; } over = null; }
   function setNote(text, isReply = false) {
-    const now = performance.now(); uncover(now);
+    const now = performance.now();
+    if (note && reply && !isReply) { held = text; return; }
+    if (note && !reply && isReply && (waits || unread(now))) held = note;
+    uncover(now);
     note = text; noteUntil = game.clock.seasons + 1; noteFrom = null; waits = false; reply = isReply;
     if (reply && intro) over = now;
   }
+  const unread = now => noteFrom === null || now - noteFrom < C.NOTE_SECONDS * 1000;
+  // Is the note over? News: a season and NOTE_SECONDS. A reply: NOTE_SECONDS, also while paused.
+  const isOver = now => !waits && !(noteFrom !== null && unread(now)) && ((reply && noteFrom !== null) || game.clock.seasons >= noteUntil);
+  // A hidden page stops what the plate is counting: nobody is reading.
+  let hidAt = null;
+  document.addEventListener('visibilitychange', () => {
+    const now = performance.now();
+    if (document.hidden) { hidAt = now; return; }
+    const d = hidAt === null ? 0 : now - hidAt; hidAt = null;
+    if (noteFrom !== null) noteFrom += d;
+    if (over !== null) over += d;
+    if (intro) { intro.from += d; intro.until += d; }
+  });
   function sync() {
-    const spot = hint.spot, room = !!spot && !hint.showing, now = performance.now();
-    const unread = noteFrom === null || now - noteFrom < C.NOTE_SECONDS * 1000;
-    if (note && !waits && !(game.clock.seasons < noteUntil) && !(noteFrom !== null && unread)) { note = null; uncover(now); }
+    const spot = hint.spot, hinting = hint.showing, room = !!spot && !hinting, now = performance.now();
+    if (note && isOver(now)) { note = null; reply = false; uncover(now); if (held) { const h = held; held = null; setNote(h); } }
+    if (note && hinting && !cover) { // under a first-minute hint: a reply goes over it, news waits its turn
+      if (reply || hint.givesWay) cover = true; else { waits = true; noteFrom = null; }
+    }
+    if (!note || !hinting) cover = false;
+    hint.cover(cover);
     if (intro && (intro.sheet !== game.sheet || (over === null && now >= intro.until))) { intro = null; over = null; }
     if (!intro && room && KEYS[game.sheet] && !views.seen(game.sheet)) { // first time on this sheet, and the plate can show
       views.mark(game.sheet);
       intro = { sheet: game.sheet, text: introText(game.sheet, bar.classList.contains('compact'), coarse()), from: now, until: now + C.VIEW_INTRO_SECONDS * 1000 };
     }
-    if (note && intro && room && !reply && unread) { waits = true; noteFrom = null; } // its season starts when it shows
+    if (note && intro && room && !reply && unread(now)) { waits = true; noteFrom = null; } // its season starts when it shows
     if (waits && intro && now - intro.from >= C.NOTE_SECONDS * 1000) intro = null; // the plate gives way
     const f = fish(), whole = Math.floor(game.clock.seasons + 1e-9); // Build 108: a salmon need, when nothing else holds the plate
     if (f) { const w = needs.pick({ year: Math.floor(whole / 4) + 1, season: whole % 4, need: f.need, salmon: f.salmon, busy: !room || !!note || !!intro });
       if (w) setNote(NEEDS[w]); }
-    const runs = !intro && !note && game.sheet === 'water' ? run() : 0, plate = intro && over === null, says = plate ? intro.text : note;
+    const runs = !intro && !note && game.sheet === 'water' ? run() : 0, plate = intro && over === null && !cover, says = plate ? intro.text : note;
     const k = says ? { name: says, steps: [], note: '' } : runs ? { ...KEYS.water, note: salmonNote(KEYS.water.note, runs) } : KEYS[game.sheet];
-    const on = !!k && room;
+    const on = !!k && (room || cover);
     if (on && note && !plate && noteFrom === null) { noteFrom = now; if (waits) { waits = false; noteUntil = game.clock.seasons + 1; } }
     const id = on ? `${says ? 'note ' + says : game.sheet} ${runs} ${spot.x} ${spot.y} ${spot.w}` : '';
     if (id === shown) return;
@@ -99,7 +128,7 @@ export function makeKey(game, hint, run = () => 0, fish = () => null) {
   // it waits (Build 112), unless it is a reply.
   function tell(which) { setNote(NOTES[which] || NEEDS[which], REPLIES.includes(which)); sync(); }
   // again(): How to play's "Show the first hints again" brings the sheets' first-time plates back too.
-  function again() { views.again(); intro = null; over = null; sync(); }
+  function again() { views.again(); intro = null; over = null; cover = false; sync(); }
   return { sync, tell, again, needs, get note() { return note; }, get intro() { return intro && intro.sheet; },
     get sheet() { return shown && !note && !intro ? shown.split(' ')[0] : null; } };
 }

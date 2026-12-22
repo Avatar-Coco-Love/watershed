@@ -1,4 +1,4 @@
-# Meadows that look like land (spec, Design 115, for Build 119; Claude: a drawing fault of Build 109)
+# Meadows that look like land (spec, Design 115, for Build 121, D-299; Claude: a drawing fault of Build 109)
 **Seen:** on 5 of 6 start valleys looked at (No. 2, 3, 5, 7, 11; not 1) the filled beds (`sea.md`) are flat slabs crossed by ruler-straight
 45° contour lines, in the middle of the first screen a new player sees. A survey map has none (D-101). Cause: `flood`
 (`sim/terrain.js`) counts steps along 4 ways, so "equally far from the outlet" is a diamond.

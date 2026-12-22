@@ -20,7 +20,7 @@ export function makeHud(game, onKeyBrush) {
   let shown = '';
 
   const actions = {
-    tool(name) { game.tool = name; sync(); },
+    tool(name) { game.tool = name; game.clearing = false; sync(); }, // Plant always starts on Planting (ui/brush.js, Build 117)
     togglePause() { game.clock.paused = !game.clock.paused; sync(); },
     speed(s) { setSpeed(game.clock, s); sync(); },
     // One overlay sheet at a time: pressing the one showing goes back to the map (systems/water.md § the water overlay).

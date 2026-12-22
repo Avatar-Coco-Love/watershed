@@ -13,6 +13,8 @@ const TEXT = {
   shape: () => coarse() ? 'Hold a finger on the map to raise land' : 'Hold the mouse on the map to raise land (right button lowers)',
   time: () => compact() ? 'Tap 1× for faster years, then Map to see where the water runs'
     : coarse() ? 'Tap 10× to pass the years, then Water to see where it runs' : 'Tap 10× (or 3) to pass the years, then Water (or W) to see where it runs',
+  // Once the speed is over 1×, only its second half (Build 117).
+  sheet: () => compact() ? 'Now tap Map to see where the water runs' : coarse() ? 'Now tap Water to see where it runs' : 'Now tap Water (or W) to see where it runs',
   plant: () => coarse() ? 'Tap Plant, then hold a finger on the map to grow a wood' : 'Tap Plant (or P), then hold the mouse on the map to grow a wood',
 };
 
@@ -21,11 +23,14 @@ const TEXT = {
 export function makeHint(game) {
   const el = document.getElementById('hint'), flag = loadFlag(C.HINT_KEY);
   let step = flag === C.HINT_ALL_DONE ? 'done' : flag === 'done' ? 'plant' : 'shape', shownFor = 0, spot = null, planted = false;
+  let covered = false; // Build 117 (systems/replies.md): a reply or a due note stands in the hint's place; its time stands still
+  const fast = () => !!game && game.clock.speed > 1;
+  let wasFast = fast();
   function show() {
-    const on = step !== 'done' && spot !== null;
+    const on = step !== 'done' && spot !== null && !covered;
     el.hidden = !on;
     if (!on) return;
-    el.firstElementChild.textContent = TEXT[step]();
+    el.firstElementChild.textContent = TEXT[step === 'time' && fast() ? 'sheet' : step]();
     Object.assign(el.style, { left: spot.x + 'px', top: spot.y + 'px', width: spot.w + 'px' });
   }
   function next(to) {
@@ -38,7 +43,10 @@ export function makeHint(game) {
   return {
     get step() { return step; },
     get spot() { return spot; }, // where the hint goes, shared with the sheet key (ui/key.js)
-    get showing() { return step !== 'done' && spot !== null; },
+    get showing() { return step !== 'done' && spot !== null; }, // it holds the place, covered or not
+    // News may take its place: it has been up NOTE_SECONDS, and the first stroke is made (ui/key.js).
+    get givesWay() { return step !== 'shape' && shownFor >= C.NOTE_SECONDS; },
+    cover(on) { if (on !== covered) { covered = on; show(); } },
     // Below the map if there is room above the tool bar, else left of the map under the title plate, else nowhere.
     place(view, barTop) {
       const t = document.getElementById('title').getBoundingClientRect(), w = window.innerWidth;
@@ -58,7 +66,8 @@ export function makeHint(game) {
     },
     tick(dt) {
       if (step !== 'time' && step !== 'plant') return;
-      shownFor += dt;
+      if (fast() !== wasFast) { wasFast = fast(); show(); }
+      if (!covered) shownFor += dt;
       if (step === 'time' && (game.sheet === 'water' || shownFor >= C.HINT_TIME_SECONDS)) next('plant');
       else if (step === 'plant' && shownFor >= C.HINT_PLANT_SECONDS) next('done');
     },

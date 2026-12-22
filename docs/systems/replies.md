@@ -1,8 +1,8 @@
-# Replies: every tap gets an answer (spec, Design 115, for Build 117)
+# Replies: every tap gets an answer (spec, Design 115; built in 0.3.118, Build 117, D-300)
 
 Status: **Proposed**, Claude-led (wording, UI, a bug). Nothing here changes what a tool does to the valley. No save change.
 
-## Seen (0.3.115, a new player at 390×844 and 1280×800, Design 115)
+## Seen, before (0.3.115, a new player at 390×844 and 1280×800, Design 115)
 - **Invite is silent for a new player (B-027).** The key's plate holds the replies ("Salmon added: ...", "Tap a lake or
   river ..."), and `ui/key.js` shows it only when no first-minute hint does. With the hints up (until saplings take, or
   65 s of real time: Year 16 at 10×), a tap on a lake put 20 salmon in and a tap on dry land did nothing, both without
@@ -32,12 +32,20 @@ Words (change any with one line; two lines at most at 320 px, under 80 letters):
 - clear: "No trees here to clear"
 - the time hint, compact bar: "Now tap Map to see where the water runs"; full bar: "Now tap Water to see where it runs"
 
+## As built, where the spec was silent
+- A reply lasts `NOTE_SECONDS` of real time everywhere, paused or not, hint or not. A new first-time plate still goes over it.
+- News told while a reply is up, or cut short by one, is told again when the reply ends (its full time).
+- A note that shows still lasts a season and `NOTE_SECONDS`, so while paused it stays, over a hint too.
+- Time with the page hidden counts for none of them. By keyboard, a press that did nothing no longer ends a hint.
+- "Under its last point": water or marsh before rock; off the map, the nearest edge. A pinch, or a stroke a plate cut off, does not answer.
+- With a mouse the full bar's time hint keeps its key: "Now tap Water (or W) to see where it runs".
+
 ## Where
 `ui/key.js` (`room` no longer means "no hint" for a reply or a due note), `ui/hint.js` (covered: hidden, its clock
 still), `ui/plant.js` (why nothing took: `canTake`'s own tests, so the words can't disagree with the rule), `ui/brush.js`
 (rule 4). `main.js` is near its 360-line cap: only the wiring goes there.
 
-## Tests (each must fail on 0.3.115)
+## Tests (`tests/replies.test.cjs`; each new rule fails on 0.3.117)
 By touch, hints up: Invite on a lake and on dry land each show their reply, then the hint comes back; a note told under
 the time hint shows for 5 s at 10×, also over a pause and a hidden page; one told before the first stroke waits; each
 Plant reply on its own ground, none when a tree took; Raise and back gives Planting; the time hint at 10×; every line

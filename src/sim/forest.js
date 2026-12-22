@@ -30,7 +30,9 @@ const cellsOf = (a, n) => (Array.isArray(a) || ArrayBuffer.isView(a) ? Array.fro
 // Water this deep or more is open water: saplings won't take there and grown trees drown.
 export const drownDepth = () => C.SOIL_WET_DEPTH * 4;
 // Can a sapling take on this cell? Only on soil, not under open water, and not on a wetland (`wet`: forest.wet; D-121).
-export const canTake = (soil, water, i, wet = null) => soil[i] >= C.SOIL_BARE && !(water && water[i] >= drownDepth()) && !(wet && isWet(wet[i]));
+// `whyNot` says which of the three it is, '' when one can: 'water' (or marsh; before rock, so a bare lake bed is water) or 'rock'.
+export const whyNot = (soil, water, i, wet = null) => (water && water[i] >= drownDepth()) || (wet && isWet(wet[i])) ? 'water' : soil[i] >= C.SOIL_BARE ? '' : 'rock';
+export const canTake = (soil, water, i, wet = null) => whyNot(soil, water, i, wet) === '';
 
 // § planting (Q-018 a placeholder): a soft round brush, like the land brush. Each dab raises cover by `amount` × a
 // sapling at the centre (fading to nothing at the edge), never past FOREST_SAPLING; the new growth is age 0,

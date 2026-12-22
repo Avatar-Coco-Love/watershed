@@ -56,16 +56,17 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] PRs 98 to 103 (Build 98 to Build 103): moved word for word to `archive/roadmap-done.md` in Build 104
 - [x] PRs 104 to 107 (Build 104 to Build 107): moved word for word to `archive/roadmap-done.md` in Build 112
 - [x] PRs 108 to 112 (Build 108 to Build 112): moved word for word to `archive/roadmap-done.md` in Design 115
-- [x] Build 114: Space always pauses, also after a click on the bar (B-025, `systems/help.md`, last section; PR 114)
+- [x] PRs 114 to 116 (Build 114 to Build 116): moved word for word to `archive/roadmap-done.md` in Build 117
 - The seventh run of 6 (D-297), PRs 114 to 119:
-- [x] Design 115: played 0.3.115 as a new player; picked and specced 116 to 119 (D-298). None needs the owner
-- [x] Build 116: bots on the stocked salmon's numbers, 32 seeds (`systems/stocked.md`; D-295)
-- [ ] Build 117: every tap gets an answer: replies and news show over the first-minute hints (B-027), Plant says why
-  no tree took, Plant always starts on Planting (`systems/replies.md`)
+- [x] Build 117: every tap gets an answer: replies and news show over the first-minute hints (B-027), Plant says why
+  no tree took, Plant always starts on Planting (`systems/replies.md`, D-300; PR 117)
 - [ ] Build 118: your salmon tell you how they fare: a true reply for each lake, news when they dwindle, fill the lake
   or leave for the run, paler fish where it does not suit them (`systems/stocked.md`)
-- [ ] Build 119: meadows that look like land: the filled lake beds lose their straight 45° contour lines (land 3;
-  `systems/meadows.md`). Then Audit 120
+- [ ] Build 119: lake salmon feed the trees on their shore, as a river's run feeds its banks (D-299; `systems/stocked.md`, last
+  section). Then Audit 120
+- After the run (was Build 119, D-298; moved by D-299):
+- [ ] Build 121: meadows that look like land: the filled lake beds lose their straight 45° contour lines (land 3;
+  `systems/meadows.md`)
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)

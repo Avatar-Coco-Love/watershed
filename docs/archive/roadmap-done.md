@@ -276,3 +276,8 @@ From Later:
 - [x] Audit 110: PRs 101 to 109; the salmon note told last year's need (B-023), notes lasted 1 s at 10× (B-024); PR 110
 - [x] Build 111: the goals' machinery, `src/sim/goals.js` (`systems/scenarios.md` § checking, D-292; PR 111)
 - [x] Build 112: a note waits for a sheet's first-time plate (`systems/views.md`, last section, D-293; PR 112)
+
+## Moved in Build 117 (word for word from ROADMAP M3)
+- [x] Build 114: Space always pauses, also after a click on the bar (B-025, `systems/help.md`, last section; PR 114)
+- [x] Design 115: played 0.3.115 as a new player; picked and specced 116 to 119 (D-298). None needs the owner
+- [x] Build 116: bots on the stocked salmon's numbers, 32 seeds (`systems/stocked.md`; D-295)

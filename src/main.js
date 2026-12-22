@@ -174,6 +174,7 @@ function shape(dt) {
   landMoved = true;
   redraw(box);
 }
+const answer = () => { const why = game.tool === 'plant' && planter.miss(); if (why) key.tell(why); return !!why; }; // Plant took nowhere: say why (ui/plant.js)
 let landMoved = false;
 // A stroke is over: the Worker gets the new land, or the stroke's dabs to plant.
 function sendStroke() {
@@ -214,7 +215,7 @@ const input = makeInput(canvas, cam, {
   },
   move(e) { toCells(e); fr.dirty = true; },
   release(e) {
-    if (e && e.type === 'pointerup' && stroke) { toCells(e); shape(0); } // a flick that ended between two frames: plant the rest of its way
+    if (e && e.type === 'pointerup' && stroke) { toCells(e); shape(0); answer(); } // a flick that ended between two frames: plant the rest of its way
     if (stroke && stroke.box) { saver.changed = true; sendStroke(); hint.shaped(); }
     brush.pointer = null; brush.invert = false; stroke = null;
     if (!e || e.pointerType !== 'mouse') brush.visible = false;
@@ -258,7 +259,7 @@ window.addEventListener('keydown', e => {
   keepInView(cam, at.x / terrain.size, at.y / terrain.size, C.BEAVER_HIT_PX + 8); view = viewOf(cam); fr.dirty = true;
 });
 // A held Enter or E ends when its key lifts, or when the page loses focus or is hidden, since that key-up never comes (B-002).
-function endKeyHold() { hint.shaped(); brush.key = false; saver.changed = true; sendStroke(); fr.dirty = true; }
+function endKeyHold() { if (!answer() && game.tool !== 'invite') hint.shaped(); brush.key = false; saver.changed = true; sendStroke(); fr.dirty = true; }
 window.addEventListener('blur', () => { if (brush.key) endKeyHold(); });
 // A tool change redraws the brush ring (solid to raise, dashed to lower). The Menu button can sit in the bar: its click
 // (it opens the menu, which saves) is not a change to save again (B-012: a late save once broke "Keep this one").
