@@ -63,6 +63,7 @@ export function makeHud(game, onKeyBrush) {
     else if (b === pauseBtn) actions.togglePause();
     else if (b === sheetBtn) actions.nextSheet();
     else if (b === speedBtn) actions.nextSpeed();
+    if (e.detail) b.blur(); // a tap or click never keeps Space or Enter on this button (B-025); a key's click (detail 0) does
   });
   // One row or compact: called by layout() in ui/layout.js once the Menu button is placed. True if compact.
   // Still two rows (the narrowest phones, 320 px): the groups join into one plate, inked rules between them (Build 41).
@@ -92,10 +93,10 @@ export function makeHud(game, onKeyBrush) {
     else if (k === 's' || k === 'S') actions.sheet('soil');
     else if (k === 'f' || k === 'F') actions.sheet('forest');
     else if (k === 'c' || k === 'C') actions.sheet('change');
-    else if (k === ' ') { if (e.target.closest && e.target.closest('button')) return; actions.togglePause(); }
+    else if (k === ' ') { if (e.target.closest && e.target.closest('button')) return; if (!e.repeat) actions.togglePause(); }
     else if (SPEED_KEYS[k]) actions.speed(SPEED_KEYS[k]);
     else if (k.startsWith('Arrow')) onKeyBrush(k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0, null);
-    else if (k === 'Enter' || k === 'e' || k === 'E') { if (e.target.closest && e.target.closest('button')) return; onKeyBrush(0, 0, true); }
+    else if (k === 'Enter' || k === 'e' || k === 'E') { if (e.target.closest && e.target.closest('button')) return; if (!e.repeat) onKeyBrush(0, 0, true); }
     else return;
     e.preventDefault();
   });

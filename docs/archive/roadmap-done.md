@@ -266,3 +266,4 @@ From Later:
 - [x] Build 107: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (PR 107; main.js 347
   lines, cap 360; its Debt line moved word for word)
 - A note told while a sheet's first-time plate shows can be missed at 10× (Audit 110): Build 112. Claude: UI
+- B-025: after a mouse click on a bar button, Space presses it again instead of pausing (Build 112). Claude: UI

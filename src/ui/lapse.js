@@ -195,6 +195,7 @@ export function makeLapse(game, hooks, fresh = false) {
     if (showingCard) return cardOff();
     open = false; playing = false; root.hidden = true; canvases.clear();
     game.clock.paused = wasPaused; hooks.hud.sync();
+    if (document.activeElement) document.activeElement.blur(); // no hidden button keeps Space (B-025)
   }
   const sync = () => { const b = $('menu-lapse'); if (b) b.hidden = !meta.years.some(y => y > 1); };
 

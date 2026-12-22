@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.115 (2026-12-22)
+- **Space always pauses.** On a computer, after a click on a button in the bar, Space pressed that button again; after
+  Menu → Continue it opened the menu. Now Space pauses or plays, whatever you clicked last, and Enter holds the brush.
+- Holding Space down pauses once instead of flickering. Moving through the buttons with Tab works as before.
+
 ## v0.3.114 (2026-12-22)
 - **Put salmon where you want them.** Choose Invite, then tap any lake or river: 20 salmon go in there. In a lake with
   trees on its shore they stay and grow; on a bare shore they dwindle over a few years, time to plant. In a river to the
@@ -111,8 +116,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **Nothing you see changes.** We looked into why river bends seemed to stop moving after Year 100. They don't:
   measured 25 years at a time they keep swinging about as fast as early on (the old count stopped growing once a
   river had moved a full width). Bends play as before.
-
-## v0.3.92 (2026-12-16)
-- **How to play follows a turned phone.** With How to play open, turn the phone: the lines about the bar's buttons
-  now change at once to match the bar you see (one sheet button and one speed button upright; every sheet and speed
-  sideways). Before, they changed only when the page was opened again.

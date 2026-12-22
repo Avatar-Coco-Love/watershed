@@ -1,7 +1,7 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 113
-Version: 0.3.114
+PR counter: 114
+Version: 0.3.115
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). The owner's runs of 6 (D-010):
 62 to 67, 68 to 73 (D-124), 77 to 82 (D-251), 83 to 88 (D-259), 89 to 94 (D-269), each line in `ROADMAP.md` M3;
@@ -12,6 +12,7 @@ From the owner's playtest of 0.3.103 (D-284, "build them now"): 104 a sheet's fi
 (D-286 to D-288), 106 sea arrows, 107 layout move, 108 salmon notes, 109 start valleys (built: 24 of 32 reach the sea, D-290), 110 Audit
 (B-023, B-024 fixed; perf as 100), 111 the goals' machinery (D-292; nothing to see),
 112 notes wait for a first-time plate (D-293). 113 a finer brush, trees where you put them (D-294), salmon by hand, Clear (D-295, D-296).
+Seventh run of 6 (D-297): 114 Space always pauses (B-025), 115 Design (picks 117 to 119), 116 salmon bots.
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -27,8 +28,8 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 114: Space always pauses, also right after a click on the bar or the menu (B-025; `systems/help.md`, last
-section). Then bots on the stocked salmon's numbers (D-295). Needs nothing from the owner.
+Design 115: pick and spec 117 to 119 (D-297; `ROADMAP.md`). Then Build 116, bots on the stocked salmon (D-295).
+Needs nothing from the owner.
 
 ## Waiting on the owner
 - **Your girlfriend's list:** play 0.3.114: brush sizes, one tree, Clear, Invite on a lake.

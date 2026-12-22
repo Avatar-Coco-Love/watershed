@@ -1,4 +1,9 @@
-# Changelog, v0.3.88 to v0.3.91 (moved word for word, Builds 113 and 114)
+# Changelog, v0.3.88 to v0.3.92 (moved word for word, Builds 113 and 114)
+
+## v0.3.92 (2026-12-16)
+- **How to play follows a turned phone.** With How to play open, turn the phone: the lines about the bar's buttons
+  now change at once to match the bar you see (one sheet button and one speed button upright; every sheet and speed
+  sideways). Before, they changed only when the page was opened again.
 
 ## v0.3.91 (2026-12-16)
 - **Snowy and thin winters.** Some winters are snowy: the white reaches far down the slopes, and the streams below
