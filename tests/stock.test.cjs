@@ -19,7 +19,7 @@ async function run() {
     const area = w.depth.filter(d => d > 0).length;
     check('in a lake with trees round it they grow, up to its cap', y1 > 40 && f.stocks[1] === Math.floor(area * C.STOCK_PER_CELL), `${y1} ${f.stocks[1]} of ${area}`);
     St.addStock(f, mid - 3); St.yearStocks(f, w, none, 0); check('two stocks in one lake become one', f.stocks.length === 2, f.stocks.join());
-    const spots = St.stockSpots(f, w, n); check('fish show in the water, at their own spot first', spots[0] === mid && spots.length > 1 && spots.every(c => w.depth[c] > 0), spots.join());
+    const { spots } = St.stockSpots(f, w, n); check('fish show in the water, at their own spot first', spots[0] === mid && spots.length > 1 && spots.every(c => w.depth[c] > 0), spots.join());
     w.depth.fill(0); St.yearStocks(f, w, none, 0); check('with the water gone, so are they', f.stocks.length === 0); }
   { const { f, w } = lake(false); St.addStock(f, mid); const seen = []; for (let i = 0; i < 6; i++) { St.yearStocks(f, w, none, 0); seen.push(f.stocks[1] || 0); }
     check('with a bare shore half go each year', seen.join() === '10,5,2,1,0,0', seen.join()); }

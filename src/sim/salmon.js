@@ -144,10 +144,14 @@ export function salmonNeed(water, soil, forest, way, run = 0) {
 // and year), or for sure if salmon are invited (Salmon 2) and none came in the last SALMON_RETURN years. The run spawns on the gravel, at most SALMON_PER_CELL a gravel cell. Sets `forest.salmon`, and
 // `forest.gravel` (the gravel cells and their upstream way, for the chevrons; cleared in winter) and `forest.share`
 // (the share of the gravel the run fills, 0 to 1). Returns the run.
+// The run's way, its gravel, and `room`, the spawners that gravel holds, as the water stands now.
+export function runRoom(forest, soil, height, water) {
+  const way = salmonWay(water, height, forest), { cells, ponds } = findGravel(water, height, soil, forest, way);
+  return { way, cells, room: cells.length ? C.SALMON_PER_CELL * (cells.length / 2 + C.SALMON_POND * ponds) : 0 }; // ponds rear young; gravel is where they spawn
+}
 export function yearSalmon(forest, soil, height, water, seed, year) {
   const s = forest.salmon || (forest.salmon = readSalmon(null)), slot = year % C.SALMON_RETURN;
-  const way = salmonWay(water, height, forest), { cells, ponds } = findGravel(water, height, soil, forest, way);
-  const room = cells.length ? C.SALMON_PER_CELL * (cells.length / 2 + C.SALMON_POND * ponds) : 0; // ponds rear young; gravel is where they spawn
+  const { way, cells, room } = runRoom(forest, soil, height, water); forest.room = room;
   let run = Math.round(s[slot] * C.SALMON_GROW * (isWetYear(seed, year - C.SALMON_RETURN + 1) ? 1 - C.SALMON_FLOOD : 1));
   const invited = forest.fishInvite >= 0 && s.every(v => !v); // Salmon 2: an invite starts a run (not fills a gap) at once
   if (run === 0 && room > 0 && (invited || hash32(seed, SALT_STRAY, year) / 4294967296 < C.SALMON_STRAY_CHANCE)) run = C.SALMON_STRAY;

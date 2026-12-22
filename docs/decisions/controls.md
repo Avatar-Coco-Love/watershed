@@ -37,3 +37,9 @@ as Build 121. Not chosen: (b) nothing, they are only looked after and seen; (c) 
 hint has been up 5 s, after the first stroke; Plant and Clear say why nothing happened; choosing Plant starts on Planting.
 Changes D-293: news no longer cuts a reply short, it follows it. Not chosen: a reply that lasts a season (while paused it
 would stay up after you had moved on); dropping the news a reply replaces (it is told only once).
+
+### D-301 Your salmon tell you how they fare (Claude: wording, UI and a paler mark, Build 118)
+One answer, `stockState`, serves the yearly rule, the reply to a tap, the news and the fish on the map, so they can't
+disagree (`systems/stocked.md`). The rule and its numbers are D-295's, unchanged. News, one an autumn, each kind once a
+stock a visit, waits behind any other note. Not chosen: a number beside every lake (clutter); refusing a tap on a pond
+(D-295: any water); a fish panel; news remembered in the save (hearing it again on a later visit helps).

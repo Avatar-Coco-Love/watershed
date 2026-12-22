@@ -44,7 +44,7 @@ async function runValley({ seed, years = 30, size = 256, bot, root = root0 }) {
   const taps = []; let own = []; // own[q]: the taps whose fish are in stock q of forest.stocks
   const tap = (i, year) => {
     const at = fo.stocks.length / 2, same = fo.stocks.findIndex((v, q) => q % 2 === 0 && v === i) / 2;
-    const reply = Sa.seaWay(w, t.height, fo, size)[i] ? 'run' : 'lake'; // as ui/invite.js answers
+    const reply = Sa.seaWay(w, t.height, fo, size)[i] ? 'run' : 'lake'; // as ui/invite.js answered up to 0.3.118 (since Build 118: sim/stock.js stockState)
     const one = { year, reply, small: St.bodyOf(w, fo, size, i).cells.length < C.STOCK_CELLS, joined: 0, gone: 0, why: '', full: 0, at10: 0 };
     taps.push(one); St.addStock(fo, i);
     if (same >= 0) own[same].push(one);

@@ -62,21 +62,22 @@ export function drawFishRings(ctx, forest, view, x0, y0, x1, y1) {
 // turned its own fixed way; at most one in each square SALMON_SPOT_PX wide on screen.
 export function stockMarks(forest, view, size = forest.size) {
   const k = view.side / size, taken = new Set(), out = [];
+  const pale = new Set(forest.fishPale || []); // Build 118: their water does not suit them
   for (const c of forest.fishSpots || []) {
     const x = view.x + (c % size + 0.5) * k, y = view.y + (Math.floor(c / size) + 0.5) * k, key = Math.floor((y - view.y) / C.SALMON_SPOT_PX) * 65536 + Math.floor((x - view.x) / C.SALMON_SPOT_PX);
     if (taken.has(key)) continue;
     taken.add(key); const a = (hash32(SALT_TURN, c) / 4294967296 - 0.5) * 1.2, left = hash32(SALT_TURN, c, 1) & 1;
-    out.push({ x, y, ux: Math.cos(a) * (left ? -1 : 1), uy: Math.sin(a) });
+    out.push({ x, y, ux: Math.cos(a) * (left ? -1 : 1), uy: Math.sin(a), pale: pale.has(c) });
   }
   return out;
 }
 export function drawStocks(ctx, forest, view, x0, y0, x1, y1) {
   const marks = stockMarks(forest, view).filter(m => m.x >= x0 - 12 && m.x <= x1 + 12 && m.y >= y0 - 12 && m.y <= y1 + 12);
-  if (marks.length) drawFish(ctx, marks);
+  for (const pale of [true, false]) { const m = marks.filter(m => m.pale === pale); if (m.length) drawFish(ctx, m, pale ? C.FISH_PALE : C.FISH_INK); }
   return marks.length;
 }
 // § a fish: a leaf-shaped body and a forked tail, heading (ux, uy), over a pale edge so it reads on water and woods.
-function drawFish(ctx, marks) {
+function drawFish(ctx, marks, ink = C.FISH_INK) {
   ctx.beginPath();
   for (const { x, y, ux, uy } of marks) {
     const p = (f, s) => [x + ux * f - uy * s, y + uy * f + ux * s]; // f along the fish, s to its side
@@ -84,5 +85,5 @@ function drawFish(ctx, marks) {
     ctx.lineTo(...p(-6.5, -2.8)); ctx.lineTo(...p(-3.5, -0.6)); ctx.quadraticCurveTo(...p(1.5, -4), ...p(6, 0)); ctx.closePath();
   }
   ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(246, 240, 226, 0.9)'; ctx.lineWidth = 2.4; ctx.stroke(); ctx.lineJoin = 'miter';
-  ctx.fillStyle = C.FISH_INK; ctx.fill();
+  ctx.fillStyle = ink; ctx.fill();
 }

@@ -1,7 +1,7 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 117
-Version: 0.3.118
+PR counter: 118
+Version: 0.3.119
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). Runs of 6 (D-010)
 up to PR 113: `ROADMAP.md` M3, `archive/progress-milestone.md`. From the owner's playtests: D-284 to D-296.
@@ -22,11 +22,12 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 118: your salmon tell you how they fare: a true reply for each lake, news when they dwindle (`systems/stocked.md`).
+Build 119: lake salmon feed the trees on their shore, as a river's run feeds its banks (D-299; `systems/stocked.md`, last section).
 Needs nothing from the owner.
 
 ## Waiting on the owner
 - **Your girlfriend's list:** play 0.3.114: brush sizes, one tree, Clear, Invite on a lake.
+- **Play 0.3.119:** Invite on a few waters: is each answer clear, and do you see which fish are paler?
 - **Play 0.3.112** at 10×: can you read each note under the map before it goes (5 s)?
 - **Play 0.3.109**: Menu → New valley. Does a river run from the top to the sea, and salmon come by Year 10?
   Lake beds are meadows now: how steep (Q-049)? Your saved valley is unchanged.

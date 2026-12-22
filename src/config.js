@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.118';
+export const VERSION = '0.3.119';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -336,6 +336,7 @@ export const STOCK_MARKS = 10;        // fish drawn in one lake at most ... (Cla
 export const STOCK_APART = 5;         // ... this many cells apart (Claude-led look)
 export const STOCK_TAP_PX = 14;       // a tap this near water counts as on it
 export const FISH_INK = '#b5533c';    // the fish, salmon red-brown (Claude-led look)
+export const FISH_PALE = '#dba794';   // the same fish in water that does not suit them (Build 118, Claude-led look)
 export const SALMON_RING_PX = 13;     // a salmon ring's radius, CSS px (Claude-led look)
 // § water drawing. Claude-led look picks; change any with one line.
 export const WATER_SHOW = 0.01;  // deeper than this is open water, drawn on the map
