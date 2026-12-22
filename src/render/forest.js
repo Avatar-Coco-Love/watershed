@@ -1,13 +1,14 @@
 // Draws the woods on the map (systems/forest.md § drawing): small tree marks as on a survey sheet, a short stem and a
 // round head in ink green-grey, vector at screen size like the contours (they are stroked into the same layer). The
-// marks sit on a fixed pattern: candidate spots on a grid about FOREST_MARK_PX apart on screen (the nearest power-of-two number of
-// cells, so the pattern holds still while the view pans), each kept or not by its own fixed draw against the cover
-// under it: more marks the higher the cover, none below FOREST_MARK_MIN, none on open water.
+// marks sit on a fixed pattern: a grid of squares about FOREST_MARK_PX apart on screen (the nearest power-of-two number of
+// cells, so the pattern holds still while the view pans). Build 113 (D-294): every square with trees shows one, on a
+// cell that has them, so a wood shows where it was planted, to the cell; the mark grows with the cover. None below
+// FOREST_MARK_MIN, none on open water. Zoomed in past a square a cell, a sapling cell shows one and a full one all.
 import * as C from '../config.js';
 import { hash32 } from '../sim/rng.js';
 import { isWet } from '../sim/wetland.js';
 import { damCells, belowDam } from '../sim/beaver.js';
-import { drawChevrons, drawFishRings, drawFed } from './salmon.js';
+import { drawChevrons, drawFishRings, drawStocks } from './salmon.js';
 
 const SALT_X = 701, SALT_Y = 702, SALT_KEEP = 703, SALT_TUFT = 704;
 const HEAD_PX = 2.3, STEM_PX = 2.6; // Claude-led look picks
@@ -16,8 +17,10 @@ const HEAD_PX = 2.3, STEM_PX = 2.6; // Claude-led look picks
 export function markSpacing(k) {
   return Math.max(0.25, 2 ** Math.round(Math.log2(C.FOREST_MARK_PX / k)));
 }
-// The share of candidate spots that carry a mark at cover `c`.
-export const markDensity = c => c < C.FOREST_MARK_MIN ? 0 : 0.25 + 0.75 * (c - C.FOREST_MARK_MIN) / (1 - C.FOREST_MARK_MIN);
+// A mark's size at cover `c`: a sapling's, a young tree's, a grown one's (Claude-led look).
+export const markSize = c => c < 0.35 ? 0.7 : c < 0.65 ? 0.85 : 1;
+// Zoomed in, a cell holds `per` squares: how many of them carry a mark at cover `c`, one at least.
+export const marksInCell = (c, per) => Math.max(1, Math.round(per * (c - C.FOREST_SAPLING) / (1 - C.FOREST_SAPLING)));
 
 // § marks: the spots to draw inside the screen box (x0, y0)-(x1, y1), as [x, y, x, y, ...] in CSS px.
 export function findMarks(forest, water, view, x0, y0, x1, y1) { return findAllMarks(forest, water, view, x0, y0, x1, y1).trees; }
@@ -31,7 +34,7 @@ export function findAllMarks(forest, water, view, x0, y0, x1, y1) {
   const g0 = v => Math.floor(v / k / S) - 1, g1 = v => Math.ceil(v / k / S) + 1;
   const gx0 = Math.max(0, g0(Math.max(view.x, x0 - pad) - view.x)), gx1 = Math.min(Math.ceil(size / S) - 1, g1(Math.min(view.x + view.side, x1 + pad) - view.x));
   const gy0 = Math.max(0, g0(Math.max(view.y, y0 - pad) - view.y)), gy1 = Math.min(Math.ceil(size / S) - 1, g1(Math.min(view.y + view.side, y1 + pad) - view.y));
-  const wet = forest.wet, out = { trees: [], embers: [], stumps: [], tufts: [] };
+  const wet = forest.wet, out = { trees: [], sizes: [], embers: [], stumps: [], tufts: [] };
   // Most of a valley (all of a new one) has no trees: a plain scan of the box's cells is far cheaper than its spots.
   const cx0 = Math.floor(gx0 * S), cx1 = Math.min(size - 1, Math.ceil((gx1 + 1) * S)), cy0 = Math.floor(gy0 * S), cy1 = Math.min(size - 1, Math.ceil((gy1 + 1) * S));
   let any = false, fire = false;
@@ -42,6 +45,15 @@ export function findAllMarks(forest, water, view, x0, y0, x1, y1) {
     }
   }
   if (!any && !fire) return out;
+  const dry = i => !(water && water[i] > C.WATER_SHOW), m = Math.round(1 / S), min = C.FOREST_MARK_MIN;
+  const tree = (px, py, c) => { out.trees.push(px, py); out.sizes.push(markSize(c)); };
+  // The most wooded dry cell of a square of S cells a side whose own spot is bare, or −1.
+  const woodIn = (gx, gy) => {
+    let best = -1;
+    for (let y = gy * S; y < Math.min(size, gy * S + S); y++) for (let i = y * size + gx * S, e = y * size + Math.min(size, gx * S + S); i < e; i++)
+      if (cover[i] >= min && (best < 0 || cover[i] > cover[best]) && dry(i)) best = i;
+    return best;
+  };
   for (let gy = gy0; gy <= gy1; gy++) {
     for (let gx = gx0; gx <= gx1; gx++) {
       const cx = (gx + 0.15 + 0.7 * hash32(SALT_X, level, gx, gy) / 4294967296) * S;
@@ -49,8 +61,12 @@ export function findAllMarks(forest, water, view, x0, y0, x1, y1) {
       const i = Math.min(size - 1, Math.floor(cy)) * size + Math.min(size - 1, Math.floor(cx)), keep = hash32(SALT_KEEP, level, gx, gy) / 4294967296;
       const px = view.x + cx * k, py = view.y + cy * k;
       if (burn && burningIn(burn, size, gx, gy, S)) { out.embers.push(px, py); continue; }
-      const p = markDensity(cover[i]);
-      if (p) { if (keep < p && !(water && water[i] > C.WATER_SHOW)) out.trees.push(px, py); continue; }
+      if (cover[i] >= min) {
+        if (dry(i) && (S >= 1 || ((gy % m) * m + gx % m + hash32(SALT_KEEP, i)) % (m * m) < marksInCell(cover[i], m * m))) tree(px, py, cover[i]);
+        if (S <= 1 || dry(i)) continue;
+      }
+      if (S > 1 && any) { const j = woodIn(gx, gy); if (j >= 0) { tree(view.x + (j % size + 0.5) * k, view.y + (Math.floor(j / size) + 0.5) * k, cover[j]); continue; } }
+      if (cover[i] >= min) continue;
       if (burn && scarred(burn[i]) && keep < C.FIRE_STUMP_DENSITY) { out.stumps.push(px, py); continue; }
       if (wet) {
         const tx = (gx + 0.1 + 0.8 * hash32(SALT_TUFT, level, gx, gy) / 4294967296) * S, ty = (gy + 0.5) * S;
@@ -67,6 +83,7 @@ export function marksKey(forest, water, view, box) {
   const k = view.side / forest.size, m = findAllMarks(forest, water, view, view.x + box.x0 * k, view.y + box.y0 * k, view.x + (box.x1 + 1) * k, view.y + (box.y1 + 1) * k);
   let h = 2166136261;
   for (const [t, a] of [[1, m.trees], [2, m.embers], [3, m.stumps], [4, m.tufts]]) { h = Math.imul(h ^ t, 16777619); for (const v of a) h = Math.imul(h ^ Math.round(v * 8), 16777619); }
+  for (const s of m.sizes) h = Math.imul(h ^ Math.round(s * 20), 16777619);
   return h >>> 0;
 }
 // Is any cell of the spot's grid square (S cells a side; under a cell, the cell under it) burning now?
@@ -78,7 +95,7 @@ function burningIn(burn, size, gx, gy, S) {
 // § drawing: the marks in the screen box, all in a few paths (tufts; stems, heads; stumps; embers). Returns the trees drawn.
 // A tuft: three short strokes rising from a short ground line, the middle upright, the outer two leaning out (Claude-led look).
 export function drawTrees(ctx, forest, water, view, x0, y0, x1, y1) {
-  const { trees: m, embers, stumps, tufts } = findAllMarks(forest, water, view, x0, y0, x1, y1);
+  const { trees: m, sizes, embers, stumps, tufts } = findAllMarks(forest, water, view, x0, y0, x1, y1);
   if (tufts.length) {
     ctx.strokeStyle = C.MARSH_INK; ctx.lineWidth = 0.9; ctx.beginPath();
     for (let i = 0; i < tufts.length; i += 2) {
@@ -101,21 +118,21 @@ export function drawTrees(ctx, forest, water, view, x0, y0, x1, y1) {
     }
     ctx.stroke(); ctx.lineCap = 'butt';
   }
-  if (m.length) drawMarks(ctx, m);
+  if (m.length) drawMarks(ctx, m, sizes);
   drawDams(ctx, forest, view, x0, y0, x1, y1); // over the trees, so a lodge in a wood still shows
   drawRings(ctx, forest, view, x0, y0, x1, y1); // sites one could invite beavers to (Beavers 2)
-  drawFed(ctx, forest, view, x0, y0, x1, y1); // the banks the last run fed (Salmon 2)
+  drawStocks(ctx, forest, view, x0, y0, x1, y1); // salmon put in by hand (Build 114)
   drawChevrons(ctx, forest, view, x0, y0, x1, y1); // the salmon run on its gravel, in autumn (render/salmon.js)
   drawFishRings(ctx, forest, view, x0, y0, x1, y1); // where the run nearly reaches gravel (Salmon 2)
   return m.length / 2;
 }
-function drawMarks(ctx, m) {
+function drawMarks(ctx, m, sizes) {
   ctx.fillStyle = C.FOREST_INK; ctx.strokeStyle = C.FOREST_INK; ctx.lineWidth = 1;
   ctx.beginPath();
-  for (let i = 0; i < m.length; i += 2) { ctx.moveTo(m[i], m[i + 1] + STEM_PX); ctx.lineTo(m[i], m[i + 1]); }
+  for (let i = 0; i < m.length; i += 2) { ctx.moveTo(m[i], m[i + 1] + STEM_PX * sizes[i / 2]); ctx.lineTo(m[i], m[i + 1]); }
   ctx.stroke();
   ctx.beginPath();
-  for (let i = 0; i < m.length; i += 2) { ctx.moveTo(m[i] + HEAD_PX, m[i + 1] - HEAD_PX); ctx.arc(m[i], m[i + 1] - HEAD_PX, HEAD_PX, 0, Math.PI * 2); }
+  for (let i = 0; i < m.length; i += 2) { const r = HEAD_PX * sizes[i / 2]; ctx.moveTo(m[i] + r, m[i + 1] - r); ctx.arc(m[i], m[i + 1] - r, r, 0, Math.PI * 2); }
   ctx.fill();
 }
 // § dams (systems/beavers.md § look, Claude-led): each colony's dam as a short bar across the stream in the land's dark

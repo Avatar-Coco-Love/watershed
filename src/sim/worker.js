@@ -5,6 +5,8 @@
 //               { type: 'plant', dabs, seq }        a Plant stroke: dabs [x, y, radius, amount], planted as on the main thread
 //               { type: 'invite', cell, seq, fish } the player invited beavers to a ring (sim/beaver.js; the next spring),
 //                                                  or with `fish` salmon to a red ring (sim/salmon.js, Salmon 2)
+//               { type: 'stock', cell, seq }        the player put salmon in the water at a cell (sim/stock.js); `stocks` and
+//                                                  `fishSpots` (where the fish show) come back with the trees
 //               { type: 'steps', n }                advance n fixed water steps (each with its own season's weather)
 //               { type: 'base' }                    the valley's start land, made again from its seed (the Change sheet)
 // Message out:  { type: 'water', steps, ms, depth, flow, fx, fy, snow, rainIn, evaporated, outflow, height?, seq }  after each
@@ -26,6 +28,7 @@ import { makeWater, advanceWater, flowAt } from './water.js';
 import { makeSoil, fitSoil } from './soil.js';
 import { makeForest, plantDab } from './forest.js';
 import { makeTerrain } from './terrain.js';
+import { addStock, stockSpots } from './stock.js';
 import { ringSites } from './beaver.js';
 
 export function makeWaterHost() {
@@ -43,6 +46,7 @@ export function makeWaterHost() {
     } else if (m.type === 'land' && height) { height.set(m.height); fitSoil(soil, height); seq = m.seq | 0; }
     else if (m.type === 'plant' && forest) { for (const d of m.dabs) plantDab(forest, soil.depth, water.depth, d[0], d[1], d[2], d[3]); seq = m.seq | 0; }
     else if (m.type === 'invite' && forest) { if (m.fish) forest.fishInvite = m.cell; else forest.invite = m.cell; seq = m.seq | 0; } // Beavers 2; Salmon 2 (fish)
+    else if (m.type === 'stock' && forest) { addStock(forest, m.cell); seq = m.seq | 0; }
     else if (m.type === 'base' && size) return { type: 'base', height: makeTerrain(seed, size, land).height };
     else if (m.type === 'steps' && water) {
       const t = performance.now(), from = water.steps;
@@ -58,7 +62,8 @@ export function makeWaterHost() {
         wet: sync ? forest.wet.slice() : null, beavers: sync ? forest.beavers.slice() : null, burn, seq,
         invite: forest.invite, rings: sync ? ringSites(forest, water, height) : null,
         salmon: sync ? forest.salmon.slice() : null, gravel: sync ? forest.gravel.slice() : null, share: forest.share,
-        fishRings: sync ? forest.fishRings.slice() : null, fishInvite: forest.fishInvite, need: forest.need || '', fed: sync ? forest.fed.slice() : null };
+        fishRings: sync ? forest.fishRings.slice() : null, fishInvite: forest.fishInvite, need: forest.need || '', fed: sync ? forest.fed.slice() : null,
+        stocks: sync ? forest.stocks.slice() : null, fishSpots: sync ? stockSpots(forest, water, size) : null };
     }
     return null;
   };

@@ -26,6 +26,7 @@ import { makeSheets } from './ui/sheets.js';
 import { makeSoil } from './sim/soil.js';
 import { makeMenu, tidyAddress } from './ui/menu.js';
 import { makeForest, forestShares } from './sim/forest.js';
+import { makeBrushPlate, makeStroke } from './ui/brush.js';
 import { makePlant } from './ui/plant.js';
 import { renderForestSheet, findAllMarks, marksKey } from './render/forest.js';
 import { renderChangeSheet } from './render/change.js';
@@ -35,6 +36,7 @@ import { makeLapse } from './ui/lapse.js';
 import { drawCard } from './render/lapse.js';
 import { countWet } from './sim/wetland.js';
 import { runOf } from './sim/salmon.js';
+import { stockSpots } from './sim/stock.js';
 
 // § setup
 const params = new URLSearchParams(location.search);
@@ -81,6 +83,7 @@ const soil = makeSoil(terrain.height, terrain.size, resume && resume.soil, water
 // marks) and its dabs go to the Worker on release, as a land stroke does. Once a season its trees come back, taken on
 // the same terms as the worn land; tree marks are redrawn by block (ui/treework.js). The Plant dab: ui/plant.js.
 const forest = makeForest(terrain.size, resume && resume.forest);
+if (water && forest.stocks.length) forest.fishSpots = stockSpots(forest, water, terrain.size); // a loaded valley shows its fish at once
 const link = makeWaterLink({ size: terrain.size, seed, land: terrain.land, height: terrain.height, depth: water && water.depth, fx: water && water.fx, fy: water && water.fy, snow: water && water.snow, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
   r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 // The tree marks (ui/treework.js, Build 59): taken on the worn land's terms, redrawn a block a frame.
@@ -88,7 +91,8 @@ const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b)
   ran: () => key.tell('salmon'), // Salmon 1: a valley's first run
   fedBanks: () => key.tell('fed'), ringed: () => key.tell('fishRing') }); // Salmon 2: the banks fed; red rings
 // § invite (ui/invite.js, Beavers 2): a tap on a site's ring brings beavers the next spring.
-const invite = makeInvite(forest, terrain.size, { link, tell: w => key.tell(w), relines: b => relines(b), box: treeWork.box });
+const invite = makeInvite(forest, terrain.size, { link, tell: w => key.tell(w), relines: b => relines(b), box: treeWork.box,
+  water: () => water, height: terrain.height, stocked: (list, spots) => treeWork.stocks(list, spots) });
 const planter = makePlant(forest, terrain.size, { soil, water: () => water, planted: b => treeWork.planted(b), relines: b => relines(b),
   forestShown: () => sheets.shown === 'forest', paintForest: b => { const w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1;
     renderForestSheet(waterImg, terrain.size, forest, soil.depth, water.depth, b); putWater(b.x0, b.y0, w, h); compose(b.x0, b.y0, w, h); } });
@@ -129,13 +133,15 @@ const hint = makeHint(game); // first-minute hints (ui/hint.js)
 const key = makeKey(game, hint, () => (forest.gravel && forest.gravel.length ? forest.salmon[4] : 0), () => ({ need: forest.need, salmon: forest.salmon })); // the shown sheet's key, in the hint's place (ui/key.js); the run in autumn
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
+const brushes = makeBrushPlate(game, () => { fr.dirty = true; }); // its size and speed (ui/brush.js), and
+const strokeWay = makeStroke(); // the way it was dragged
 const cam = makeCamera();
 const saver = makeSaver(() => [terrain, game.clock, water, soil.depth, forest]); // when the valley is kept (§ save)
 let viewMoved = false; // the player has pinched, panned or zoomed: a resize then keeps their view
 let view = viewOf(cam);
 // § draw (render/frame.js): the frame on screen, redrawn only where something changed (D-207).
 const fr = makeFrame({ canvas, ctx, sheet, terrain, contours, shores, forest, brush, game, view: () => view, water: () => water,
-  brushRadius, takesAt, overlay: () => sheets.drawArrows(view), restored, stroked: box => treeWork.stroked(box) });
+  brushRadius, takesAt, clearing: () => brushes.clearing !== brush.invert, overlay: () => sheets.drawArrows(view), restored, stroked: box => treeWork.stroked(box) });
 // A canvas handed back blank by the phone (B-013): the sheets are painted again from the images kept in memory, the
 // screen canvases sized and scaled again, and the lines restroked whole.
 function restored() { sheets.show(); layout(); }
@@ -145,21 +151,24 @@ for (const c of [sheet, land, waterSheet]) c.addEventListener('contextrestored',
 function layout() { view = placeMap(viewMoved); }
 
 // § shaping the land: a soft brush, the full amount at the centre (sim/terrain.js), redrawn only where it changed.
-// Its radius is a fixed size on screen, turned into cells at the current zoom (B-001).
-function brushRadius() {
-  const cells = C.BRUSH_SCREEN_PX * terrain.size / view.side;
-  return Math.min(C.BRUSH_MAX_CELLS, Math.max(C.BRUSH_MIN_CELLS, cells));
-}
+// Its radius (cells) is the chosen size on screen at the current zoom (ui/brush.js, B-001).
+function brushRadius() { return brushes.radius(view.side / terrain.size); }
 // `dt`: real seconds the brush was held, or null for a single tap. The Plant tool plants saplings instead (sim/forest.js).
 function shape(dt) {
-  if (game.tool === 'plant') { // ui/plant.js
-    const box = planter.dab(brush.x, brush.y, brushRadius(), dt === null ? C.PLANT_TAP : C.PLANT_RATE * dt);
-    if (box && stroke) stroke.box = union(stroke.box, box);
+  const k = view.side / terrain.size, r = brushRadius(), way = strokeWay.way(brush, dt === null, r, k);
+  if (game.tool === 'plant') { // ui/plant.js. One tree goes on the very cell under the finger; cell i's middle is at i + 0.5.
+    const clear = brushes.clearing !== brush.invert, one = r <= C.TREE_CELLS && !clear;
+    for (const [x, y] of way) {
+      const box = planter.dab(one ? Math.floor(x) : x - 0.5, one ? Math.floor(y) : y - 0.5, clear ? Math.max(r, C.CLEAR_PX / k) : r, clear ? -1 : C.PLANT_FULL);
+      if (box && stroke) stroke.box = union(stroke.box, box);
+    }
     return;
   }
-  if (game.tool === 'invite') { const k = view.side / terrain.size; if (dt === null && invite.tap(view, view.x + brush.x * k, view.y + brush.y * k) >= 0) saver.changed = true; return; }
+  if (game.tool === 'invite') { if (dt === null && invite.tap(view, view.x + brush.x * k, view.y + brush.y * k) >= 0) saver.changed = true; return; }
   const sign = (game.tool === 'lower') !== brush.invert ? -1 : 1;
-  const box = applyBrush(terrain, brush.x, brush.y, brushRadius(), sign * (dt === null ? C.BRUSH_TAP : C.BRUSH_RATE * dt));
+  const amount = sign * (dt === null ? brushes.speed.tap : brushes.speed.rate * dt) / way.length;
+  let box = null;
+  for (const [x, y] of way) { const b = applyBrush(terrain, x - 0.5, y - 0.5, r, amount); if (b) box = union(box, b); }
   if (!box) return;
   if (stroke) stroke.box = union(stroke.box, box);
   landMoved = true;
@@ -205,6 +214,7 @@ const input = makeInput(canvas, cam, {
   },
   move(e) { toCells(e); fr.dirty = true; },
   release(e) {
+    if (e && e.type === 'pointerup' && stroke) { toCells(e); shape(0); } // a flick that ended between two frames: plant the rest of its way
     if (stroke && stroke.box) { saver.changed = true; sendStroke(); hint.shaped(); }
     brush.pointer = null; brush.invert = false; stroke = null;
     if (!e || e.pointerType !== 'mouse') brush.visible = false;
@@ -294,7 +304,7 @@ const menu = makeMenu(game, {
   opened() { handsOff(); lapse.sync(); },
   hintsAgain() { hint.again(); key.again(); fr.dirty = true; },
 });
-const placeMap = makeLayout({ fr, cam, menu, hud, hint, key });
+const placeMap = makeLayout({ fr, cam, menu, hud, hint, key, brushes });
 document.getElementById('menu-lapse').addEventListener('click', () => { menu.close(); lapse.open(); });
 if (linkSeed) menu.askLink(linkSeed);
 else if (asked) tidyAddress(resume || saver.save() ? '' : '?seed=' + seed); // a valley started from a link is kept at once
@@ -305,7 +315,7 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min(C.MAX_FRAME_SECONDS, Math.max(0, (now - last) / 1000)); last = now;
   if (tickClock(game.clock, dt)) hud.updateClock();
-  hint.tick(dt, game); key.sync();
+  hint.tick(dt, game); key.sync(); brushes.sync();
   if (game.sheet !== sheets.shown) sheets.show();
   link.tick(waterTarget());
   // Repaint the water once enough has changed: WATER_REDRAW_STEPS new steps, and not more often than WATER_REDRAW_SECONDS.
@@ -344,4 +354,4 @@ layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, lapse, sound, terrain, game, brush, brushRadius, hud, invite, treeWork, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return sheets.arrows; }, get sheet() { return sheets.shown; }, get baseHeight() { return sheets.baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, lapse, sound, terrain, game, brush, brushes, brushRadius, hud, invite, treeWork, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return sheets.arrows; }, get sheet() { return sheets.shown; }, get baseHeight() { return sheets.baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

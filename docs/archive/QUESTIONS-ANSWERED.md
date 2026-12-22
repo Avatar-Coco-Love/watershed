@@ -172,3 +172,18 @@ meadows: 16 of 32 at Year 10 (23 by Year 60), salmon runs about 70% larger; Buil
 (b) cut a channel down the valley: 5 of 32, and it leaves deep gorges; (c) leave the land as it is and let the dark
 arrows and the salmon notes show the way: salmon still come on every valley, on the short rivers by the bottom edge.
 Old saved valleys keep their land either way. This replaces Q-010 (PR 7), which asked the same before it was measured.
+
+## Q-052 Salmon put where you want them (Shared: mechanics; from a player, Build 113)
+What should happen to salmon placed in a chosen water? (a, recommended) Invite works on any water: those in a river to
+the sea start a run; those in a closed lake live there as lake salmon while its water and shade are good; (b) only in
+rivers that reach the sea, and a tap elsewhere says what is missing; (c) they live anywhere, always.
+
+## Q-053 The red dots along the banks (Owner: look; from a player, Build 113)
+They mark banks the salmon fed. (a, recommended) none on the map: small fish in the water instead; (b) a soft green
+edge on fed banks; (c) red dots in autumn only.
+
+## Q-054 Do planted woods spread by themselves? (Shared: mechanics; from a player, Build 113)
+Today each wood seeds its edge every year. (a, recommended) keep it, and add a Clear tool to take trees away; (b) woods
+stay where planted; (c) a switch in the Menu.
+
+Q-052 to Q-054 answered (a) by the owner, 2026-12-22: D-295, D-296.

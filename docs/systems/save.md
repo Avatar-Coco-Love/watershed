@@ -2,7 +2,7 @@
 
 Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localStorage), `src/ui/saver.js` (when). Decision: D-205.
 
-- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 14: seed, size, the land it was made as (`land`, 1 or 2: `systems/sea.md`, format 14), every height, the clock
+- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 15: seed, size, the land it was made as (`land`, 1 or 2: `systems/sea.md`, format 14), every height, the clock
   (seasons, speed, paused), the water (its step count and every depth, stored as √depth in 16 bits, and the snow lying the same way, or null;
   `systems/snowmelt.md`), the soil depth
   (the same way; `systems/soil.md`), the trees (cover in 8 bits and age, to the nearest year, in 16 bits since format 13, deadwood as soil;
@@ -23,7 +23,7 @@ Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localSt
   (`forest.fishInvite`, a cell or −1); red rings and fed banks were then worked out at the next run. Format 10
   (PR 69) upgrades to 11 with no flow, no red rings and no fed banks; since 11 all three are kept (Audit 70, D-246). Format 11 (PR 70 to 81) upgrades to 12 with no
   snow lying (`water.snow`, Snowmelt 1); its next winter lays it; snow that can't be read is none, the water kept. Format 12 (PR 82 to 100) upgrades to 13 with
-  every tree age as it was (8 bits, 255 at most, widened to 16; Build 101); ages that can't be read drop only the trees. Not saved: the water the woods hold in the ground (`water.soak`,
+  every tree age as it was (8 bits, 255 at most, widened to 16; Build 101); ages that can't be read drop only the trees. Format 14 upgrades to 15 with no stocked salmon (`forest.stocks`, Build 114). Not saved: the water the woods hold in the ground (`water.soak`,
   Links 1, D-254; a loaded valley's ground starts empty and fills within a season).
 - It saves `SAVE_MIN_GAP` (0.5 s) after a stroke is lifted or a button or key is pressed, every `AUTOSAVE_SECONDS` (5 s)
   while the clock runs (`AUTOSAVE_FAST_SECONDS`, 15 s, at 10×; Build 99, D-280), and when the page is hidden or closed.

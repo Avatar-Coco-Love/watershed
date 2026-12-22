@@ -143,7 +143,7 @@ async function run() {
     v.forest.share = 1;
     const calls = []; const ctx = new Proxy({}, { get: (t, q) => q in t ? t[q] : (...a) => calls.push(q), set: (t, q, val) => { t[q] = val; return true; } });
     const drawn = R.drawChevrons(ctx, v.forest, view, 0, 0, 400, 400);
-    check('drawn in the salmon ink, two arms each', drawn === m.length && ctx.strokeStyle === C.SALMON_INK && calls.filter(c => c === 'lineTo').length === 2 * m.length);
+    check('each drawn as a fish (Build 114)', drawn === m.length && ctx.fillStyle === C.FISH_INK && calls.filter(c => c === 'closePath').length === m.length);
   }
   // § the main thread: chevrons that came are relined; the first run in a valley is told once
   {

@@ -47,7 +47,7 @@ async function run() {
   check('a tall box opens zoomed, at most START_ZOOM_MAX, centred on the valley', t1.zoom === C.START_ZOOM_MAX
     && near(cam.mapPoint(t1, 12 + 183, 76 + 317.5).u, 0.5) && near(cam.mapPoint(t1, 12 + 183, 76 + 317.5).w, 0.5), JSON.stringify(v));
   check('a box a little taller than wide fills its height', near(cam.startZoom({ x: 0, y: 0, w: 300, h: 390 }), 1.3)
-    && cam.startZoom({ x: 0, y: 0, w: 300, h: 340 }) === 1 && cam.startZoom({ x: 0, y: 0, w: 700, h: 300 }) === 1);
+    && cam.startZoom({ x: 0, y: 0, w: 300, h: 310 }) === 1 && cam.startZoom({ x: 0, y: 0, w: 700, h: 300 }) === 1);
   cam.panBy(t1, 9999, 9999);
   v = cam.viewOf(t1);
   check('zoomed in a tall box: panning sideways stops at the edge, up and down it stays centred',

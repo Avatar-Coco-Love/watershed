@@ -16,19 +16,19 @@ async function run() {
   const planted = [], painted = [], relined = [];
   const p = makePlant(forest, n, { soil, water: () => water, planted: b => planted.push(b), forestShown: () => shown,
     paintForest: b => painted.push(b), relines: b => relined.push(b) });
-  const box = p.dab(16, 16, 3, C.PLANT_TAP);
+  const box = p.dab(16, 16, 3, 0.5);
   check('a dab on good soil plants and returns its box', !!box && forest.cover[16 * n + 16] > 0, JSON.stringify(box));
   check('it is kept, tells the marks and relines', p.dabs.length === 1 && planted.length === 1 && relined.length === 1);
   check('the Forest sheet is not repainted when it does not show', painted.length === 0);
   water = wt; shown = true;
-  p.dab(14, 14, 2, C.PLANT_TAP);
+  p.dab(14, 14, 2, 0.5);
   check('with the Forest sheet showing and water in, the dab repaints it', painted.length === 1);
-  check('a dab on rock plants nothing and is not kept', p.dab(3, 16, 2, C.PLANT_TAP) === null && p.dabs.length === 2);
-  check('a dab under open water plants nothing', p.dab(28, 16, 2, C.PLANT_TAP) === null && p.dabs.length === 2);
+  check('a dab on rock plants nothing and is not kept', p.dab(3, 16, 2, 0.5) === null && p.dabs.length === 2);
+  check('a dab under open water plants nothing', p.dab(28, 16, 2, 0.5) === null && p.dabs.length === 2);
   const sent = [], link = { plant: d => sent.push(d) };
   p.send(link); p.send(link);
   check('release sends the stroke\'s dabs once, in one message', sent.length === 1 && sent[0].length === 2 && p.dabs.length === 0);
-  p.dab(16, 16, 3, C.PLANT_TAP); p.clear(); p.send(link);
+  p.dab(16, 16, 3, 0.5); p.clear(); p.send(link);
   check('a stroke taken back drops its dabs', sent.length === 1);
   const view = { x: 100, y: 50, side: n * 10 }, at = (x, y) => p.takesAt(view, view.x + (x + 0.5) * 10, view.y + (y + 0.5) * 10);
   check('takesAt: good soil yes, rock no, open water no, off the map no',

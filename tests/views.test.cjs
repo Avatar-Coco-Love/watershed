@@ -97,7 +97,7 @@ async function run() {
 
 // § notes wait (Build 112): the page's own clock is held and moved on by hand, and the seasons too
 // (a season a second, as at 10×), so each step is exact; then once live at 10×, with a pause, other speeds and a hidden page.
-const DAM = 'Beavers have dammed a stream', MISS = 'Tap a dotted ring';
+const DAM = 'Beavers have dammed a stream', MISS = 'Tap a lake or river';
 async function notesWait(browser, load, key, check) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   await ctx.addInitScript(() => { try { localStorage.setItem('watershed.hints', 'all'); localStorage.removeItem('watershed.views'); } catch (_) { /* none */ } });
@@ -129,7 +129,7 @@ async function notesWait(browser, load, key, check) {
   await on(5.1); await says('then the plate comes back', 'Water view: ');
   await on(8.5); await says('for the time it had left', 'Water view: ');
   await on(0.6); await says('and no longer', 'Water', k => k.swatches === 3);
-  await press('s'); await on(1); await tell('inviteNone'); await on(1); await tell('beavers');
+  await press('s'); await on(1); await tell('inviteMiss'); await on(1); await tell('beavers');
   await says('a note told on a reply over the plate waits for the plate', 'Soil view: ');
   await on(4.1); await says('and shows once the plate has had its 5 s', DAM);
 

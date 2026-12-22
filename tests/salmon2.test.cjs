@@ -125,11 +125,8 @@ async function run() {
     fo.fishRings = [3 * N + 3, 30 * N + 30]; fo.fishInvite = 30 * N + 30;
     const m = R.fishRingMarks(fo, view);
     check('each red ring is drawn, the invited one marked', m.length === 2 && !m[0].invited && m[1].invited);
-    for (let y = 0; y < N; y++) fo.fed.push(y * N + 21);
-    const near = R.fedMarks(fo, view), wide = R.fedMarks(fo, { x: 0, y: 0, side: 80 });
-    check(`fed banks: at most one dot in each SALMON_FED_PX (${C.SALMON_FED_PX}) square, fewer zoomed out`, near.length === N && wide.length < near.length && wide.length >= Math.floor(80 / C.SALMON_FED_PX), `${near.length} ${wide.length}`);
     const calls = []; const ctx = new Proxy({}, { get: (t, q) => q in t ? t[q] : (...a) => calls.push(q), set: (t, q, val) => { t[q] = val; return true; } });
-    check('dots and rings draw in the salmon ink', R.drawFed(ctx, fo, view, 0, 0, 400, 400) === N && R.drawFishRings(ctx, fo, view, 0, 0, 400, 400) === 2 && ctx.strokeStyle === C.SALMON_INK);
+    check('rings draw in the salmon ink', R.drawFishRings(ctx, fo, view, 0, 0, 400, 400) === 2 && ctx.strokeStyle === C.SALMON_INK);
   }
   // § the main thread: rings and fed banks relined; the first of each told once
   {

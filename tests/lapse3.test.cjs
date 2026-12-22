@@ -18,6 +18,12 @@ async function run() {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true });
       const page = await ctx.newPage(); page.on('pageerror', e => errors.push(`${w}×${h}: ${e.message}`));
       await page.goto(srv.url + '?seed=11&new=1'); await ready(page);
+      // Woods over the valley, here and in the Worker: the sheets are told apart by them (B-026: with none, Forest against
+      // Water compared two pale lands, and a slow machine, with less water run, turned it round).
+      await page.evaluate(async () => { const w = window.__ws, { plantDab } = await import('./src/sim/forest.js'), dabs = [];
+        for (let y = 16; y < 256; y += 24) for (let x = 16; x < 256; x += 24) dabs.push([x, y, 20, 1000]);
+        for (const d of dabs) plantDab(w.forest, w.soil.depth, null, ...d);
+        w.link.plant(dabs); });
       await toSeason(page, 2);
       for (let y = 10; y <= 60; y += 10) await toSeason(page, (y - 1) * 4 + 2);
       await page.evaluate(() => window.__ws.lapse.open());

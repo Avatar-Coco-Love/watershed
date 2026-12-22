@@ -17,9 +17,10 @@ feed the soil. Pillar 3 (slow cause, visible effect) in one tool.
   16 bits √): about +350 KB on a 256² save (measured; ~875 KB in all). A format-3 save upgrades with no trees.
 
 ## § planting (Forest 1; Q-018 a placeholder)
-- A third land tool, **Plant** (button beside Raise and Lower, key P), with the same soft brush: a tap plants
-  `PLANT_TAP` (half) a sapling at the centre, holding `PLANT_RATE` (2) saplings a second, never past `FOREST_SAPLING`
-  (0.15); the new growth is age 0 (a cover-weighted mix where trees stood). Free and unlimited, like the brush.
+- A third land tool, **Plant** (key P). Build 113 (D-294): the ring fills at once with full saplings (`FOREST_SAPLING`,
+  0.15) right to its edge; its smallest size is one cell, one tree. New growth is age 0 (a cover-weighted mix where
+  trees stood). Free and unlimited. Every map square with trees shows a mark, bigger as the cover grows.
+- **Clear** (Build 114, D-296): Plant's second button takes every tree in the ring away, with no deadwood.
 - Saplings take only on soil (depth ≥ `SOIL_BARE`) and not under open water; on rock or in a lake the brush does nothing
   there (the ring shows it: a dashed edge where nothing will take). Raise and Lower never clear trees; land lowered
   under water drowns them in time (below).

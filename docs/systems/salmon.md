@@ -11,14 +11,10 @@ slopes upstream), cool shaded streams (woods on the banks) and pools to grow in 
 system already built feeds it (pillar 1), and a bare, eroding valley has none (pillar 3: plant now, fish in decades).
 Salmon come after beavers (D-112), so the ponds are there to help them.
 
-## Measured before writing (256², seeds 1 to 4, 30 to 60 years, scratch rules below)
-- **Water that reaches the mouth** (the open bottom edge, `OPEN_EDGES`): following each river cell down its water
-  surface (steepest of 8 ways), seed 1 sends 59% of its river cells to the mouth; seeds 2, 3 and 4 only 1, 9 and 0%.
-  The rest (41 to 97%) ends in a lake with no outlet, whose water leaves by drying. Waterfalls are not the block: a
-  climb limit from 0.005 to none changes the reach by 1 to 9 points.
-- **Gravel** (a reached stream cell with wood within 4 cells summing 6+, under 1e-4 silt laid that year, soil under
-  0.02): idle none (no shade); novice seed 1 550 to 1540 cells, seeds 2 to 4 0 to 75.
-- So on most valleys the run is closed until the player opens a way from a lake to the mouth (Q-037).
+## Stocked (Build 114, D-295; `src/sim/stock.js`)
+- Invite on any water puts 20 salmon in there: `forest.stocks`, [cell, fish, ...]. Each autumn, after the run: on its way with
+  gravel they join it; elsewhere they grow (12 cells of water, trees on a quarter of the shore) or halve.
+- Drawn all year as fish (`forest.fishSpots`). The run's chevrons are fish too; fed banks are no longer drawn.
 
 ## The rule (Salmon 1)
 - **The way up:** once a year (autumn), from the mouth's water cells upstream through cells whose water runs down to

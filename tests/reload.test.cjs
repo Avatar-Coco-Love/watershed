@@ -58,14 +58,15 @@ async function run() {
     let c = 0; for (let i = 0; i < N * N; i++) c += Math.hypot(r2.fx[i], r2.fy[i]);
     check('after loading a save with no flow, the rivers read at over a third of their flow from the first step', c > a / 3, `${a.toFixed(4)} → ${c.toFixed(4)}`);
   }
-  // § the main thread relines the fed banks only when they change (B-019)
+  // § the main thread relines the stocked fish only when they change (as B-019)
   {
     const f = Fo.makeForest(N), lines = []; let told = 0;
     const tw = makeTreeWork(f, N, { onScreen: () => true, relines: b => lines.push(b), fedBanks: () => told++ });
     tw.salmon([0, 0, 0, 0, 20], [], 1, [5 * N + 4, 5 * N + 5]);
-    const first = tw.queue.length; tw.queue.length = 0;
-    tw.salmon([0, 0, 0, 0, 20], [], 1, [5 * N + 4, 5 * N + 5]);
-    check('the same fed banks sent again (every season) queue no relines', first > 0 && tw.queue.length === 0, `${first} then ${tw.queue.length}`);
+    check('fed banks are not drawn, so they queue no relines (Build 114)', tw.queue.length === 0 && told === 1);
+    tw.stocks([5 * N + 4, 20], [5 * N + 4]); const first = tw.queue.length; tw.queue.length = 0;
+    tw.stocks([5 * N + 4, 30], [5 * N + 4]);
+    check('the same fish sent again (every season) queue no relines', first > 0 && tw.queue.length === 0, `${first} then ${tw.queue.length}`);
     const g = Fo.makeForest(N, { fed: [5 * N + 4] }), tw2 = makeTreeWork(g, N, { onScreen: () => true, relines: () => {}, fedBanks: () => told++ });
     told = 0; tw2.salmon([0, 0, 0, 0, 0], [], 0, [5 * N + 4]);
     check('fed banks kept from a save are not told again on the first season after the load', told === 0);

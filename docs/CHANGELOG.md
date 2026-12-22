@@ -2,6 +2,23 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.114 (2026-12-22)
+- **Put salmon where you want them.** Choose Invite, then tap any lake or river: 20 salmon go in there. In a lake with
+  trees on its shore they stay and grow; on a bare shore they dwindle over a few years, time to plant. In a river to the
+  sea they join the autumn run once there is clean, shaded gravel. Rings work as before.
+- **Fish, not red dots.** Salmon now show as small fish in the water. The red dots along the banks are gone; those banks
+  still grow faster.
+- **Clear trees.** With Plant chosen, the button beside the size turns from Planting to Clearing. On a computer, G or
+  the right mouse button.
+
+## v0.3.113 (2026-12-22)
+- **A brush you can aim.** A new plate by the tools sets the brush: − and + for five sizes, from a small point to a
+  broad hill, and a button for how fast land moves: **Gentle** (the new start), **Steady** or **Strong** (as it was).
+  A quick tap is now only a small nudge, never the start of a mountain. Your choices are remembered.
+- **Trees stand where you put them.** Planting fills the ring at once, right to its edge. At its smallest, Plant sets
+  one tree exactly where you tap, and dragging draws a line of them. Young woods show as small trees that grow.
+- On a computer: **[** and **]** change the size, **G** the speed.
+
 ## v0.3.112 (2026-12-22)
 - **No news lost behind a first-time note.** The first time you open a sheet, a note explains it. News that came
   meanwhile ("Beavers have dammed a stream") could be gone at 10× before you saw it. It now waits its turn: the
@@ -99,23 +116,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **How to play follows a turned phone.** With How to play open, turn the phone: the lines about the bar's buttons
   now change at once to match the bar you see (one sheet button and one speed button upright; every sheet and speed
   sideways). Before, they changed only when the page was opened again.
-
-## v0.3.91 (2026-12-16)
-- **Snowy and thin winters.** Some winters are snowy: the white reaches far down the slopes, and the streams below
-  run fuller into summer. Some are thin: only the peaks go white and the rain runs off at once. The clock plate says
-  **Snowy winter** or **Thin winter** while it lasts. About one winter in eight each way, from Year 4.
-
-## v0.3.90 (2026-12-16)
-- **A check-up, nothing new to see.** The time-lapse, the snow and the frame rate were looked over on phone and PC
-  sizes: no bugs found in the game, speed the same as ten versions ago. Behind the scenes, two new checks keep the notes honest.
-
-## v0.3.89 (2026-12-16)
-- **Sheets in the time-lapse.** Under the year line, three buttons: **Map**, **Forest** and **Water**. Forest shows
-  your woods strong over pale land; Water shows the lakes and rivers. Play or scrub on any of them to watch the
-  woods spread or the rivers wander over the centuries (keys F, W and M). The share picture stays the Map.
-
-## v0.3.88 (2026-12-15)
-- **The years that mattered.** The time-lapse's bar now has marks: blue for each wet year, ochre where a dry spell
-  began, and taller ones for a big fire (red), your valley's first beaver dam (brown) and its first salmon run
-  (grey). Tap a mark to jump there: the line under the picture says what happened ("Year 212 · a wet year"). On a
-  keyboard, Shift+← → go mark to mark. The share picture's strip now prefers years with a fire, a dam or a run.

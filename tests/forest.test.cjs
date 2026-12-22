@@ -118,11 +118,11 @@ async function run() {
     fn.cover.every(c => c >= 0 && c <= 1 && Number.isFinite(c)) && fn.dead.every(d => d >= 0 && Number.isFinite(d)) && sn.depth.every((d, i) => d >= 0 && d <= tn.height[i] + 1e-6) && F.forestShares(fn).wooded > 0,
     JSON.stringify(F.forestShares(fn)));
 
-  // § tree marks: more where the cover is higher, none below FOREST_MARK_MIN or on open water, fixed as the view pans
+  // § tree marks: every square with trees shows one, bigger where the cover is higher (Build 113), none below FOREST_MARK_MIN or on open water, fixed as the view pans
   const fm = F.makeForest(64); for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) fm.cover[y * 64 + x] = x < 16 ? 0.05 : x < 32 ? 0.3 : 1;
   const view = { x: 0, y: 0, side: 640 }, marks = findMarks(fm, null, view, 0, 0, 640, 640);
   const band = (a, b) => { let c = 0; for (let i = 0; i < marks.length; i += 2) if (marks[i] >= a * 10 && marks[i] < b * 10) c++; return c; };
-  check('tree marks: none below 0.1 cover, more under a closed canopy', band(0, 15) === 0 && band(17, 31) > 0 && band(33, 64) > band(17, 31) * 1.5, `${band(0, 15)} / ${band(17, 31)} / ${band(33, 64)}`);
+  check('tree marks: none below 0.1 cover, one in every young cell and every square of a closed wood (half a cell a side here)', band(0, 16) === 0 && band(16, 32) === 16 * 64 && band(32, 64) === 32 * 64 * 4, `${band(0, 16)} / ${band(16, 32)} / ${band(32, 64)}`);
   const lakeW = new Float32Array(64 * 64).fill(C.WATER_SHOW * 2);
   check('no tree marks on open water', findMarks(fm, lakeW, view, 0, 0, 640, 640).length === 0);
   const moved = findMarks(fm, null, { x: 37, y: -11, side: 640 }, 0, 0, 640, 640), here = new Set();
