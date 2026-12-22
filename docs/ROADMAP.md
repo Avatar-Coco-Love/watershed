@@ -54,22 +54,15 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
   (Q-004); Spec: `systems/scenarios.md` (Design 75). (Later's first-scenario line: archived)
 - [x] PRs 75 to 97 (Design 75 to Build 97): moved word for word to `archive/roadmap-done.md` (the last in Build 98)
 - [x] PRs 98 to 103 (Build 98 to Build 103): moved word for word to `archive/roadmap-done.md` in Build 104
-- [x] Build 104: the first time each sheet shows, a plate says what it shows and how to get back to the map
-  (PR 104, D-284, D-285, `systems/views.md`). From the owner's playtest of 0.3.103 (D-284, owner: build them now):
-- [x] Design 105: specs for the sea arrows (`systems/views.md`, D-286), the salmon "what's missing" notes
-  (`systems/salmon-notes.md`, D-287) and sea-reaching start valleys (`systems/sea.md`, D-288, Q-048), measured with
-  `tools/sea-run.cjs` (PR 105). Build order (Claude-led pick, D-288):
-- [x] Build 106: the sea arrows: strong ink on rivers whose water reaches the mouth, faded on those that end in a
-  lake (`systems/views.md` § the sea arrows; PR 106)
-- [x] Build 107: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (PR 107; main.js 347
-  lines, cap 360; its Debt line moved word for word)
+- [x] PRs 104 to 107 (Build 104 to Build 107): moved word for word to `archive/roadmap-done.md` in Build 112
 - [x] Build 108: salmon "what's missing" notes, one need now and then (`systems/salmon-notes.md`; PR 108,
   `ui/needs.js`)
 - [x] Build 109: sea-reaching start valleys (`systems/sea.md`; `SAVE_FORMAT` 14 keeps old valleys' start land;
   PR 109: 24 of 32 at Year 10, D-290, Q-049)
 - [x] Audit 110: PRs 101 to 109; the salmon note told last year's need (B-023), notes lasted 1 s at 10× (B-024); PR 110
 - [x] Build 111: the goals' machinery, `src/sim/goals.js` (`systems/scenarios.md` § checking, D-292; PR 111)
-- [ ] Build 112: a note waits for a sheet's first-time plate (`systems/views.md`, last section). Needs nothing from the owner
+- [x] Build 112: a note waits for a sheet's first-time plate (`systems/views.md`, last section, D-293; PR 112)
+- [ ] Build 113: Space always pauses, also after a click on the bar (B-025, `systems/help.md`, last section). Needs nothing from the owner
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
@@ -82,7 +75,7 @@ Fixed items move word for word to `archive/roadmap-done.md`.
   growing wood 12.2–14.1 / 26.5–31.1; Audit 100's build (2 runs): 10× 9.5–10.9 / 24.2–26.7, water sheet 9.9–11.8 /
   24.4–36.9, fire front 9.1–12.0 / 26.5–31.5, pinch 7.7–10.3 / 19.3–24.1, growing wood 13.8–15.2 / 29.3–32.4.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
-- A note told while a sheet's first-time plate shows can be missed at 10× (Audit 110): Build 112. Claude: UI
+- B-025: after a mouse click on a bar button, Space presses it again instead of pausing (Build 112): Build 113. Claude: UI
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code

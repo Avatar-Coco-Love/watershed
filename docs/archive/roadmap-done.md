@@ -254,3 +254,15 @@ From Later:
 - [x] Build 103: `npm run touch` also checks How to play and the confirm plate (PR 103, D-283; its Debt line moved word for word)
 - `src/main.js` is 389 lines, one under the `docs.test` soft cap (390): the next PR that grows it fails. The layout
   move (Build 107) takes § layout out (`systems/upkeep.md`). Claude: code
+
+## Moved in Build 112 (word for word from ROADMAP M3 and Debt)
+- [x] Build 104: the first time each sheet shows, a plate says what it shows and how to get back to the map
+  (PR 104, D-284, D-285, `systems/views.md`). From the owner's playtest of 0.3.103 (D-284, owner: build them now):
+- [x] Design 105: specs for the sea arrows (`systems/views.md`, D-286), the salmon "what's missing" notes
+  (`systems/salmon-notes.md`, D-287) and sea-reaching start valleys (`systems/sea.md`, D-288, Q-048), measured with
+  `tools/sea-run.cjs` (PR 105). Build order (Claude-led pick, D-288):
+- [x] Build 106: the sea arrows: strong ink on rivers whose water reaches the mouth, faded on those that end in a
+  lake (`systems/views.md` § the sea arrows; PR 106)
+- [x] Build 107: § layout and § start view move out of `src/main.js` into `src/ui/layout.js` (PR 107; main.js 347
+  lines, cap 360; its Debt line moved word for word)
+- A note told while a sheet's first-time plate shows can be missed at 10× (Audit 110): Build 112. Claude: UI

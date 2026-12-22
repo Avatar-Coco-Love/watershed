@@ -75,3 +75,7 @@ once it shows; a newer note takes its place at once. And land 2 (D-289, D-290) i
 a saved valley's Change sheet makes Year 1 again from its land number, so another `FILL_DROP` (Q-049) must be land 3.
 Not chosen: a queue of notes (old news by the time it shows); slowing the clock while a note shows (the player chose
 10×); saving the fill's numbers in each save (a land number says it already).
+
+### D-293 A note waits for a first-time plate, which gives way at 5 s (Claude: UI, Build 112)
+As `systems/views.md`, last section. A note cut short by a new plate waits again; a reply to a tap goes over a plate and
+never waits. Not chosen: the note over the plate at once (the plate shows once ever); the full 12 s (old news).

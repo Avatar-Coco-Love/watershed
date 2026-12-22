@@ -40,3 +40,23 @@ Lower exists on touch, or what the keys are. On a PC the keys are named only in 
 - **Tests (in `help.test.cjs` and `hint.test.cjs`):** after the button the shape hint shows; a stroke moves it on as on
   a first visit; a reload keeps the steps where they got to; the save is byte for byte the same; the hint flag is
   the only storage key touched.
+
+## Space always pauses (Build 113, spec; B-025; Claude: UI, change any with one line)
+- **Why:** on a PC, click a bar button and it keeps the browser's focus, so the next Space presses it again and does not
+  pause. Seen on 0.3.112 at 1280×800: click Water, Space: back to the map; click 10× or Plant, Space: nothing; click
+  Pause, Space: plays (right, by luck); Menu → Continue, Space: the menu opens again. Enter (hold the brush) is
+  lost the same way. How to play and the Pause button both say Space pauses (pillar 5: one tap away).
+- **Where:** `src/ui/hud.js` § buttons and § keyboard, `src/ui/menu.js` (closing gives the focus back to Menu), and
+  `src/ui/lapse.js` if closing it does the same. No new words, no save change.
+- **Rules:**
+  1. A bar or Menu button pressed by pointer (mouse, touch, pen) does not keep the focus: the next Space pauses or
+     plays, once, and the next Enter or E holds the brush.
+  2. A button reached with Tab keeps today's rule: Space or Enter presses it (B-004), and it keeps the focus after.
+     Tell the two apart by the click itself (`event.detail` is 0 for a key's click), not by a guess about the device.
+  3. The menu, opened by pointer and closed by Continue, a tap outside or Esc, leaves no button focused; opened by
+     keyboard, it gives the focus back to Menu as now. Inside the menu and the time-lapse nothing changes.
+  4. A held stroke is not ended by the change of focus (`blur` on the window ends a held Enter, B-002: check it still does).
+- **Tests (a new `tests/space.test.cjs`, at 1280×800 with a mouse and 390×844 by touch):** click each bar button, press
+  Space: the clock's pause flips once and the sheet, tool and speed stay; click Plant, hold Enter: the brush holds;
+  Tab to Water, Space: the sheet changes and the clock runs on; Menu → Continue, Space: pauses, the menu stays shut; M,
+  Esc, then Menu has the focus. Must fail on 0.3.112. `help.test` and `menu.test` stay green. One screenshot is enough.
