@@ -42,22 +42,42 @@ export function bodyOf(water, forest, size, start) {
   }
   return { cells, seen, shade: shore ? wooded / shore : 0 };
 }
+// § how they fare (Build 118, systems/stocked.md): the one answer the year below, the reply to a tap, the news and the
+// paler fish all read. For salmon in the water at cell `at`, `fish` of them, next autumn: 'run' (it is on the run's way and
+// there is gravel: they join it), 'soon' (on the way, no gravel yet), 'small' (too few cells), 'bare' (too few trees on its
+// shore), 'grows' or 'full'. All but 'run' live by the water itself: `suits` says whether they grow, up to `cap`, or halve.
+const joins = (way, room, at) => !!(way && way[at]) && room > 0;
+export function stockState(forest, water, size, way, room, at, fish = 0, body = bodyOf(water, forest, size, at)) {
+  const big = body.cells.length >= C.STOCK_CELLS, suits = big && body.shade >= C.STOCK_SHADE;
+  const cap = Math.max(1, Math.floor(body.cells.length * C.STOCK_PER_CELL)), run = joins(way, room, at);
+  const state = run ? 'run' : way && way[at] ? 'soon' : !big ? 'small' : !suits ? 'bare' : fish >= cap ? 'full' : 'grows';
+  return { state, suits, cap, thins: !run && !suits, body };
+}
+// All the salmon put in by hand that live in one body of water.
+export function fishIn(forest, water, size, body) {
+  const s = forest.stocks || [], has = new Set(body.cells);
+  let sum = 0;
+  for (let q = 0; q < s.length; q += 2) if (has.has(waterNear(water, forest.wet, size, s[q] % size, Math.floor(s[q] / size), C.STOCK_SEEK))) sum += s[q + 1];
+  return sum;
+}
 // § where the fish show: for each stock its own cell first, then others of its water, spread out by a fixed draw, more
 // of them the more fish. Worked out by the Worker each season, and here at once when the player puts salmon in.
-export function stockSpots(forest, water, size) {
-  const out = [], s = forest.stocks || [];
+// `spots` where they show, `pale` those of them whose water does not suit them (drawn paler, Build 118).
+export function stockSpots(forest, water, size, way = null, room = 0) {
+  const spots = [], pale = [], s = forest.stocks || [];
   for (let q = 0; q < s.length; q += 2) {
     const at = waterNear(water, forest.wet, size, s[q] % size, Math.floor(s[q] / size), C.STOCK_SEEK);
     if (at < 0) continue;
     const want = Math.min(C.STOCK_MARKS, Math.ceil(Math.sqrt(s[q + 1]) / 1.5)), mine = [at];
-    const body = bodyOf(water, forest, size, at).cells.map(c => [hash32(SALT_FISH, c), c]).sort((a, b) => a[0] - b[0]);
+    const { thins, body: { cells } } = stockState(forest, water, size, way, room, at, s[q + 1]);
+    const body = cells.map(c => [hash32(SALT_FISH, c), c]).sort((a, b) => a[0] - b[0]);
     for (const [, c] of body) {
       if (mine.length >= want) break;
       if (mine.every(m => (m % size - c % size) ** 2 + (Math.floor(m / size) - Math.floor(c / size)) ** 2 >= C.STOCK_APART ** 2)) mine.push(c);
     }
-    out.push(...mine);
+    spots.push(...mine); if (thins) pale.push(...mine);
   }
-  return out;
+  return { spots, pale };
 }
 // Put salmon in at `cell`: more fish where that spot has some, a new stock elsewhere; past STOCK_MAX the oldest goes.
 export function addStock(forest, cell) {
@@ -67,24 +87,32 @@ export function addStock(forest, cell) {
   if (s.length > C.STOCK_MAX * 2) s.splice(0, 2);
 }
 // § a year. `way`: the run's way (1 a cell); `room`: the spawners the gravel holds. Returns the fish that join the run.
+// Build 118: `forest.stockNews` gets the one piece of news of the year, the first of NEWS that came true, or ''. Each stock
+// tells each kind once (`forest.stockTold`: cell → kinds told; kept for the visit, not saved, never read by the rule).
+const NEWS = ['stockBare', 'stockSmall', 'stockSoon', 'stockJoined', 'stockFull'];
+const DWINDLE = { bare: 'stockBare', small: 'stockSmall', soon: 'stockSoon' };
 export function yearStocks(forest, water, way, room) {
-  const s = forest.stocks || [], size = water.size, left = [], bodies = [];
+  const s = forest.stocks || [], size = water.size, left = [], bodies = [], was = forest.stockTold || new Map(), news = [];
   let join = 0;
   for (let q = 0; q < s.length; q += 2) {
     const at = waterNear(water, forest.wet, size, s[q] % size, Math.floor(s[q] / size), C.STOCK_SEEK);
     if (at < 0) continue; // the water is gone, and they with it
-    if (way[at] && room > 0) { join += s[q + 1]; continue; }
-    const same = bodies.find(b => b.seen[at] && b.has.has(at));
-    if (same) { left[same.slot + 1] += s[q + 1]; continue; } // two stocks in one lake are one
-    const b = bodyOf(water, forest, size, at); bodies.push({ ...b, has: new Set(b.cells), slot: left.length });
+    if (joins(way, room, at)) { join += s[q + 1]; news.push(['stockJoined', new Set()]); continue; }
+    const same = bodies.find(b => b.seen[at] && b.has.has(at)), told = was.get(s[q]) || [];
+    if (same) { left[same.slot + 1] += s[q + 1]; for (const k of told) same.told.add(k); continue; } // two stocks in one lake are one
+    const b = bodyOf(water, forest, size, at); bodies.push({ ...b, has: new Set(b.cells), slot: left.length, told: new Set(told) });
     left.push(at, s[q + 1]);
   }
-  forest.stocks = [];
+  forest.stocks = []; forest.stockTold = new Map();
   for (const b of bodies) {
-    const suits = b.cells.length >= C.STOCK_CELLS && b.shade >= C.STOCK_SHADE, was = left[b.slot + 1];
-    const cap = Math.max(1, Math.floor(b.cells.length * C.STOCK_PER_CELL));
-    const now = suits ? Math.min(Math.max(cap, 1), Math.ceil(was * C.STOCK_GROW)) : Math.floor(was / 2);
-    if (now > 0) forest.stocks.push(left[b.slot], now);
+    const at = left[b.slot], fish = left[b.slot + 1], { state, suits, cap } = stockState(forest, water, size, way, room, at, fish, b);
+    const now = suits ? Math.min(cap, Math.ceil(fish * C.STOCK_GROW)) : Math.floor(fish / 2);
+    if (now <= 0) continue;
+    forest.stocks.push(at, now); forest.stockTold.set(at, b.told);
+    if (!suits) news.push([DWINDLE[state], b.told]);
+    else if (fish < cap && now === cap) news.push(['stockFull', b.told]);
   }
+  forest.stockNews = NEWS.find(k => news.some(([n, told]) => n === k && !told.has(k))) || '';
+  for (const [n, told] of news) if (n === forest.stockNews) told.add(n); // one note speaks for all it is true of
   return join;
 }

@@ -60,8 +60,8 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - The seventh run of 6 (D-297), PRs 114 to 119:
 - [x] Build 117: every tap gets an answer: replies and news show over the first-minute hints (B-027), Plant says why
   no tree took, Plant always starts on Planting (`systems/replies.md`, D-300; PR 117)
-- [ ] Build 118: your salmon tell you how they fare: a true reply for each lake, news when they dwindle, fill the lake
-  or leave for the run, paler fish where it does not suit them (`systems/stocked.md`)
+- [x] Build 118: your salmon tell you how they fare: a true reply for each lake, news when they dwindle, fill the lake
+  or leave for the run, paler fish where it does not suit them (`systems/stocked.md`, D-301; PR 118)
 - [ ] Build 119: lake salmon feed the trees on their shore, as a river's run feeds its banks (D-299; `systems/stocked.md`, last
   section). Then Audit 120
 - After the run (was Build 119, D-298; moved by D-299):

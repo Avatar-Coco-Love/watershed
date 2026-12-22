@@ -70,7 +70,8 @@ async function run() {
     return { page, errors };
   };
   // The key's clock held and moved by hand (the hint's by its own tick), paused, as in views.test.
-  const hold = page => page.evaluate(() => { window.__ws.game.clock.paused = true; window.__t = performance.now(); performance.now = () => window.__t; });
+  // News of the salmon a tap here puts in is left out: it comes when the Worker says (tests/stock2.test.cjs).
+  const hold = page => page.evaluate(() => { window.__ws.key.news = () => {}; window.__ws.game.clock.paused = true; window.__t = performance.now(); performance.now = () => window.__t; });
   const on = async (page, s, hint = 0) => { await page.evaluate(([s, h]) => { const w = window.__ws; window.__t += s * 1000; if (h) w.hint.tick(h); w.key.sync(); w.key.sync(); }, [s, hint]); await frame(page); };
   const tell = async (page, w) => { await page.evaluate(w => window.__ws.key.tell(w), w); await frame(page); };
   try {
@@ -153,9 +154,11 @@ async function run() {
     // § every line at 320 px, over a hint
     const S = await open(320, 568, true); await hold(S.page);
     const lines = await S.page.evaluate(async () => { const K = await import('./src/ui/key.js'); return Object.entries(K.NOTES).filter(([k]) => (K.REPLIES || []).includes(k)); });
+    const fare = await S.page.evaluate(async () => { const { stockedText } = await import('./src/ui/stockwords.js'); return ['grows', 'full', 'bare', 'small', 'run'].map(s => stockedText(s, 1234, 1234)); }); // the longest each gets
+    for (const text of fare) lines.push(['stocked', text]);
     const long = [];
-    for (const [k, text] of lines) { await tell(S.page, k); r = await read(S.page); if (r.key !== text || r.rows > 2 || !r.clear) long.push([k, r]); await on(S.page, 5.1); }
-    check('320 px: every reply shows over the hint, whole, in two lines at most', lines.length === 9 && !long.length, long.length ? long : `${lines.length}`);
+    for (const [k, text] of lines) { await S.page.evaluate(([k, t]) => window.__ws.key.tell(k, t), [k, text]); await frame(S.page); r = await read(S.page); if (r.key !== text || r.rows > 2 || !r.clear) long.push([k, r]); await on(S.page, 5.1); }
+    check('320 px: every reply shows over the hint, whole, in two lines at most', lines.length === 12 && !long.length, long.length ? long : `${lines.length}`);
     const ds = await spotOf(S.page, 'dry'); await S.page.touchscreen.tap(ds.px, ds.py); await S.page.keyboard.press('3'); await frame(S.page);
     r = await read(S.page); check('320 px: the 10× hint is two lines at most', r.hint && r.hint.startsWith('Now tap') && r.rows <= 2 && r.clear, r);
     check('320 px: no errors', !S.errors.length, S.errors.join(' | ')); await S.page.context().close();

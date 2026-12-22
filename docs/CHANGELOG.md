@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.119 (2026-12-22)
+- **Your salmon tell you how they fare.** Put salmon in and the answer is about that very water: it suits them, it needs
+  trees on a quarter of its shore, it is too small, it is full, or they will run upstream. Tap again and it says how many live there.
+- **You hear what becomes of them:** when they first dwindle and why, when they join the autumn run, when they fill their lake.
+- **Paler fish** live in water that does not suit them, so you can see which shore to plant.
+
 ## v0.3.118 (2026-12-22)
 - **Every tap gets an answer.** While the first hints showed, Invite put salmon in, or did nothing, without a word. Its
   answer now shows at once, and the hint then comes back. News ("Beavers have dammed a stream") waits its turn behind a
@@ -94,15 +100,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **Today's valley.** Menu → Today's valley starts the day's survey sheet: the same valley for everyone who plays
   today, a new one each day at midnight UTC (morning in Asia, evening the day before in the Americas). It asks first,
   as New valley does, since it replaces the valley you have. On today's valley the menu says so.
-
-## v0.3.101 (2026-12-17)
-- **Very old woods keep their age.** A stand older than 255 years used to come back from a save as 255 years old;
-  now it keeps its true age. Older saves load as before, every tree as it was.
-
-## v0.3.100 (2026-12-17)
-- **Nothing you see changes.** A check-up of the last nine updates: no bugs found, the game runs as fast as it did
-  ten updates ago, and the layout check now covers the "Snowy winter" line on the clock plate.
-
-## v0.3.99 (2026-12-17)
-- **Fewer pauses to save.** At 10× the valley is saved every 15 seconds instead of every 5, and a key or button that
-  changes nothing no longer saves it again. Hiding or closing the page still keeps everything.

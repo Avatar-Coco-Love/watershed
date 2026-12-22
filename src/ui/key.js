@@ -10,6 +10,7 @@ import { LOST, GAINED } from '../render/change.js';
 import * as C from '../config.js';
 import { makeViews, introText } from './views.js';
 import { makeNeeds, NEEDS } from './needs.js';
+import { STOCK_NEWS } from './stockwords.js';
 
 // § wording (Claude-led; change any with one line). Two lines at most at 320 px (tests/key.test.cjs).
 export const KEYS = {
@@ -22,12 +23,10 @@ export const KEYS = {
 };
 // A note (Beavers 1, systems/beavers.md § look): one line in the key's place for one season
 // (NOTE_SECONDS at least, B-024: at 10× a season is a second), on any sheet, then the key.
-export const NOTES = { beavers: 'Beavers have dammed a stream',
+export const NOTES = { ...STOCK_NEWS, beavers: 'Beavers have dammed a stream',
   // Beavers 2: leaving, and the Invite tool (ui/invite.js).
   left: 'Beavers have left their pond', invited: 'Invited: beavers come next spring',
   inviteMiss: 'Tap a lake or river to add salmon, or a brown ring to invite beavers', 
-  stockedRun: 'Salmon added: next autumn they run upstream if there is clean, shaded gravel',
-  stockedLake: 'Salmon added: they stay if this lake keeps its water and has trees on its shore',
   // Salmon 1 (systems/salmon.md § look): a valley's first run.
   salmon: 'Salmon are running up the river',
   // Salmon 2: the red rings, inviting salmon, and the banks they feed.
@@ -39,7 +38,7 @@ export const NOTES = { beavers: 'Beavers have dammed a stream',
   plantFull: 'This ground is full of trees already', plantClear: 'No trees here to clear', fed: 'Salmon feed the banks: woods there grow faster' };
 // Replies to the player's own tap: these show at once, for NOTE_SECONDS, even over a sheet's first-time plate (Build 112) or a
 // first-minute hint (Build 117).
-export const REPLIES = ['invited', 'fishInvited', 'inviteMiss', 'stockedRun', 'stockedLake', 'plantWater', 'plantRock', 'plantFull', 'plantClear'];
+export const REPLIES = ['invited', 'fishInvited', 'inviteMiss', 'stocked', 'plantWater', 'plantRock', 'plantFull', 'plantClear'];
 export const swatchColour = c => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${c[3]})`;
 
 // Salmon 1: while the run's chevrons show (autumn), the Water sheet's note ends with the run, so no hidden number decides.
@@ -69,7 +68,7 @@ export function makeKey(game, hint, run = () => 0, fish = () => null) {
   let waits = false, reply = false, over = null;
   // Build 117 (systems/replies.md): cover: the note stands in a first-minute hint's place; held: news told while a reply
   // is up, or cut short by one: it is told again when the reply ends.
-  let cover = false, held = null;
+  let cover = false, held = null, later = null; // later: news that gives way to all other notes (Build 118: news())
   const needs = makeNeeds(), views = makeViews(), bar = document.getElementById('bar');
   const coarse = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   function uncover(now) { if (over !== null && intro) { intro.from += now - over; intro.until += now - over; } over = null; }
@@ -97,6 +96,7 @@ export function makeKey(game, hint, run = () => 0, fish = () => null) {
   function sync() {
     const spot = hint.spot, hinting = hint.showing, room = !!spot && !hinting, now = performance.now();
     if (note && isOver(now)) { note = null; reply = false; uncover(now); if (held) { const h = held; held = null; setNote(h); } }
+    if (later && !note) { setNote(later); later = null; }
     if (note && hinting && !cover) { // under a first-minute hint: a reply goes over it, news waits its turn
       if (reply || hint.givesWay) cover = true; else { waits = true; noteFrom = null; }
     }
@@ -126,9 +126,11 @@ export function makeKey(game, hint, run = () => 0, fish = () => null) {
   // Show NOTES[which] (or a salmon need, NEEDS[which]) from now until a season has passed on the clock
   // and it has been up for NOTE_SECONDS; a newer note takes its place at once. While a sheet's first-time plate shows
   // it waits (Build 112), unless it is a reply.
-  function tell(which) { setNote(NOTES[which] || NEEDS[which], REPLIES.includes(which)); sync(); }
+  function tell(which, text = NOTES[which] || NEEDS[which]) { setNote(text, REPLIES.includes(which)); sync(); }
+  // News that waits until no other note is up, and is then told as any news; a newer one takes its place.
+  function news(which) { later = NOTES[which]; }
   // again(): How to play's "Show the first hints again" brings the sheets' first-time plates back too.
   function again() { views.again(); intro = null; over = null; cover = false; sync(); }
-  return { sync, tell, again, needs, get note() { return note; }, get intro() { return intro && intro.sheet; },
+  return { sync, tell, news, again, needs, get note() { return note; }, get intro() { return intro && intro.sheet; },
     get sheet() { return shown && !note && !intro ? shown.split(' ')[0] : null; } };
 }

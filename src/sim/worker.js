@@ -6,7 +6,8 @@
 //               { type: 'invite', cell, seq, fish } the player invited beavers to a ring (sim/beaver.js; the next spring),
 //                                                  or with `fish` salmon to a red ring (sim/salmon.js, Salmon 2)
 //               { type: 'stock', cell, seq }        the player put salmon in the water at a cell (sim/stock.js); `stocks` and
-//                                                  `fishSpots` (where the fish show) come back with the trees
+//                                                  `fishSpots` (where the fish show; `fishPale`: those whose water does not
+//                                                  suit them) come back with the trees; `stockNews` once, with the autumn's (Build 118)
 //               { type: 'steps', n }                advance n fixed water steps (each with its own season's weather)
 //               { type: 'base' }                    the valley's start land, made again from its seed (the Change sheet)
 // Message out:  { type: 'water', steps, ms, depth, flow, fx, fy, snow, rainIn, evaporated, outflow, height?, seq }  after each
@@ -30,6 +31,7 @@ import { makeForest, plantDab } from './forest.js';
 import { makeTerrain } from './terrain.js';
 import { addStock, stockSpots } from './stock.js';
 import { ringSites } from './beaver.js';
+import { runRoom } from './salmon.js';
 
 export function makeWaterHost() {
   let height = null, water = null, soil = null, forest = null, seq = 0, burnSent = 0, size = 0, seed = 0, land;
@@ -55,6 +57,9 @@ export function makeWaterHost() {
       for (let i = 0; i < flow.length; i++) flow[i] = flowAt(water, i);
       const sync = Math.floor(water.steps / C.LAND_SYNC_STEPS) !== Math.floor(from / C.LAND_SYNC_STEPS);
       const burn = forest.burnTick !== burnSent ? forest.burn.slice() : null; burnSent = forest.burnTick;
+      let fish = { spots: [], pale: [] }, news = '';
+      if (sync && forest.stocks.length) { const r = runRoom(forest, soil, height, water); forest.room = r.room; fish = stockSpots(forest, water, size, r.way, r.room); }
+      if (sync) { news = forest.stockNews; forest.stockNews = ''; }
       return { type: 'water', steps: water.steps, ms: performance.now() - t, depth, flow, fx: water.fx.slice(), fy: water.fy.slice(), snow: water.snow ? water.snow.slice() : null,
         rainIn: water.rainIn, evaporated: water.evaporated, outflow: water.outflow, soilOut: water.soilOut || 0,
         height: sync ? height.slice() : null, soil: sync ? soil.depth.slice() : null, moist: sync ? soil.moist.slice() : null,
@@ -63,7 +68,7 @@ export function makeWaterHost() {
         invite: forest.invite, rings: sync ? ringSites(forest, water, height) : null,
         salmon: sync ? forest.salmon.slice() : null, gravel: sync ? forest.gravel.slice() : null, share: forest.share,
         fishRings: sync ? forest.fishRings.slice() : null, fishInvite: forest.fishInvite, need: forest.need || '', fed: sync ? forest.fed.slice() : null,
-        stocks: sync ? forest.stocks.slice() : null, fishSpots: sync ? stockSpots(forest, water, size) : null };
+        stocks: sync ? forest.stocks.slice() : null, fishSpots: sync ? fish.spots : null, fishPale: sync ? fish.pale : null, room: forest.room, stockNews: news };
     }
     return null;
   };

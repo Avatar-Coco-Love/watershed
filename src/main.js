@@ -36,7 +36,6 @@ import { makeLapse } from './ui/lapse.js';
 import { drawCard } from './render/lapse.js';
 import { countWet } from './sim/wetland.js';
 import { runOf } from './sim/salmon.js';
-import { stockSpots } from './sim/stock.js';
 
 // § setup
 const params = new URLSearchParams(location.search);
@@ -83,16 +82,16 @@ const soil = makeSoil(terrain.height, terrain.size, resume && resume.soil, water
 // marks) and its dabs go to the Worker on release, as a land stroke does. Once a season its trees come back, taken on
 // the same terms as the worn land; tree marks are redrawn by block (ui/treework.js). The Plant dab: ui/plant.js.
 const forest = makeForest(terrain.size, resume && resume.forest);
-if (water && forest.stocks.length) forest.fishSpots = stockSpots(forest, water, terrain.size); // a loaded valley shows its fish at once
 const link = makeWaterLink({ size: terrain.size, seed, land: terrain.land, height: terrain.height, depth: water && water.depth, fx: water && water.fx, fy: water && water.fy, snow: water && water.snow, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
   r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 // The tree marks (ui/treework.js, Build 59): taken on the worn land's terms, redrawn a block a frame.
 const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), marks: b => marksKey(forest, water && water.depth, view, b), arrived: () => key.tell('beavers'), left: () => key.tell('left'),
   ran: () => key.tell('salmon'), // Salmon 1: a valley's first run
-  fedBanks: () => key.tell('fed'), ringed: () => key.tell('fishRing') }); // Salmon 2: the banks fed; red rings
+  fedBanks: () => key.tell('fed'), ringed: () => key.tell('fishRing'), news: w => key.news(w) }); // Salmon 2: the banks fed; red rings
 // § invite (ui/invite.js, Beavers 2): a tap on a site's ring brings beavers the next spring.
-const invite = makeInvite(forest, terrain.size, { link, tell: w => key.tell(w), relines: b => relines(b), box: treeWork.box,
-  water: () => water, height: terrain.height, stocked: (list, spots) => treeWork.stocks(list, spots) });
+const invite = makeInvite(forest, terrain.size, { link, tell: (w, text) => key.tell(w, text), relines: b => relines(b), box: treeWork.box,
+  water: () => water, height: terrain.height, stocked: (list, spots, pale) => treeWork.stocks(list, spots, pale) });
+invite.show(); // a loaded valley shows its fish at once
 const planter = makePlant(forest, terrain.size, { soil, water: () => water, planted: b => treeWork.planted(b), relines: b => relines(b),
   forestShown: () => sheets.shown === 'forest', paintForest: b => { const w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1;
     renderForestSheet(waterImg, terrain.size, forest, soil.depth, water.depth, b); putWater(b.x0, b.y0, w, h); compose(b.x0, b.y0, w, h); } });

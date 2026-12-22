@@ -24,7 +24,7 @@ export function makeForest(size, saved = null) {
     beavers: readBeavers(saved && saved.beavers, n), invite: readInvite(saved && saved.invite, n), rings: [], drowned: 0, // sim/beaver.js
     salmon: readSalmon(saved && saved.salmon), gravel: [], share: 0, need: '', // sim/salmon.js (need: Build 108, not saved)
     fishInvite: readInvite(saved && saved.fishInvite, n), fishRings: cellsOf(saved && saved.fishRings, n), fed: cellsOf(saved && saved.fed, n),
-    stocks: readStocks(saved && saved.stocks, n), fishSpots: [] }; // // Salmon 2: the ring invited, the rings, the banks fed (kept from Audit 70)
+    stocks: readStocks(saved && saved.stocks, n), fishSpots: [], fishPale: [], room: -1, stockNews: '' }; // Salmon 2: the ring invited, the rings, the banks fed (kept from Audit 70); sim/stock.js, room: spawners the gravel holds, −1 not known yet
 }
 const cellsOf = (a, n) => (Array.isArray(a) || ArrayBuffer.isView(a) ? Array.from(a).filter(c => Number.isInteger(c) && c >= 0 && c < n) : []);
 // Water this deep or more is open water: saplings won't take there and grown trees drown.

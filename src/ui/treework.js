@@ -26,7 +26,7 @@ const same = (a, b) => a.length === b.length && a.every((v, k) => v === b[k]);
 // each that left (Beavers 2); `marks(box)` gives one number for the marks a block shows now (render/forest.js marksKey; null:
 // every block is relined); `ran()` of a run of salmon in a valley that had none (Salmon 1); `fedBanks()` of a run
 // that fed the banks (once, and not in the first run's season), `ringed()` of salmon rings where there were none (Salmon 2).
-export function makeTreeWork(forest, size, { onScreen, relines, marks = null, arrived = null, left = null, ran = null, fedBanks = null, ringed = null }) {
+export function makeTreeWork(forest, size, { onScreen, relines, marks = null, arrived = null, left = null, ran = null, fedBanks = null, ringed = null, news = null }) {
   const n = size, CH = C.CONTOUR_CHUNK, per = Math.ceil(n / CH);
   // The marks key each block was last stroked with (by block index), and those relined but not yet stroked.
   let shown = new Map(), pend = new Map();
@@ -37,6 +37,7 @@ export function makeTreeWork(forest, size, { onScreen, relines, marks = null, ar
     get known() { return shown.size; }, // blocks whose stroked marks are known (for tests and tools)
     // A reply from the Worker with trees, `held` while a stroke or a key brush is in hand. Returns whether it was taken.
     take(r, seq, held) {
+      if (r.stockNews && news) news(r.stockNews); // Build 118: told once, so also when the trees are not taken
       if (r.seq !== seq || held) return false;
       pend.clear(); // new trees: keys taken before them are not what will be stroked
       forest.cover = r.cover; forest.age = r.age; forest.dead = r.dead; if (r.wet) forest.wet = r.wet;
@@ -44,7 +45,7 @@ export function makeTreeWork(forest, size, { onScreen, relines, marks = null, ar
       if (r.rings) tw.rings(r.rings, r.invite);
       if (r.salmon) tw.salmon(r.salmon, r.gravel || [], r.share || 0, r.fed || []);
       if (r.fishRings) tw.fishRings(r.fishRings, r.fishInvite);
-      if (r.stocks) tw.stocks(r.stocks, r.fishSpots || []);
+      if (r.stocks) { tw.stocks(r.stocks, r.fishSpots || [], r.fishPale || []); forest.room = r.room; }
       if (typeof r.need === 'string') forest.need = r.need; // Build 108: the salmon's missing need (ui/needs.js)
       const now = marksOf(forest);
       tw.add(changedBoxes(tw.drawn, now, n, CH, 0.5).map(b => ({ ...b, trees: true }))); tw.drawn = now;
@@ -83,11 +84,13 @@ export function makeTreeWork(forest, size, { onScreen, relines, marks = null, ar
       if (ran && list[4] > 0 && was.every(v => !v)) ran();
       else if (fedBanks && fed.length && !tw.fedTold && !same(oldFed, fed)) { tw.fedTold = true; fedBanks(); } // once a session, not with the first run's note
     },
-    // Build 114: the salmon put in by hand, and where they show; relined where a fish came or went.
-    stocks(list, spots) {
+    // Build 114: the salmon put in by hand, and where they show; relined where a fish came, went, or
+    // turned paler or back (Build 118: `pale`, those whose water does not suit them).
+    stocks(list, spots, pale = []) {
       const old = forest.fishSpots || [], had = new Set(old), on = new Set(spots);
-      forest.stocks = list; forest.fishSpots = spots;
-      tw.add(tw.blocks([pairs([...old.filter(c => !on.has(c)), ...spots.filter(c => !had.has(c))])], 8), true);
+      const wasPale = new Set(forest.fishPale || []), isPale = new Set(pale);
+      forest.stocks = list; forest.fishSpots = spots; forest.fishPale = pale;
+      tw.add(tw.blocks([pairs([...old.filter(c => !on.has(c)), ...spots.filter(c => !had.has(c) || wasPale.has(c) !== isPale.has(c))])], 8), true);
     },
     // Salmon 2: the red rings (where the run nearly reaches gravel) and the one invited (or −1); a ring that came, went
     // or changed is relined.

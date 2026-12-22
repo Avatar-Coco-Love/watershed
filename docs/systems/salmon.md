@@ -13,7 +13,7 @@ Salmon come after beavers (D-112), so the ponds are there to help them.
 
 ## Stocked (Build 114, D-295; `src/sim/stock.js`; next: `stocked.md`)
 - Invite on any water puts 20 salmon in there: `forest.stocks`, [cell, fish, ...]. Each autumn, after the run: on its way with
-  gravel they join it; elsewhere they grow (12 cells of water, trees on a quarter of the shore) or halve.
+  gravel they join it; elsewhere they grow (12 cells of water, trees on a quarter of the shore) or halve (paler fish, D-301).
 - Drawn all year as fish (`forest.fishSpots`). The run's chevrons are fish too; fed banks are no longer drawn.
 
 ## The rule (Salmon 1)
