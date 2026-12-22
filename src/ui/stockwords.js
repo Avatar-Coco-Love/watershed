@@ -8,7 +8,8 @@ export const STOCK_NEWS = {
   stockSmall: 'The salmon you added are dwindling: their water is too small',
   stockSoon: 'The salmon you added are dwindling: their river needs clean, shaded gravel',
   stockJoined: 'The salmon you added have joined the autumn run',
-  stockFull: 'The salmon you added now fill their lake' };
+  stockFull: 'The salmon you added now fill their lake',
+  stockFeeds: 'The salmon you added now fill their lake and feed its woods' }; // Build 119: in stockFull's place, where woods are near
 // § the reply to a tap: `state` as sim/stock.js stockState says it, `fish` all of them in that water now, `cap` the most it holds.
 const FARE = { grows: () => 'This water suits them, they will grow',
   full: cap => `This water is full: it can hold ${cap}`,

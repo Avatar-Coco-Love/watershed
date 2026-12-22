@@ -91,7 +91,9 @@ export function addStock(forest, cell) {
 // tells each kind once (`forest.stockTold`: cell → kinds told; kept for the visit, not saved, never read by the rule).
 const NEWS = ['stockBare', 'stockSmall', 'stockSoon', 'stockJoined', 'stockFull'];
 const DWINDLE = { bare: 'stockBare', small: 'stockSmall', soon: 'stockSoon' };
-export function yearStocks(forest, water, way, room) {
+// Build 119: `lakes` gets each water that suits its salmon after the year's change: { cells, share (of the most it holds),
+// filled (they grew to that this autumn) }; sim/salmon.js feeds its shore.
+export function yearStocks(forest, water, way, room, lakes = []) {
   const s = forest.stocks || [], size = water.size, left = [], bodies = [], was = forest.stockTold || new Map(), news = [];
   let join = 0;
   for (let q = 0; q < s.length; q += 2) {
@@ -109,6 +111,7 @@ export function yearStocks(forest, water, way, room) {
     const now = suits ? Math.min(cap, Math.ceil(fish * C.STOCK_GROW)) : Math.floor(fish / 2);
     if (now <= 0) continue;
     forest.stocks.push(at, now); forest.stockTold.set(at, b.told);
+    if (suits) lakes.push({ cells: b.cells, share: now / cap, filled: fish < cap && now === cap });
     if (!suits) news.push([DWINDLE[state], b.told]);
     else if (fish < cap && now === cap) news.push(['stockFull', b.told]);
   }

@@ -1,7 +1,7 @@
 # Stocked salmon: measured (Build 116), how they fare (Build 118), and the shore they feed (Build 119)
 
 The rule is the owner's (D-295; `salmon.md` § stocked). Its numbers (`STOCK_*`, `src/config.js`) are Shared and Proposed.
-**No range was approved, so none may change without the owner.** Specs of 116 and 118: `archive/stocked-specs116-118.md`.
+**No range was approved, so none may change without the owner.** Specs of 116, 118 and 119: `archive/stocked-specs116-118.md`.
 
 ## Measured
 `tools/stock-run.cjs`, bots: `none` never stocks; `novice` plants 5 random woods and taps Invite on any drawn water once a
@@ -52,29 +52,34 @@ One autumn's `yearStocks` with 24 stocks in 24 waters: median 0.7 to 1.2 ms, p95
 - **Paler fish** (`FISH_PALE`) where they would halve next autumn (`forest.fishPale`); a loaded valley shows them at once.
 - Tests: `tests/stock2.test.cjs`.
 
-## Build 119: lake salmon feed the shore trees (Owner, D-299; answers Q-055 a)
-**Confirmed:** a lake with many salmon feeds the trees on its shore, the same feeding as a river's run gives its banks.
-The rest is Proposed. No new number is needed; one that turns out to be is Shared: ask.
-- **The rule, reused:** `feedBanks` (`sim/salmon.js`) with the lake's water cells in the gravel's place: land within
-  `SALMON_FEED_R` (2) of the water gains `SALMON_FEED_SOIL` × share of soil, its trees `SALMON_FEED_GROW` × share × c(1 − c) of cover.
-  The share, for a river the run's part of its gravel, is here fish ÷ `cap` (the most the lake holds): few fish feed a
-  little, a full lake as a full run. So "many" needs no threshold.
-- **What counts:** a stock's water after the year's change (`yearStocks`), if it `suits` them and they did not join the
-  run (the run feeds its own banks). Water where they dwindle feeds nothing. Once an autumn, each body of water once.
-- **Never twice:** a cell the run fed this autumn is not fed again by a lake. Keep `forest.fed` the run's (its note and
-  save read it). Nothing saved: worked out each autumn, `SAVE_FORMAT` stays 15.
-- **Seen:** shore woods close sooner, on the map and the Forest sheet. One new piece of news, last in line, once a stock,
-  the first autumn the lake is full: "The salmon you added now fill their lake and feed its woods" (in place of "now fill their
-  lake"). If no woods are near, today's words. No new mark: fed banks are not drawn (D-295).
-- **Measure against today's woods** (`tools/stock-run.cjs`, 32 seeds, 30 years, 256², `keeper`, `bare`, `novice`, `none`; then 8
-  seeds, 100 years): the same seeds and taps with the feeding off (0.3.119) and on. Bands (Claude's, Proposed; outside: ask):
-  | What | Keep if |
-  | --- | --- |
-  | `keeper`: mean cover within 2 cells of its lakes, Years 10 and 30 | more than off, at most 1.5× |
-  | `none` and `bare` | identical to off, to the last bit (`bare`: while no lake suits) |
-  | the whole valley's woods, `novice` | within 2% |
-  | a fed lake's cells after 100 years (the shore rises with its soil) | at least 95% of off |
-  | `keeper`'s stocks alive after 10 years; Year 30's run | within 5 points; within 10% |
-  | one autumn's cost, 24 stocks | under 2 ms more in the Worker |
-- **Tests:** a full lake's shore gains exactly what a full run's bank does; half full, half; bare, small and joined feed
-  nothing; a cell by both is fed once; no stocks, no change over 30 years; the note, once, two lines at 320 px.
+## Built, held before merge (Build 119, D-299, D-302): lake salmon feed the shore trees
+**Confirmed:** the same feeding as a river's run gives its banks. No new number. **Open: Q-058**, as the fed lakes shrink.
+- **The rule:** `feedLakes` (`sim/salmon.js`), once an autumn after the run's own feeding, calls `feedBanks` with the lake's
+  water in the gravel's place: land within `SALMON_FEED_R` of it gains soil and its trees grow, each × fish ÷ the most the
+  lake holds (`yearStocks` hands over each water that suits its salmon, after the year's change).
+- Bare or small water, and salmon that joined the run, feed nothing. The lake's own water and marsh, and what the run fed this
+  autumn, are passed over; no cell is fed twice. `forest.fed` stays the run's. Nothing saved; `SAVE_FORMAT` stays 15.
+- **News**, once a stock: "The salmon you added now fill their lake and feed its woods" (`stockFeeds`), in place of "now fill their
+  lake" (`stockFull`, kept for a lake whose woods the run feeds already). No new mark on the map.
+- Tests: `tests/stockfeed.test.cjs`; the note at 320 px: `tests/key.test.cjs`.
+
+### Measured (`tools/stock-run.cjs --against <a worktree of 0.3.119>`: the same taps and planting, cell for cell, off and on)
+| Band (set before; none moved) | Off → on | |
+| --- | --- | --- |
+| `keeper`: cover within 2 cells of its lakes: more, at most 1.5× | Year 10 1.14×, Year 30 1.19×; more on 32 of 32 | in |
+| `none`, `bare`: identical to the last bit | 32 of 32 each; no lake of `bare` ever suited them | in |
+| The valley's woods, `novice`: within 2% | Year 10 +0.1%, Year 30 +0.4% (`keeper`, which plants less: +5%) | in |
+| A fed lake's cells after 100 years: 95% or more | 8 seeds: **52%** all together, lake by lake 101%; see below | **missed** |
+| `keeper`'s stocks alive after 10 years: within 5 points | 100% and 100% (`novice` 79% and 78%) | in |
+| `keeper`'s run in Year 30: within 10% | medians 20 and 40; all together **1.35×** (nearly all seed 14's; four years 1.12×) | **missed**, up |
+| One autumn, 24 stocks: under 2 ms more | feeding: median 0.6 to 1.1 ms, p95 at most 1.8 (seeds 1 to 3, Node, alone) | in |
+
+The Year 100 total swings: one river joining a lake is thousands of cells. So `keeper` ran again on 24 seeds beside two
+others: trees fed but no soil, and a control (no feeding, every 97th cell of the start land 0.00001 higher). Years 70 to 100, against off:
+| | Lake cells: all together, lake by lake | Lakes smaller, larger | Drawn water in them | Cover by the lakes | Run, Years 81 to 100 |
+| --- | --- | --- | --- | --- | --- |
+| **Fed as in a river** (built) | 0.86×, **0.90×** | **29, 12** | 0.93×, 0.96× | 1.09× | 1.06× |
+| Trees only, no soil | 1.00×, 1.04× | 19, 22 | 0.98×, 1.00× | 1.06× | 1.06× |
+| Control | 0.97×, 1.00× | 20, 16 | 0.98×, 1.00× | 1.03× | 1.04× |
+
+So the soil does it: from about Year 50 a fed lake is a tenth smaller. The valley's drawn water as a whole does not fall (1.01×), nor does the run.

@@ -43,3 +43,9 @@ One answer, `stockState`, serves the yearly rule, the reply to a tap, the news a
 disagree (`systems/stocked.md`). The rule and its numbers are D-295's, unchanged. News, one an autumn, each kind once a
 stock a visit, waits behind any other note. Not chosen: a number beside every lake (clutter); refusing a tap on a pond
 (D-295: any water); a fish panel; news remembered in the save (hearing it again on a later visit helps).
+
+### D-302 How a lake feeds its shore: the river's rule, unchanged; the merge waits on Q-058 (Claude: code and wording, Build 119; D-299)
+`feedBanks` serves both; the share is fish ÷ the most the lake holds, so no new number. Claude's picks: the lake's own marsh is
+water, so not fed; where two lakes share a bank, the older stock's feeds it; "filled" and "filled and feeds" count as one piece
+of news. Measured (`systems/stocked.md`): the soil half makes fed lakes about a tenth smaller over 100 years, so it was not shipped unasked.
+Not chosen: moving the band after the numbers; dropping the soil without asking (D-299 says the same feeding as a river).
