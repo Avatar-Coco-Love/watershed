@@ -27,7 +27,7 @@ export function way8(vx, vy) {
 //   the same beach, so the soil wash cannot fill the cut back in: the bend keeps travelling (D-247).
 // - Build 76 trials, both off (D-250): MEANDER_BEACH caps the beach (§ carry below), MEANDER_ALONG reads the scour's bed
 //   up and down the river too. Neither kept bends travelling after Year 100: the wash fills every bed (meanders.md).
-export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, cover = null, slope = C.MEANDER_SLOPE, scour = C.MEANDER_SCOUR, beach = C.MEANDER_BEACH) {
+export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, cover = null, slope = C.MEANDER_SLOPE, scour = C.MEANDER_SCOUR, beach = C.MEANDER_BEACH, heap = C.MEANDER_HEAP) {
   if (!(rate > 0)) return 0;
   const { size, fx, fy } = water, n = size * size, last = size - 1, min2 = C.RIVER_FLOW * C.RIVER_FLOW, reach = C.MEANDER_REACH;
   const dh = water.mh || (water.mh = new Float64Array(n));
@@ -64,6 +64,23 @@ export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, c
     if (d < 0 || d === p) return;
     const e = Math.min(over, dh[p] > 0 ? dh[p] : 0) * beach; // only this pass's deposit moves on
     if (e > 0 && height[d] + dh[d] + e <= 1) { dh[p] -= e; dh[d] += e; carried += e; }
+  };
+  // Build 122 (B-032; off, D-308): a beach laid on one cell, or a cell the bends cut all round, stands alone as a pillar. Its
+  // soil over MEANDER_HEAP above all four neighbours slides off onto them, the lowest first. Kept exactly; rock stands.
+  const at = k => height[k] + dh[k], around = [0, 0, 0, 0], worked = new Set(); // cells laid on, and those beside a cut
+  let slid = 0;
+  const slump = p => {
+    if (!inside(p % size, (p - p % size) / size)) return;
+    around[0] = p - 1; around[1] = p + 1; around[2] = p - size; around[3] = p + size; around.sort((a, b) => at(a) - at(b) || a - b);
+    const over = at(p) - at(around[3]) - heap;
+    let left = Math.min(over, soil ? soil.depth[p] + dh[p] : Infinity), k = 1;
+    if (!(left > 0)) return;
+    dh[p] -= left; slid += left;
+    while (left > 0) { // the k lowest rise together to the next one's height
+      const s = Math.min(left / k, k < 4 ? at(around[k]) - at(around[0]) : Infinity);
+      for (let q = 0; q < k; q++) dh[around[q]] += s;
+      left -= s * k; if (k < 4) k++;
+    }
   };
   let moved = 0, net = 0, banks = 0, scoured = 0, carried = 0;
   const mc = water.meanderCut;
@@ -117,10 +134,12 @@ export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, c
         }
       }
       dh[o] -= r; dh[p] += r; moved += r;
+      if (heap > 0) for (const c of [p, o - 1, o + 1, o - size, o + size, j - 1, j + 1, j - size, j + size]) worked.add(c);
       if (beach > 0) carry(px, py, wi, p);
       if (mc) { if (!mc[o]) water.meanderStep[o] = step; mc[o] += r; banks++; } // measuring only (tools/meander-run.cjs)
     }
   }
+  if (heap > 0) for (const p of worked) slump(p);
   if (mc) { water.meanderBanks = (water.meanderBanks || 0) + banks; water.meanderPasses = (water.meanderPasses || 0) + 1; }
   for (let k = 0; k < n; k++) {
     if (!dh[k]) continue;
@@ -131,6 +150,7 @@ export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, c
   water.meandered = (water.meandered || 0) + moved;
   water.meanderCarried = (water.meanderCarried || 0) + carried; // measuring only: beach surplus carried downstream
   water.meanderScoured = scoured; // this pass's share from the river's outer edge (the rest: banks)
+  water.meanderSlid = (water.meanderSlid || 0) + slid; // measuring only: soil that slid off lone heaps
   water.meanderNet = (water.meanderNet || 0) + net; // the land the bends made or lost: 0 but for rounding
   return moved;
 }

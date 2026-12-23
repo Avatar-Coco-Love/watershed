@@ -71,4 +71,8 @@ full run, kept through an empty autumn; drawn as red dots, one per 9 px. Not cho
 rings from raw gravel counts (cut-off fragments of 2 cells won none); strays on every empty autumn once invited (it
 undid Q-040 a); rings worked out every season (30 to 100 ms in the Worker).
 
+### D-308 The towers' fix built, not switched on (Claude: code, Build 122; B-032, Q-060)
+No towers in 32 valleys, but two gates missed (`systems/erosion.md` § towers). Not chosen: leaving out the look that failed;
+the soil allowed up to the river's edge only (bends 20% weaker); wearing towers down after they rise (the cause stays).
+
 D-238 to D-240: `archive/decisions-life-water-238-240.md` (moved word for word in Build 76).

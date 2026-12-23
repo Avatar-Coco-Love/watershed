@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.122';
+export const VERSION = '0.3.123';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -123,6 +123,7 @@ export const MEANDER_MIN_BEND = 0.1; // a turn gentler than this (sin) is a stra
 export const MEANDER_SCOUR = 1;     // Meanders 2: the outer edge of the river is scoured too, down to the pool below the cross-section's bed, onto the beach
 export const MEANDER_BEACH = 0;     // Build 76 trial, off (D-250; retried on scoured beds in Build 83, still off, D-261): 1 = a beach stops MEANDER_POOL under its inner bank, the surplus carried MEANDER_REACH cells downstream
 export const MEANDER_ALONG = 0;     // Build 76 trial, off (D-250, D-261): 1 = the scour reads the bed MEANDER_REACH cells up and down the river too
+export const MEANDER_HEAP = 0;      // Build 122, off (B-032, D-308, Q-060): 0.01 = a river cell's soil over this above all four neighbours slides onto them
 export const MEANDER_SLOPE = 0.004;  // a river falling this much a cell or more is a mountain stream: no wander
 export const LAND_SYNC_STEPS = 30;      // the Worker sends the worn land back once a season (Claude-led)
 export const LAND_REDRAW_DELTA = 0.002; // a block of the map is redrawn once its land has moved this much since last drawn (Claude-led)
@@ -155,6 +156,9 @@ export const SILT_MIN_DEPTH = 0.001;    // ... and below this (a rain film, damp
 // taken as recommended (D-251); the spec's SCOUR_FLOW 6 (BEAVER_FLOW) scoured nothing: no cell runs that fast.
 export const SCOUR_RATE = 0.5;
 export const SCOUR_FLOW = 1;
+// 1: what the floods scour is spread over the slack water it comes to, not piled on one cell (Build 122, B-032). Built, off: a
+// gate failed (D-308, Q-060). On with it: MEANDER_HEAP 0.01.
+export const SCOUR_LAY = 0;
 // § soil (systems/soil.md, D-213): the loose top of the land; rain washes it down bare slopes. Measured numbers in the spec.
 export const SOIL_START = 0.02;       // soil on flat ground in a new valley: half a contour step (Claude-led)
 export const SOIL_BARE_SLOPE = 0.02;  // a drop to a neighbour this steep or more starts as bare rock; thinner soil between
