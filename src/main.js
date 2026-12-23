@@ -163,7 +163,7 @@ function shape(dt) {
     }
     return;
   }
-  if (game.tool === 'invite') { if (dt === null && invite.tap(view, view.x + brush.x * k, view.y + brush.y * k) >= 0) saver.changed = true; return; }
+  if (game.tool === 'invite') { if ((stroke ? stroke.lift : dt === null) && invite.tap(view, view.x + brush.x * k, view.y + brush.y * k) >= 0) saver.changed = true; return; }
   const sign = (game.tool === 'lower') !== brush.invert ? -1 : 1;
   const amount = sign * (dt === null ? brushes.speed.tap : brushes.speed.rate * dt) / way.length;
   let box = null;
@@ -209,12 +209,13 @@ const input = makeInput(canvas, cam, {
   onMap,
   press(e, invert) {
     brush.pointer = e.pointerId; brush.invert = invert;
-    stroke = { before: terrain.height.slice(), cover: forest.cover.slice(), age: forest.age.slice(), box: null };
+    stroke = { before: terrain.height.slice(), cover: forest.cover.slice(), age: forest.age.slice(), box: null, invite: game.tool === 'invite', lift: false };
     toCells(e); brush.visible = true; shape(null);
   },
   move(e) { toCells(e); fr.dirty = true; },
   release(e) {
-    if (e && e.type === 'pointerup' && stroke) { toCells(e); shape(0); answer(); } // a flick that ended between two frames: plant the rest of its way
+    // The rest of a flick that ended between two frames; and Invite acts on the lift, so a pinch's first finger never does (B-029).
+    if (e && e.type === 'pointerup' && stroke) { toCells(e); stroke.lift = stroke.invite && onMap(e); shape(0); answer(); }
     if (stroke && stroke.box) { saver.changed = true; sendStroke(); hint.shaped(); }
     brush.pointer = null; brush.invert = false; stroke = null;
     if (!e || e.pointerType !== 'mouse') brush.visible = false;
@@ -252,7 +253,7 @@ const hud = makeHud(game, (dx, dy, held) => {
 hud.setFire(fireWork.burning()); // a valley saved mid-fire says so at once
 // I (after the bar's own key listener has chosen Invite) steps the keyboard brush to the next ring (ui/invite.js).
 window.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || (e.key !== 'i' && e.key !== 'I')) return;
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.key !== 'i' && e.key !== 'I')) return;
   const at = invite.next(); if (!at) return;
   brush.x = at.x; brush.y = at.y; brush.visible = true;
   keepInView(cam, at.x / terrain.size, at.y / terrain.size, C.BEAVER_HIT_PX + 8); view = viewOf(cam); fr.dirty = true;

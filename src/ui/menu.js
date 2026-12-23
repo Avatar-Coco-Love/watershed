@@ -107,11 +107,11 @@ export function makeMenu(game, hooks) {
     const k = e.key, plain = !e.ctrlKey && !e.metaKey && !e.altKey;
     const toggle = plain && (k === 'Escape' || k === 'm' || k === 'M'), helpKey = plain && (k === 'h' || k === 'H' || k === '?');
     if (!open) {
-      if (toggle || helpKey) { e.preventDefault(); e.stopImmediatePropagation(); openMenu(helpKey ? 'help' : 'main', true); }
+      if (toggle || helpKey) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) openMenu(helpKey ? 'help' : 'main', true); }
       return;
     }
     e.stopImmediatePropagation();
-    if (toggle) { e.preventDefault(); back(); }
+    if (toggle) { e.preventDefault(); if (!e.repeat) back(); } // a held key steps once (B-030)
     else if (helpKey) { e.preventDefault(); if (step === 'main') show('help'); }
     else if (step === 'help' && SCROLL.includes(k)) { /* the page scrolls itself */ }
     else if (k === 'Tab') { // keep Tab inside the plate's buttons

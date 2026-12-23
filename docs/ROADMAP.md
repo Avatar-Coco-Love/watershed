@@ -59,26 +59,27 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] PRs 114 to 116 (Build 114 to Build 116): moved word for word to `archive/roadmap-done.md` in Build 117
 - The seventh run of 6 (D-297), PRs 114 to 119 (done):
 - [x] PRs 117 and 118: moved word for word to `archive/roadmap-done.md` in Build 119
-- [x] Build 119: lake salmon feed the trees on their shore, not the soil, which shrank the lakes (D-299, D-303;
-  `systems/stocked.md`, last section; PR 119). The run is done
-- [ ] Audit 120: PRs 111 to 119. Start with the first two items under Debt
+- [x] Build 119: moved word for word to `archive/roadmap-done.md` in Audit 120. The run is done
+- [x] Audit 120: PRs 111 to 119 (B-029 to B-031 fixed, B-032 found; PR 120)
 - After the run (was Build 119, D-298; moved by D-299):
 - [ ] Build 121: meadows that look like land: the filled lake beds lose their straight 45° contour lines (land 3;
   `systems/meadows.md`)
+- [ ] Build 122: no more towers by the lakes (B-032; Claude: a bug; needs nothing from the owner). `scourBeds` (`sim/scour.js`) drops all
+  the soil a flood picks up on the one cell where the channel slows. Lay it over the slack cells there instead, lowest first, never above the
+  lowest dry bank; every grain kept, `SCOUR_RATE` as it is. Ship if, on 32 untouched valleys to Year 60, no cell stands half
+  a contour line (0.02) over all four neighbours (now 6 of 8 valleys by Year 14), and rivers to the sea, the first run and bends moved stay within a tenth;
+  else report. A saved valley's towers: worn down over some years, or left; say which. A test that fails on 0.3.121
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
 
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
-- **For Audit 120:** placing the fish (`stockSpots`) takes 11 to 33 ms with all 24 stocks in (LOG PR 118), and it runs on
-  the main thread at each tap that puts salmon in: a dropped frame or two on a phone. Once a season it runs in the Worker. Claude: code
-- **For Audit 120:** `npm run perf` has no scene with stocked fish, so drawing them has never been measured. Claude: tools
 - Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
-  has not grown its cost since (each audit against the last one's build, D-017). Audit 110 (2 runs, work / gap p95):
-  10× 9.0–9.3 / 23.8–23.9, water sheet 8.5–10.0 / 25.6–28.6, fire front 11.3–11.4 / 25.7–26.2, pinch 7.5–7.9 / 18.5–21.7,
-  growing wood 12.2–14.1 / 26.5–31.1; Audit 100's build (2 runs): 10× 9.5–10.9 / 24.2–26.7, water sheet 9.9–11.8 /
-  24.4–36.9, fire front 9.1–12.0 / 26.5–31.5, pinch 7.7–10.3 / 19.3–24.1, growing wood 13.8–15.2 / 29.3–32.4.
+  has not grown its cost since (each audit against the last one's build, D-017). Audit 120 (2 runs, work / gap p95;
+  this machine is faster, compare within a line): 10× 5.7–6.8 / 17.5–18.4, water sheet 6.8–7.2 / 17.6–19.0, fire front 7.3–7.3 / 17.5–18.9,
+  pinch 5.0–5.0 / 17.6–17.8, growing wood 9.5–10.9 / 19.9–24.0; Audit 110's build (2 runs): 10× 6.7–6.9 / 18.0–18.9, water sheet
+  6.5–7.6 / 17.4–17.9, fire front 7.1–7.7 / 17.6–17.7, pinch 5.3–6.3 / 18.0–18.4, growing wood 10.3–10.7 / 21.6–22.2.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit

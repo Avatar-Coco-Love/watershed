@@ -90,7 +90,11 @@ export function makeTreeWork(forest, size, { onScreen, relines, marks = null, ar
       const old = forest.fishSpots || [], had = new Set(old), on = new Set(spots);
       const wasPale = new Set(forest.fishPale || []), isPale = new Set(pale);
       forest.stocks = list; forest.fishSpots = spots; forest.fishPale = pale;
-      tw.add(tw.blocks([pairs([...old.filter(c => !on.has(c)), ...spots.filter(c => !had.has(c) || wasPale.has(c) !== isPale.has(c))])], 8), true);
+      const moved = [...old.filter(c => !on.has(c)), ...spots.filter(c => !had.has(c) || wasPale.has(c) !== isPale.has(c))];
+      // One fish shows in each SALMON_SPOT_PX square of the screen, so a fish that stays can show or hide with one that
+      // came or went near it: it is relined too, or it stands there cut at a block's edge (B-031).
+      const near = c => moved.some(m => Math.abs(m % n - c % n) <= C.STOCK_NEAR && Math.abs(Math.floor(m / n) - Math.floor(c / n)) <= C.STOCK_NEAR);
+      tw.add(tw.blocks([pairs(moved.length ? [...moved, ...spots.filter(c => had.has(c) && near(c))] : [])], 9), true);
     },
     // Salmon 2: the red rings (where the run nearly reaches gravel) and the one invited (or −1); a ring that came, went
     // or changed is relined.

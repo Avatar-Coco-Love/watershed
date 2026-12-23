@@ -262,7 +262,7 @@ export function makeLapse(game, hooks, fresh = false) {
     else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); stepBy(k === 'ArrowLeft' ? -1 : 1); }
     else if (k === 's' || k === 'S') { e.preventDefault(); if (!e.repeat) share(); }
     else if ('fFwWmM'.includes(k) && k.length === 1) { // F, W: the Forest or Water sheet (again: back to the Map); M: the Map
-      e.preventDefault(); const want = { f: 'forest', w: 'water', m: 'map' }[k.toLowerCase()]; setSheet(want === sheet ? 'map' : want);
+      e.preventDefault(); const want = { f: 'forest', w: 'water', m: 'map' }[k.toLowerCase()]; if (!e.repeat) setSheet(want === sheet ? 'map' : want);
     }
     else if (k === 'Tab') { // Tab stays inside the plate
       const list = [...root.querySelectorAll('button, [tabindex="0"]')].filter(b => !b.hidden && !b.closest('[hidden]'));

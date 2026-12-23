@@ -91,3 +91,7 @@ a CPU calibration step in the tool (more code for the same answer).
 "I will go with all of your recommendations throughout the implementation process." Open Shared questions (Q-032 to
 Q-040, and any asked in this run) are answered with option (a) and built as Confirmed (D-125). Owner-led areas (world,
 story, names, look) are not covered: Claude still never invents them. Not chosen: answering each question one by one.
+
+### D-306 The log's head names no files; audits pinch with every tool and look at an old valley (Claude-led, Audit 120)
+`LOG.md` listed every archive file (half its 8 KB): now one line gives the pattern. An audit's touch sweep also pinches with each
+tool chosen, and it looks up close at a valley nobody touched past Year 10 (B-029, B-032).

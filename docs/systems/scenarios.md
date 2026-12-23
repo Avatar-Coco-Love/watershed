@@ -51,7 +51,7 @@ Built in 0.3.111 (D-292), `src/sim/goals.js`; no DOM, no randomness, so a bot ca
   { name: number }. Calling twice or skipping seasons does no harm; a missing or non-finite reading waits.
 - `goalsDone(goals, state)`: { `done`, `broken` (places in the list) }. A Keep can still break after `done` if stepping
   goes on, so Scenarios 1 keeps the state as it was when `done` first came.
-Saved with the valley: the next `SAVE_FORMAT` (15 as of Audit 110) adds `scenario: { id, state }` (an upgrade step from the one before adds
+Saved with the valley: the next `SAVE_FORMAT` adds `scenario: { id, state }` (an upgrade step from the one before adds
 `scenario: null`; a free valley stays free).
 
 ## Look (Claude-led, within D-101)
