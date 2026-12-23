@@ -15,7 +15,7 @@
 // of the land it gathers) and given a way out at that level, cut to the mouth), `plane` (the land's floor, flat at height 0
 // today, tilted to fall PLANE to the mouth, then `breach`), `floor` (every lake reaching into the inner half of the
 // valley floor filled as `fill`), `tilt` (the valley tilted twice as much), `land` (the game's own land 2,
-// sim/terrain.js § fill, Build 109; every other shape starts from land 1). The land changed is noted (`fill` and
+// sim/terrain.js § fill, Build 109), `land3` (its land 3, § round beds, Build 121); every other shape starts from land 1. The land changed is noted (`fill` and
 // `floor`: raised, not lowered).
 // Bots: `idle` plants nothing, `novice` plants at random in the first 30 years (as tools/salmon-run.cjs).
 // Run: `node tools/sea-run.cjs --seeds 32 --years 30 --shapes none` (~2 min on 4 cores);
@@ -164,11 +164,11 @@ async function runValley({ seed, years, size, bot, shape, root }) {
   const C = await import(src('config.js')), W = await import(src('sim/water.js')), S = await import(src('sim/soil.js'));
   const Fo = await import(src('sim/forest.js')), Sa = await import(src('sim/salmon.js')), { rand01 } = await import(src('sim/rng.js'));
   const { makeTerrain } = await import(src('sim/terrain.js'));
-  const n = size * size, SS = C.WATER_STEPS_PER_SEASON, t = makeTerrain(seed, size, shape === 'land' ? 2 : 1);
+  const n = size * size, SS = C.WATER_STEPS_PER_SEASON, t = makeTerrain(seed, size, shape === 'land' ? 2 : shape === 'land3' ? 3 : 1);
   const cut = shape === 'carve' ? carve(t.height, size, C, rand01, seed) : shape === 'breach' ? breach(t.height, size, C, rand01, seed)
     : shape === 'fill' ? fillStem(t.height, size, C, rand01, seed) : shape === 'floor' ? fillStem(t.height, size, C, rand01, seed, true)
     : shape === 'plane' ? plane(t.height, size, C, rand01, seed) : shape === 'outlet' ? outlet(t.height, size, C, rand01, seed)
-    : shape === 'tilt' ? tilt(t.height, size) : shape === 'land' ? raisedFrom(makeTerrain(seed, size, 1).height, t.height) : { lowered: 0, deepest: 0, mean: 0 };
+    : shape === 'tilt' ? tilt(t.height, size) : shape.startsWith('land') ? raisedFrom(makeTerrain(seed, size, 1).height, t.height) : { lowered: 0, deepest: 0, mean: 0 };
   const w = W.makeWater(size, seed), soil = S.makeSoil(t.height, size), fo = Fo.makeForest(size);
   const plant = k => { for (let a = 0; a < 200; a++) { const i = Math.floor(rand01(seed, 990, k, a) * n);
     if (Fo.canTake(soil.depth, w.depth, i, fo.wet)) { Fo.plantDab(fo, soil.depth, w.depth, i % size, Math.floor(i / size), 16 * size / 256, C.PLANT_RATE); return; } } };

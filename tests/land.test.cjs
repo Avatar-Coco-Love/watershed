@@ -5,7 +5,7 @@ const { serve } = require('./serve.cjs');
 async function run() {
   const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
   const C = await import('../src/config.js');
-  const { makeTerrain, flood, valleyCentre } = await import('../src/sim/terrain.js');
+  const { makeTerrain, flood, floodRound, valleyCentre } = await import('../src/sim/terrain.js');
   const { makeSave, readSave } = await import('../src/sim/save.js');
   const { makeWaterHost } = await import('../src/sim/worker.js');
   const { makeClock } = await import('../src/sim/clock.js');
@@ -21,26 +21,56 @@ async function run() {
   const got2 = [[1, 256], [7, 64], [12345, 256]].map(([s, n]) => hash(makeTerrain(s, n, 2).height)).join();
   check('land 2 is byte for byte the land 0.3.109 made (a new fill is a new land number)', got2 === '939049145,3721065268,814221831', got2);
 
+  // § land 3 (Build 121, systems/meadows.md): built, not the default (Q-059). Pinned; its numbers may still change until a
+  // new valley is made as it, then a change is a land 4.
+  const got3 = [[1, 256], [7, 64], [12345, 256]].map(([s, n]) => hash(makeTerrain(s, n, 3).height)).join();
+  check('land 3 is pinned', got3 === '1589086786,1985190872,1622585260', got3);
+  const K = await import('../src/render/contours.js');
+  // Contour pieces within 2° of 45°, as a share: on the filled beds (all 4 corners raised) and on the hills (none).
+  const straight = land => {
+    let bed = 0, bed45 = 0, hill = 0, hill45 = 0, pits = 0, low = 0, off = 0, up = 0;
+    for (let seed = 1; seed <= 12; seed++) {
+      const one = makeTerrain(seed, 256, 1).height, t = makeTerrain(seed, 256, land), h = t.height, ct = K.makeContours(t), { fill } = land === 3 ? floodRound(one, 256, seed) : flood(one, 256);
+      for (let i = 0; i < h.length; i++) { if (h[i] < one[i]) low++; if (h[i] > one[i]) { up++; if (!(fill[i] > one[i])) off++;
+        const x = i % 256; if (i >= 256 && i < 65280 && x && x < 255 && h[i] <= Math.min(h[i - 1], h[i + 1], h[i - 256], h[i + 256])) pits++; } }
+      for (let cy = 0; cy < ct.n; cy++) for (let cx = 0; cx < ct.n; cx++) { const s = K.chunkSegments(ct, cx, cy);
+        for (const a of [s.minor, s.index]) for (let i = 0; i < a.length; i += 4) {
+          const c = Math.floor((a[i + 1] + a[i + 3]) / 2 - 0.5) * 256 + Math.floor((a[i] + a[i + 2]) / 2 - 0.5), k = [0, 1, 256, 257].filter(d => h[c + d] > one[c + d]).length;
+          if (k && k < 4) continue;
+          const at = Math.abs(Math.atan2(a[i + 3] - a[i + 1], a[i + 2] - a[i])) * 180 / Math.PI, is = Math.abs(Math.abs(at - 90) - 45) <= 2 ? 1 : 0;
+          if (k) { bed++; bed45 += is; } else { hill++; hill45 += is; } } }
+    }
+    return { bed: bed45 / bed, hill: hill45 / hill, pits, low, off, up };
+  };
+  const m2 = straight(2), m3 = straight(3);
+  check('the measure sees land 2\'s straight 45° contours (99% of its beds\' pieces)', m2.bed > 0.9, `${m2.bed}`);
+  check('land 3\'s beds have no more 45° contour pieces than the hills (12 valleys)', m3.bed <= m3.hill * 1.25, `beds ${m3.bed.toFixed(3)}, hills ${m3.hill.toFixed(3)}`);
+  check('land 3 is never lowered, raised only where land 1 held a lake, no more cells than land 2, no pit in a bed', m3.low === 0 && m3.off === 0 && m3.pits === 0 && m3.up > 0 && m3.up <= m2.up, JSON.stringify(m3));
+  let best = Infinity; for (let k = 0; k < 5; k++) { const t0 = performance.now(); makeTerrain(40 + k, 256, 3); best = Math.min(best, performance.now() - t0); }
+  check('making land 3 takes under 100 ms', best < 100, `${best.toFixed(0)} ms`);
+
   // § land 2: only raised, only lake cells of land 1, and the head's way runs to the mouth without a lake
   check('new valleys are land 2', C.LAND === 2 && makeTerrain(3, 64).land === 2 && makeTerrain(3, 64, 1).land === 1);
   const a = makeTerrain(11, 64, 2), b = makeTerrain(11, 64, 2);
   check('the same seed gives the same land 2', a.height.every((v, i) => v === b.height[i]));
+  for (const land of [2, 3]) {
   let lowered = 0, offLake = 0, raised = 0, dry = 0, ways = 0;
   for (let seed = 1; seed <= 8; seed++) {
-    const one = makeTerrain(seed, 128, 1), two = makeTerrain(seed, 128, 2), { fill } = flood(one.height, 128);
+    const one = makeTerrain(seed, 128, 1), two = makeTerrain(seed, 128, land), { fill } = land === 3 ? floodRound(one.height, 128, seed) : flood(one.height, 128);
     for (let i = 0; i < one.height.length; i++) {
       const d = two.height[i] - one.height[i];
       if (d < 0) lowered++; else if (d > 0) { raised++; if (!(fill[i] > one.height[i])) offLake++; }
     }
-    // From the head (the lowest cell near the valley line in the top rows), land 2's way out holds no lake.
-    const f2 = flood(two.height, 128); let hd = -1;
+    // From the head (the lowest cell near the valley line in the top rows), the way out holds no lake (a level way, drop 0).
+    const f2 = flood(two.height, 128, 0); let hd = -1;
     for (let y = 0; y < C.FILL_HEAD_ROWS; y++) for (let x = 0; x < 128; x++) {
       const i = y * 128 + x; if (Math.abs(x - Math.round(128 * valleyCentre(seed, y / 128))) <= Math.round(128 * C.FILL_HEAD_REACH) && (hd < 0 || two.height[i] < two.height[hd])) hd = i; }
     let lake = 0, steps = 0; for (let i = hd; i >= 0; i = f2.from[i]) { steps++; if (f2.fill[i] > two.height[i] + 1e-6) lake++; }
     if (steps > 1) ways++; if (lake === 0) dry++;
   }
-  check('land 2 is never lowered, and raised only where land 1 held a lake', lowered === 0 && offLake === 0 && raised > 0, `lowered ${lowered}, raised off a lake ${offLake}, raised ${raised}`);
-  check('the way out from the top rows\' lowest cell runs to the mouth through no lake (8 seeds)', ways === 8 && dry >= 7, `${dry} of ${ways}`);
+  check(`land ${land} is never lowered, and raised only where land 1 held a lake`, lowered === 0 && offLake === 0 && raised > 0, `lowered ${lowered}, raised off a lake ${offLake}, raised ${raised}`);
+  check(`land ${land}: the way out from the top rows' lowest cell runs to the mouth through no lake (8 seeds)`, ways === 8 && dry >= 7, `${dry} of ${ways}`);
+  }
 
   // § B-022: a bend's scour never cut a bed below height 0 (found by land 2's soil test; seeds 16 and 26 broke on land 1)
   const { applyBrush } = await import('../src/sim/terrain.js'), S = await import('../src/sim/soil.js'), W = await import('../src/sim/water.js');
@@ -56,13 +86,15 @@ async function run() {
   // § the save keeps the land; a format-13 save is land 1
   const t2 = makeTerrain(4, 32, 2), s2 = JSON.parse(makeSave(t2, makeClock()));
   check('a save records its land', s2.land === 2 && readSave(JSON.stringify(s2)).land === 2);
+  const s3 = makeSave(makeTerrain(4, 32, 3), makeClock());
+  check('a save of a land 3 valley reads back as land 3', JSON.parse(s3).land === 3 && readSave(s3).land === 3);
   const s13 = { ...s2, format: 13 }; delete s13.land;
   const r13 = readSave(JSON.stringify(s13));
   check('a format-13 save loads as land 1', !r13.error && r13.land === 1, r13.error || r13.land);
   check('a land that can\'t be read is land 1', readSave(JSON.stringify({ ...s2, land: 'x' })).land === 1);
 
   // § the Worker makes the start land of the valley's own land number
-  for (const land of [1, 2]) {
+  for (const land of [1, 2, 3]) {
     const host = makeWaterHost(), t = makeTerrain(6, 48, land);
     host({ type: 'init', size: 48, seed: 6, land, height: t.height, steps: 0 });
     const base = host({ type: 'base' }).height;

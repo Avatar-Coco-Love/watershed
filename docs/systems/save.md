@@ -2,7 +2,7 @@
 
 Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localStorage), `src/ui/saver.js` (when). Decision: D-205.
 
-- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 15: seed, size, the land it was made as (`land`, 1 or 2: `systems/sea.md`, format 14), every height, the clock
+- One valley is kept, under the key `watershed.valley`, as `SAVE_FORMAT` 15: seed, size, the land it was made as (`land`, 1, 2 or 3: `systems/sea.md`, format 14), every height, the clock
   (seasons, speed, paused), the water (its step count and every depth, stored as √depth in 16 bits, and the snow lying the same way, or null;
   `systems/snowmelt.md`), the soil depth
   (the same way; `systems/soil.md`), the trees (cover in 8 bits and age, to the nearest year, in 16 bits since format 13, deadwood as soil;

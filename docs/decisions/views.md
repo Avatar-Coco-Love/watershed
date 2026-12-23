@@ -79,3 +79,7 @@ Not chosen: a queue of notes (old news by the time it shows); slowing the clock 
 ### D-293 A note waits for a first-time plate, which gives way at 5 s (Claude: UI, Build 112)
 As `systems/views.md`, last section. A note cut short by a new plate waits again; a reply to a tap goes over a plate and
 never waits. Not chosen: the note over the plate at once (the plate shows once ever); the full 12 s (old news).
+
+### D-307 Curved meadows built, not switched on (Claude: code, Build 121; Q-059)
+Land 3 missed its river gate (22 of 32, asked 24), so land 2 stays (`systems/meadows.md`). Not chosen: a lucky
+draw of the noise; a steeper bed unasked (it raises 5% more).

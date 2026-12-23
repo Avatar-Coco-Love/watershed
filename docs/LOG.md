@@ -3,20 +3,6 @@
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
 Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
-## PR 119 · v0.3.120 · Build: lake salmon feed the shore trees (2026-12-22)
-- **What:** `feedLakes` (`sim/salmon.js`), the river's `feedBanks` on a lake's shore, trees only, by how full it is; one new
-  note (`stockFeeds`). No new number, no save change (D-299, D-302, D-303; `systems/stocked.md`).
-- **Held, then changed:** first built with the soil too, as in a river. Over 100 years that made fed lakes a tenth smaller, so the merge
-  waited for the owner: trees only (Q-058, D-303). Also answered: Q-056 and Q-057, both numbers stay (D-304).
-- **Observed, as shipped:** 6 of 7 bands in. Missed: a fed lake's cells after 100 years, 66% on the 8 seeds set (band 95%); the control with
-  no feeding gives 62%, and over Years 70 to 100 on 24 seeds fed lakes are no smaller. The river's feeding: identical (500 made-up valleys; `none`, 32 seeds).
-- **Tests:** new `stockfeed.test`, 14; 10 fail on 0.3.119, 8 on the version with soil. `key.test`: the new note on every screen, 320 px too.
-- **Tool:** `stock-run.cjs --against DIR` replays the same taps and planting on two builds; `--cost` times the feeding.
-  A valley's far future hangs on a hair: any 100-year comparison needs a control, and lakes one by one, not a total.
-- **Not checked:** a real phone or player; beyond 100 years.
-- **Picks (Claude-led, change any with one line):** the note's words; a lake's marsh is not fed; where two lakes share a bank the older stock's feeds it.
-- **Moved word for word:** LOG PR 116, ROADMAP 117 and 118, changelog 0.3.102, Build 119's spec, Q-056 to Q-058.
-
 ## PR 120 · v0.3.121 · Audit: four sweeps of PRs 111 to 119 (2026-12-23)
 - **How:** no subagent tool in this run: the four sweeps in turn, performance with nothing else running, from git worktrees.
 - **Correctness**, each seen first. **B-029:** with Invite chosen, a pinch put 20 salmon in (or an invite) under its first finger, whichever
@@ -37,3 +23,17 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
   keys once; Build 122 is B-032. **Moved word for word:** LOG PRs 117 and 118 and this file's old head, ROADMAP 119 and two Debt items, Audit 110's perf line.
 - **Workflow review:** too much: this file's head was half of it, a list of file names (D-306). Too little: nobody pinched with each
   tool in hand, nor looked at an untouched valley past Year 10 up close: B-032 is 41 PRs old. Next audits do both (D-306).
+
+## PR 121 · v0.3.122 · Build: curved meadows, built but off (2026-12-23)
+- **What:** land 3 (`floodRound`, `sim/terrain.js`): filled beds whose contours curve. `makeTerrain`, the save's `land` and the Worker take 3. No
+  save format change. **New valleys are still land 2**, so the player sees nothing new.
+- **Gates (32 seeds):** sea at Year 10 **22, needed 24: failed**. Novice, land 2 then land 3: sea at Year 30 23, 24; first run Year 7, **8: failed**
+  (more than a tenth); run 10,300, 10,700. Raised 8,105, 8,042. On 96 more valleys: sea 76, 69. All in `systems/meadows.md`.
+- **Observed:** 45° contour pieces on the beds 99% → 4.6% (hills 4.7%); looked at No. 2, 3, 5, 7, 11 at 390×844: it reads as land. The spec's 25 was
+  one lucky draw of the noise: seven draws gave 19 to 23. A design number from one draw needs a few more before it is a gate.
+- **Tried after the failure, not built in:** `FILL_DROP` 6e-4 meets every river gate and raises 5% more cells: Q-059 (a).
+- **Tests:** `land.test`: land 3 pinned, curved, only in lakes, no pits, under 100 ms, saved, made by the Worker. The contour measure gives land 2 99%, so it
+  fails on the old beds.
+- **Not checked:** a real phone or player; land 3 past Year 60.
+- **Picks (Claude-led, change any with one line):** the code stays in, off, so an answer is a small build; a page of before and after pictures for Q-059.
+- **Moved word for word:** LOG PR 119, changelog 0.3.103, ROADMAP 120 and 121.
