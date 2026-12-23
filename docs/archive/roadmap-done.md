@@ -294,3 +294,8 @@ From Later:
 - **For Audit 120:** placing the fish (`stockSpots`) takes 11 to 33 ms with all 24 stocks in (LOG PR 118), and it runs on
   the main thread at each tap that puts salmon in: a dropped frame or two on a phone. Once a season it runs in the Worker. Claude: code
 - **For Audit 120:** `npm run perf` has no scene with stocked fish, so drawing them has never been measured. Claude: tools
+
+## Moved in Build 121 (word for word from ROADMAP M3)
+- [x] Audit 120: PRs 111 to 119 (B-029 to B-031 fixed, B-032 found; PR 120)
+- [ ] Build 121: meadows that look like land: the filled lake beds lose their straight 45° contour lines (land 3;
+  `systems/meadows.md`)

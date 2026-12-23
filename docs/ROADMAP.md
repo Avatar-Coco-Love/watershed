@@ -60,14 +60,13 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - The seventh run of 6 (D-297), PRs 114 to 119 (done):
 - [x] PRs 117 and 118: moved word for word to `archive/roadmap-done.md` in Build 119
 - [x] Build 119: moved word for word to `archive/roadmap-done.md` in Audit 120. The run is done
-- [x] Audit 120: PRs 111 to 119 (B-029 to B-031 fixed, B-032 found; PR 120)
 - After the run (was Build 119, D-298; moved by D-299):
-- [ ] Build 121: meadows that look like land: the filled lake beds lose their straight 45° contour lines (land 3;
-  `systems/meadows.md`)
+- [x] Build 121: curved meadows (land 3): built, off, missed its river gate; Q-059 (`systems/meadows.md`; PR 121)
 - [ ] Build 122: no more towers by the lakes (B-032; Claude: a bug; needs nothing from the owner). `scourBeds` (`sim/scour.js`) drops all
   the soil a flood picks up on the one cell where the channel slows. Lay it over the slack cells there instead, lowest first, never above the
   lowest dry bank; every grain kept, `SCOUR_RATE` as it is. Ship if, on 32 untouched valleys to Year 60, no cell stands half
-  a contour line (0.02) over all four neighbours (now 6 of 8 valleys by Year 14), and rivers to the sea, the first run and bends moved stay within a tenth;
+  a contour line (0.02) over all four neighbours (now 6 of 8 valleys by Year 14), and rivers to the sea, the first run and bends moved stay within a tenth
+  (new valleys are still land 2; today's novice numbers: `systems/meadows.md`);
   else report. A saved valley's towers: worn down over some years, or left; say which. A test that fails on 0.3.121
 
 ## Later (order to be decided in Design PRs)

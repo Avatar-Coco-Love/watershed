@@ -49,6 +49,12 @@ river from the upper valley to the sea at Year 10; 12% of the map raised; (b) 1e
 spots by 12 contour lines (steep-looking meadows); (c) 2e-4, the spec's: gentlest, 14 of 32.
 Another answer changes only valleys started after it (land 3; saved ones keep theirs, D-291).
 
+## Q-059 Curved meadows, for 5% more raised land? (Shared: balance, Build 121, `systems/meadows.md`, D-307)
+The meadows of new valleys are crossed by ruler-straight lines. A version with curved lines is built but off: as planned it lost
+rivers (22 of 32 valleys reach the sea at Year 10, now 24). Pictures: https://claude.ai/artifact/TcsXmVP6fvhsfo45cA4XGA
+(a, recommended) curved and a little steeper (6e-4 a cell): 24 of 32, as now; 25 at Year 60 (now 20); 5% more cells raised.
+It answers Q-049 too; (b) curved as planned: no more land raised, 22 of 32; (c) leave the straight lines. Saved valleys keep their land.
+
 ## Q-047 Today's valley: one save or its own? (Shared: mechanics, Build 102, `systems/today.md`)
 (a, recommended, built) one save, as now: Today's valley replaces your valley after the same confirm as New valley;
 (b) its own save beside your valley, so you can play today's and come back to yours (a menu row to switch, a bigger

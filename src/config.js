@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.121';
+export const VERSION = '0.3.122';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -10,8 +10,10 @@ export const VALLEY_WIDTH = 0.22;   // half-width of the valley floor, as a shar
 export const VALLEY_WANDER = 0.12;  // how far the valley line meanders sideways
 // Sea-reaching start valleys (systems/sea.md, D-289; Shared, Proposed): new valleys are land 2, the lakes on the
 // valley's way to the mouth filled (sim/terrain.js § fill). A saved valley keeps the land it was made as (save `land`).
-export const LAND = 2;              // the land a new valley is made as (1: as up to 0.3.108)
+export const LAND = 2;              // the land a new valley is made as (1: as up to 0.3.108; 3: built, missed its river gate, waits on Q-059)
 export const FILL_DROP = 5e-4;      // a filled lake bed falls this much a cell toward its outlet (2e-4 in the spec reached 14 of 32; Build 109)
+export const FILL_UNEVEN = [0.3, 1.6]; // land 3: that fall times 0.3 + 1.6 × smooth noise (0..1), so the beds' contours curve (systems/meadows.md)...
+export const FILL_UNEVEN_CELLS = 20; // ...in patches this many cells wide
 export const FILL_HEAD_ROWS = 8;    // the valley's head: the lowest cell in these top rows...
 export const FILL_HEAD_REACH = 0.047; // ...within this share of the map either side of the valley line
 export const FILL_LAKES = 1;        // and the ways out of this many lakes that the most land drains to, are filled
