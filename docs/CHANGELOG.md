@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.123 (2026-12-23)
+- **Nothing you see changes yet.** The odd little towers that rise in the lakes come from floods dropping all their soil on
+  one spot. A version that spreads it over the lake bed is ready, but it changed some rivers more than it should, so it stays off for now.
+
 ## v0.3.122 (2026-12-23)
 - **Nothing you see changes yet.** The straight lines across the meadows of new valleys can now curve like the land round
   them, but fewer rivers reached the sea, so it stays off until that is settled.
@@ -98,13 +102,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **The Water view shows the way to the sea.** Arrows are dark where the river's water reaches the sea (the bottom
   edge), the way salmon come in, and pale where it ends in a lake. The note under the map says so: "dark arrows: to
   the sea". Lower a lake's rim and its arrows go dark once the water runs out.
-
-## v0.3.105 (2026-12-21)
-- **Plans only; nothing you see changes.** Measured why salmon are hard: on most new valleys no river reaches the
-  sea. Planned next: the Water view's arrows go dark where the water reaches the sea and pale where it ends in a lake;
-  a short note that says what the salmon still need; and new valleys that always start with a river to the sea.
-
-## v0.3.104 (2026-12-21)
-- **The views explain themselves.** The first time you open Water, Soil, Forest or Change, the note under the map
-  says what you're looking at ("Water view: arrows show which way the rivers run.") and how to get back to the map.
-  Each shows once; How to play → Show the first hints again brings them back.

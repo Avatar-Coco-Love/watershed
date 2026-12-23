@@ -55,6 +55,12 @@ rivers (22 of 32 valleys reach the sea at Year 10, now 24). Pictures: https://cl
 (a, recommended) curved and a little steeper (6e-4 a cell): 24 of 32, as now; 25 at Year 60 (now 20); 5% more cells raised.
 It answers Q-049 too; (b) curved as planned: no more land raised, 22 of 32; (c) leave the straight lines. Saved valleys keep their land.
 
+## Q-060 Switch the towers' fix on now? (Shared: balance, Build 122, `systems/erosion.md` § towers, D-308)
+Floods pile soil into odd little towers in the lakes. A fix is built but off: pictures and numbers at https://claude.ai/artifact/DgcRpHQWZLWKZsYC6cK4wi.
+(a, recommended) on now: no towers; after Year 30 as many valleys or more keep a river to the sea, but rivers wander onto a fifth less new
+ground, and some valleys reach the sea later (128 valleys: 87 by Year 10, now 96); (b) wait for a second try (Build 123) that keeps
+the rivers closer to today's. Either way towers in a saved valley wear down in about ten years once it is on.
+
 ## Q-047 Today's valley: one save or its own? (Shared: mechanics, Build 102, `systems/today.md`)
 (a, recommended, built) one save, as now: Today's valley replaces your valley after the same confirm as New valley;
 (b) its own save beside your valley, so you can play today's and come back to yours (a menu row to switch, a bigger

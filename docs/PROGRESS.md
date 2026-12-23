@@ -1,13 +1,13 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 121
-Version: 0.3.122
+PR counter: 122
+Version: 0.3.123
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). Runs of 6 (D-010)
 up to PR 113: `ROADMAP.md` M3, `archive/progress-milestone.md`. From the owner's playtests: D-284 to D-296.
 Seventh run of 6 (D-297): 114 Space always pauses (B-025), 115 Design (D-298), 116 salmon bots,
 117 every tap gets an answer, 118 how your salmon fare, 119 lake salmon feed the shore trees
-(D-299, D-303). Done. Audit 120 done; 121 curved meadows built but off (Q-059); then 122 the towers by the lakes.
+(D-299, D-303). Done. Audit 120 done; 121 curved meadows (Q-059) and 122 the towers' fix (Q-060): built, off.
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -23,10 +23,11 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 122: no more towers by the lakes (B-032; `ROADMAP.md` M3). Needs nothing from the owner.
+Build 123: the towers' fix, second try (B-032; `ROADMAP.md` M3). Needs nothing from the owner.
 
 ## Waiting on the owner
 - **Curved or straight meadow lines (Q-059)?** Pictures: https://claude.ai/artifact/TcsXmVP6fvhsfo45cA4XGA
+- **Clear the towers in the lakes now (Q-060)?** Pictures: https://claude.ai/artifact/DgcRpHQWZLWKZsYC6cK4wi
 - **Your girlfriend's list:** play 0.3.114: brush sizes, one tree, Clear, Invite on a lake.
 - **Play 0.3.115 to 0.3.120:** Invite on a few waters: is each answer clear, do you see which fish are paler? Then plant round a lake
   with salmon at 10×: a note tells when they fill it and feed its woods. Space pauses, always.

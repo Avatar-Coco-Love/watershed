@@ -61,13 +61,12 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] PRs 117 and 118: moved word for word to `archive/roadmap-done.md` in Build 119
 - [x] Build 119: moved word for word to `archive/roadmap-done.md` in Audit 120. The run is done
 - After the run (was Build 119, D-298; moved by D-299):
-- [x] Build 121: curved meadows (land 3): built, off, missed its river gate; Q-059 (`systems/meadows.md`; PR 121)
-- [ ] Build 122: no more towers by the lakes (B-032; Claude: a bug; needs nothing from the owner). `scourBeds` (`sim/scour.js`) drops all
-  the soil a flood picks up on the one cell where the channel slows. Lay it over the slack cells there instead, lowest first, never above the
-  lowest dry bank; every grain kept, `SCOUR_RATE` as it is. Ship if, on 32 untouched valleys to Year 60, no cell stands half
-  a contour line (0.02) over all four neighbours (now 6 of 8 valleys by Year 14), and rivers to the sea, the first run and bends moved stay within a tenth
-  (new valleys are still land 2; today's novice numbers: `systems/meadows.md`);
-  else report. A saved valley's towers: worn down over some years, or left; say which. A test that fails on 0.3.121
+- [x] Builds 121 and 122: moved word for word to `archive/roadmap-done.md` in Build 122. Both built, off (Q-059, Q-060)
+- [ ] Build 123: the towers' fix, second try (B-032; Claude: a bug; needs nothing from the owner; `systems/erosion.md` § towers).
+  What finds no room in the slack water stays on the river's bed today (36% less is scoured). Send it on down the river to the next
+  slack water, or out at the mouth, instead. Judge it on seeds 129 to 256, not looked at yet, today against new, to Year 60, both bots:
+  no towers (a cell over 0.02 above all four neighbours) in any valley; rivers to the sea at Years 10, 30 and 60, the first run and the
+  cells rivers moved onto each within a tenth. Then switch it on; else keep it off and report. If Q-060 is answered first, do that
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)

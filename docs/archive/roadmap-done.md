@@ -299,3 +299,12 @@ From Later:
 - [x] Audit 120: PRs 111 to 119 (B-029 to B-031 fixed, B-032 found; PR 120)
 - [ ] Build 121: meadows that look like land: the filled lake beds lose their straight 45° contour lines (land 3;
   `systems/meadows.md`)
+
+## Moved in Build 122 (word for word from ROADMAP M3; 122 was built, off: D-308)
+- [x] Build 121: curved meadows (land 3): built, off, missed its river gate; Q-059 (`systems/meadows.md`; PR 121)
+- [ ] Build 122: no more towers by the lakes (B-032; Claude: a bug; needs nothing from the owner). `scourBeds` (`sim/scour.js`) drops all
+  the soil a flood picks up on the one cell where the channel slows. Lay it over the slack cells there instead, lowest first, never above the
+  lowest dry bank; every grain kept, `SCOUR_RATE` as it is. Ship if, on 32 untouched valleys to Year 60, no cell stands half
+  a contour line (0.02) over all four neighbours (now 6 of 8 valleys by Year 14), and rivers to the sea, the first run and bends moved stay within a tenth
+  (new valleys are still land 2; today's novice numbers: `systems/meadows.md`);
+  else report. A saved valley's towers: worn down over some years, or left; say which. A test that fails on 0.3.121
