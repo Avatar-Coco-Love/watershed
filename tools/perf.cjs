@@ -185,6 +185,25 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
       const t = window.__trees, s = t.samples, ws = window.__ws; window.__perf.extra = null; ws.treeWork.take = t.take;
       return { mean: s.reduce((a, b) => a + b, 0) / Math.max(1, s.length), max: Math.max(0, ...s), cleared: t.cleared };
     });
+    // § stocked fish (Audit 120): the valley as it is now, then with salmon in STOCK_MAX of its waters, ten taps in each (the
+    // most fish a stock shows), then what one more tap costs: all of ui/invite.js tap. After the wood, once its blocks are done.
+    await page.waitForTimeout(5000);
+    await record('10×, the same valley, no fish', wait);
+    const fish = await page.evaluate(async () => {
+      const ws = window.__ws, c = await import('./src/config.js'), n = ws.terrain.size, d = ws.water.depth, at = [], out = [];
+      for (let i = 0; i < n * n; i++) if (d[i] > c.WATER_SHOW) at.push(i);
+      const cells = Array.from({ length: c.STOCK_MAX }, (_, k) => at[Math.floor((k + 0.5) * at.length / c.STOCK_MAX)]);
+      for (let r = 0; r < 10; r++) for (const i of cells) ws.link.stock(i);
+      ws.forest.stocks = cells.flatMap(i => [i, 10 * c.STOCK_FISH]); ws.invite.show();
+      ws.forest.rings = []; ws.forest.fishRings = [];
+      for (let k = 0; k < 9; k++) { // the same spot again and again: no stock is pushed out
+        const v = ws.view, i = cells[12], q = v.side / n, t = performance.now();
+        ws.invite.tap(v, v.x + (i % n + 0.5) * q, v.y + (Math.floor(i / n) + 0.5) * q); out.push(performance.now() - t);
+      }
+      out.sort((a, b) => a - b); return { med: out[4], max: out[8], spots: ws.forest.fishSpots.length };
+    });
+    await record('10× with fish in 24 waters', wait);
+    results['a tap that adds salmon'] = fish;
     results.throttle = throttle; results.seconds = seconds;
     await page.close();
   } finally { await browser.close(); srv.close(); }
@@ -202,6 +221,7 @@ function report({ results, budget }) {
     if (k === 'fire step') { lines.push(`${k.padEnd(32)} median ${f(r.med)} ms, p95 ${f(r.p95)} ms (a 300-cell front; spec target 0.3 ms unthrottled)`); continue; }
     if (k === 'tree marks at 10×') { const rate = r.cleared / results.seconds; lines.push(`${k.padEnd(32)} on screen: queue mean ${f(r.mean)}, max ${f(r.max)} blocks, ${f(rate)} cleared a second (a block waits ~${(r.mean / Math.max(1, rate)).toFixed(1)} s)`); continue; }
     if (k === 'autosave') { lines.push(`${k.padEnd(32)} largest slice ${f(r.slice)} ms (one slice a frame, every AUTOSAVE_SECONDS; all at once ${f(r.whole)} ms, on hide)`); continue; }
+    if (k === 'a tap that adds salmon') { lines.push(`${k.padEnd(32)} median ${f(r.med)} ms, worst of 9 ${f(r.max)} ms (${r.spots} fish drawn in 24 waters)`); continue; }
     if (k === 'water step') { lines.push(`${k.padEnd(32)} median ${f(r.med)} ms, p95 ${f(r.p95)} ms ${r.p95 <= budget.water ? 'ok' : 'OVER'}`); continue; }
     const ok = r.gapP95 <= budget.frame && r.workP95 <= budget.work;
     lines.push(`${k.padEnd(32)} ${f(r.fps)} fps, gap p95 ${f(r.gapP95)} ms, work median ${f(r.workMed)} p95 ${f(r.workP95)} ms ${ok ? 'ok' : 'OVER'}`);

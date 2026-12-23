@@ -73,7 +73,7 @@ the same run; save round-trip and the 8 → 9 upgrade; chevrons in autumn only (
   (an invite starts a run, it does not fill a flood's gap: Q-040 a). Lowering a way by hand still works without one.
 - **Fed banks:** each run, land within `SALMON_FEED_R` (2) of the spawning gravel gains `SALMON_FEED_SOIL` (0.0002) of
   soil (the land rises with it) and its trees grow `SALMON_FEED_GROW` (0.1) × c(1 − c) more, both by the run's share of
-  its gravel. Kept through an empty autumn; drawn all year as red dots, one per 9 px, with a note once.
+  its gravel. Kept through an empty autumn; not drawn since Build 114; a note once.
 - **Measured** (`tools/salmon-run.cjs`, 256², seeds 1 to 8, 100 years): streamside against an
   inviter bot (invites the first red ring): rings show on 6 of 8 seeds (none on 5; seeds 2 and 4 in 1 to 3 decades);
   invited, the first run comes sooner (seed 1 Year 13 → 5, seed 6 7 → 4) and Year 30's run is larger (seed 1 242 →

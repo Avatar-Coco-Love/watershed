@@ -85,6 +85,7 @@ export function makeHud(game, onKeyBrush) {
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
+    if (e.repeat && /^[rlpiwsfc]$/i.test(k)) return; // a held letter acts once: a sheet no longer flickers (B-030)
     if (k === 'r' || k === 'R') actions.tool('raise');
     else if (k === 'l' || k === 'L') actions.tool('lower');
     else if (k === 'p' || k === 'P') actions.tool('plant');

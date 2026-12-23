@@ -1,38 +1,7 @@
 # Log
 
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
-Audits move entries older than the last audit word for word to `archive/`. PR 1 to 3: `archive/log-pr1-3.md`; PR 4 to 5: `archive/log-pr4-5.md`; PR 6 to 8: `archive/log-pr6-8.md`; PR 9 to 10: `archive/log-pr9-10.md`; PR 11 to 12: `archive/log-pr11-12.md`; PR 13: `archive/log-pr13.md`; PR 14: `archive/log-pr14.md`; PR 15: `archive/log-pr15.md`; PR 16: `archive/log-pr16.md`; PR 17 to 18: `archive/log-pr17-18.md`; PR 19: `archive/log-pr19.md`; PR 20 to 21: `archive/log-pr20-21.md`; PR 22 to 23: `archive/log-pr22-23.md`; PR 24 to 25: `archive/log-pr24-25.md`; PR 26 to 28: `archive/log-pr26-28.md`; PR 29 to 30: `archive/log-pr29-30.md`; PR 31: `archive/log-pr31.md`; PR 32: `archive/log-pr32.md`; PR 33 to 34: `archive/log-pr33-34.md`; PR 35 to 36: `archive/log-pr35-36.md`; PR 37 to 38: `archive/log-pr37-38.md`; PR 39: `archive/log-pr39.md`; PR 40: `archive/log-pr40.md`; PR 41: `archive/log-pr41.md`; PR 42 to 43: `archive/log-pr42-43.md`; PR 44: `archive/log-pr44.md`; PR 45: `archive/log-pr45.md`; PR 46 to 47: `archive/log-pr46-47.md`; PR 48: `archive/log-pr48.md`; PR 49: `archive/log-pr49.md`; PR 50: `archive/log-pr50.md`; PR 51: `archive/log-pr51.md`; PR 52: `archive/log-pr52.md`; PR 53: `archive/log-pr53.md`; PR 54: `archive/log-pr54.md`; PR 55: `archive/log-pr55.md`; PR 56 to 58: `archive/log-pr56-58.md`; PR 59 to 60: `archive/log-pr59-60.md`; PR 61: `archive/log-pr61.md`; PR 62: `archive/log-pr62.md`; PR 63: `archive/log-pr63.md`; PR 64: `archive/log-pr64.md`; PR 65: `archive/log-pr65.md`; PR 66: `archive/log-pr66.md`; PR 67: `archive/log-pr67.md`; PR 68: `archive/log-pr68.md`; PR 69: `archive/log-pr69.md`; PR 70: `archive/log-pr70.md`; PR 71: `archive/log-pr71.md`; PR 72: `archive/log-pr72.md`; PR 73: `archive/log-pr73.md`; PR 74: `archive/log-pr74.md`; PR 75: `archive/log-pr75.md`; PR 76: `archive/log-pr76.md`; PR 77: `archive/log-pr77.md`; PR 78: `archive/log-pr78.md`; PR 79: `archive/log-pr79.md`; PR 80: `archive/log-pr80.md`; PR 81: `archive/log-pr81.md`; PR 82: `archive/log-pr82.md`; PR 83: `archive/log-pr83.md`; PR 84: `archive/log-pr84.md`; PR 85: `archive/log-pr85.md`; PR 86: `archive/log-pr86.md`; PR 87: `archive/log-pr87.md`; PR 88: `archive/log-pr88.md`; PR 89: `archive/log-pr89.md`; PR 90: `archive/log-pr90.md`; PR 91: `archive/log-pr91.md`; PR 92: `archive/log-pr92.md`; PR 93: `archive/log-pr93.md`; PR 94: `archive/log-pr94.md`; PR 95: `archive/log-pr95.md`; PR 96: `archive/log-pr96.md`; PR 97: `archive/log-pr97.md`; PR 98: `archive/log-pr98.md`; PR 99: `archive/log-pr99.md`; PR 100: `archive/log-pr100.md`; PR 101: `archive/log-pr101.md`; PR 102: `archive/log-pr102.md`; PR 103: `archive/log-pr103.md`; PR 104: `archive/log-pr104.md`; PR 105: `archive/log-pr105.md`; PR 106: `archive/log-pr106.md`; PR 107: `archive/log-pr107.md`; PR 108: `archive/log-pr108.md`; PR 109: `archive/log-pr109.md`; PR 110: `archive/log-pr110.md`; PR 111: `archive/log-pr111.md`; PR 112: `archive/log-pr112.md`; PR 113: `archive/log-pr113.md`; PR 114: `archive/log-pr114.md`; PR 115: `archive/log-pr115.md`; PR 116: `archive/log-pr116.md`.
-
-## PR 117 · v0.3.118 · Build: every tap gets an answer (2026-12-22)
-- **What:** B-027 fixed, all five rules of `systems/replies.md` (D-300): `key.js`, `hint.js`, `plant.js` (`miss`, from `forest.js`
-  `whyNot`, which `canTake` now uses), `hud.js`. No save change; nothing a tool does to the valley changed.
-- **Owner:** lake salmon should feed the shore trees (Q-055 a, D-299): Build 119; the meadows move to Build 121.
-- **Tests:** new `replies.test`, 56; 34 fail on 0.3.117. `views.test`: a check that let news cut a reply short now asks the
-  opposite; `key.test` now reads each note's own words (news no longer replaces a reply, so it would have measured the wrong line).
-- **Fixed on the way:** by keyboard, a Plant or Invite press that did nothing ended a first-minute hint, as if done.
-- **Not checked:** a real phone or player.
-- **Picks (Claude-led, change any with one line):** beyond the spec: a reply lasts 5 s of real time, also while paused and with no hint
-  (it was a season, 10 s at 1×); news told during a reply, or cut short by one, shows after it; time with the page hidden does not
-  count; tapping Plant again also ends Clearing; with a mouse the 10× hint keeps "(or W)".
-- **Moved word for word:** LOG PR 114, changelog 0.3.96 to 0.3.98, ROADMAP 114 to 116, Q-055.
-
-## PR 118 · v0.3.119 · Build: your salmon tell you how they fare (2026-12-22)
-- **What:** `stockState` (`sim/stock.js`), one answer that the yearly rule, the reply, the news and the paler fish all read
-  (D-301; `systems/stocked.md`). Words in the new `ui/stockwords.js`; `key.news` for news that waits its turn. No save change.
-- **The rule is unchanged:** old and new `yearStocks` on 600 made-up maps (4,800 autumns, 20 taps each) and 6 whole
-  valleys (128², 15 years, land, water, soil and trees too): identical. No `STOCK_*` number changed.
-- **Observed:** the old reply looked past the salmon's leap: water above a high fall was told "upstream". It now asks the run's own way.
-- **Tests:** new `stock2.test`, 24; 22 fail on 0.3.118 (the other two are "no errors"). `replies.test` leaves the salmon's news out.
-- **Perf** (`npm run perf` once each, nothing beside it; no stocked fish in its valley), work p95 / gap p95, 0.3.118 → 0.3.119:
-  10× 9.2 / 28.3 → 8.4 / 26.4, fire front 12.0 / 28.2 → 11.0 / 28.0, Water sheet 13.8 / 31.5 → 10.1 / 28.2, growing wood
-  19.1 / 38.6 → 18.6 / 41.6, brush 8.4 / 18.5 → 8.0 / 18.3, pinch 7.2 / 19.1 → 7.7 / 20.4, wheel 7.4 / 18.7 → 6.9 / 20.3.
-  Single runs: no clear change. The Worker's extra look at the gravel: 0.8 to 1.0 ms a season (Node). Seen beside it, not new:
-  placing the fish takes 11 to 33 ms with all 24 stocks in, once a season and at each tap. For Audit 120.
-- **Not checked:** a real phone or player; whether players notice the paler fish.
-- **Picks (Claude-led, change any with one line):** every word; the paler ink (`FISH_PALE`, an adjustment of your fish);
-  "Try a bigger lake" (3 of 4 drawn lakes are big enough); a dwindling note for a river without gravel; one note for all
-  salmon it is true of, what was not said comes next autumn if still true; a full lake is news only when they grew to fill it.
-- **Moved word for word:** LOG PR 115, changelog 0.3.99 to 0.3.101, the specs of 116 and 118. Next up Build 119, specced.
+Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
 ## PR 119 · v0.3.120 · Build: lake salmon feed the shore trees (2026-12-22)
 - **What:** `feedLakes` (`sim/salmon.js`), the river's `feedBanks` on a lake's shore, trees only, by how full it is; one new
@@ -47,3 +16,24 @@ Audits move entries older than the last audit word for word to `archive/`. PR 1 
 - **Not checked:** a real phone or player; beyond 100 years.
 - **Picks (Claude-led, change any with one line):** the note's words; a lake's marsh is not fed; where two lakes share a bank the older stock's feeds it.
 - **Moved word for word:** LOG PR 116, ROADMAP 117 and 118, changelog 0.3.102, Build 119's spec, Q-056 to Q-058.
+
+## PR 120 · v0.3.121 · Audit: four sweeps of PRs 111 to 119 (2026-12-23)
+- **How:** no subagent tool in this run: the four sweeps in turn, performance with nothing else running, from git worktrees.
+- **Correctness**, each seen first. **B-029:** with Invite chosen, a pinch put 20 salmon in (or an invite) under its first finger, whichever
+  came next, a grace or not: since Build 114 any water takes a tap. Invite now acts on the lift (D-305). **B-030:** a held letter key repeated: W
+  flipped map and water, M the menu, G the speed. Each acts once now. **B-031:** one fish shows a 16 px square, so a fish that stays can show
+  or hide with one that left; only the other's block was redrawn (118 of 1,081 such fish cut). Both are now, and which one shows no longer hangs on the stocks' order.
+- **Found, not fixed: B-032.** One-cell towers by the lakes (up to 0.7 of the land's whole height: No. 2, Year 14), with nobody
+  playing. `scourBeds` (`sim/scour.js`, Build 79) drops all the soil a river picked up on one cell. 6 of 8 valleys have cells
+  over half a contour line above all four neighbours; with `SCOUR_RATE` 0, 1 of the 4 worst has one. It moves rivers and fish, so it gets bots: Build 122.
+- **Performance.** Placing the fish: each water once, its cells sorted once: 24 stocks 2.4 to 13.6 → 0.6 to 1.2 ms (Node, 4 valleys), the same cells to the last one.
+  A tap (4×): 70 to 82 → 8 to 10 ms. New in `npm run perf`: fish in 24 waters at 10×, and that tap. Drawing 230 fish adds about 1 ms
+  to work p95 (8.5 to 9.7). Against Audit 110's build: no change (ROADMAP Debt). Profile (10 s, 10×, 4×), top self time: `drawImage` 558 ms (Audit 110's 607), `renderWater` 140 (149), garbage collector 94 (100).
+- **Touch:** clean at all 7 sizes. **Docs drift fixed:** `salmon.md` (fed banks "drawn as red dots"), `scenarios.md` (its format number, out of date a second
+  time: now no number), `help.md`. Dead code: none. With and without a Worker, the same 14 years give the same stocks.
+- **Tests:** new `fishtap.test`, 11; 8 fail on 0.3.120. 1930 in all, green.
+- **Not checked:** a real phone or player.
+- **Picks (Claude-led, change any with one line):** Invite on the lift, none off the map; of fish too close on screen the northernmost shows; held
+  keys once; Build 122 is B-032. **Moved word for word:** LOG PRs 117 and 118 and this file's old head, ROADMAP 119 and two Debt items, Audit 110's perf line.
+- **Workflow review:** too much: this file's head was half of it, a list of file names (D-306). Too little: nobody pinched with each
+  tool in hand, nor looked at an untouched valley past Year 10 up close: B-032 is 41 PRs old. Next audits do both (D-306).

@@ -59,11 +59,12 @@ export function drawFishRings(ctx, forest, view, x0, y0, x1, y1) {
   return marks.length;
 }
 // § stocked fish (Build 114): salmon put in by hand, all year, at the cells `forest.fishSpots` (sim/stock.js), each
-// turned its own fixed way; at most one in each square SALMON_SPOT_PX wide on screen.
+// turned its own fixed way; at most one in each square SALMON_SPOT_PX wide on screen, the same one whatever order the
+// stocks come in (B-031).
 export function stockMarks(forest, view, size = forest.size) {
   const k = view.side / size, taken = new Set(), out = [];
   const pale = new Set(forest.fishPale || []); // Build 118: their water does not suit them
-  for (const c of forest.fishSpots || []) {
+  for (const c of [...forest.fishSpots || []].sort((a, b) => a - b)) {
     const x = view.x + (c % size + 0.5) * k, y = view.y + (Math.floor(c / size) + 0.5) * k, key = Math.floor((y - view.y) / C.SALMON_SPOT_PX) * 65536 + Math.floor((x - view.x) / C.SALMON_SPOT_PX);
     if (taken.has(key)) continue;
     taken.add(key); const a = (hash32(SALT_TURN, c) / 4294967296 - 0.5) * 1.2, left = hash32(SALT_TURN, c, 1) & 1;

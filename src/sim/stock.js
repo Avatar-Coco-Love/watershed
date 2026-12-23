@@ -33,7 +33,8 @@ export function bodyOf(water, forest, size, start) {
   let shore = 0, wooded = 0;
   for (let q = 0; q < cells.length; q++) {
     const i = cells[q], x = i % size, y = (i - x) / size;
-    for (const j of [x + 1 < size ? i + 1 : -1, x > 0 ? i - 1 : -1, y + 1 < size ? i + size : -1, y > 0 ? i - size : -1]) {
+    for (let d = 0; d < 4; d++) { // east, west, south, north
+      const j = d === 0 ? (x + 1 < size ? i + 1 : -1) : d === 1 ? (x > 0 ? i - 1 : -1) : d === 2 ? (y + 1 < size ? i + size : -1) : y > 0 ? i - size : -1;
       if (j < 0 || seen[j]) continue;
       seen[j] = 1;
       if (holdsWater(water, forest.wet, j)) cells.push(j);
@@ -62,20 +63,25 @@ export function fishIn(forest, water, size, body) {
 }
 // § where the fish show: for each stock its own cell first, then others of its water, spread out by a fixed draw, more
 // of them the more fish. Worked out by the Worker each season, and here at once when the player puts salmon in.
-// `spots` where they show, `pale` those of them whose water does not suit them (drawn paler, Build 118).
+// `spots` where they show, `pale` those of them whose water does not suit them (drawn paler, Build 118). Stocks in one
+// water share its cells and their order, worked out once (Audit 120; it was once a stock: 11 to 33 ms with 24 in).
 export function stockSpots(forest, water, size, way = null, room = 0) {
-  const spots = [], pale = [], s = forest.stocks || [];
+  const spots = [], pale = [], s = forest.stocks || [], waters = [], n = size * size;
   for (let q = 0; q < s.length; q += 2) {
     const at = waterNear(water, forest.wet, size, s[q] % size, Math.floor(s[q] / size), C.STOCK_SEEK);
     if (at < 0) continue;
+    let w = waters.find(w => w.has[at]);
+    if (!w) {
+      const body = bodyOf(water, forest, size, at), has = new Uint8Array(n), order = new Float64Array(body.cells.length);
+      body.cells.forEach((c, k) => { has[c] = 1; order[k] = hash32(SALT_FISH, c) * n + c; }); // the draw first, then the cell
+      waters.push(w = { body, has, order: order.sort() });
+    }
     const want = Math.min(C.STOCK_MARKS, Math.ceil(Math.sqrt(s[q + 1]) / 1.5)), mine = [at];
-    const { thins, body: { cells } } = stockState(forest, water, size, way, room, at, s[q + 1]);
-    const body = cells.map(c => [hash32(SALT_FISH, c), c]).sort((a, b) => a[0] - b[0]);
-    for (const [, c] of body) {
-      if (mine.length >= want) break;
+    for (let k = 0; k < w.order.length && mine.length < want; k++) {
+      const c = w.order[k] % n;
       if (mine.every(m => (m % size - c % size) ** 2 + (Math.floor(m / size) - Math.floor(c / size)) ** 2 >= C.STOCK_APART ** 2)) mine.push(c);
     }
-    spots.push(...mine); if (thins) pale.push(...mine);
+    spots.push(...mine); if (stockState(forest, water, size, way, room, at, s[q + 1], w.body).thins) pale.push(...mine);
   }
   return { spots, pale };
 }

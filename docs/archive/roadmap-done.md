@@ -287,3 +287,10 @@ From Later:
   no tree took, Plant always starts on Planting (`systems/replies.md`, D-300; PR 117)
 - [x] Build 118: your salmon tell you how they fare: a true reply for each lake, news when they dwindle, fill the lake
   or leave for the run, paler fish where it does not suit them (`systems/stocked.md`, D-301; PR 118)
+
+## Moved in Audit 120 (word for word from ROADMAP M3 and Debt)
+- [x] Build 119: lake salmon feed the trees on their shore, not the soil, which shrank the lakes (D-299, D-303;
+  `systems/stocked.md`, last section; PR 119). The run is done
+- **For Audit 120:** placing the fish (`stockSpots`) takes 11 to 33 ms with all 24 stocks in (LOG PR 118), and it runs on
+  the main thread at each tap that puts salmon in: a dropped frame or two on a phone. Once a season it runs in the Worker. Claude: code
+- **For Audit 120:** `npm run perf` has no scene with stocked fish, so drawing them has never been measured. Claude: tools

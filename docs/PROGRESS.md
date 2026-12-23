@@ -1,13 +1,13 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 119
-Version: 0.3.120
+PR counter: 120
+Version: 0.3.121
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). Runs of 6 (D-010)
 up to PR 113: `ROADMAP.md` M3, `archive/progress-milestone.md`. From the owner's playtests: D-284 to D-296.
 Seventh run of 6 (D-297): 114 Space always pauses (B-025), 115 Design (D-298), 116 salmon bots,
 117 every tap gets an answer, 118 how your salmon fare, 119 lake salmon feed the shore trees
-(D-299, D-303). Done. Then Audit 120, 121 meadows that look like land.
+(D-299, D-303). Done. Audit 120 done; then 121 meadows, 122 the towers by the lakes.
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -23,13 +23,14 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Audit 120: PRs 111 to 119 (`ORCHESTRATION.md`; `ROADMAP.md` Debt, the first two items: placing the fish, a perf scene with fish).
-Then Build 121, the meadows (`systems/meadows.md`). Needs nothing from the owner.
+Build 121: meadows that look like land (`systems/meadows.md`). Needs nothing from the owner.
+Then Build 122, no more towers by the lakes (B-032; `ROADMAP.md` M3). Needs nothing from the owner.
 
 ## Waiting on the owner
 - **Your girlfriend's list:** play 0.3.114: brush sizes, one tree, Clear, Invite on a lake.
 - **Play 0.3.115 to 0.3.120:** Invite on a few waters: is each answer clear, do you see which fish are paler? Then plant round a lake
   with salmon at 10×: a note tells when they fill it and feed its woods. Space pauses, always.
+- **Play 0.3.121:** choose Invite and pinch: no salmon go in. Slide before you lift: is the spot easier to hit?
 - **Play 0.3.112** at 10×: can you read each note under the map before it goes (5 s)?
 - **Play 0.3.109**: Menu → New valley. Does a river run from the top to the sea, and salmon come by Year 10?
   Lake beds are meadows now: how steep (Q-049)? Your saved valley is unchanged.

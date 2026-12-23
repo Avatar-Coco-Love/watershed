@@ -33,7 +33,7 @@ Tried (`--set`, 32 seeds each; "4 years" is Years 27 to 30 together, medians):
 | 5 | 68% | 5.2× | 1.5× | | 0.5 | 64% | 95% | 32 of 72 |
 | 2 | 61% | 2.1× | 0.9× | | 0.6 | 60% | 81% | 18 of 59 |
 
-One autumn's `yearStocks` with 24 stocks in 24 waters: median 0.7 to 1.2 ms, p95 up to 1.9 (seeds 1 to 3, Node, alone).
+One autumn's `yearStocks` with 24 stocks in 24 waters: median 0.7 to 1.2 ms, p95 up to 1.9 (seeds 1 to 3, Node, alone). Placing the fish then (`stockSpots`): 0.6 to 1.2 ms since Audit 120.
 
 ## Built (Build 118, D-301; Claude: wording, UI, look; the rule did not change)
 - **One pure answer**, `stockState` (`sim/stock.js`), which `yearStocks` itself uses: `run` (on the run's way, gravel there),

@@ -85,7 +85,7 @@ export function makeBrushPlate(game, changed) {
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || game.tool === 'invite') return;
     if (e.key === '[' || e.key === ']') p.set('size', p.step + (e.key === ']' ? 1 : -1));
-    else if (e.key === 'g' || e.key === 'G') second();
+    else if (e.key === 'g' || e.key === 'G') { if (!e.repeat) second(); }
     else return;
     e.preventDefault();
   });

@@ -60,3 +60,8 @@ fed lakes fare as the control's do (`systems/stocked.md`). A river's run still f
 ### D-304 The stocked salmon's two numbers stay (Owner, 2026-12-22; answers Q-056 a and Q-057 a)
 `STOCK_SHADE` stays 0.25 ("Keep it") and `STOCK_FISH` stays 20 ("Keep 20"): both Confirmed. A careless player's salmon mostly
 live (79%), and stocking brings a bigger run sooner; the gravel still caps it. Not chosen: trees on 40% or 60% of the shore; 10 or 5 fish a tap.
+
+### D-305 Invite acts when the finger lifts (Claude-led, a bug: B-029; Audit 120)
+By touch, pen or mouse, Invite puts salmon in, or invites, at the spot where the press ends, if one finger did it and it ends on the map.
+A second finger makes it a pinch, which never invites. Enter or E still act on the press. Not chosen: undoing the invite when a pinch starts (its
+message has gone to the Worker, and an oldest stock may have been pushed out); a wait of `PINCH_GRACE_MS` before acting (slower, and a late second finger still invites).
