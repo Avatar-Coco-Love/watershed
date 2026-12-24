@@ -1,0 +1,8 @@
+{
+  "tool": "tower-run",
+  "from": "129",
+  "seeds": "128",
+  "years": "60",
+  "bots": "idle,novice",
+  "key": "dba579a94c9df4402a31"
+}
