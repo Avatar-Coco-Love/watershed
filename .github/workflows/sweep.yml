@@ -1,0 +1,79 @@
+# Big valley sweeps on GitHub's machines (Build 125, D-313; docs/systems/sweeps.md): the seeds split over up to 20 machines, joined into one
+# result in the `join` job's log. Starts only when a claude/ branch pushes a changed tools/sweep-request.json (tools/sweep.cjs writes it),
+# or by hand. The request reaches the tool through env or the file, never through the shell's text; tools/sweep.cjs checks it.
+name: sweep
+on:
+  push:
+    branches: ['claude/**']
+    paths: [tools/sweep-request.json]
+  workflow_dispatch:
+    inputs:
+      request:
+        description: 'JSON as in tools/sweep-request.json, without the key (empty: that file)'
+        type: string
+        default: ''
+permissions:
+  contents: read
+env:
+  SWEEP_REQUEST: ${{ inputs.request }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # is this result saved already?
+    outputs:
+      key: ${{ steps.plan.outputs.key }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/sweep.cjs plan
+  shard:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          SWEEP_FROM: ${{ matrix.part.from }}
+          SWEEP_SEEDS: ${{ matrix.part.seeds }}
+        run: node tools/sweep.cjs shard
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part.from }}
+          path: out/
+          retention-days: 1
+  join:
+    needs: [plan, shard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: out
+          merge-multiple: true
+      - run: node tools/sweep.cjs join
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sweep-${{ needs.plan.outputs.key }}
+          path: out/result.txt
+          retention-days: 90

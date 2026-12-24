@@ -23,7 +23,7 @@ async function run() {
   const due = n => n % 10 === 0 ? 'Audit' : n % 5 === 0 ? 'Design' : 'Build';
   check('Next up names PR counter + 1 and a type the rotation allows (Learn may replace a Build)',
     !!counter && !!next && +next[2] === counter + 1 && (next[1] === due(counter + 1) || (next[1] === 'Learn' && due(counter + 1) === 'Build') ||
-      /in place of the (Design|Audit) turn \(owner, D-\d{3}\)/.test(prog.split(/^## Next up.*$/m)[1] || '')), // the owner may swap a turn (D-312)
+      /(in place of the (Design|Audit) turn|turn moved from \d+) \(owner, D-\d{3}\)/.test(prog.split(/^## Next up.*$/m)[1] || '')), // the owner may swap a turn (D-312)
     next ? `counter ${counter}, next "${next[0]}", due ${due(counter + 1)}` : `counter ${counter}, no "Build n" in Next up`);
   check('PROGRESS.md has a Reins table', /^## Reins/m.test(prog) && /\| (Owner|Shared|Claude) \|/.test(prog));
 

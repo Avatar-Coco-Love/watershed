@@ -316,3 +316,7 @@ From Later:
   slack water, or out at the mouth, instead. Measure on the new land (land 3; `tower-run.cjs` runs it by default). Judge it on seeds 129 to 256, not looked at yet, today against new, to Year 60, both bots:
   no towers (a cell over 0.02 above all four neighbours) in any valley; rivers to the sea at Years 10, 30 and 60, the first run and the
   cells rivers moved onto each within a tenth. Then switch it on; else keep it off and report (the owner's choice, D-310)
+- [x] Build 125: faster valley testing (the owner asked, D-312; Claude: tools; needs nothing from the owner). Build 124 took hours, most of it
+  waiting for valleys. Big sweeps run on GitHub Actions (split over machines, results as a file); a small screening run first (stop a poor
+  version early); saved baseline results, so today's game is not run again each time; a 60-minute limit per PR; tests sized to what is
+  at stake, written into `ORCHESTRATION.md`. Tools to start from: `tools/tower-run.cjs`, `tools/tower-gates.cjs`, `tools/sea-run.cjs`

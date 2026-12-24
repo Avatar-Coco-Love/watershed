@@ -63,11 +63,8 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - After the run (was Build 119, D-298; moved by D-299):
 - [x] Builds 121 to 124: moved word for word to `archive/roadmap-done.md` (the last two in Build 124). The towers' fix is built, off (Q-062)
 - [ ] ⏳ The towers' fix on, or a third try (B-032; the owner's go-ahead, Q-062; `systems/erosion.md` § towers)
-- [ ] Build 125: faster valley testing (the owner asked, D-312; Claude: tools; needs nothing from the owner). Build 124 took hours, most of it
-  waiting for valleys. Big sweeps run on GitHub Actions (split over machines, results as a file); a small screening run first (stop a poor
-  version early); saved baseline results, so today's game is not run again each time; a 60-minute limit per PR; tests sized to what is
-  at stake, written into `ORCHESTRATION.md`. Tools to start from: `tools/tower-run.cjs`, `tools/tower-gates.cjs`, `tools/sea-run.cjs`
-- [ ] Design 126: the Design turn moved from 125 (D-312): specs for the next 3 to 5 items
+- [x] Build 125: moved word for word to `archive/roadmap-done.md`. Built: `systems/sweeps.md`
+- [ ] Design 126: the Design turn moved from 125 (D-312): specs for the next 3 to 5 items (each says what testing it needs; `ORCHESTRATION.md`)
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)

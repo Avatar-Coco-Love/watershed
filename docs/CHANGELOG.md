@@ -2,6 +2,9 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.126 (2026-12-24)
+- **Nothing you see changes.** New ideas for the rivers can now be tried on hundreds of valleys in minutes, not hours.
+
 ## v0.3.125 (2026-12-24)
 - **Nothing you see changes yet.** A better cure for the odd little towers in the lakes is ready: floods lay their soil as a delta and
   carry the rest on down the river. It cleared every valley tried, but let one river too many reach the sea, so it waits for a yes.
