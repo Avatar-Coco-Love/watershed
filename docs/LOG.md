@@ -3,20 +3,6 @@
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
 Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
-## PR 121 · v0.3.122 · Build: curved meadows, built but off (2026-12-23)
-- **What:** land 3 (`floodRound`, `sim/terrain.js`): filled beds whose contours curve. `makeTerrain`, the save's `land` and the Worker take 3. No
-  save format change. **New valleys are still land 2**, so the player sees nothing new.
-- **Gates (32 seeds):** sea at Year 10 **22, needed 24: failed**. Novice, land 2 then land 3: sea at Year 30 23, 24; first run Year 7, **8: failed**
-  (more than a tenth); run 10,300, 10,700. Raised 8,105, 8,042. On 96 more valleys: sea 76, 69. All in `systems/meadows.md`.
-- **Observed:** 45° contour pieces on the beds 99% → 4.6% (hills 4.7%); looked at No. 2, 3, 5, 7, 11 at 390×844: it reads as land. The spec's 25 was
-  one lucky draw of the noise: seven draws gave 19 to 23. A design number from one draw needs a few more before it is a gate.
-- **Tried after the failure, not built in:** `FILL_DROP` 6e-4 meets every river gate and raises 5% more cells: Q-059 (a).
-- **Tests:** `land.test`: land 3 pinned, curved, only in lakes, no pits, under 100 ms, saved, made by the Worker. The contour measure gives land 2 99%, so it
-  fails on the old beds.
-- **Not checked:** a real phone or player; land 3 past Year 60.
-- **Picks (Claude-led, change any with one line):** the code stays in, off, so an answer is a small build; a page of before and after pictures for Q-059.
-- **Moved word for word:** LOG PR 119, changelog 0.3.103, ROADMAP 120 and 121.
-
 ## PR 122 · v0.3.123 · Build: the towers' fix, built but off (2026-12-23)
 - **What:** `scourBeds` can spread what it lays (`layOver`, `SCOUR_LAY`), a bend's lone heap can slide (`MEANDER_HEAP`). Both 0: the land is
   today's to the last bit (two valleys, 12 years). No save change. The player sees nothing new.
@@ -44,3 +30,17 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
 - **Not checked:** a real phone or player; Today's valley on 24 December differs between those who started it before and after this version.
 - **Picks (Claude-led, change any with one line):** land 3 has a number of its own, so land 2 cannot move; `tower-run.cjs --land` (3 unless asked).
 - **Moved word for word:** LOG PR 120, D-285, Q-049, Q-059 and Q-060, the inbox note.
+
+## PR 124 · v0.3.125 · Build: the towers' fix, second try, built but off (2026-12-24)
+- **What:** `sim/lay.js` (new): a flood's soil is laid half as a delta, half over the lowest beds, and what finds no room runs on down the river or out at
+  the mouth; any lone pillar slides down. Both switches 0: the land is today's to the last bit (two valleys, 20 years). No save change.
+- **Gates:** tuned on seeds 1 to 64, rule and gates committed, then seeds 129 to 256 once. 11 of 12 met: no towers in 256 runs (today: all 256). **Missed:**
+  idle, sea at Year 60 84 → 93, +10.7%; 92 allowed. Not moved, not retuned. All: `systems/erosion.md` § towers. The owner's call: Q-062.
+- **Observed:** a "within a tenth" gate on a count near 90 is about as wide as chance; six such counts together miss one now and then even for a good
+  version. A first version made soil from nothing (the delta's height search started too high): the tower tool says nothing of it, `slip` did.
+- **Slow:** ~10 sweeps of 32 to 256 valleys, 6 to 50 minutes each, one after another on 4 cores: most of the hours (D-312, Build 125).
+- **Old saves** (4 valleys, lands 2 and 3, 14 to 30 years of 0.3.124): load the same to the last cell; once on, their towers go within a year.
+- **Tests:** `tower.test` rewritten for the new rule (switched on in a copy) and the gates tool. 1954 in all, green.
+- **Not checked:** the new lakes by eye, a real phone or player, past Year 60, the fix with a player shaping the land.
+- **Picks (Claude-led, change any with one line):** the delta's numbers (`SCOUR_FAN*`, `SCOUR_EDGE`); rock pillars slide too; the gates are a tool.
+- **Moved word for word:** LOG PR 121, D-249, ROADMAP 123 and 124, changelog 0.3.106 and 0.3.107, the first fix's measurements.

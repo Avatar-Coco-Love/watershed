@@ -95,3 +95,6 @@ story, names, look) are not covered: Claude still never invents them. Not chosen
 ### D-306 The log's head names no files; audits pinch with every tool and look at an old valley (Claude-led, Audit 120)
 `LOG.md` listed every archive file (half its 8 KB): now one line gives the pattern. An audit's touch sweep also pinches with each
 tool chosen, and it looks up close at a valley nobody touched past Year 10 (B-029, B-032).
+
+### D-312 Build 125 takes the Design turn: faster valley testing (owner, 2026-12-24)
+Build 124 took hours. The Design turn moves to 126. The Next up may name such a swap; `docs.test` lets it.

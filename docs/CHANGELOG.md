@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.125 (2026-12-24)
+- **Nothing you see changes yet.** A better cure for the odd little towers in the lakes is ready: floods lay their soil as a delta and
+  carry the rest on down the river. It cleared every valley tried, but let one river too many reach the sea, so it waits for a yes.
+
 ## v0.3.124 (2026-12-24)
 - **Meadows look like land.** On new valleys the contour lines across the wide meadows now curve like the hills round them; they
   used to run ruler-straight. The meadows are a touch steeper, so the rivers still find the sea on about three valleys in four.
@@ -98,12 +102,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **Salmon tell you what they're missing.** From Year 3, while no salmon have come, an autumn note now and then
   names the one thing in the way: a river that runs to the sea, shade, clean gravel, or that the river is ready and
   they should come soon. At most one every 3 years, so it never nags.
-
-## v0.3.107 (2026-12-21)
-- **Nothing you see changes.** Behind the scenes, the code that places the map among the plates moved into its own
-  file, making room for the salmon notes next.
-
-## v0.3.106 (2026-12-21)
-- **The Water view shows the way to the sea.** Arrows are dark where the river's water reaches the sea (the bottom
-  edge), the way salmon come in, and pale where it ends in a lake. The note under the map says so: "dark arrows: to
-  the sea". Lower a lake's rim and its arrows go dark once the water runs out.

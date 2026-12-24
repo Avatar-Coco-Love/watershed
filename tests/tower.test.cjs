@@ -1,43 +1,48 @@
-// Build 122 (B-032, D-308): no more towers by the lakes. With the switches on (SCOUR_LAY, MEANDER_HEAP; both off in config
-// for now) what the floods scour is spread over the slack water it comes to, and a lone heap of beach slides down. The
-// valley and "one flood" checks fail on 0.3.121's rule, which the switches off still give (checked here: it raises towers).
+// Builds 122 and 124 (B-032, D-311): no more towers by the lakes, once switched on (off in config until Q-062 is answered). What the floods scour is laid out over the slack water it comes
+// to (sim/lay.js: half as a delta, half over the lowest beds), what finds no room runs on down the river, and a lone pillar slides down
+// (MEANDER_HEAP). Today's rule (SCOUR_LAY and MEANDER_HEAP 0) still raises towers: checked here, so these fail on it.
 const fs = require('fs'), os = require('os'), path = require('path');
 const { towers } = require('../tools/tower-run.cjs');
 async function run() {
   const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
   const C = await import('../src/config.js'), W = await import('../src/sim/water.js'), { scourBeds } = await import('../src/sim/scour.js');
   const SS = C.WATER_STEPS_PER_SEASON, F = C.SCOUR_FLOW * C.RIVER_FLOW, n = 24, N = n * n, sum = a => a.reduce((s, v) => s + v, 0);
-  // § a fast river (column 11) runs into a still lake (rows 12 to 19, columns 5 to 18) between dry banks
-  const lake = (bed = 0.45, bank = 0.5) => {
+  // § a fast river (column 11) runs into a still lake (rows 12 to 19, columns 5 to 18) between dry banks; with `on`, out again below
+  const lake = (bed = 0.45, bank = 0.5, on = false) => {
     const w = W.makeWater(n), height = new Float32Array(N).fill(bank), depth = new Float32Array(N).fill(0.02);
     for (let i = 0; i < N; i++) {
       const x = i % n, y = (i - x) / n;
-      if (y < 12 && x === 11) { w.fy[i] = 2 * F; w.depth[i] = 0.01; }
+      if ((y < 12 || on && y >= 20) && x === 11) { w.fy[i] = 2 * F; w.depth[i] = 0.01; if (y >= 20) height[i] = bed; }
       if (y >= 12 && y < 20 && x >= 5 && x < 19) { height[i] = bed; w.depth[i] = 0.04; }
     }
     return { w, height, soil: { depth } };
   };
   const flood = (v, lay, times = 1) => { let m = 0; for (let k = 0; k < times; k++) m += scourBeds(v.soil, v.height, v.w, 2, SS, C.OPEN_EDGES, lay); return m; };
+  const inLake = (h, f) => { const r = []; for (let y = 12; y < 20; y++) for (let x = 5; x < 19; x++) r.push(f(h[y * n + x], x, y)); return r; };
   {
     const a = lake(), b = lake(), s0 = sum(a.soil.depth), h0 = sum(a.height);
     flood(a, 0); flood(b, 1);
-    check('one flood: the old rule piles it on a cell, the new one leaves none over its neighbours', towers(a.height, n).tall > 0.02 && towers(b.height, n).tall < 1e-6, `${towers(a.height, n).tall.toFixed(3)}, ${towers(b.height, n).tall.toFixed(3)}`);
-    check('... the lake bed rises level, all over', Math.max(...[0, 1, 2, 3].map(k => Math.abs(b.height[(13 + k) * n + 6 + k * 3] - b.height[12 * n + 11]))) < 1e-6 && b.height[12 * n + 11] > 0.45);
+    check('one flood: the old rule piles it on a cell, the new one leaves none far over its neighbours', towers(a.height, n).tall > 0.02 && towers(b.height, n).tall <= C.SCOUR_FAN + 1e-6, `${towers(a.height, n).tall.toFixed(3)}, ${towers(b.height, n).tall.toFixed(3)}`);
+    const in0 = b.height[12 * n + 11], far = b.height[19 * n + 5];
+    check('... laid as a delta: highest where the river comes in, lower outward, and all the bed has risen', in0 === Math.max(...inLake(b.height, h => h)) && in0 > far + 1e-4 && far > 0.45, `${in0}, ${far}`);
     check('... every grain kept, in the soil and in the land', Math.abs(sum(b.soil.depth) - s0) < 1e-5 && Math.abs(sum(b.height) - h0) < 1e-5, `${sum(b.soil.depth) - s0}`);
   }
   {
-    const v = lake(0.499, 0.6); v.height[20 * n + 10] = 0.5; v.soil.depth.fill(0.3); // one low spot in the bank
-    const t0 = sum(v.soil.depth), moved = flood(v, 1, 3);
-    let top = 0; for (let y = 12; y < 20; y++) for (let x = 5; x < 19; x++) top = Math.max(top, v.height[y * n + x]);
-    check('a full lake rises to its lowest dry bank and no higher', top > 0.4999 && top <= 0.5 + 1e-6, `${top}`);
-    check('... what finds no room stays on the river\'s bed, kept', moved > 0 && moved < 0.2 && Math.abs(sum(v.soil.depth) - t0) < 1e-4, `${moved}`);
+    const v = lake(0.499, 0.6); v.height[20 * n + 10] = 0.5; v.soil.depth.fill(0.3); // one low spot in the bank; no way out
+    for (let i = 0; i < N; i++) if (v.w.depth[i] === Math.fround(0.04)) v.w.depth[i] = 0.001001; // a skin of water: no room for a delta either
+    const t0 = sum(v.soil.depth), moved = flood(v, 1, 3), top = Math.max(...inLake(v.height, h => h));
+    check('a full lake rises to its lowest dry bank, or a little over the water, and no higher', top > 0.4999 && top <= 0.499 + 3 * (0.0011 + C.SCOUR_FAN_OVER), `${top}`);
+    check('... with nowhere on, the rest stays on the river\'s bed, kept', moved > 0 && moved < 2.4 && Math.abs(sum(v.soil.depth) - t0) < 1e-4, `${moved}`);
+    const o = lake(0.499, 0.6, true); o.soil.depth.fill(0.3); for (let i = 0; i < N; i++) if (o.w.depth[i] === Math.fround(0.04)) o.w.depth[i] = 0.001001;
+    const u0 = sum(o.soil.depth); flood(o, 1);
+    check('... with a river running on, it goes down it and out at the mouth, counted', o.w.scourOut > 0.9 && Math.abs(sum(o.soil.depth) + o.w.scourOut - u0) < 1e-4, `${o.w.scourOut}`);
   }
-  // § in the valley: a copy of src with the switches on, 64² to Year 25, against the game as it is
+  // § in the valley: a copy of src with both switches on, against the game as it is, 96² to Year 25
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tower-'));
   try {
     fs.cpSync(path.join(__dirname, '..', 'src'), tmp, { recursive: true });
     const cf = path.join(tmp, 'config.js'), text = fs.readFileSync(cf, 'utf8');
-    fs.writeFileSync(cf, text.replace(/SCOUR_LAY = [^;]+;/, 'SCOUR_LAY = 1;').replace(/MEANDER_HEAP = [^;]+;/, 'MEANDER_HEAP = 0.01;'));
+    fs.writeFileSync(cf, text.replace(/SCOUR_LAY = [^;]+;/, 'SCOUR_LAY = 1;').replace(/MEANDER_HEAP = [^;]+;/, 'MEANDER_HEAP = 0.015;'));
     const load = async dir => { const f = p => import(require('url').pathToFileURL(path.join(dir, p)).href); return { W: await f('sim/water.js'), S: await f('sim/soil.js'), T: await f('sim/terrain.js'), Fo: await f('sim/forest.js'), V: await f('sim/save.js') }; };
     const now = await load(path.join(__dirname, '..', 'src')), on = await load(tmp), sz = 96, seed = 2;
     const grow = (m, years, from = null, steps = Infinity) => {
@@ -54,8 +59,15 @@ async function run() {
     const old = grow(now, 6), later = grow(on, 20, old);
     check('a saved valley\'s towers wear down within 20 years', old.end.count > 0 && later.end.count === 0, `${old.end.count} (${old.end.tall.toFixed(3)}) to ${later.end.count} (${later.end.tall.toFixed(3)})`);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
-  // § both off until Q-060 is answered: a valley is today's to the last bit (the pinned tests hold that too)
-  check('both switches are off in config', C.SCOUR_LAY === 0 && C.MEANDER_HEAP === 0);
+  check('both switches are off in config (D-311, Q-062)', C.SCOUR_LAY === 0 && C.MEANDER_HEAP === 0);
+  // § the gates (tools/tower-gates.cjs): two runs over the same valleys, met or missed
+  {
+    const { read, gates } = require('../tools/tower-gates.cjs');
+    const line = (s, tower, sea, first, moved) => `idle ${s}: towers from Y${tower}, most 1, tallest 0.1 at 1,1,1, at the end 0 (0.0); sea Y10 ${sea} Y30 ${sea} Y60 ${sea}; first run Y${first}, run 5; moved ${moved} cells, bends 1.0; scoured 1.0, out 1.0`;
+    const a = read([1, 2].map(s => line(s, 3, 1, 7, 100)).join('\n')), met = b => gates(a, read(b.join('\n'))).filter(g => !g.met).map(g => g.name).join();
+    check('the gates: met within a tenth, missed past it either way, and a single tower misses', met([line(1, -1, 1, 7, 100), line(2, -1, 1, 7, 81)]) === '' &&
+      met([line(1, -1, 1, 7, 100), line(2, -1, 1, 7, 79)]) === 'cells rivers moved onto' && met([line(1, -1, 1, 7, 100), line(2, -1, 1, 7, 121)]) === 'cells rivers moved onto' && met([line(1, 5, 1, 7, 100), line(2, -1, 1, 7, 100)]) === 'valleys with a tower');
+  }
   return out;
 }
 module.exports = { run };

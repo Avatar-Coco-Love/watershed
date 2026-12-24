@@ -308,3 +308,11 @@ From Later:
   a contour line (0.02) over all four neighbours (now 6 of 8 valleys by Year 14), and rivers to the sea, the first run and bends moved stay within a tenth
   (new valleys are still land 2; today's novice numbers: `systems/meadows.md`);
   else report. A saved valley's towers: worn down over some years, or left; say which. A test that fails on 0.3.121
+
+## Moved in Build 124 (word for word from ROADMAP M3)
+- [x] Build 123: curved meadows (land 3) at 6e-4, on for new valleys (Q-059 a, D-309; `systems/meadows.md`; PR 123)
+- [ ] Build 124: the towers' fix, second try (B-032; Claude: a bug; needs nothing from the owner; `systems/erosion.md` § towers).
+  What finds no room in the slack water stays on the river's bed today (36% less is scoured). Send it on down the river to the next
+  slack water, or out at the mouth, instead. Measure on the new land (land 3; `tower-run.cjs` runs it by default). Judge it on seeds 129 to 256, not looked at yet, today against new, to Year 60, both bots:
+  no towers (a cell over 0.02 above all four neighbours) in any valley; rivers to the sea at Years 10, 30 and 60, the first run and the
+  cells rivers moved onto each within a tenth. Then switch it on; else keep it off and report (the owner's choice, D-310)
