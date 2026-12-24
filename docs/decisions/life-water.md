@@ -25,14 +25,6 @@ too (`MEANDER_ALONG`), 2 of 8 with rivers 2.8 points narrower (D-249 asked 6 of 
 with no bends at all: the wash fills them. Both kept in the code, off (0), for `--set` trials after Links 2. Not
 chosen: shipping either (no gain, a cost to rivers); a stronger beach cap (it moves soil, not out of the bed).
 
-### D-249 Bends settle because the beds fill; Build 76 keeps the beaches from filling them (Claude-led code, Design 75; D-122, D-247)
-Probed in Design 75 (`meanders.md` § why bends settle): not rock; bed soil doubles by Year 150 and 70 to 95% of each
-decade's cut comes back. Build 76 tries, in order, measured with `tools/meander-run.cjs` (8 runs, 300 years): a beach
-that stops `MEANDER_POOL` under the inner bank, its surplus carried `MEANDER_REACH` cells downstream; then the scour
-reading the bed up and down the river too. Pass: bend speed 0.5+ cells in 25 years after Year 100 on 6 of 8 runs,
-rivers within 1.5 points, soil kept exactly, cost under +10%; gravel cells reported. Not chosen here: a flood that
-scours the beds (a new link, the owner's pick: Q-042); a faster rate (Meanders 2 tried 2: little more).
-
 ### D-248 A kept dam leaks 0.05 a step from just above each of its cells to just below (Claude-led code, PR 74; Q-038 a)
 The owner chose a leaking dam (D-125). Each water step, each cell of a kept dam passes `BEAVER_LEAK` of the water in
 the cell just upstream to the cell just downstream; water only moves. Measured (`beavers.md` § a leaking dam): 0.05
@@ -78,4 +70,9 @@ the soil allowed up to the river's edge only (bends 20% weaker); wearing towers 
 ### D-310 The towers' fix waits for a second try (owner, 2026-12-23; Q-060 b)
 It stays off until a version passes its gates (Build 124, `ROADMAP.md` M3). Not chosen: (a) on now.
 
-D-238 to D-240: `archive/decisions-life-water-238-240.md` (moved word for word in Build 76).
+### D-311 The towers' second fix built, off: 11 of 12 gates met (Claude: code, Build 124; B-032, D-310, Q-062)
+Half laid as a delta, half lowest first, the rest sent on down the river (`systems/erosion.md` § towers). It missed one gate by one valley, so by
+D-310 it stays off, and no third try without the owner. Not chosen: moving the gate; lowest first only (rivers wander less); a delta only
+(fewer reach the sea); more soil on the river's bed (Build 122); faster bends (`MEANDER_RATE` 1.2: no more wander).
+
+D-238 to D-240: `archive/decisions-life-water-238-240.md` (moved word for word in Build 76). D-249: `archive/decisions-life-water-249.md` (Build 124).

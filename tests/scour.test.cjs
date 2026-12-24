@@ -28,7 +28,7 @@ async function run() {
     check('banks beside the river keep their soil', [0, 5, 10, 15].every(x => v.soil.depth[3 * n + x] === Math.fround(0.01)));
   }
   {
-    const v = valley(); for (let y = 10; y <= 11; y++) for (let x = 6; x <= 9; x++) { const i = y * n + x; v.w.fy[i] = 0.5 * C.RIVER_FLOW; v.w.depth[i] = 0.04; v.height[i] = 0.48; } // a slack pool across the river, room in it (Build 124)
+    const v = valley(); for (let y = 10; y <= 11; y++) for (let x = 6; x <= 9; x++) v.w.fy[y * n + x] = 0.5 * C.RIVER_FLOW; // a slack pool across the river
     const above = 9 * n + 7, pool = 10 * n + 7;
     scourBeds(v.soil, v.height, v.w, 2, SS);
     check('the soil settles where the water slows (the pool gains, the reach above loses)', v.soil.depth[pool] > 0.01 + 0.005 && v.soil.depth[above] < 0.01);

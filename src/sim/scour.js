@@ -62,7 +62,7 @@ export function scourBeds(soil, height, water, extra, steps = 1, open = C.OPEN_E
   }
   if (!any) return 0;
   // Then where it settles. As built (Build 79): all on the one slack cell the flow brought it to, which raises towers (B-032).
-  // With `lay` (SCOUR_LAY, Build 124): all that comes to one slack cell is laid out over the slack water round it, what finds no room runs
+  // With `lay` (SCOUR_LAY, Build 124; off, D-311): all that comes to one slack cell is laid out over the slack water round it, what finds no room runs
   // on down the river (sim/lay.js), and what has nowhere to go stays on the beds it came from, each giving up the same share less. Kept exactly.
   const come = water.scourCome || (water.scourCome = new Float64Array(n)), ends = [];
   if (lay) come.fill(0);

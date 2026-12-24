@@ -61,13 +61,13 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] PRs 117 and 118: moved word for word to `archive/roadmap-done.md` in Build 119
 - [x] Build 119: moved word for word to `archive/roadmap-done.md` in Audit 120. The run is done
 - After the run (was Build 119, D-298; moved by D-299):
-- [x] Builds 121 and 122: moved word for word to `archive/roadmap-done.md` in Build 122. Both built, off
-- [x] Build 123: curved meadows (land 3) at 6e-4, on for new valleys (Q-059 a, D-309; `systems/meadows.md`; PR 123)
-- [ ] Build 124: the towers' fix, second try (B-032; Claude: a bug; needs nothing from the owner; `systems/erosion.md` § towers).
-  What finds no room in the slack water stays on the river's bed today (36% less is scoured). Send it on down the river to the next
-  slack water, or out at the mouth, instead. Measure on the new land (land 3; `tower-run.cjs` runs it by default). Judge it on seeds 129 to 256, not looked at yet, today against new, to Year 60, both bots:
-  no towers (a cell over 0.02 above all four neighbours) in any valley; rivers to the sea at Years 10, 30 and 60, the first run and the
-  cells rivers moved onto each within a tenth. Then switch it on; else keep it off and report (the owner's choice, D-310)
+- [x] Builds 121 to 124: moved word for word to `archive/roadmap-done.md` (the last two in Build 124). The towers' fix is built, off (Q-062)
+- [ ] ⏳ The towers' fix on, or a third try (B-032; the owner's go-ahead, Q-062; `systems/erosion.md` § towers)
+- [ ] Build 125: faster valley testing (the owner asked, D-312; Claude: tools; needs nothing from the owner). Build 124 took hours, most of it
+  waiting for valleys. Big sweeps run on GitHub Actions (split over machines, results as a file); a small screening run first (stop a poor
+  version early); saved baseline results, so today's game is not run again each time; a 60-minute limit per PR; tests sized to what is
+  at stake, written into `ORCHESTRATION.md`. Tools to start from: `tools/tower-run.cjs`, `tools/tower-gates.cjs`, `tools/sea-run.cjs`
+- [ ] Design 126: the Design turn moved from 125 (D-312): specs for the next 3 to 5 items
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)

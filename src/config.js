@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.124';
+export const VERSION = '0.3.125';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -124,7 +124,7 @@ export const MEANDER_MIN_BEND = 0.1; // a turn gentler than this (sin) is a stra
 export const MEANDER_SCOUR = 1;     // Meanders 2: the outer edge of the river is scoured too, down to the pool below the cross-section's bed, onto the beach
 export const MEANDER_BEACH = 0;     // Build 76 trial, off (D-250; retried on scoured beds in Build 83, still off, D-261): 1 = a beach stops MEANDER_POOL under its inner bank, the surplus carried MEANDER_REACH cells downstream
 export const MEANDER_ALONG = 0;     // Build 76 trial, off (D-250, D-261): 1 = the scour reads the bed MEANDER_REACH cells up and down the river too
-export const MEANDER_HEAP = 0.015;  // a cell this much above all four neighbours slides down onto them (Build 124, B-032); 0: off
+export const MEANDER_HEAP = 0;      // off (B-032, D-311, Q-062): on with SCOUR_LAY it is 0.015: a cell this much above all four neighbours slides down onto them
 export const MEANDER_SLOPE = 0.004;  // a river falling this much a cell or more is a mountain stream: no wander
 export const LAND_SYNC_STEPS = 30;      // the Worker sends the worn land back once a season (Claude-led)
 export const LAND_REDRAW_DELTA = 0.002; // a block of the map is redrawn once its land has moved this much since last drawn (Claude-led)
@@ -158,8 +158,9 @@ export const SILT_MIN_DEPTH = 0.001;    // ... and below this (a rain film, damp
 export const SCOUR_RATE = 0.5;
 export const SCOUR_FLOW = 1;
 // 1: what the floods scour is laid out over the slack water it comes to, and what finds no room runs on down the river (sim/lay.js,
-// Build 124, B-032); 0: all piled on the one cell it came to, as before, which raised towers. Goes with MEANDER_HEAP.
-export const SCOUR_LAY = 1;
+// B-032); 0: all piled on the one cell it came to, which raises towers. Built in Build 124, off: one of its 12 gates missed by one valley
+// (D-311, Q-062). On with it: MEANDER_HEAP 0.015. The SCOUR_FAN and SCOUR_EDGE numbers only count when it is on.
+export const SCOUR_LAY = 0;
 export const SCOUR_FAN = 0.01;       // the delta it lays falls this much a cell outward (a quarter of a contour step)
 export const SCOUR_FAN_REACH = 12;   // ... and reaches at most this many cells
 export const SCOUR_FAN_OVER = 0.005; // ... and may stand this much out of the water, as a real one does (none of it: rivers wander 8% less)
