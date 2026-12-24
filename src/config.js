@@ -124,7 +124,7 @@ export const MEANDER_MIN_BEND = 0.1; // a turn gentler than this (sin) is a stra
 export const MEANDER_SCOUR = 1;     // Meanders 2: the outer edge of the river is scoured too, down to the pool below the cross-section's bed, onto the beach
 export const MEANDER_BEACH = 0;     // Build 76 trial, off (D-250; retried on scoured beds in Build 83, still off, D-261): 1 = a beach stops MEANDER_POOL under its inner bank, the surplus carried MEANDER_REACH cells downstream
 export const MEANDER_ALONG = 0;     // Build 76 trial, off (D-250, D-261): 1 = the scour reads the bed MEANDER_REACH cells up and down the river too
-export const MEANDER_HEAP = 0;      // Build 122, off (B-032, D-308, Q-060): 0.01 = a river cell's soil over this above all four neighbours slides onto them
+export const MEANDER_HEAP = 0.015;  // a cell this much above all four neighbours slides down onto them (Build 124, B-032); 0: off
 export const MEANDER_SLOPE = 0.004;  // a river falling this much a cell or more is a mountain stream: no wander
 export const LAND_SYNC_STEPS = 30;      // the Worker sends the worn land back once a season (Claude-led)
 export const LAND_REDRAW_DELTA = 0.002; // a block of the map is redrawn once its land has moved this much since last drawn (Claude-led)
@@ -157,9 +157,14 @@ export const SILT_MIN_DEPTH = 0.001;    // ... and below this (a rain film, damp
 // taken as recommended (D-251); the spec's SCOUR_FLOW 6 (BEAVER_FLOW) scoured nothing: no cell runs that fast.
 export const SCOUR_RATE = 0.5;
 export const SCOUR_FLOW = 1;
-// 1: what the floods scour is spread over the slack water it comes to, not piled on one cell (Build 122, B-032). Built, off: a
-// gate failed (D-308, Q-060). On with it: MEANDER_HEAP 0.01.
-export const SCOUR_LAY = 0;
+// 1: what the floods scour is laid out over the slack water it comes to, and what finds no room runs on down the river (sim/lay.js,
+// Build 124, B-032); 0: all piled on the one cell it came to, as before, which raised towers. Goes with MEANDER_HEAP.
+export const SCOUR_LAY = 1;
+export const SCOUR_FAN = 0.01;       // the delta it lays falls this much a cell outward (a quarter of a contour step)
+export const SCOUR_FAN_REACH = 12;   // ... and reaches at most this many cells
+export const SCOUR_FAN_OVER = 0.005; // ... and may stand this much out of the water, as a real one does (none of it: rivers wander 8% less)
+export const SCOUR_FAN_SHARE = 0.5;  // the share laid as a delta; the rest fills the lowest beds, level. More: fewer rivers reach the sea
+export const SCOUR_EDGE = 0.002;     // ... but never this much above the bed of a fast river cell beside
 // § soil (systems/soil.md, D-213): the loose top of the land; rain washes it down bare slopes. Measured numbers in the spec.
 export const SOIL_START = 0.02;       // soil on flat ground in a new valley: half a contour step (Claude-led)
 export const SOIL_BARE_SLOPE = 0.02;  // a drop to a neighbour this steep or more starts as bare rock; thinner soil between
