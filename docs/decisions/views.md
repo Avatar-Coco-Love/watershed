@@ -18,17 +18,7 @@ The layout move that was Build 104 (`systems/upkeep.md`) moves after these, not 
 **Not chosen:** hiding the arrows until asked (they are the Water sheet's point); a How to play page on salmon only
 (she never opened How to play); easier salmon numbers alone (the run needs a river to the sea, not easier odds).
 
-### D-285 Build 104: a sheet's first-time plate (Claude: UI and wording, Build 104; D-284)
-The plate is the sheet key's own (`ui/key.js`, D-117), so it takes no taps (a stroke under it reaches the map) and
-waits while a first-minute hint shows; it wins over a beavers or salmon note, which shows after it. Words in
-`ui/views.js` § wording, two lines at most at 320 px. It shows for `VIEW_INTRO_SECONDS` = 12 s or until the sheet
-changes, then the key. Seen sheets are kept under their own storage key `watershed.views` (not the save;
-`SAVE_FORMAT` unchanged), marked when the plate shows; "Show the first hints again" forgets them too.
-The way back is worded for the bar shown: the compact bar's one button ("Tap Water until it says Map."; on Change,
-"Tap Change for the map."), the full bar by touch ("Tap Water again for the map.") or mouse ("… again (or W) …").
-Not chosen: a new widget or a dismiss button (one more thing to tap, and a tap target over the map); showing it on
-every visit (the key already names the steps); a game-clock timer (paused at first, it would never end); counting it
-seen only after 12 s (a quick tap through the compact bar would show it again and again).
+D-285 (a sheet's first-time plate): `archive/decisions-views-285.md` (moved word for word in Build 123).
 
 ### D-286 The sea arrows: the salmon's way without the leap (Claude: look, Design 105 for Build 106; D-284)
 Which water reaches the mouth is the salmon way (`sim/salmon.js`) with no leap limit and no invite, worked out on
@@ -83,3 +73,10 @@ never waits. Not chosen: the note over the plate at once (the plate shows once e
 ### D-307 Curved meadows built, not switched on (Claude: code, Build 121; Q-059)
 Land 3 missed its river gate (22 of 32, asked 24), so land 2 stays (`systems/meadows.md`). Not chosen: a lucky
 draw of the noise; a steeper bed unasked (it raises 5% more).
+
+### D-309 Curved meadows, a little steeper, for new valleys (owner, 2026-12-23; Q-059 a, Q-049)
+New valleys are land 3 with its own fall, `FILL_DROP_ROUND` 6e-4; land 2 keeps `FILL_DROP` 5e-4 and saved valleys keep
+their land. The owner took about 5% more raised cells, which misses D-299's gate "no more than land 2", for the rivers.
+It supersedes D-290's number for new valleys, and D-307. Land 3 is pinned from 0.3.124 on: a change is a land 4.
+Not chosen: (b) curved at 5e-4 (22 of 32 reach the sea); (c) keeping the straight lines. `systems/meadows.md`.
+Measured after, on valleys not looked at before: 93 of 128 reach the sea, land 2's 101. Built as chosen; Q-061 asks.

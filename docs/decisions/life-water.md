@@ -75,4 +75,7 @@ undid Q-040 a); rings worked out every season (30 to 100 ms in the Worker).
 No towers in 32 valleys, but two gates missed (`systems/erosion.md` § towers). Not chosen: leaving out the look that failed;
 the soil allowed up to the river's edge only (bends 20% weaker); wearing towers down after they rise (the cause stays).
 
+### D-310 The towers' fix waits for a second try (owner, 2026-12-23; Q-060 b)
+It stays off until a version passes its gates (Build 124, `ROADMAP.md` M3). Not chosen: (a) on now.
+
 D-238 to D-240: `archive/decisions-life-water-238-240.md` (moved word for word in Build 76).

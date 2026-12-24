@@ -60,7 +60,7 @@ the river's way is worn down. Nothing on screen says "erosion": the map just kee
 - A novice bot (random strokes for 10 years with erosion): the land stays sound and water still runs.
 - Browser: after two years the map holds the worn land; a held stroke over a season is kept, and the land waits for it.
 
-## § towers (B-032, Build 122, D-308): built, off
+## § towers (B-032, Build 122, D-308): built, off; the owner waits for a second try (D-310)
 Single cells that stand over 0.02 (half a contour step) above all four neighbours. Two causes: `scourBeds` lays all a flood carries on one
 slack cell (up to 0.89), and a bend lays its beach on one river cell (up to 0.09, also with no scour).
 - `SCOUR_LAY` 1: the soil is poured over the slack standing water joined to that cell, lowest beds first, level, never over the

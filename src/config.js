@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.123';
+export const VERSION = '0.3.124';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -8,11 +8,12 @@ export const NOISE_BASE_CELLS = 64; // size of the coarsest noise cell, in map c
 export const VALLEY_DEPTH = 0.45;   // how deep the central valley is carved (0..1 of the height range)
 export const VALLEY_WIDTH = 0.22;   // half-width of the valley floor, as a share of the map
 export const VALLEY_WANDER = 0.12;  // how far the valley line meanders sideways
-// Sea-reaching start valleys (systems/sea.md, D-289; Shared, Proposed): new valleys are land 2, the lakes on the
-// valley's way to the mouth filled (sim/terrain.js § fill). A saved valley keeps the land it was made as (save `land`).
-export const LAND = 2;              // the land a new valley is made as (1: as up to 0.3.108; 3: built, missed its river gate, waits on Q-059)
-export const FILL_DROP = 5e-4;      // a filled lake bed falls this much a cell toward its outlet (2e-4 in the spec reached 14 of 32; Build 109)
-export const FILL_UNEVEN = [0.3, 1.6]; // land 3: that fall times 0.3 + 1.6 × smooth noise (0..1), so the beds' contours curve (systems/meadows.md)...
+// Sea-reaching start valleys (systems/sea.md, D-289; Shared, Proposed): the lakes on a new valley's way to the mouth
+// are filled (sim/terrain.js § fill), since 0.3.124 with curved beds (land 3, systems/meadows.md, D-309). A saved valley keeps the land it was made as (save `land`).
+export const LAND = 3;              // the land a new valley is made as (1: as up to 0.3.108; 2: 0.3.109 to 0.3.123)
+export const FILL_DROP = 5e-4;      // land 2: a filled lake bed falls this much a cell toward its outlet (2e-4 in the spec reached 14 of 32; Build 109)
+export const FILL_DROP_ROUND = 6e-4; // land 3: the same, a little steeper, so its curved beds keep the rivers (the owner's Q-059 a, D-309)
+export const FILL_UNEVEN = [0.3, 1.6]; // land 3: its fall times 0.3 + 1.6 × smooth noise (0..1), so the beds' contours curve (systems/meadows.md)...
 export const FILL_UNEVEN_CELLS = 20; // ...in patches this many cells wide
 export const FILL_HEAD_ROWS = 8;    // the valley's head: the lowest cell in these top rows...
 export const FILL_HEAD_REACH = 0.047; // ...within this share of the map either side of the valley line

@@ -43,24 +43,6 @@ the scenarios have their story (Q-004); (b) one line naming the valley's biggest
 Tokyo and 16:00 (the day before) in Los Angeles; (b) each player's own midnight: "today" matches the phone's
 calendar, but two friends on different continents can be on different valleys for part of a day.
 
-## Q-049 How steep should the filled lake beds fall? (Shared: balance, Build 109, `systems/sea.md`, D-290)
-New valleys' filled lake beds fall toward their outlet. (a, recommended, built) 5e-4 a cell: 24 of 32 valleys have a
-river from the upper valley to the sea at Year 10; 12% of the map raised; (b) 1e-3: 31 of 32, but 19% raised, some
-spots by 12 contour lines (steep-looking meadows); (c) 2e-4, the spec's: gentlest, 14 of 32.
-Another answer changes only valleys started after it (land 3; saved ones keep theirs, D-291).
-
-## Q-059 Curved meadows, for 5% more raised land? (Shared: balance, Build 121, `systems/meadows.md`, D-307)
-The meadows of new valleys are crossed by ruler-straight lines. A version with curved lines is built but off: as planned it lost
-rivers (22 of 32 valleys reach the sea at Year 10, now 24). Pictures: https://claude.ai/artifact/TcsXmVP6fvhsfo45cA4XGA
-(a, recommended) curved and a little steeper (6e-4 a cell): 24 of 32, as now; 25 at Year 60 (now 20); 5% more cells raised.
-It answers Q-049 too; (b) curved as planned: no more land raised, 22 of 32; (c) leave the straight lines. Saved valleys keep their land.
-
-## Q-060 Switch the towers' fix on now? (Shared: balance, Build 122, `systems/erosion.md` § towers, D-308)
-Floods pile soil into odd little towers in the lakes. A fix is built but off: pictures and numbers at https://claude.ai/artifact/DgcRpHQWZLWKZsYC6cK4wi.
-(a, recommended) on now: no towers; after Year 30 as many valleys or more keep a river to the sea, but rivers wander onto a fifth less new
-ground, and some valleys reach the sea later (128 valleys: 87 by Year 10, now 96); (b) wait for a second try (Build 123) that keeps
-the rivers closer to today's. Either way towers in a saved valley wear down in about ten years once it is on.
-
 ## Q-047 Today's valley: one save or its own? (Shared: mechanics, Build 102, `systems/today.md`)
 (a, recommended, built) one save, as now: Today's valley replaces your valley after the same confirm as New valley;
 (b) its own save beside your valley, so you can play today's and come back to yours (a menu row to switch, a bigger
@@ -76,3 +58,8 @@ scenario must start with its Keeps already met. Nothing uses goals yet, so eithe
 You chose no clock against the player (D-252). (a, recommended, built) the goal is marked late but stays open: it can
 still tick, stamped with its year, and the scenario can still be completed; (b) it closes for good, and the scenario
 cannot be completed; (c) goals never carry a year.
+
+## Q-061 Meadows a touch steeper still, to win back a few rivers? (Shared: balance, Build 123, `systems/meadows.md`, D-309)
+You chose the curved meadows on "24 of 32 valleys reach the sea, as now". That holds on those 32, but over 256 valleys it is 191 at Year 10,
+where the old straight-lined meadows had 201. (a, recommended) steeper, 7e-4: 199 of 256, but 8% more land raised than the old meadows
+(now 1%); (b) keep it as built, 6e-4: the flattest curved meadows, a river to the sea on 3 valleys in 4. Changes only valleys started after it (land 4).

@@ -6,7 +6,8 @@
 // the bends moved; the soil the floods scoured, the share out at the mouth, and the soil made or lost by it (0: kept).
 // Bots: `idle` plants nothing, `novice` plants at random in the first 30 years (as tools/sea-run.cjs).
 // Run: `node tools/tower-run.cjs --seeds 32 --years 60 --bots idle,novice` (~12 min on 4 cores); `--src <dir>` runs another
-// build's src (a git worktree), to compare old with new; `--set SCOUR_RATE=0` tries config numbers.
+// build's src (a git worktree), to compare old with new; `--set SCOUR_RATE=0` tries config numbers; `--land 2` runs
+// the start land of 0.3.109 to 0.3.123 (land 3 since, systems/meadows.md).
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const os = require('os'), fs = require('fs'), path = require('path'), { movedCells } = require('./bend-speed.cjs');
 const TOWER = 0.02;
@@ -22,12 +23,12 @@ function towers(h, size, over = TOWER) { // cells over all four neighbours by mo
 }
 module.exports = { towers, TOWER };
 
-async function runValley({ seed, years, size, bot, root }) {
+async function runValley({ seed, years, size, bot, root, land }) {
   const src = f => require('url').pathToFileURL(path.join(root, f)).href;
   const C = await import(src('config.js')), W = await import(src('sim/water.js')), S = await import(src('sim/soil.js'));
   const Fo = await import(src('sim/forest.js')), Sa = await import(src('sim/salmon.js')), { rand01 } = await import(src('sim/rng.js'));
   const { makeTerrain } = await import(src('sim/terrain.js'));
-  const n = size * size, SS = C.WATER_STEPS_PER_SEASON, t = makeTerrain(seed, size, 2), h = t.height;
+  const n = size * size, SS = C.WATER_STEPS_PER_SEASON, t = makeTerrain(seed, size, land), h = t.height;
   const w = W.makeWater(size, seed), soil = S.makeSoil(h, size), fo = Fo.makeForest(size);
   const plant = k => { for (let a = 0; a < 200; a++) { const i = Math.floor(rand01(seed, 990, k, a) * n);
     if (Fo.canTake(soil.depth, w.depth, i, fo.wet)) { Fo.plantDab(fo, soil.depth, w.depth, i % size, Math.floor(i / size), 16 * size / 256, C.PLANT_RATE); return; } } };
@@ -60,7 +61,7 @@ if (require.main !== module) return;
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const seeds = +arg('seeds', 32), years = +arg('years', 60), size = +arg('size', 256), first = +arg('from', 1);
-const bots = arg('bots', 'idle').split(','), threads = Math.max(1, os.cpus().length), sets = arg('set', '');
+const land = +arg('land', 3), bots = arg('bots', 'idle').split(','), threads = Math.max(1, os.cpus().length), sets = arg('set', '');
 let root = path.resolve(arg('src', path.join(__dirname, '..', 'src')));
 if (sets) { // a copy of src with other config numbers
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tower-')); fs.cpSync(root, tmp, { recursive: true }); root = tmp;
@@ -69,7 +70,7 @@ if (sets) { // a copy of src with other config numbers
   fs.writeFileSync(cf, s);
 }
 (async () => {
-  const jobs = []; for (const bot of bots) for (let seed = first; seed < first + seeds; seed++) jobs.push({ seed, years, size, bot, root });
+  const jobs = []; for (const bot of bots) for (let seed = first; seed < first + seeds; seed++) jobs.push({ seed, years, size, bot, root, land });
   const results = new Array(jobs.length); let next = 0;
   const one = () => new Promise(res => {
     if (next >= jobs.length) return res();
@@ -78,7 +79,7 @@ if (sets) { // a copy of src with other config numbers
     wk.on('error', e => { console.error(e); one().then(res); });
   });
   await Promise.all(Array.from({ length: Math.min(threads, jobs.length) }, one));
-  console.log(`${sets || '(config)'}, ${root}, ${size}², ${years} years`);
+  console.log(`${sets || '(config)'}, ${root}, land ${land}, ${size}², ${years} years`);
   const med = a => a.length ? a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)] : '-', sum = a => a.reduce((s, v) => s + v, 0);
   jobs.forEach((j, q) => { const r = results[q]; if (r) console.log(`${j.bot} ${j.seed}: towers from Y${r.firstTower}, most ${r.most}, tallest ${r.tall.toFixed(3)} at ${r.at.join(',')}, at the end ${r.end.count} (${r.end.tall.toFixed(3)}); ` +
     `sea ${Object.entries(r.sea).map(([y, s]) => `Y${y} ${s}`).join(' ')}; first run Y${r.firstRun}, run ${r.run}; moved ${r.moved} cells, bends ${r.bends.toFixed(2)}; scoured ${r.scoured.toFixed(2)}, out ${r.scourOut.toFixed(2)}`); });

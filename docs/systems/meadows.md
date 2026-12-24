@@ -1,5 +1,5 @@
 # Meadows that look like land (spec, Design 115, D-299; Claude: a drawing fault of Build 109)
-**Status: built as land 3 (PR 121), not switched on:** it missed the river gate. New valleys are still land 2; Q-059 asks. Results at the end.
+**Status: on for new valleys since 0.3.124 (Build 123, D-309),** land 3 with a fall of 6e-4 (`FILL_DROP_ROUND`). Results at the end; Q-061 asks about the fall.
 **Seen:** on 5 of 6 start valleys looked at (No. 2, 3, 5, 7, 11; not 1) the filled beds (`sea.md`) are flat slabs crossed by ruler-straight
 45° contour lines, in the middle of the first screen a new player sees. A survey map has none (D-101). Cause: `flood`
 (`sim/terrain.js`) counts steps along 4 ways, so "equally far from the outlet" is a diamond.
@@ -34,5 +34,17 @@ Contours then curve like the land round them. Streams on the meadow still run pa
 - **The prototype's 25 was a lucky draw of the noise:** round only gives its 22 and 7,700 again; seven draws of the noise give 22, 23, 22,
   22, 22, 19 and 20, never 24. No draw was picked for its count.
 - Land 2's run is 10,300 in today's game, not the 13,400 of 0.3.109: compare with a fresh run of land 2, not the old table.
-- 6e-4 was tried after the gate failed, one of two (5.5e-4: 24 of 32, 68 of 96, 8,287 cells). It is a proposal, Q-059, not built in.
-- Land 3's bytes are pinned by `land.test`, but may change until a new valley is made as it; after that a change is a land 4.
+- 6e-4 was tried after the gate failed, one of two (5.5e-4: 24 of 32, 68 of 96, 8,287 cells). The owner took it (Q-059 a, D-309).
+- Land 3's bytes are pinned by `land.test` for good since 0.3.124: a change is a land 4.
+
+## Switched on (Build 123, D-309): measured again, and on valleys not looked at before
+Seeds 1 to 32 give the last column above to the digit. Its gate "no more cells raised" is missed by 5%: the owner accepted that. But 6e-4 was
+chosen on seeds 1 to 128, so seeds 257 on (129 to 256 are kept for Build 124) are the honest check, and there it is a little behind land 2:
+| Fresh runs, land 2 → land 3 | Seeds 1 to 32 | 1 to 128 | 257 on (new) |
+| --- | --- | --- | --- |
+| Sea at Year 10, idle | 24 → 24 | 100 → 98 | 101 → **93** of 128 |
+| Novice, sea at Year 10 / 30 / 60 | 24/23/20 → 24/25/25 | | 26/27/25 → **23**/26/24 of 32 |
+| Novice, first run; run at Year 60 (median) | Y7 → Y7; 10,296 → 13,092 | | Y6 → Y6; 10,704 → **9,516** (−11%) |
+| Cells raised a valley, idle | 8,105 → 8,526 | 8,283 → 8,457 | 9,194 → 9,254 |
+- Over all 256: 201 → 191 reach the sea at Year 10 (79% → 75%), 1% more cells raised, not 5%. The bigger run at Year 60 was luck.
+- **7e-4** on the same 256: **199**, 8% more cells raised than land 2 (seeds 1 to 32: 26). Not built in: Q-061.

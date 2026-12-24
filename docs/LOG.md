@@ -3,27 +3,6 @@
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
 Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
-## PR 120 · v0.3.121 · Audit: four sweeps of PRs 111 to 119 (2026-12-23)
-- **How:** no subagent tool in this run: the four sweeps in turn, performance with nothing else running, from git worktrees.
-- **Correctness**, each seen first. **B-029:** with Invite chosen, a pinch put 20 salmon in (or an invite) under its first finger, whichever
-  came next, a grace or not: since Build 114 any water takes a tap. Invite now acts on the lift (D-305). **B-030:** a held letter key repeated: W
-  flipped map and water, M the menu, G the speed. Each acts once now. **B-031:** one fish shows a 16 px square, so a fish that stays can show
-  or hide with one that left; only the other's block was redrawn (118 of 1,081 such fish cut). Both are now, and which one shows no longer hangs on the stocks' order.
-- **Found, not fixed: B-032.** One-cell towers by the lakes (up to 0.7 of the land's whole height: No. 2, Year 14), with nobody
-  playing. `scourBeds` (`sim/scour.js`, Build 79) drops all the soil a river picked up on one cell. 6 of 8 valleys have cells
-  over half a contour line above all four neighbours; with `SCOUR_RATE` 0, 1 of the 4 worst has one. It moves rivers and fish, so it gets bots: Build 122.
-- **Performance.** Placing the fish: each water once, its cells sorted once: 24 stocks 2.4 to 13.6 → 0.6 to 1.2 ms (Node, 4 valleys), the same cells to the last one.
-  A tap (4×): 70 to 82 → 8 to 10 ms. New in `npm run perf`: fish in 24 waters at 10×, and that tap. Drawing 230 fish adds about 1 ms
-  to work p95 (8.5 to 9.7). Against Audit 110's build: no change (ROADMAP Debt). Profile (10 s, 10×, 4×), top self time: `drawImage` 558 ms (Audit 110's 607), `renderWater` 140 (149), garbage collector 94 (100).
-- **Touch:** clean at all 7 sizes. **Docs drift fixed:** `salmon.md` (fed banks "drawn as red dots"), `scenarios.md` (its format number, out of date a second
-  time: now no number), `help.md`. Dead code: none. With and without a Worker, the same 14 years give the same stocks.
-- **Tests:** new `fishtap.test`, 11; 8 fail on 0.3.120. 1930 in all, green.
-- **Not checked:** a real phone or player.
-- **Picks (Claude-led, change any with one line):** Invite on the lift, none off the map; of fish too close on screen the northernmost shows; held
-  keys once; Build 122 is B-032. **Moved word for word:** LOG PRs 117 and 118 and this file's old head, ROADMAP 119 and two Debt items, Audit 110's perf line.
-- **Workflow review:** too much: this file's head was half of it, a list of file names (D-306). Too little: nobody pinched with each
-  tool in hand, nor looked at an untouched valley past Year 10 up close: B-032 is 41 PRs old. Next audits do both (D-306).
-
 ## PR 121 · v0.3.122 · Build: curved meadows, built but off (2026-12-23)
 - **What:** land 3 (`floodRound`, `sim/terrain.js`): filled beds whose contours curve. `makeTerrain`, the save's `land` and the Worker take 3. No
   save format change. **New valleys are still land 2**, so the player sees nothing new.
@@ -51,3 +30,17 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
 - **Not checked:** a real phone or player; the fix past Year 60; the wash's 8 ms (Node) on a throttled phone.
 - **Picks (Claude-led, change any with one line):** the code stays in, off; slack water is `SILT_MIN_DEPTH` deep or more; a heap may stand 0.01.
 - **Moved word for word:** ROADMAP 121 and 122, changelog 0.3.104 and 0.3.105.
+
+## PR 123 · v0.3.124 · Build: curved meadows on for new valleys (2026-12-24)
+- **What:** new valleys (New valley, a link, Today's valley) are land 3 with its own fall, `FILL_DROP_ROUND` 6e-4 (Q-059 a, D-309). Lands 1 and 2 are
+  byte for byte as they were; no save format change. From the inbox: both answers adopted (D-309, D-310), in the order it suggests.
+- **Gates (32 seeds, fresh runs):** sea at Year 10 24 (needed 24): met. Novice, sea at Year 30 25 (land 2: 23), first run Year 7: met. Cells raised
+  +5%: **missed, accepted by the owner** in Q-059.
+- **Observed:** on 128 valleys nobody had looked at, 93 reach the sea at Year 10, land 2's 101; the novice's run there is 11% smaller, not bigger. 6e-4 had been
+  picked on the seeds it was judged on. Built as the owner chose; 7e-4 measured too (199 of 256, land 2 201): Q-061. A number picked on some seeds is judged on others.
+- **Old saves:** two valleys played 6 years in 0.3.123 and loaded here keep every height, their land number and their own Year 1 (Change sheet).
+- **Looked at** No. 2 and 7 at 390×844, before and after: the straight lines are gone.
+- **Tests:** `land.test`: land 3 pinned again, new valleys land 3, a land 2 save keeps its land in the browser, at most 5% more cells raised over 12 valleys. 3 fail on 0.3.123. 1952 in all, green.
+- **Not checked:** a real phone or player; Today's valley on 24 December differs between those who started it before and after this version.
+- **Picks (Claude-led, change any with one line):** land 3 has a number of its own, so land 2 cannot move; `tower-run.cjs --land` (3 unless asked).
+- **Moved word for word:** LOG PR 120, D-285, Q-049, Q-059 and Q-060, the inbox note.
