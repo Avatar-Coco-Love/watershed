@@ -60,3 +60,8 @@ edge, a button under 44 px, or one the plate can't scroll to. `docs.test` reads 
 clock line in Audit 100, the confirm plate here). Next up Build 104 moves § layout out of main.js (389 of 390 lines).
 Not chosen: tapping through the menu's buttons (the link step has no button; `help.test` already taps); a separate
 test that runs the tool in `npm test` (two minutes more per run; the tool stays an Audit sweep).
+
+### D-313 Sweeps: GitHub's machines, a pushed request, results read from the log (Claude: tools, Build 125; the owner's five points, D-312)
+`tools/sweep.cjs` and `sweep.yml` (`systems/sweeps.md`). Saved by a key of the rules, the numbers, the tool and the settings, 90 days on GitHub.
+Not chosen: results committed to a branch (needs a token that may write); artifact files (this container cannot download them); starting
+by hand only (possible once on `main`); saving each valley by itself (finer, but no sweep yet asked for half of another); rewriting every tool now.

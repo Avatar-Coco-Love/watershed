@@ -54,7 +54,7 @@ function shards(q) { // the seeds in up to 20 even, touching pieces, each at lea
   return out;
 }
 
-const VALLEY = /^((?:[\w-]+ )?[\w-]+) (?:seed )?(\d+): /;
+const VALLEY = /^((?:[\w-]+ )?(?!seed )[\w-]+) (?:seed )?(\d+): /;
 function join(q, texts, rows = null) { // every valley once, in the order one machine would print them; an error if any is missing
   const bots = q.bots.split(','), at = new Map();
   const names = q.tool === 'sea-run' ? (q.shapes || 'none').split(',').flatMap(s => bots.map(b => `${s} ${b}`)) : bots;
@@ -116,7 +116,8 @@ if (require.main !== module) return;
       const text = fetched(key); if (text) { fs.writeFileSync(file, text); return print(file, 'from GitHub'); }
       if (!wait) break;
       if (k >= 120) throw new Error('nothing after 40 minutes: look at the sweep run on GitHub');
-      const branch = sh('git', ['branch', '--show-current']).trim(), run = JSON.parse(api(`actions/workflows/sweep.yml/runs?per_page=1&branch=${encodeURIComponent(branch)}`)).workflow_runs[0];
+      const branch = sh('git', ['branch', '--show-current']).trim(), runs = JSON.parse(api(`actions/runs?per_page=20&branch=${encodeURIComponent(branch)}`)).workflow_runs;
+      const run = runs.find(r => r.path.split('@')[0] === '.github/workflows/sweep.yml');
       if (!run && k >= 9) throw new Error('no sweep run on this branch: is the request committed and pushed?');
       if (run && run.status === 'completed' && run.conclusion !== 'success') throw new Error(`the sweep run failed: ${run.html_url}`);
       await new Promise(r => setTimeout(r, 20000));

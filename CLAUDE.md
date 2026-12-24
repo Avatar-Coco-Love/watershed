@@ -43,6 +43,8 @@ Rules that hold in every mode:
 - Too big for one PR? Split it so each slice leaves something playable end to end, ship the first, and put the rest in the roadmap.
 - Each PR: branch from `origin/main` → build → `npm test` green → record (below) → push → open the PR → merge it (merge commit)
   → confirm the Pages deploy. Never push to `main` directly, never force-push, never merge red.
+- **60 minutes a PR at most, sweeps included** (owner, D-312). Unsettled by then: ship it off with its findings, or queue it, and
+  ask the owner before spending more. Size the testing to the stakes and screen before a big sweep: `docs/ORCHESTRATION.md`, Testing.
 - After pushing, publish or republish the game as a private playtest Artifact so the owner can play it on the phone.
   Its link goes in `docs/PROGRESS.md`. Keep the same link; republish it.
 

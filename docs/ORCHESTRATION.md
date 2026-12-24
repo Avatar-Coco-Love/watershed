@@ -25,9 +25,18 @@
 3. Never read a subagent's transcript; its reply is enough.
 4. Finish with the 5-line handoff from `CLAUDE.md`, one line per PR.
 
+## Testing valleys (owner, D-312; how to: `systems/sweeps.md`)
+- **Size it to the stakes.** Looks, words, sound, UI: `npm test`, a screenshot, at most a screen. Rivers, salmon, balance: a big sweep.
+- **Screen first:** 8 to 16 seeds here (`tools/sweep.cjs screen`, 1 to 5 minutes). Drop the poor versions; only the best one gets
+  a big run (`big`, on GitHub Actions, ~5 minutes for 256 valleys), on seeds it was not tuned on. Never over 16 seeds here.
+- **Never run "before" twice:** results are saved by what decides them; ask through the tool and it hands back what is there.
+- **The clock:** note the time you start. At 60 minutes stop: ship it off with findings, or queue it, and ask the owner.
+
 ## Subagent brief (paste as-is, filling in N)
 > You are building PR N of Watershed. Read `CLAUDE.md`, then `docs/PROGRESS.md`. Do the Next up item as one PR, following
-> CLAUDE.md exactly (reins, record, tests, merge, deploy). Owner-led or Shared questions you hit: queue them in
+> CLAUDE.md exactly (reins, record, tests, merge, deploy). 60 minutes at most, sweeps included: note your start time, and if it is
+> unsettled by then ship it off with findings or queue it. Test valleys by `docs/ORCHESTRATION.md` § Testing valleys: sized to the
+> stakes, a screen of 8 to 16 seeds first, big sweeps on GitHub Actions only. Owner-led or Shared questions you hit: queue them in
 > `docs/QUESTIONS.md` and pick the closest ready work instead; never invent names or story. Publish or republish the playtest
 > Artifact. Reply in at most 8 lines: PR number and link, what changed for the player, test count, Claude-led picks, new
 > questions, the next step you set.

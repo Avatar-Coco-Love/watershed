@@ -1,14 +1,14 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 124
-Version: 0.3.125
+PR counter: 125
+Version: 0.3.126
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). Runs of 6 (D-010)
 up to PR 113: `ROADMAP.md` M3, `archive/progress-milestone.md`. From the owner's playtests: D-284 to D-296.
 Seventh run of 6 (D-297): 114 Space always pauses (B-025), 115 Design (D-298), 116 salmon bots,
 117 every tap gets an answer, 118 how your salmon fare, 119 lake salmon feed the shore trees
 (D-299, D-303). Done. Audit 120 done; 121 and 123 curved meadows, on for new valleys
-(D-309); 122 and 124 the towers' fix, off: one gate missed by one valley (D-311).
+(D-309); 122 and 124 the towers' fix, off: one gate missed by one valley (D-311); 125 fast sweeps (D-313).
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -24,8 +24,7 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 125: faster valley testing (`ROADMAP.md` M3; `ORCHESTRATION.md`), in place of the Design turn (owner, D-312). Big sweeps on
-GitHub Actions, saved baselines, 60 minutes a PR at most.
+Design 126 (the turn moved from 125 (owner, D-312)): specs for the next 3 to 5 items (`ROADMAP.md` M3; `ORCHESTRATION.md`), each with the testing it needs.
 
 ## Waiting on the owner
 - **The towers' fix (Q-062):** all towers gone, but one river too many reaches the sea. On (recommended)?
