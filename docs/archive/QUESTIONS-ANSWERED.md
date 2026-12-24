@@ -248,3 +248,27 @@ filling in over centuries is true to nature, but a full, cared-for lake would sl
 The river's run in Year 30 was also over the line I had set (1.35 times; one valley of 32 made nearly all of it). I'd change nothing for that.
 
 Q-058 answered (a), "Trees only", by the owner, 2026-12-22: D-303.
+
+## Q-049 How steep should the filled lake beds fall? (Shared: balance, Build 109, `systems/sea.md`, D-290)
+New valleys' filled lake beds fall toward their outlet. (a, recommended, built) 5e-4 a cell: 24 of 32 valleys have a
+river from the upper valley to the sea at Year 10; 12% of the map raised; (b) 1e-3: 31 of 32, but 19% raised, some
+spots by 12 contour lines (steep-looking meadows); (c) 2e-4, the spec's: gentlest, 14 of 32.
+Another answer changes only valleys started after it (land 3; saved ones keep theirs, D-291).
+
+Q-049 answered by Q-059 (a), a little steeper with curved beds (6e-4), by the owner, 2026-12-23: D-309.
+
+## Q-059 Curved meadows, for 5% more raised land? (Shared: balance, Build 121, `systems/meadows.md`, D-307)
+The meadows of new valleys are crossed by ruler-straight lines. A version with curved lines is built but off: as planned it lost
+rivers (22 of 32 valleys reach the sea at Year 10, now 24). Pictures: https://claude.ai/artifact/TcsXmVP6fvhsfo45cA4XGA
+(a, recommended) curved and a little steeper (6e-4 a cell): 24 of 32, as now; 25 at Year 60 (now 20); 5% more cells raised.
+It answers Q-049 too; (b) curved as planned: no more land raised, 22 of 32; (c) leave the straight lines. Saved valleys keep their land.
+
+Q-059 answered (a), curved and a little steeper, by the owner, 2026-12-23: D-309.
+
+## Q-060 Switch the towers' fix on now? (Shared: balance, Build 122, `systems/erosion.md` § towers, D-308)
+Floods pile soil into odd little towers in the lakes. A fix is built but off: pictures and numbers at https://claude.ai/artifact/DgcRpHQWZLWKZsYC6cK4wi.
+(a, recommended) on now: no towers; after Year 30 as many valleys or more keep a river to the sea, but rivers wander onto a fifth less new
+ground, and some valleys reach the sea later (128 valleys: 87 by Year 10, now 96); (b) wait for a second try (Build 123) that keeps
+the rivers closer to today's. Either way towers in a saved valley wear down in about ten years once it is on.
+
+Q-060 answered (b), wait for a second try, by the owner, 2026-12-23: D-310.

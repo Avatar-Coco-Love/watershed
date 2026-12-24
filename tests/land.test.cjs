@@ -1,5 +1,5 @@
-// Sea-reaching start valleys (Build 109, systems/sea.md, D-289): new valleys are land 2, the lakes on the valley's way
-// to the mouth filled; land 1 is the land as made up to 0.3.108, kept for old saves (SAVE_FORMAT 14).
+// Sea-reaching start valleys (systems/sea.md, D-289): the lakes on the valley's way to the mouth filled. New valleys are
+// land 3, with curved beds (Build 123, systems/meadows.md, D-309); lands 1 (up to 0.3.108) and 2 (0.3.109 to 0.3.123) are kept for old saves.
 const { serve } = require('./serve.cjs');
 
 async function run() {
@@ -21,10 +21,9 @@ async function run() {
   const got2 = [[1, 256], [7, 64], [12345, 256]].map(([s, n]) => hash(makeTerrain(s, n, 2).height)).join();
   check('land 2 is byte for byte the land 0.3.109 made (a new fill is a new land number)', got2 === '939049145,3721065268,814221831', got2);
 
-  // § land 3 (Build 121, systems/meadows.md): built, not the default (Q-059). Pinned; its numbers may still change until a
-  // new valley is made as it, then a change is a land 4.
+  // § land 3 (systems/meadows.md): what new valleys are made as since 0.3.124, so pinned for good: a change is a land 4.
   const got3 = [[1, 256], [7, 64], [12345, 256]].map(([s, n]) => hash(makeTerrain(s, n, 3).height)).join();
-  check('land 3 is pinned', got3 === '1589086786,1985190872,1622585260', got3);
+  check('land 3 is byte for byte the land 0.3.124 made (a new fill is a new land number)', got3 === '4260390129,3981936815,3944110901', got3);
   const K = await import('../src/render/contours.js');
   // Contour pieces within 2° of 45°, as a share: on the filled beds (all 4 corners raised) and on the hills (none).
   const straight = land => {
@@ -45,12 +44,14 @@ async function run() {
   const m2 = straight(2), m3 = straight(3);
   check('the measure sees land 2\'s straight 45° contours (99% of its beds\' pieces)', m2.bed > 0.9, `${m2.bed}`);
   check('land 3\'s beds have no more 45° contour pieces than the hills (12 valleys)', m3.bed <= m3.hill * 1.25, `beds ${m3.bed.toFixed(3)}, hills ${m3.hill.toFixed(3)}`);
-  check('land 3 is never lowered, raised only where land 1 held a lake, no more cells than land 2, no pit in a bed', m3.low === 0 && m3.off === 0 && m3.pits === 0 && m3.up > 0 && m3.up <= m2.up, JSON.stringify(m3));
+  check('land 3 is never lowered, raised only where land 1 held a lake, no pit in a bed', m3.low === 0 && m3.off === 0 && m3.pits === 0 && m3.up > 0, JSON.stringify(m3));
+  // The gate said no more cells than land 2; the owner took about 5% more for the rivers (Q-059 a, D-309).
+  check('land 3 raises no more over land 2 than the owner accepted (5%, 12 valleys)', m3.up <= m2.up * 1.05, `${(m3.up / m2.up).toFixed(3)}`);
   let best = Infinity; for (let k = 0; k < 5; k++) { const t0 = performance.now(); makeTerrain(40 + k, 256, 3); best = Math.min(best, performance.now() - t0); }
   check('making land 3 takes under 100 ms', best < 100, `${best.toFixed(0)} ms`);
 
   // § land 2: only raised, only lake cells of land 1, and the head's way runs to the mouth without a lake
-  check('new valleys are land 2', C.LAND === 2 && makeTerrain(3, 64).land === 2 && makeTerrain(3, 64, 1).land === 1);
+  check('new valleys are land 3', C.LAND === 3 && makeTerrain(3, 64).land === 3 && makeTerrain(3, 64, 1).land === 1);
   const a = makeTerrain(11, 64, 2), b = makeTerrain(11, 64, 2);
   check('the same seed gives the same land 2', a.height.every((v, i) => v === b.height[i]));
   for (const land of [2, 3]) {
@@ -101,31 +102,37 @@ async function run() {
     check(`the Worker's start land is land ${land} when the valley is`, base.every((v, i) => v === t.height[i]));
   }
 
-  // § browser: an old (format-13) valley's Change sheet at Year 1 is blank; a new valley is land 2 and saves it
+  // § browser: an old (format-13) valley's Change sheet at Year 1 is blank; a land 2 valley keeps its land; a new valley is land 3 and saves it
   let chromium;
   try { ({ chromium } = require('playwright')); } catch (_) { out.push({ name: 'playwright is available', ok: false, detail: 'npm i --no-save playwright' }); return out; }
   const srv = await serve(), browser = await chromium.launch();
   try {
-    const old = makeTerrain(3, 256, 1), v13 = JSON.parse(makeSave(old, { ...makeClock(), paused: true }));
-    v13.format = 13; delete v13.land;
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-    const errors = []; page.on('pageerror', e => errors.push(e.message));
-    await page.addInitScript(t => { if (!sessionStorage.getItem('once')) { sessionStorage.setItem('once', '1'); localStorage.setItem('watershed.valley', t); } }, JSON.stringify(v13));
-    await page.goto(srv.url);
-    await page.waitForFunction(() => window.__ws && window.__ws.terrain, null, { timeout: 30000 });
-    await page.keyboard.press('c');
-    await page.waitForFunction(() => window.__ws.baseHeight && window.__ws.sheet === 'change', null, { timeout: 10000 });
-    const seen = await page.evaluate(() => { const ws = window.__ws, h = ws.terrain.height, b = ws.baseHeight; let most = 0;
-      for (let i = 0; i < h.length; i++) most = Math.max(most, Math.abs(h[i] - b[i])); return { most, land: ws.terrain.land, seasons: ws.game.clock.seasons }; });
-    check('a format-13 valley\'s Change sheet shows no change at Year 1', seen.land === 1 && changeStep(seen.most) === 0 && seen.seasons < 0.5, JSON.stringify(seen));
-    check('land: old save, no errors', errors.length === 0, errors.join(' | '));
-    await page.close();
+    for (const land of [1, 2]) {
+      const v = JSON.parse(makeSave(makeTerrain(3, 256, land), { ...makeClock(), paused: true }));
+      if (land === 1) { v.format = 13; delete v.land; }
+      const name = land === 1 ? 'a format-13 valley' : 'a land 2 valley (0.3.109 to 0.3.123)';
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+      const errors = []; page.on('pageerror', e => errors.push(e.message));
+      await page.addInitScript(t => { if (!sessionStorage.getItem('once')) { sessionStorage.setItem('once', '1'); localStorage.setItem('watershed.valley', t); } }, JSON.stringify(v));
+      await page.goto(srv.url);
+      await page.waitForFunction(() => window.__ws && window.__ws.terrain, null, { timeout: 30000 });
+      await page.keyboard.press('c');
+      await page.waitForFunction(() => window.__ws.baseHeight && window.__ws.sheet === 'change', null, { timeout: 10000 });
+      const seen = await page.evaluate(() => { const ws = window.__ws, h = ws.terrain.height, b = ws.baseHeight; let most = 0;
+        for (let i = 0; i < h.length; i++) most = Math.max(most, Math.abs(h[i] - b[i]));
+        ws.save(); let s = null; try { s = JSON.parse(localStorage.getItem('watershed.valley')); } catch (_) { /* none */ }
+        return { most, land: ws.terrain.land, saved: s && s.land, seasons: ws.game.clock.seasons }; });
+      check(`${name} keeps its land, also when saved again, and its Change sheet shows no change at Year 1`,
+        seen.land === land && seen.saved === land && changeStep(seen.most) === 0 && seen.seasons < 0.5, JSON.stringify(seen));
+      check(`land ${land}: old save, no errors`, errors.length === 0, errors.join(' | '));
+      await page.close();
+    }
     const fresh = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await fresh.goto(srv.url + '?seed=3&new=1');
     await fresh.waitForFunction(() => window.__ws && window.__ws.water, null, { timeout: 30000 });
     const nw = await fresh.evaluate(() => { const ws = window.__ws; ws.save(); let s = null; try { s = JSON.parse(localStorage.getItem('watershed.valley')); } catch (_) { /* none */ }
       return { land: ws.terrain.land, saved: s && s.land, h: ws.terrain.height[200 * 256 + 128] }; });
-    check('a New valley is land 2 and its save says so', nw.land === 2 && nw.saved === 2, JSON.stringify(nw));
+    check('a New valley is land 3 and its save says so', nw.land === 3 && nw.saved === 3, JSON.stringify(nw));
     await fresh.close();
   } finally { await browser.close(); srv.close(); }
   return out;

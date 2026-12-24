@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.124 (2026-12-24)
+- **Meadows look like land.** On new valleys the contour lines across the wide meadows now curve like the hills round them; they
+  used to run ruler-straight. The meadows are a touch steeper, so the rivers still find the sea on about three valleys in four.
+- Your saved valley keeps its land. A numbered valley (a link, or Today's valley) started from now on gets the new meadows.
+
 ## v0.3.123 (2026-12-23)
 - **Nothing you see changes yet.** The odd little towers that rise in the lakes come from floods dropping all their soil on
   one spot. A version that spreads it over the lake bed is ready, but it changed some rivers more than it should, so it stays off for now.

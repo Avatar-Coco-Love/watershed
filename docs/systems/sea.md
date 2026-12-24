@@ -47,7 +47,7 @@ and ships when 24 of 32 seeds reach the sea at Year 10, or reports to the owner 
 `sim/terrain.js` § fill: `makeTerrain(seed, size, land)`, land 2 (`C.LAND`) for New valley, Today's valley and a link.
 The second pass (the way out of the one lake most land drains to, `FILL_LAKES` 1, its pit in the top 60%) added
 nothing on its own (idle, Year 10: 14 of 32 either way, `DROP` 2e-4). What reached the aim was the bed's fall:
-`FILL_DROP` 2e-4 → **5e-4** (Proposed, Q-049). `tools/sea-run.cjs --shapes land` (32 seeds):
+`FILL_DROP` 2e-4 → **5e-4** (land 2's; land 3 has 6e-4, D-309). `tools/sea-run.cjs --shapes land` (32 seeds):
 | `FILL_DROP` | Sea Y10 (idle) | Raised a valley | Mean | Most |
 | --- | --- | --- | --- | --- |
 | 2e-4 (spec) | 14 | 6,800 (10%) | 0.087 | 0.36 |
@@ -56,7 +56,7 @@ nothing on its own (idle, Year 10: 14 of 32 either way, `DROP` 2e-4). What reach
 Built, novice 60 years: sea at Year 10 / 30 / 60 **24 / 23 / 21** of 32 (today 2 / 3 / 5); first run median
 **Year 7** (today 11); run at Year 60 median **13,400** (today 6,072). Making land 2: ~55 ms in Node, once.
 **Land 2 is fixed from 0.3.109 on** (Audit 110, D-291): saved valleys make their Year 1 again from the land number, so a
-changed `FILL_*` number (Q-049's answer too) ships as land 3 beside it; `land.test` pins land 2's bytes.
+changed `FILL_*` number ships as a new land beside it (Q-049's answer is land 3); `land.test` pins each land's bytes.
 
 ## Old valleys stay as they are (checked in the code)
 - A saved valley keeps every height (`sim/save.js`; `src/main.js` sets `terrain.height` from the save), so a saved
@@ -74,4 +74,4 @@ Land 1 is byte for byte today's; land 2 changes only raised lake cells on the he
 land 1 and its Change sheet at Year 1 is blank; the tool's count at Year 10 is written in the LOG; the same seed
 gives the same land.
 
-The beds without their straight contour lines: built as land 3, not switched on (`meadows.md`, Q-059).
+Since 0.3.124 new valleys are **land 3**: the same lakes filled, with curved contours and a fall of 6e-4 (`meadows.md`, D-309).

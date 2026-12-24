@@ -77,7 +77,7 @@ export function flood(h, size, drop = C.FILL_DROP) {
 }
 // § round beds (land 3; systems/meadows.md): the same flood, but a cell's level comes from its two lowest finished
 // neighbours, one a side and one above or below, so a bed falls the same in every direction (counting steps along 4 ways
-// drew 45° contour lines), by an uneven fall `f` a cell. A cell is always above one of its 4 neighbours: no pits.
+// drew 45° contour lines), by an uneven fall `f` a cell (FILL_DROP_ROUND). A cell is always above one of its 4 neighbours: no pits.
 // A cell is pushed again whenever a neighbour lowers its level; its later, higher copies in the heap are skipped.
 export function floodRound(h, size, seed) {
   const n = size * size, from = new Int32Array(n).fill(-1), fill = new Float32Array(n).fill(Infinity), done = new Uint8Array(n), order = new Int32Array(n);
@@ -88,7 +88,7 @@ export function floodRound(h, size, seed) {
     for (;;) { const l = 2 * c + 1, r = l + 1; let m = l; if (l >= len) break; if (r < len && hk[r] < hk[l]) m = r; if (hk[m] >= k) break; hk[c] = hk[m]; hi[c] = hi[m]; c = m; }
     hk[c] = k; hi[c] = i; return top;
   };
-  const most = C.FILL_DROP * (C.FILL_UNEVEN[0] + C.FILL_UNEVEN[1]), level = i => (done[i] ? fill[i] : Infinity);
+  const most = C.FILL_DROP_ROUND * (C.FILL_UNEVEN[0] + C.FILL_UNEVEN[1]), level = i => (done[i] ? fill[i] : Infinity);
   for (let x = 0; x < size; x++) { const i = (size - 1) * size + x; fill[i] = h[i]; push(i, h[i]); }
   while (len) {
     const i = pop(); if (done[i]) continue;
@@ -100,7 +100,7 @@ export function floodRound(h, size, seed) {
       const a = Math.min(X > 0 ? level(j - 1) : Infinity, X + 1 < size ? level(j + 1) : Infinity);
       const b = Math.min(Y > 0 ? level(j - size) : Infinity, Y + 1 < size ? level(j + size) : Infinity);
       if (Math.min(a, b) + most <= h[j]) { from[j] = i; fill[j] = h[j]; push(j, h[j]); continue; } // plainly dry: no noise to draw
-      const f = C.FILL_DROP * (C.FILL_UNEVEN[0] + C.FILL_UNEVEN[1] * valueNoise(seed, SALT_BED, X, Y, C.FILL_UNEVEN_CELLS));
+      const f = C.FILL_DROP_ROUND * (C.FILL_UNEVEN[0] + C.FILL_UNEVEN[1] * valueNoise(seed, SALT_BED, X, Y, C.FILL_UNEVEN_CELLS));
       const to = Math.max(h[j], Math.abs(a - b) < f ? (a + b + Math.sqrt(2 * f * f - (a - b) * (a - b))) / 2 : Math.min(a, b) + f);
       if (to < fill[j]) { if (from[j] < 0) from[j] = i; fill[j] = to; push(j, fill[j]); }
     }

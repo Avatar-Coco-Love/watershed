@@ -61,12 +61,13 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] PRs 117 and 118: moved word for word to `archive/roadmap-done.md` in Build 119
 - [x] Build 119: moved word for word to `archive/roadmap-done.md` in Audit 120. The run is done
 - After the run (was Build 119, D-298; moved by D-299):
-- [x] Builds 121 and 122: moved word for word to `archive/roadmap-done.md` in Build 122. Both built, off (Q-059, Q-060)
-- [ ] Build 123: the towers' fix, second try (B-032; Claude: a bug; needs nothing from the owner; `systems/erosion.md` § towers).
+- [x] Builds 121 and 122: moved word for word to `archive/roadmap-done.md` in Build 122. Both built, off
+- [x] Build 123: curved meadows (land 3) at 6e-4, on for new valleys (Q-059 a, D-309; `systems/meadows.md`; PR 123)
+- [ ] Build 124: the towers' fix, second try (B-032; Claude: a bug; needs nothing from the owner; `systems/erosion.md` § towers).
   What finds no room in the slack water stays on the river's bed today (36% less is scoured). Send it on down the river to the next
-  slack water, or out at the mouth, instead. Judge it on seeds 129 to 256, not looked at yet, today against new, to Year 60, both bots:
+  slack water, or out at the mouth, instead. Measure on the new land (land 3; `tower-run.cjs` runs it by default). Judge it on seeds 129 to 256, not looked at yet, today against new, to Year 60, both bots:
   no towers (a cell over 0.02 above all four neighbours) in any valley; rivers to the sea at Years 10, 30 and 60, the first run and the
-  cells rivers moved onto each within a tenth. Then switch it on; else keep it off and report. If Q-060 is answered first, do that
+  cells rivers moved onto each within a tenth. Then switch it on; else keep it off and report (the owner's choice, D-310)
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
