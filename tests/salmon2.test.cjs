@@ -128,16 +128,16 @@ async function run() {
     const calls = []; const ctx = new Proxy({}, { get: (t, q) => q in t ? t[q] : (...a) => calls.push(q), set: (t, q, val) => { t[q] = val; return true; } });
     check('rings draw in the salmon ink', R.drawFishRings(ctx, fo, view, 0, 0, 400, 400) === 2 && ctx.strokeStyle === C.SALMON_INK);
   }
-  // § the main thread: rings and fed banks relined; the first of each told once
+  // § the main thread: rings and fed banks relined; the banks told once (the rings: tests/needs.test.cjs)
   {
-    const fo = Fo.makeForest(N), lines = []; let rung = 0, fed = 0;
-    const tw = makeTreeWork(fo, N, { onScreen: () => true, relines: b => lines.push(b), ringed: () => rung++, fedBanks: () => fed++ });
+    const fo = Fo.makeForest(N), lines = []; let fed = 0;
+    const tw = makeTreeWork(fo, N, { onScreen: () => true, relines: b => lines.push(b), fedBanks: () => fed++ });
     tw.fishRings([10 * N + 10], -1);
-    check('red rings that came are relined and told once', rung === 1 && tw.queue.length > 0);
+    check('red rings that came are relined', tw.queue.length > 0);
     tw.queue.length = 0; tw.add([{ x0: 0, y0: 0, x1: 3, y1: 3 }]); tw.fishRings([20 * N + 20], -1);
     check('a ring that came is relined first, ahead of the queue', tw.queue.length > 1 && tw.queue[0].x0 === 4);
     tw.fishRings([10 * N + 10, 30 * N + 5], 10 * N + 10);
-    check('more rings or an invite are not told again', rung === 1 && fo.fishInvite === 10 * N + 10);
+    check('an invite is taken from the reply', fo.fishInvite === 10 * N + 10);
     tw.salmon([0, 0, 0, 0, 20], [5 * N + 3, 6], 1, [5 * N + 4]);
     tw.salmon([20, 0, 0, 0, 60], [5 * N + 3, 6], 1, [5 * N + 4, 5 * N + 2]);
     check('fed banks after the first run are told once (the first run has its own note)', fed === 1 && fo.fed.length === 2);

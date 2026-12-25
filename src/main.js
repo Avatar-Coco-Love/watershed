@@ -20,7 +20,7 @@ import { makeSweep } from './ui/sweep.js';
 import { makeWornWork } from './ui/wornwork.js';
 import { makeFireWork } from './ui/firework.js';
 import { makeTreeWork } from './ui/treework.js';
-import { makeInvite } from './ui/invite.js';
+import { makeInvite, ringWaits } from './ui/invite.js';
 import { seasonLook } from './render/seasons.js';
 import { makeSheets } from './ui/sheets.js';
 import { flowOf } from './sim/water.js';
@@ -87,8 +87,8 @@ const link = makeWaterLink({ size: terrain.size, seed, land: terrain.land, heigh
   r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 // The tree marks (ui/treework.js, Build 59): taken on the worn land's terms, redrawn a block a frame.
 const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), marks: b => marksKey(forest, water && water.depth, view, b), arrived: () => key.tell('beavers'), left: () => key.tell('left'),
-  ran: () => key.tell('salmon'), // Salmon 1: a valley's first run
-  fedBanks: () => key.tell('fed'), ringed: () => key.tell('fishRing'), news: w => key.news(w) }); // Salmon 2: the banks fed; red rings
+  ran: () => key.ran(), // Salmon 1: a valley's first run; Build 128: or its return
+  fedBanks: () => key.tell('fed'), news: w => key.news(w) }); // Salmon 2: the banks fed
 // § invite (ui/invite.js, Beavers 2): a tap on a site's ring brings beavers the next spring.
 const invite = makeInvite(forest, terrain.size, { link, tell: (w, text) => key.tell(w, text), relines: b => relines(b), box: treeWork.box,
   water: () => water, height: terrain.height, stocked: (list, spots, pale) => treeWork.stocks(list, spots, pale) });
@@ -130,7 +130,7 @@ const putWater = sweeper.put; // copy a box of the water sheet to its canvas (a 
 const sheets = makeSheets({ terrain, image, land, landCtx, sheetCtx, waterSheet, ctx, link, shores, game, paintWater,
   water: () => water, sweeper: () => sweeper, fr: () => fr, gotBase: h => lapse.gotBase(h) }), { compose, landFade } = sheets;
 const hint = makeHint(game); // first-minute hints (ui/hint.js)
-const key = makeKey(game, hint, () => (forest.gravel && forest.gravel.length ? forest.salmon[4] : 0), () => ({ need: forest.need, salmon: forest.salmon })); // the shown sheet's key, in the hint's place (ui/key.js); the run in autumn
+const key = makeKey(game, hint, () => (forest.gravel && forest.gravel.length ? forest.salmon[4] : 0), () => ({ need: forest.need, salmon: forest.salmon, ring: ringWaits(forest) })); // the shown sheet's key, in the hint's place (ui/key.js); the run in autumn
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
 const brushes = makeBrushPlate(game, () => { fr.dirty = true; }); // its size and speed (ui/brush.js), and

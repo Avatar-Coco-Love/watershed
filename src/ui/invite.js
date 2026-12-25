@@ -20,6 +20,8 @@ export function ringAt(forest, view, size, px, py, kind = null) {
   }
   return best;
 }
+// A red ring to invite salmon at: one not invited yet (the salmon notes, ui/needs.js, Build 128).
+export const ringWaits = forest => (forest.fishRings || []).some(c => c !== forest.fishInvite);
 const allRings = forest => [...(forest.rings || []), ...(forest.fishRings || [])];
 
 // `link.invite(cell)` tells the Worker; `tell(note, text)` shows a one-season note (ui/key.js NOTES); `relines(box)` redraws

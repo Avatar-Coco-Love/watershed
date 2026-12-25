@@ -54,3 +54,8 @@ Moved word for word in PR 111:
 Moved word for word in PR 112:
 
 - **Play 0.3.108**: from Year 3, does an autumn note say what the salmon miss, and does doing it bring them?
+
+Moved word for word from `PROGRESS.md` in Build 128:
+
+- **Play 0.3.109**: Menu → New valley. Does a river run from the top to the sea, and salmon come by Year 10?
+  Your saved valley is unchanged.

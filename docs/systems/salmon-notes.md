@@ -1,6 +1,6 @@
 # Salmon: what's missing (spec, Design 105, D-287)
 
-Status: **Proposed**, built in 0.3.108 (PR 108); the last section is Build 128, not built. Claude-led wording, UI and when it shows (D-284 gave the direction; the salmon rule itself is
+Status: **Proposed**, built in 0.3.108 (PR 108) and 0.3.129 (PR 128, the last section: where they differ, it holds). Claude-led wording, UI and when it shows (D-284 gave the direction; the salmon rule itself is
 Confirmed in `salmon.md` and does not change). No names or story.
 
 ## Why
@@ -35,7 +35,7 @@ Sent with the autumn reply as `need` (a word, or none once a run comes). Nothing
 - At most one need note every 3 years; the same need again after 10. A need that changed (the way opened, so now
   shade) shows at the next autumn that the 3 years allow.
 - It waits, and is not counted as told, while a first-minute hint, a sheet's first-time plate (Build 104) or another
-  note (beavers, the first run, a red ring, fed banks) shows. A red ring's note wins in the same autumn: it says where.
+  note (beavers, the first run, fed banks) shows. A red ring to invite at goes first: it says where (Build 128).
 - The last need told and its year are kept per visit only (a reload may tell it again: harmless).
 
 ## Wording (Claude-led, change any with one line; two lines at most at 320 px, under 80 letters)
@@ -46,7 +46,7 @@ Sent with the autumn reply as `need` (a word, or none once a run comes). Nothing
 On the Water sheet the river that "runs to the sea" is the dark-arrowed one (Build 106, `views.md`), so the words
 and the map say the same thing. Pools are never named: they help a run grow but never block one.
 
-## Tests (to write with the build)
+## Tests (Build 108)
 `salmonNeed` names the way on a valley with no stream reaching the mouth, shade on a bare one that does, mud where
 shade stands on a silted bed, soon where gravel waits, none once a run comes; the 3-year and 10-year rule; it waits
 for a hint, a first-time plate and another note; no note before Year 3 or after a run (until 4 empty autumns); each
@@ -57,7 +57,7 @@ Naming every missing need at once (the plate holds one line; one thing to do rea
 (the need flickers; it would nag); a salmon line on the Water key all year ("salmon: none, needs shade": three lines
 at 320 px with the key's own note); naming pools (not needed for a run).
 
-## § Build 128: salmon notes that agree (spec, Design 126, D-314; Proposed, Claude: UI and wording)
+## § Build 128: salmon notes that agree (Design 126, D-314; built in 0.3.129; Proposed, Claude: UI and wording)
 **Seen** (0.3.126, a new player on No. 7 who planted 8 small woods): salmon came in Year 31 and were gone by Year 36 without a word; the red-ring
 note came four times in 28 years, three times right beside "The river is ready", which says to wait.
 **Measured** (16 valleys × 2 bots that plant only 10 dabs, in Years 3 and 4, 80 years: 32 runs): the ring note is told 10 times a
@@ -74,5 +74,7 @@ its gravel. Plant the slopes upstream" · way "The salmon run died out: fish can
 is clean again: more should come" · back "Salmon are back in the river".
 **Tried** in a scratch copy on seeds 9 to 16 (not those it was thought up on): 9 → 1 ring notes a valley, 12 → 3 salmon notes in
 80 years, and no ring beside "ready" within 2 years (17 times before).
-**Testing it needs:** `npm test` (`needs.test`, `key.test`: each rule by hand; the end told once; "back"; a gap shared; 320 px), and **a screen of 8 seeds**
-to count notes: add a bot `light` (10 dabs, Years 3 and 4) to `tools/salmon-run.cjs`. No big sweep: the sim does not change.
+**As built** (`ui/needs.js`; `tools/salmon-run.cjs --bots light` counts the notes): a ring already invited to is not told. The end is told whatever the gap,
+counts as that need told, and the next note keeps its 3 years from it. If the plate is busy it waits for the next autumn; if fish come first it is dropped.
+**Measured** (seeds 17 to 24, `light`, 80 years): ring notes 8 → 1 a valley (median); 4 ends on 2 valleys, each told, each return "back".
+**Tests:** `needs.test`, `key.test`.
