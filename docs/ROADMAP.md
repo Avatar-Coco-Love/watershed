@@ -64,7 +64,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Builds 121 to 125: moved word for word to `archive/roadmap-done.md` (125: `systems/sweeps.md`). The towers' fix is built, off (Q-062)
 - [ ] ⏳ The towers' fix on, or a third try (B-032; the owner's go-ahead, Q-062; `systems/erosion.md` § towers)
 - [x] Design 126: moved word for word to `archive/roadmap-done.md`. Its picks (D-314), each ready, none waits on the owner:
-- [ ] Build 127: rivers there when a paused valley opens (B-033), and smooth up close (`systems/river-lines.md`). `npm test`, one `npm run perf`; no sweep
+- [x] Build 127: moved word for word to `archive/roadmap-done.md`. Built: `systems/river-lines.md`
 - [ ] Build 128: salmon notes that agree, and say when a run ends (`systems/salmon-notes.md` § Build 128). `npm test`, a screen of 8 seeds
 - [ ] Build 129: a line the first time a flood, dry year, fire, marsh or snow comes (`systems/happenings.md`). `npm test`; no sweep
 - [ ] Audit 130 (`ORCHESTRATION.md`)

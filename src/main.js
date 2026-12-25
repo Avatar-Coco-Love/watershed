@@ -23,6 +23,7 @@ import { makeTreeWork } from './ui/treework.js';
 import { makeInvite } from './ui/invite.js';
 import { seasonLook } from './render/seasons.js';
 import { makeSheets } from './ui/sheets.js';
+import { flowOf } from './sim/water.js';
 import { makeSoil } from './sim/soil.js';
 import { makeMenu, tidyAddress } from './ui/menu.js';
 import { makeForest, forestShares } from './sim/forest.js';
@@ -70,7 +71,7 @@ const game = { seed, clock: resume ? Object.assign(makeClock(), resume.clock) : 
 // and sends back depth and flow, painted into a one-pixel-per-cell layer over the map. A valley saved before water
 // existed starts dry from today, not from year 1.
 const waterTarget = () => Math.floor(game.clock.seasons * C.WATER_STEPS_PER_SEASON + 1e-9);
-let water = resume && resume.water ? { steps: resume.water.steps, depth: resume.water.depth, flow: null, fx: resume.water.fx || null, fy: resume.water.fy || null, snow: resume.water.snow || null } : null;
+let water = resume && resume.water ? { steps: resume.water.steps, depth: resume.water.depth, flow: flowOf(resume.water), fx: resume.water.fx || null, fy: resume.water.fy || null, snow: resume.water.snow || null } : null;
 let waterFresh = !!water, waterDrawnAt = -1e9, waterDrawnSteps = -1e9;
 const waterSheet = document.createElement('canvas');
 waterSheet.width = waterSheet.height = terrain.size;
@@ -108,7 +109,7 @@ const onScreen = b => { const k = view.side / terrain.size; return view.x + (b.x
 const relines = box => fr.relines(box);
 // § shores (ui/shorework.js, systems/shores.md): the water last swept on is taken a few rows a frame, then its moved
 // shores retraced a few blocks a frame and relined where they show.
-const shoreWork = makeShoreWork(shores, { onScreen, relines, full: () => { fr.full = fr.dirty = true; } });
+const shoreWork = makeShoreWork(shores, { onScreen, relines, full: () => fr.restroke() });
 // § worn land (ui/wornwork.js, systems/water.md § erosion, D-211): once a season the Worker sends back the land its
 // rivers have worn; it waits while a stroke is in hand, and only blocks that moved are redrawn, a few a frame.
 const wornWork = makeWornWork(terrain, { redraw });

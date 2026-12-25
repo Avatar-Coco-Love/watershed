@@ -68,8 +68,8 @@ export function nearRiver(sh, x, y) {
 // § tracing. A river cell is drawn where its flow is the strongest across its course (the deepest line of a wide
 // channel, so a river three cells wide gets one line, not three) and it is not inside a lake's shore (the shore is inked
 // instead). Each drawn cell runs to the strongest drawn cell of the three ahead of it. A piece is the curve from
-// the middle of (upstream, cell) through the cell to the middle of (cell, downstream): cell centres joined, rounded at
-// the joins. A line of three cells or fewer is dropped: a flicker of flow, not a brook (they read as dashes). A lone
+// the middle of (upstream, cell) through the cell to the middle of (cell, downstream): the cells' points (§ smoothing)
+// joined, rounded at the joins. A line of three cells or fewer is dropped: a flicker of flow, not a brook (they read as dashes). A lone
 // line (Shores 3, Build 49) is dropped under RIVER_LINE.alone cells: one whose end has no open water, map edge or
 // stronger drawn river within RIVER_LINE.join cells (a squiggle on a flat reads as a stray pen mark, not water).
 // Pieces of block (cx, cy) are those through its cells: [x0, y0, qx, qy, x1, y1, width step] (qx NaN: straight).
@@ -86,15 +86,20 @@ export function traceRivers(sh, cx, cy, open) {
     for (let j = y - 1; j <= y; j++) for (let i = x - 1; i <= x; i++) if (O(i, j) && O(i + 1, j) && O(i, j + 1) && O(i + 1, j + 1)) return true;
     return false;
   };
+  // `drawn` and `down` are kept for the cells within REACH of the block: a lone line's walks ask them again and again
+  const mx0 = sx - REACH, my0 = sy - REACH, mw = ex - sx + 2 * REACH, mh = ey - sy + 2 * REACH;
+  const memo = new Int8Array(mw * mh), drew = new Int8Array(mw * mh), ups = new Int8Array(mw * mh), into = new Uint8Array(mw * mh);
+  const at = (x, y) => { const i = x - mx0, j = y - my0; return i >= 0 && j >= 0 && i < mw && j < mh ? j * mw + i : -1; };
   const drawn = (x, y) => {
     const l = L(x, y); if (!l) return false;
+    const m = at(x, y); if (m >= 0 && drew[m]) return drew[m] === 2;
     const r = way[y * size + x], a = (r + 2) & 7, c = (r + 6) & 7;
-    return l >= L(x + DX[a], y + DY[a]) && l > L(x + DX[c], y + DY[c]) && !lake(x, y);
+    const is = l >= L(x + DX[a], y + DY[a]) && l > L(x + DX[c], y + DY[c]) && !lake(x, y);
+    if (m >= 0) drew[m] = is ? 2 : 1;
+    return is;
   };
-  // `down` is kept for the cells within REACH of the block: a lone line's walks ask it again and again
-  const mx0 = sx - REACH, my0 = sy - REACH, mw = ex - sx + 2 * REACH, memo = new Int8Array(mw * (ey - sy + 2 * REACH));
   const down = (x, y) => { // the way to the strongest drawn cell ahead, or -1
-    const mi = x - mx0, mj = y - my0, m = mi >= 0 && mj >= 0 && mi < mw && mj * mw + mi < memo.length ? mj * mw + mi : -1;
+    const m = at(x, y);
     if (m >= 0 && memo[m]) return memo[m] - 2;
     const r = way[y * size + x]; let best = -1, bl = 0;
     for (const t of [r, (r + 1) & 7, (r + 7) & 7]) { const X = x + DX[t], Y = y + DY[t], l = L(X, Y); if (l > bl && drawn(X, Y)) { bl = l; best = t; } }
@@ -102,8 +107,33 @@ export function traceRivers(sh, cx, cy, open) {
     return best;
   };
   const runsTo = (ax, ay, bx, by) => { const t = down(ax, ay); return t >= 0 && ax + DX[t] === bx && ay + DY[t] === by; };
+  // The drawn cells that run into each cell of the block and the ring round it: `into`, a bit for each way they lie, and
+  // `ups`, the way (+ 1) to the strongest (the first in reading order on a tie). Found from the cells two out, once.
+  for (let y = Math.max(0, sy - 2); y < Math.min(size, ey + 2); y++) for (let x = Math.max(0, sx - 2); x < Math.min(size, ex + 2); x++) {
+    const l = lev[y * size + x]; if (!l || !drawn(x, y)) continue;
+    const t = down(x, y); if (t < 0) continue;
+    const X = x + DX[t], Y = y + DY[t], m = at(X, Y), back = (t + 4) & 7, u = ups[m] - 1;
+    into[m] |= 1 << back;
+    if (u < 0 || l > lev[(Y + DY[u]) * size + X + DX[u]]) ups[m] = back + 1;
+  }
+  // § smoothing (Build 127, systems/river-lines.md). The line goes through half a cell's centre, a quarter the strongest
+  // drawn cell above it and a quarter the one below, so a wide river's strongest cell flipping from side to side is no
+  // sawtooth; a line's ends keep their centre. Every piece asks the same point of a cell, so joins and block edges meet.
+  let px = 0, py = 0;
+  const point = (x, y) => {
+    px = x + 0.5; py = y + 0.5;
+    const d = down(x, y); if (d < 0) return;
+    const u = ups[at(x, y)] - 1; if (u < 0) return;
+    px += (DX[u] + DX[d]) / 4; py += (DY[u] + DY[d]) / 4;
+  };
   const upTo = (x, y, most) => { // the longest run of drawn cells into (x, y), counted up to `most`
     let best = 0;
+    if (x >= sx - 1 && y >= sy - 1 && x <= ex && y <= ey) { // `into` is whole here
+      const from = into[at(x, y)];
+      if (most <= 1) return from ? most : 0;
+      for (let t = 0; from >> t && best < most; t++) if (from >> t & 1) best = Math.max(best, 1 + upTo(x + DX[t], y + DY[t], most - 1));
+      return best;
+    }
     for (let t = 0; t < 8 && best < most; t++) { const X = x + DX[t], Y = y + DY[t]; if (drawn(X, Y) && runsTo(X, Y, x, y)) best = Math.max(best, 1 + (most > 1 ? upTo(X, Y, most - 1) : 0)); }
     return best;
   };
@@ -118,17 +148,19 @@ export function traceRivers(sh, cx, cy, open) {
   };
   const out = [];
   for (let by = sy; by < ey; by++) for (let bx = sx; bx < ex; bx++) {
-    if (!lev[by * size + bx] || !drawn(bx, by)) continue;
-    const t = down(bx, by), hx = bx + 0.5, hy = by + 0.5;
-    const nx = t >= 0 ? hx + DX[t] * 0.5 : hx, ny = t >= 0 ? hy + DY[t] * 0.5 : hy; // the middle toward downstream
+    const from = into[at(bx, by)]; if (!from) continue; // no drawn cell runs into it
+    const t = down(bx, by); point(bx, by);
+    const hx = px, hy = py; let nx = hx, ny = hy; // the middle toward downstream
+    if (t >= 0) { point(bx + DX[t], by + DY[t]); nx = (hx + px) / 2; ny = (hy + py) / 2; }
     for (let s = 0; s < 8; s++) {
+      if (!(from >> s & 1)) continue;
       const ax = bx + DX[s], ay = by + DY[s];
-      if (!drawn(ax, ay) || !runsTo(ax, ay, bx, by)) continue;
-      const d = downTo(bx, by, alone), long = d >= alone - 2, u = upTo(ax, ay, long ? 2 : alone - 2 - d), up = u > 0;
+      const d = downTo(bx, by, alone), long = d >= alone - 2, u = upTo(ax, ay, long ? 2 : alone - 2 - d);
       if (2 + u + d < 4) continue; // a line three cells long or less
       if (2 + u + d < alone && !joined(endX, endY)) continue; // a lone squiggle (d < alone: the walk found its end)
-      const w = wid[ay * size + ax] - 1, mx = (ax + 0.5 + hx) / 2, my = (ay + 0.5 + hy) / 2;
-      if (!up) out.push(ax + 0.5, ay + 0.5, NaN, 0, mx, my, w); // a source: its first half-cell
+      point(ax, ay);
+      const w = wid[ay * size + ax] - 1, mx = (px + hx) / 2, my = (py + hy) / 2;
+      if (!u) out.push(px, py, NaN, 0, mx, my, w); // a source: its first half-cell
       if (t >= 0) out.push(mx, my, hx, hy, nx, ny, w); else out.push(mx, my, NaN, 0, hx, hy, w);
     }
   }

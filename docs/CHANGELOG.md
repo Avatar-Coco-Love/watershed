@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.128 (2026-12-25)
+- **Your rivers are there when you come back.** A valley you left paused opened with no rivers and no lake shores drawn until you
+  tapped Play. Now they are inked from the first look, on the Water sheet too.
+- **Rivers run smoothly up close.** Zoom in: a wide river is a gentle line now, not a zigzag, and its bends are rounder.
+
 ## v0.3.127 (2026-12-25)
 - **Nothing you see changes.** The next steps are planned: rivers that show at once when you open a paused valley and run smoothly up
   close, salmon notes that agree with each other, and a line the first time you meet a flood, a dry year, a fire, marsh or snow.

@@ -24,6 +24,13 @@ export function makeWater(size, seed = 0) {
 }
 // How much water runs across a cell, averaged over a season (what tells a river from a trickle).
 export function flowAt(water, i) { return Math.hypot(water.fx[i], water.fy[i]); }
+// ... and every cell's, or null where there is none (a valley saved before format 11).
+export function flowOf(water) {
+  if (!water.fx || !water.fy) return null;
+  const flow = new Float32Array(water.fx.length);
+  for (let i = 0; i < flow.length; i++) flow[i] = flowAt(water, i);
+  return flow;
+}
 
 // Total water in the valley (summed in double precision, for the mass-balance check), with what woods hold in the ground
 // and what lies as snow (sim/snow.js).

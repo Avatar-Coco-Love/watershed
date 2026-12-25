@@ -1,14 +1,14 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 126
-Version: 0.3.127
+PR counter: 127
+Version: 0.3.128
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). Runs of 6 (D-010)
 up to PR 113: `ROADMAP.md` M3, `archive/progress-milestone.md`. From the owner's playtests: D-284 to D-296.
 Seventh run of 6 (D-297): 114 Space always pauses (B-025), 115 Design (D-298), 116 salmon bots,
 117 every tap gets an answer, 118 how your salmon fare, 119 lake salmon feed the shore trees
 (D-299, D-303). Done. Audit 120 done; 121 and 123 curved meadows, on for new valleys
-(D-309); 122 and 124 the towers' fix, off: one gate missed by one valley (D-311); 125 fast sweeps (D-313); 126 Design (D-314).
+(D-309); 122 and 124 the towers' fix, off (D-311); 125 fast sweeps (D-313); 126 Design (D-314); 127 river lines.
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -24,11 +24,12 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 127: rivers show when a paused valley opens (B-033), smooth up close (`systems/river-lines.md`). Then 128, 129 (`ROADMAP.md` M3).
+Build 128: salmon notes that agree (`systems/salmon-notes.md` § Build 128). Then 129 (`ROADMAP.md` M3).
 
 ## Waiting on the owner
 - **The towers' fix (Q-062):** all towers gone, but one river too many reaches the sea. On (recommended)?
 - **Play 0.3.124:** Menu → New valley: do the meadows look like land now?
+- **Play 0.3.128:** zoom in: are the rivers right?
 - **Meadows a touch steeper still (Q-061)?** 191 of 256 valleys reach the sea at Year 10 (before: 201); steeper gives 199.
 - **Your girlfriend's list:** play 0.3.114: brush sizes, one tree, Clear, Invite on a lake.
 - **Play 0.3.115 to 0.3.120:** Invite on a few waters: is each answer clear, do you see which fish are paler? Then plant round a lake

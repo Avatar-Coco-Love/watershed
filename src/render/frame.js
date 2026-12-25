@@ -187,6 +187,9 @@ export function makeFrame(o) {
     draw,
     // Redraw only the lines and marks over a box of cells (the land under it is repainted by the caller, if at all).
     relines(box) { layerBox = union(layerBox, box); damage = join(damage, screenBox(box)); f.dirty = true; },
+    // Redraw the whole screen, its lines and marks with it: `full` alone copies the lines as last stroked, so a valley
+    // opened paused kept the layer of its first frame, before its water was in: no rivers, no shores (B-033).
+    restroke() { layerView = layerBox = null; f.full = f.dirty = true; },
     damageScreen(box) { damage = join(damage, box); f.dirty = true; },
     // The screen was resized: both canvases at device pixels (at most 2×), the layer restroked whole.
     resize(w, h, scale) {

@@ -324,3 +324,6 @@ From Later:
 ## Moved in Design 126 (word for word from ROADMAP M3)
 - [x] Build 125: moved word for word to `archive/roadmap-done.md`. Built: `systems/sweeps.md`
 - [ ] Design 126: the Design turn moved from 125 (D-312): specs for the next 3 to 5 items (each says what testing it needs; `ORCHESTRATION.md`)
+
+## Moved in Build 127 (word for word from ROADMAP M3)
+- [ ] Build 127: rivers there when a paused valley opens (B-033), and smooth up close (`systems/river-lines.md`). `npm test`, one `npm run perf`; no sweep
