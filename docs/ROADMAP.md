@@ -61,10 +61,14 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] PRs 117 and 118: moved word for word to `archive/roadmap-done.md` in Build 119
 - [x] Build 119: moved word for word to `archive/roadmap-done.md` in Audit 120. The run is done
 - After the run (was Build 119, D-298; moved by D-299):
-- [x] Builds 121 to 124: moved word for word to `archive/roadmap-done.md` (the last two in Build 124). The towers' fix is built, off (Q-062)
+- [x] Builds 121 to 125: moved word for word to `archive/roadmap-done.md` (125: `systems/sweeps.md`). The towers' fix is built, off (Q-062)
 - [ ] ⏳ The towers' fix on, or a third try (B-032; the owner's go-ahead, Q-062; `systems/erosion.md` § towers)
-- [x] Build 125: moved word for word to `archive/roadmap-done.md`. Built: `systems/sweeps.md`
-- [ ] Design 126: the Design turn moved from 125 (D-312): specs for the next 3 to 5 items (each says what testing it needs; `ORCHESTRATION.md`)
+- [x] Design 126: moved word for word to `archive/roadmap-done.md`. Its picks (D-314), each ready, none waits on the owner:
+- [ ] Build 127: rivers there when a paused valley opens (B-033), and smooth up close (`systems/river-lines.md`). `npm test`, one `npm run perf`; no sweep
+- [ ] Build 128: salmon notes that agree, and say when a run ends (`systems/salmon-notes.md` § Build 128). `npm test`, a screen of 8 seeds
+- [ ] Build 129: a line the first time a flood, dry year, fire, marsh or snow comes (`systems/happenings.md`). `npm test`; no sweep
+- [ ] Audit 130 (`ORCHESTRATION.md`)
+- [ ] Build 131: the map's signs, in How to play (`systems/happenings.md` § Build 131). `npm test`, `npm run touch`; no sweep
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)

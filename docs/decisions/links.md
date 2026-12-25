@@ -3,6 +3,11 @@
 The owner's decisions for the run that closes the open loops (`systems/links.md`) and starts Snowmelt; newest first.
 Split from `life.md` (at its cap) in Build 77. Claude's code picks for each link go beside it here.
 
+### D-314 Design 126's picks: 127 river lines, 128 salmon notes, 129 first-time lines, 131 the map's signs (Claude, 2026-12-25)
+From a session played as a new player (`LOG.md` PR 126), worst first. All Claude-led (a bug, drawing, wording, UI); none changes the valley.
+Specs: `systems/river-lines.md`, `salmon-notes.md`, `happenings.md`. Not chosen: the towers' fix or steeper meadows (the owner's: Q-062, Q-061);
+Scenarios 1 (Q-004); fallen wood in the rivers (`systems/links.md` D: new mechanics, after Scenarios).
+
 ### D-298 Design 115's picks: 117 replies, 118 how your salmon fare, 119 meadows that look like land (Claude, 2026-12-22; D-297)
 Played as a new player, 390×844 and 1280×800 (`LOG.md` PR 115). The three worst things seen, each Claude-led (wording,
 UI, a fault), each one PR, none changing a number that changes play beyond what D-290 measured: `systems/replies.md`,
