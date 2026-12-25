@@ -6,7 +6,7 @@ import * as C from '../config.js';
 import { setWater, takeWater, finishWater, stepShores, staleRiver } from '../render/shores.js';
 
 // § shore work. `shores` from render/shores.js `makeShores`; `onScreen(box)` says whether a box of cells shows;
-// `relines(box)` redraws the lines over a box; `full()` asks for a whole redraw. `now()` gives real ms.
+// `relines(box)` redraws the lines over a box; `full()` asks for a whole redraw, lines too (B-033). `now()` gives real ms.
 export function makeShoreWork(shores, { onScreen, relines, full, now = () => performance.now() }) {
   let waiting = null, taking = null, turn = 0, takenAt = -1e9;
   let riverTurn = 0; // a block whose river alone changed is relined every RIVER_RELINE_EVERY shore turns

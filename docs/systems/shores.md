@@ -47,7 +47,8 @@ pinching in should make them sharper, not blockier (pillar 2, read the land).
   a lake's shore (the 2×2 opening of Shores 1: the river ends at the shore). Each runs to the strongest such cell of
   the three ahead along its flow (fx, fy in eight ways). Lines of three cells or fewer are dropped (they read as dashes).
 - **Shape:** a piece per joined pair, the curve from the middle of (upstream, cell) through the cell to the middle of
-  (cell, downstream): centres joined, rounded at the joins; a source starts at its centre. Width `hair` 0.6 to `max`
+  (cell, downstream): points joined, rounded at the joins; a point is half the cell's centre, a quarter the cell
+  above's and a quarter the one below's (Build 127, `river-lines.md`); a line's ends keep their centre. Width `hair` 0.6 to `max`
   2.4 CSS px at every zoom, by the square root of the flow over `min` (full at `top`), in `widths` steps, one path each;
   drawn before the shores in the contour layer. The river pixel ink stays under as a softer bed (alpha 0.35–0.65).
 - **When:** taken with the water (`takeWater`), retraced in the same blocks and queue. Only a change in a cell's width

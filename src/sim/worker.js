@@ -25,7 +25,7 @@
 // Message out:  { type: 'base', height }          the start land (sim/terrain.js makeTerrain(seed, size, land)), once per 'base'.
 // The same messages drive the main-thread stand-in (ui/waterlink.js) where a Worker can't start.
 import * as C from '../config.js';
-import { makeWater, advanceWater, flowAt } from './water.js';
+import { makeWater, advanceWater, flowOf } from './water.js';
 import { makeSoil, fitSoil } from './soil.js';
 import { makeForest, plantDab } from './forest.js';
 import { makeTerrain } from './terrain.js';
@@ -53,8 +53,7 @@ export function makeWaterHost() {
     else if (m.type === 'steps' && water) {
       const t = performance.now(), from = water.steps;
       advanceWater(water, height, m.n, true, soil, forest);
-      const depth = water.depth.slice(), flow = new Float32Array(depth.length);
-      for (let i = 0; i < flow.length; i++) flow[i] = flowAt(water, i);
+      const depth = water.depth.slice(), flow = flowOf(water);
       const sync = Math.floor(water.steps / C.LAND_SYNC_STEPS) !== Math.floor(from / C.LAND_SYNC_STEPS);
       const burn = forest.burnTick !== burnSent ? forest.burn.slice() : null; burnSent = forest.burnTick;
       let fish = { spots: [], pale: [] }, news = '';

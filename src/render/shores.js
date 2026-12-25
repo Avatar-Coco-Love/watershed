@@ -26,7 +26,7 @@ export function makeShores(size, chunk = C.CONTOUR_CHUNK) {
 }
 
 // Take a new water, rows y0..y1 of it (ui/shorework.js takes a few rows a frame: the whole valley cost ~2 ms at 4×): its
-// depth, or { depth, flow, fx, fy } for the rivers too (flow null, as after a load: the rivers wait for the next).
+// depth, or { depth, flow, fx, fy } for the rivers too (flow null, a save from before format 11: the rivers wait for the next).
 // Cells whose step changed mark the blocks whose shore they can move; `finishWater` then queues them.
 export function takeWater(sh, water, y0 = 0, y1 = sh.size - 1) {
   const { size, chunk, n, field, mark, wet, high, hmark, hwet } = sh, depth = water.depth || water;

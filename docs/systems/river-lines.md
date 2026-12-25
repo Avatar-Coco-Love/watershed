@@ -1,9 +1,21 @@
 # River lines: there from the first look, and smooth up close (spec, Design 126, D-314)
 
-Status: **Proposed**, Claude-led (a bug, and how a line is drawn, within D-101's map). No sim change, no save change.
+Status: **Built** (Build 127, 0.3.128), Claude-led (a bug, and how a line is drawn, within D-101's map). No sim change, no save change.
 How river lines work today: `shores.md` § Shores 2, `src/render/rivers.js`.
 
-## § Build 127
+## § As built (Build 127)
+- **Why the ink stayed away (B-033).** The lines live in a layer of their own (`render/frame.js`). It is stroked on the first frame, before
+  the saved water is taken; `shorework.js` then asked for a whole redraw, but `full` only copies the layer as last stroked. With the
+  clock running, the next moving shores relined it bit by bit; paused, nothing did. So the **lake shores were missing too**, and
+  a sheet changed while paused kept the other sheet's lines. Now `full` there is `fr.restroke()`: the screen and its lines.
+- **Rivers on load:** `flowOf(water)` (`sim/water.js`) makes the flow from the saved `fx`, `fy`; the Water sheet's arrows come with it.
+  A save with no flow (before format 11) still opens without rivers until the first step, but its lakes have their shores.
+- **Smooth lines:** `rivers.js` § smoothing. No. 2 (Years 8, 18) and No. 11 (Year 61): the same pieces and widths as before; a piece's
+  end moves at most 0.45 cells. `REACH` (15 cells) needed no more.
+- **Cost:** tracing a whole valley in Node, medians: 3.2 to 3.3 → 3.2 to 3.3 ms (No. 2), 2.7 → 2.8 ms (No. 11). The plain version was 40% slower;
+  each cell's inflows are now found once. `npm run perf`, two runs each, in turn: no difference beyond the noise.
+
+## § Build 127, as specced
 ### Seen (0.3.126, played by script)
 - **B-033: a valley left paused opens with no rivers.** Pause, close, open again: lakes and marsh are there, every river is
   missing until Play is tapped (No. 2, Year 8, 390×844; still missing after 18 s). The save has the flow (`fx`, `fy`); the page
