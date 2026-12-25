@@ -25,8 +25,8 @@ const same = (a, b) => a.length === b.length && a.every((v, k) => v === b[k]);
 // `arrived(cell)` hears of each colony new since the last reply (sim/beaver.js), for the note (ui/key.js); `left(cell)` of
 // each that left (Beavers 2); `marks(box)` gives one number for the marks a block shows now (render/forest.js marksKey; null:
 // every block is relined); `ran()` of a run of salmon in a valley that had none (Salmon 1); `fedBanks()` of a run
-// that fed the banks (once, and not in the first run's season), `ringed()` of salmon rings where there were none (Salmon 2).
-export function makeTreeWork(forest, size, { onScreen, relines, marks = null, arrived = null, left = null, ran = null, fedBanks = null, ringed = null, news = null }) {
+// that fed the banks (once, and not in the first run's season; Salmon 2).
+export function makeTreeWork(forest, size, { onScreen, relines, marks = null, arrived = null, left = null, ran = null, fedBanks = null, news = null }) {
   const n = size, CH = C.CONTOUR_CHUNK, per = Math.ceil(n / CH);
   // The marks key each block was last stroked with (by block index), and those relined but not yet stroked.
   let shown = new Map(), pend = new Map();
@@ -104,7 +104,6 @@ export function makeTreeWork(forest, size, { onScreen, relines, marks = null, ar
       const moved = [...old.filter(c => !on.has(c)), ...list.filter(c => !had.has(c))];
       if (was !== invite) moved.push(was, invite);
       tw.add(moved.filter(c => c >= 0).map(c => tw.box(c)), true); // first in the queue: a ring is a call to act
-      if (ringed && list.length && !old.length) ringed();
     },
     // The CONTOUR_CHUNK blocks within `pad` cells of the cells in lists of [cell, way, ...].
     blocks(lists, pad) {

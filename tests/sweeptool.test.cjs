@@ -13,6 +13,8 @@ async function run() {
     const cf = path.join(tmp, 'config.js'), text = fs.readFileSync(cf, 'utf8'), key = T.keyOf(q, tmp), withText = t => { fs.writeFileSync(cf, t); const k = T.keyOf(q, tmp); fs.writeFileSync(cf, text); return k; };
     check('a new version or comment keeps a saved result', withText(text.replace(/VERSION = '[^']+'/, "VERSION = '9.9.9'").replace(/^(export const SCOUR_LAY = 0;)/m, '// a word\n$1 // another')) === key);
     check('... a changed number does not', withText(text.replace('export const SCOUR_LAY = 0;', 'export const SCOUR_LAY = 1;')) !== key);
+    const sq = T.check({ ...ask, tool: 'salmon-run' }), sk = T.keyOf(sq, tmp); fs.appendFileSync(path.join(tmp, 'ui', 'needs.js'), '\n');
+    check('... nor a changed teller, for the tool that asks it only', T.keyOf(sq, tmp) !== sk && T.keyOf(q, tmp) === key);
     fs.appendFileSync(path.join(tmp, 'sim', 'rng.js'), '\n'); check('... nor changed rules', T.keyOf(q, tmp) !== key);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   const src = path.join(ROOT, 'src'), base = T.keyOf(q, src);

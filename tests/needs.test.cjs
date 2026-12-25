@@ -2,14 +2,15 @@
 // reaches the mouth, shade on a bare stream that does, mud where shade stands on a silted bed, soon where gravel
 // waits, none once a run comes; the autumn run sets it and the Worker sends it; the teller keeps the 3-year and
 // 10-year rule, waits for anything else on the plate, shows nothing before Year 3, out of autumn and winter, or while
-// fish came within SALMON_RETURN autumns. The words' fit at 320 px is checked in key.test. Fails on 0.3.107 (no salmonNeed).
+// fish came within SALMON_RETURN autumns. Build 128: rings share the teller and its gap, a run's end is told once with why, the
+// next run is back. The words' fit at 320 px is checked in key.test. Fails on 0.3.107 (no salmonNeed) and 0.3.128 (rings, ends).
 async function run() {
   const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
   const C = await import('../src/config.js');
   const Sa = await import('../src/sim/salmon.js');
   const W = await import('../src/sim/water.js');
   const Fo = await import('../src/sim/forest.js');
-  const { makeNeeds, NEEDS } = await import('../src/ui/needs.js');
+  const { makeNeeds, NEEDS, ENDS = {} } = await import('../src/ui/needs.js');
   const { makeWaterHost } = await import('../src/sim/worker.js');
   const { makeTreeWork } = await import('../src/ui/treework.js');
 
@@ -55,9 +56,41 @@ async function run() {
     t = makeNeeds();
     check('not in spring or summer; autumn and winter', at(t, 4, 'way', { season: 0 }) === null && at(t, 4, 'way', { season: 1 }) === null && at(t, 4, 'way', { season: 3 }) === 'way');
     t = makeNeeds();
-    check('not while fish came within SALMON_RETURN autumns', at(t, 8, 'shade', { salmon: [0, 20, 0, 0, 0] }) === null && at(t, 8, 'shade') === 'shade');
+    check('not while fish came within SALMON_RETURN autumns', at(t, 8, 'shade', { salmon: [0, 20, 0, 0, 0] }) === null && at(makeNeeds(), 8, 'shade') === 'shade');
     check('no note for no need', at(makeNeeds(), 8, '') === null);
     check('each need has words under 80 letters', ['way', 'shade', 'mud', 'soon'].every(k => NEEDS[k] && NEEDS[k].length < 80));
+  }
+  // § Build 128: rings and needs in one teller, and the end of a run
+  {
+    const none = [0, 0, 0, 0, 0], run = [0, 20, 0, 0, 20], at = (t, year, need, more = {}) => t.pick({ year, season: 2, need, salmon: none, ring: false, busy: false, ...more });
+    const ring = { ring: true }, fish = { salmon: run };
+    let t = makeNeeds();
+    check('a ring goes before the need: it says where', at(t, 5, 'soon', ring) === 'fishRing');
+    check('a ring and a need share one gap', at(t, 6, 'soon', ring) === null && at(t, 7, 'soon') === null && at(t, 8, 'soon', ring) === 'soon');
+    check('the ring again only after 10 years, though it came and went', at(t, 11, 'soon') === null && at(t, 14, 'soon', ring) === null && at(t, 15, 'soon', ring) === 'fishRing');
+    t = makeNeeds();
+    check('a ring waits its turn too: not before Year 3, nor in summer, nor on a busy plate', at(t, 2, 'way', ring) === null && at(t, 5, 'way', { ...ring, season: 1 }) === null && at(t, 5, 'way', { ...ring, busy: true }) === null && at(t, 5, 'way', ring) === 'fishRing');
+    t = makeNeeds();
+    const seen = []; for (let y = 3; y < 60; y++) if (at(t, y, '', { ...ring, ...fish })) seen.push(y);
+    check('while salmon run the ring is told once a visit', seen.join() === '3', seen.join());
+    for (const need of ['way', 'shade', 'mud', 'soon']) {
+      t = makeNeeds(); at(t, 10, '', fish);
+      check(`a run that died out says so, and why: ${need}`, at(t, 14, need) === need + 'End' && ENDS[need + 'End'].startsWith('The salmon run died out') && ENDS[need + 'End'].length < 80);
+      check(`the end is told once, and stands for that need: ${need}`, at(t, 15, need) === null && at(t, 23, need) === null && at(t, 24, need) === need);
+    }
+    t = makeNeeds(); at(t, 9, 'shade'); at(t, 10, '', { ...fish, ...ring });
+    check('the end does not wait for the gap, and goes before a ring', t.told === 'shade' && (at(t, 11, 'shade', ring) === 'shadeEnd'));
+    check('... and the next note keeps its gap from it', at(t, 13, 'mud', ring) === null && at(t, 14, 'mud', ring) === 'fishRing');
+    t = makeNeeds(); at(t, 10, '', fish);
+    check('an end waits for the plate and for autumn, not counted as told', at(t, 14, 'mud', { busy: true }) === null && at(t, 15, 'mud', { season: 0 }) === null && at(t, 15, 'mud') === 'mudEnd');
+    t = makeNeeds(); at(t, 10, '', fish); at(t, 14, 'mud', { busy: true });
+    check('a run back before its end was told drops that end', at(t, 15, '', { ...fish, busy: true }) === null && at(t, 16, 'mud', fish) === null);
+    t = makeNeeds();
+    check('no end where no run was seen', at(t, 14, 'shade') === 'shade' && t.ran() === 'salmon');
+    at(t, 20, '', fish); at(t, 24, 'shade');
+    check('the run after an end is back, each time after a new end only', t.ran() === 'back' && t.ran() === 'salmon');
+    const { ringWaits } = await import('../src/ui/invite.js');
+    check('a ring already invited is not told', ringWaits({ fishRings: [4, 9], fishInvite: 4 }) && !ringWaits({ fishRings: [4], fishInvite: 4 }) && !ringWaits({ fishRings: [], fishInvite: -1 }));
   }
   return out;
 }

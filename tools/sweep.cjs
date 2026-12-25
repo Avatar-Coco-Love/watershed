@@ -1,5 +1,5 @@
 // Valley sweeps without the wait (Build 125, D-313; docs/systems/sweeps.md). Every result is saved under a key made of what decides it:
-// src/sim, the numbers in config.js, the tool and its settings. The same question is never run twice, here or on GitHub.
+// src/sim, the numbers in config.js, the tool (and any src/ui file it reads) and its settings. The same question is never run twice, here or on GitHub.
 //   node tools/sweep.cjs screen --tool tower-run --from 1 --seeds 8 --years 60 --bots idle   (here; 16 seeds at most)
 //   node tools/sweep.cjs big --tool tower-run --from 129 --seeds 128 --years 60 --bots idle,novice   (on GitHub Actions)
 // `big` prints a saved result, or writes tools/sweep-request.json: commit and push it, then the same command with `--wait` fetches it.
@@ -44,6 +44,7 @@ function keyOf(q, src) {
   for (const p of (q.set || '').split(/[;,]/)) if (p && !config.includes(`export const ${p.split('=')[0]} =`)) throw new Error(`no ${p.split('=')[0]} in config.js`);
   const tool = fs.readFileSync(path.join(__dirname, q.tool + '.cjs'), 'utf8'); add(q.tool, tool);
   for (const m of tool.matchAll(/require\('\.\/([\w-]+\.cjs)'\)/g)) add(m[1], fs.readFileSync(path.join(__dirname, m[1]), 'utf8'));
+  for (const m of tool.matchAll(/src\('(ui\/[\w-]+\.js)'\)/g)) add(m[1], fs.readFileSync(path.join(src, m[1]), 'utf8')); // salmon-run asks the page's teller
   for (const k of SETTINGS) add(k, q[k] || '');
   return h.digest('hex').slice(0, 20);
 }

@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.129 (2026-12-25)
+- **You hear when the salmon are gone, and why.** Four autumns without a fish and a line says the run died out: too little shade,
+  mud on its gravel, or no way in from the sea. When they return, it says salmon are back.
+- **Salmon notes no longer contradict each other.** The red-ring note came back again and again, often beside "The river is ready".
+  Now there is at most one of these notes every 3 years, the same one only after 10, and a ring you already invited to is not named.
+
 ## v0.3.128 (2026-12-25)
 - **Your rivers are there when you come back.** A valley you left paused opened with no rivers and no lake shores drawn until you
   tapped Play. Now they are inked from the first look, on the Water sheet too.

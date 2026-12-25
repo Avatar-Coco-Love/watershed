@@ -3,20 +3,6 @@
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
 Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
-## PR 123 · v0.3.124 · Build: curved meadows on for new valleys (2026-12-24)
-- **What:** new valleys (New valley, a link, Today's valley) are land 3 with its own fall, `FILL_DROP_ROUND` 6e-4 (Q-059 a, D-309). Lands 1 and 2 are
-  byte for byte as they were; no save format change. From the inbox: both answers adopted (D-309, D-310), in the order it suggests.
-- **Gates (32 seeds, fresh runs):** sea at Year 10 24 (needed 24): met. Novice, sea at Year 30 25 (land 2: 23), first run Year 7: met. Cells raised
-  +5%: **missed, accepted by the owner** in Q-059.
-- **Observed:** on 128 valleys nobody had looked at, 93 reach the sea at Year 10, land 2's 101; the novice's run there is 11% smaller, not bigger. 6e-4 had been
-  picked on the seeds it was judged on. Built as the owner chose; 7e-4 measured too (199 of 256, land 2 201): Q-061. A number picked on some seeds is judged on others.
-- **Old saves:** two valleys played 6 years in 0.3.123 and loaded here keep every height, their land number and their own Year 1 (Change sheet).
-- **Looked at** No. 2 and 7 at 390×844, before and after: the straight lines are gone.
-- **Tests:** `land.test`: land 3 pinned again, new valleys land 3, a land 2 save keeps its land in the browser, at most 5% more cells raised over 12 valleys. 3 fail on 0.3.123. 1952 in all, green.
-- **Not checked:** a real phone or player; Today's valley on 24 December differs between those who started it before and after this version.
-- **Picks (Claude-led, change any with one line):** land 3 has a number of its own, so land 2 cannot move; `tower-run.cjs --land` (3 unless asked).
-- **Moved word for word:** LOG PR 120, D-285, Q-049, Q-059 and Q-060, the inbox note.
-
 ## PR 124 · v0.3.125 · Build: the towers' fix, second try, built but off (2026-12-24)
 - **What:** `sim/lay.js` (new): a flood's soil is laid half as a delta, half over the lowest beds, and what finds no room runs on down the river or out at
   the mouth; any lone pillar slides down. Both switches 0: the land is today's to the last bit (two valleys, 20 years). No save change.
@@ -69,3 +55,16 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
 - **Not checked:** a real phone or player; the high water's dashes by eye on a sheet change while paused.
 - **Picks (Claude-led, change any with one line):** lines are stroked whole at each sheet change; on a tie the first inflow in reading order leads.
 - **Moved word for word:** ROADMAP 127.
+
+## PR 128 · v0.3.129 · Build: salmon notes that agree, and say when a run ends (2026-12-25)
+- **What:** the red ring joined the needs' teller (`ui/needs.js`): one gap, one memory. A run empty 4 autumns says it died out and why; the next says
+  "back" (`systems/salmon-notes.md`). No sim change (8 valleys, 80 years: every other number the same as 0.3.128), no save change.
+- **Screen** (new bot `light`, 10 dabs in Years 3 and 4; seeds 17 to 24, 80 years): ring notes a valley 8 → 1 (median; 15 → 2 at most). Runs died
+  out 4 times, on 2 of 8 valleys; each end was told, 3 "clean again" and 1 "too little shade", and each return said "back".
+- **Observed:** the sweep tool's key knew only `src/sim`, so a changed teller would have handed back an old result: it now also covers the `src/ui` file a tool reads.
+- **Tests:** 51 new: `needs.test` 20, `key.test` 30 (5 sizes), `sweeptool.test` 1. 46 fail on 0.3.128; the other 5 ("the end is told once", "a run back drops it") guard
+  the new code: they fail with an end left pending. 2026 in all, green.
+- **Not checked:** a real phone or player; an end met in ordinary play in the browser (the numbers were set by hand there; the screen met them headless).
+- **Picks (Claude-led, change any with one line):** a ring already invited to is not named; an end ignores the 3-year gap, counts as that need told, and if the plate is
+  busy waits for the next autumn (dropped if fish come first); no ring note before Year 3, as for needs.
+- **Moved word for word:** LOG PR 123, ROADMAP 128.

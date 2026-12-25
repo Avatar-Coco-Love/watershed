@@ -12,7 +12,7 @@ A sweep grows many valleys headless and prints one line for each. How much testi
 - Tools that fit: `tower-run`, `sea-run` (its times in ms differ every run), `salmon-run`. The last two give valley lines only, no joined summary.
 
 ## How it works
-- **The key:** a hash of `src/sim`, `config.js` without its version and comments, the tool's code and the settings. Same key, same valleys.
+- **The key:** a hash of `src/sim`, `config.js` without its version and comments, the tool's code, any `src/ui` file it reads (`salmon-run`: `ui/needs.js`) and the settings. Same key, same valleys.
   Seeds are part of it: other seeds are another result.
 - **`.github/workflows/sweep.yml`:** `plan` checks the request and stops if the key is saved; up to 20 machines of 4 cores take the seeds;
   `join` fails if a valley is missing or doubled, prints the result in its log and keeps it 90 days as the artifact `sweep-<key>`.

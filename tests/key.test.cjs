@@ -77,7 +77,7 @@ async function run() {
       check(`${label}: the beavers' note shows on the map, clear of the bar and the map, its words inside`, !nt.hidden && nt.text === 'Beavers have dammed a stream' && nt.clear && nt.inside, JSON.stringify(nt));
       if (nt.below) check(`${label}: the note takes two lines at most`, nt.lines <= 2, `${nt.lines} lines`);
       // Beavers 2: the leaving note and the Invite tool's notes fit the same plate.
-      for (const w of ['left', 'invited', 'inviteMiss', 'stockBare', 'stockSmall', 'stockSoon', 'stockJoined', 'stockFull', 'stockFeeds', 'salmon', 'fishRing', 'fishInvited', 'plantWater', 'plantRock', 'plantFull', 'plantClear', 'fed', 'way', 'shade', 'mud', 'soon']) { // Salmon 1 and 2's notes too; Build 108's needs; Build 117's replies; Build 118's news
+      for (const w of ['left', 'invited', 'inviteMiss', 'stockBare', 'stockSmall', 'stockSoon', 'stockJoined', 'stockFull', 'stockFeeds', 'salmon', 'fishRing', 'fishInvited', 'plantWater', 'plantRock', 'plantFull', 'plantClear', 'fed', 'way', 'shade', 'mud', 'soon', 'wayEnd', 'shadeEnd', 'mudEnd', 'soonEnd', 'back']) { // Salmon 1 and 2's notes too; Build 108's needs; Build 117's replies; Build 118's news; Build 128's ends
         const want = await page.evaluate(async w => { // the last reply has had its time (news does not cut it short)
           const C = await import('./src/config.js'), real = performance.now;
           performance.now = () => real.call(performance) + C.NOTE_SECONDS * 1000; window.__ws.key.sync(); performance.now = real;
@@ -92,14 +92,29 @@ async function run() {
         const C = await import('./src/config.js'), real = performance.now;
         performance.now = () => real.call(performance) + C.NOTE_SECONDS * 1000; window.__ws.key.sync(); performance.now = real; });
       check(`${label}: a season and NOTE_SECONDS on the note goes`, (await key(page)).hidden);
-      // Build 108: in autumn from Year 3, with no fish, the valley's need takes the plate for a season (ui/needs.js).
+      // Build 108: in autumn from Year 3, with no fish, the valley's need takes the plate for a season (ui/needs.js); here
+      // the 12345 fish seen above are gone, so it is told as their run's end (Build 128; a plain need: `invited`, below).
       const nd = await page.evaluate(async () => {
-        const w = window.__ws, { NEEDS } = await import('./src/ui/needs.js'); w.game.clock.paused = true;
+        const w = window.__ws, { ENDS } = await import('./src/ui/needs.js'); w.game.clock.paused = true;
         w.game.clock.seasons = 4 * 5 + 2.1; w.forest.salmon = [0, 0, 0, 0, 0]; w.forest.need = 'shade';
         await new Promise(r => requestAnimationFrame(r)); await new Promise(r => requestAnimationFrame(r));
-        const t = document.getElementById('key').textContent; w.forest.need = ''; return { t, want: NEEDS.shade, hidden: document.getElementById('key').hidden };
+        const t = document.getElementById('key').textContent; w.forest.need = ''; return { t, want: ENDS.shadeEnd, hidden: document.getElementById('key').hidden };
       });
-      check(`${label}: an autumn with no salmon tells the need`, !nd.hidden && nd.t === nd.want, JSON.stringify(nd));
+      check(`${label}: an autumn with no salmon left tells the need, as the run's end`, !nd.hidden && nd.t === nd.want, JSON.stringify(nd));
+      // Build 128: a run that died out says so, with why, and the next one is "back"; a red ring is told by the same teller.
+      const ends = await page.evaluate(async C => {
+        const w = window.__ws, f = w.forest, real = performance.now, frame = () => new Promise(r => requestAnimationFrame(r)), says = () => document.getElementById('key').textContent;
+        let on = 0; performance.now = () => real.call(performance) + on;
+        const autumn = async (year, o) => { on += C * 1000 + 100; w.game.clock.seasons = 4 * (year - 1) + 1; w.key.sync(); Object.assign(f, o); w.game.clock.seasons += 1.1; w.key.sync(); const t = says(); await frame(); return document.getElementById('key').hidden ? '' : t; };
+        const none = [0, 0, 0, 0, 0], r = {};
+        await autumn(30, { salmon: [0, 20, 0, 0, 20], need: '' });
+        r.end = await autumn(34, { salmon: none, need: 'mud' });
+        r.ring = await autumn(37, { need: 'soon', fishRings: [99], fishInvite: -1 });
+        r.invited = await autumn(50, { need: 'soon', fishInvite: 99 });
+        on += C * 1000 + 100; w.game.clock.seasons += 1; w.key.sync();
+        w.key.ran(); r.back = says(); f.fishRings = []; f.fishInvite = -1; f.need = ''; performance.now = real; return r;
+      }, 5);
+      check(`${label}: a run that ends, a ring, a ring invited, and salmon back each say their line`, ends.end.startsWith('The salmon run died out: mud') && ends.ring.startsWith('Red ring') && ends.invited.startsWith('The river is ready') && ends.back === 'Salmon are back in the river', JSON.stringify(ends));
       check(`${label}: no errors`, errors.length === 0, errors.join(' | '));
       await ctx.close();
     }

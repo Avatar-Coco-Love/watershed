@@ -327,3 +327,6 @@ From Later:
 
 ## Moved in Build 127 (word for word from ROADMAP M3)
 - [ ] Build 127: rivers there when a paused valley opens (B-033), and smooth up close (`systems/river-lines.md`). `npm test`, one `npm run perf`; no sweep
+
+## Moved in Build 128 (word for word from ROADMAP M3)
+- [ ] Build 128: salmon notes that agree, and say when a run ends (`systems/salmon-notes.md` § Build 128). `npm test`, a screen of 8 seeds
