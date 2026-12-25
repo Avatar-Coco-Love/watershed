@@ -320,3 +320,7 @@ From Later:
   waiting for valleys. Big sweeps run on GitHub Actions (split over machines, results as a file); a small screening run first (stop a poor
   version early); saved baseline results, so today's game is not run again each time; a 60-minute limit per PR; tests sized to what is
   at stake, written into `ORCHESTRATION.md`. Tools to start from: `tools/tower-run.cjs`, `tools/tower-gates.cjs`, `tools/sea-run.cjs`
+
+## Moved in Design 126 (word for word from ROADMAP M3)
+- [x] Build 125: moved word for word to `archive/roadmap-done.md`. Built: `systems/sweeps.md`
+- [ ] Design 126: the Design turn moved from 125 (D-312): specs for the next 3 to 5 items (each says what testing it needs; `ORCHESTRATION.md`)

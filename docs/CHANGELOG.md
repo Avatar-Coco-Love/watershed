@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.127 (2026-12-25)
+- **Nothing you see changes.** The next steps are planned: rivers that show at once when you open a paused valley and run smoothly up
+  close, salmon notes that agree with each other, and a line the first time you meet a flood, a dry year, a fire, marsh or snow.
+
 ## v0.3.126 (2026-12-24)
 - **Nothing you see changes.** New ideas for the rivers can now be tried on hundreds of valleys in minutes, not hours.
 
@@ -89,19 +93,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 ## v0.3.111 (2026-12-22)
 - **Nothing you see changes.** Behind the scenes, the game can now keep score of a valley's goals: reach something
   once, hold it for years, or never let it slip. The scenarios that will use it are still to be written.
-
-## v0.3.110 (2026-12-22)
-- **Notes stay long enough to read.** At 10× a note under the map (salmon, beavers, red rings) was gone in a second.
-  It now stays at least 5 seconds.
-- Fixed: the autumn note could name what the salmon missed last year, not what they miss now.
-
-## v0.3.109 (2026-12-21)
-- **New valleys have a river that reaches the sea.** The lakes along the valley's way to the mouth start filled in,
-  as gently sloping meadows, so on most new valleys a river runs from the upper valley down to the sea. Salmon come
-  sooner (around Year 7) and in bigger runs. Your saved valley keeps its land as it is.
-- Fixed: a river bend could cut its bed below the lowest land.
-
-## v0.3.108 (2026-12-21)
-- **Salmon tell you what they're missing.** From Year 3, while no salmon have come, an autumn note now and then
-  names the one thing in the way: a river that runs to the sea, shade, clean gravel, or that the river is ready and
-  they should come soon. At most one every 3 years, so it never nags.

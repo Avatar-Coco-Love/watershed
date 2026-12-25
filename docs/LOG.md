@@ -3,20 +3,6 @@
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
 Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
-## PR 122 · v0.3.123 · Build: the towers' fix, built but off (2026-12-23)
-- **What:** `scourBeds` can spread what it lays (`layOver`, `SCOUR_LAY`), a bend's lone heap can slide (`MEANDER_HEAP`). Both 0: the land is
-  today's to the last bit (two valleys, 12 years). No save change. The player sees nothing new.
-- **Gates (32 seeds to Year 60, fresh runs of both):** towers 32 → 0 valleys, idle and novice: met. First run Year 7, 7: met. Sea: idle met; novice
-  Year 30 23 → **20: failed**. Cells rivers moved onto 23,185 → **18,712: failed** (soil the bends moved, −8%, is within). All: `systems/erosion.md` § towers.
-- **Observed:** B-032 is every valley, not 6 of 8, and has a second cause, the beaches: with `SCOUR_RATE` 0 all 32 still had one (up to 0.09).
-  The gate never said which look or which count of "bends moved": all of them were held to it. Looked at No. 2, 9 and 16 at 390×844: clear lakes.
-- **Tried on the way** (idle, 32 seeds): the river's edge as a limit too (bends −20%); the scour alone (towers to 0.08 left, from beaches); beaches slid only
-  where laid (5 valleys left). Four versions on the same 32 seeds, so Build 123 is judged on seeds nobody has looked at.
-- **Tests:** `tower.test`, 10; 6 fail on 0.3.122. Today's towers in a saved valley wear down once it is on. 1949 in all, green.
-- **Not checked:** a real phone or player; the fix past Year 60; the wash's 8 ms (Node) on a throttled phone.
-- **Picks (Claude-led, change any with one line):** the code stays in, off; slack water is `SILT_MIN_DEPTH` deep or more; a heap may stand 0.01.
-- **Moved word for word:** ROADMAP 121 and 122, changelog 0.3.104 and 0.3.105.
-
 ## PR 123 · v0.3.124 · Build: curved meadows on for new valleys (2026-12-24)
 - **What:** new valleys (New valley, a link, Today's valley) are land 3 with its own fall, `FILL_DROP_ROUND` 6e-4 (Q-059 a, D-309). Lands 1 and 2 are
   byte for byte as they were; no save format change. From the inbox: both answers adopted (D-309, D-310), in the order it suggests.
@@ -56,3 +42,17 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
 - **Picks (Claude-led, change any with one line):** 16 seeds a screen, 256 a big sweep; saved 90 days; the last request stays in the tree;
   three tools fit now, the others join when next needed.
 - **Moved word for word:** ROADMAP 125.
+
+## PR 126 · v0.3.127 · Design: 127 to 129 and 131 specced (2026-12-25)
+- **What:** no game code but the version number. 0.3.126 played by script: a new player on No. 7 to Year 52 (390×844, touch), No. 2 and 3 (phone)
+  and No. 11 (1280×800) untouched to Year 61, then up close; saves paused and opened again.
+- **Found, not fixed (B-033):** a valley left paused opens with no rivers until Play. Build 127.
+- **Observed:** the red-ring note comes back 10 times in 80 years, often beside "The river is ready"; a run dies out without a word (10 times in 32 runs with a
+  light planter, none in 16 with the novice and streamside bots: they plant 150 dabs, a new player perhaps 10). Rivers up close zigzag. Wet and dry years,
+  fire, marsh and snow are never explained. Good: menu, time-lapse, first-time plates read well; no console errors.
+- **Seen again:** No. 2 up close at Year 18 has dozens of the lake towers (B-032): the strongest case yet for Q-062 (a).
+- **Tried in scratch copies, not built in:** the smoothed river line; the salmon notes' new rules on seeds 9 to 16.
+- **Not checked:** a real phone or player; why the river ink stays away on a paused load even with the flow given.
+- **Tests:** 1966 in all, green; none new (no game code).
+- **Picks (Claude-led, change any with one line; D-314):** the four items and their order; their words. **Questions:** none new.
+- **Moved word for word:** LOG PR 122, ROADMAP 125, changelog 0.3.108 to 0.3.110.

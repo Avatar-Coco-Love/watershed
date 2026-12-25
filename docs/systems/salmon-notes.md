@@ -1,6 +1,6 @@
 # Salmon: what's missing (spec, Design 105, D-287)
 
-Status: **Proposed**, built in 0.3.108 (PR 108). Claude-led wording, UI and when it shows (D-284 gave the direction; the salmon rule itself is
+Status: **Proposed**, built in 0.3.108 (PR 108); the last section is Build 128, not built. Claude-led wording, UI and when it shows (D-284 gave the direction; the salmon rule itself is
 Confirmed in `salmon.md` and does not change). No names or story.
 
 ## Why
@@ -56,3 +56,23 @@ wording two lines at most at 320 px. Fails on 0.3.105 (no `salmonNeed`).
 Naming every missing need at once (the plate holds one line; one thing to do reads plainly); a note every autumn
 (the need flickers; it would nag); a salmon line on the Water key all year ("salmon: none, needs shade": three lines
 at 320 px with the key's own note); naming pools (not needed for a run).
+
+## § Build 128: salmon notes that agree (spec, Design 126, D-314; Proposed, Claude: UI and wording)
+**Seen** (0.3.126, a new player on No. 7 who planted 8 small woods): salmon came in Year 31 and were gone by Year 36 without a word; the red-ring
+note came four times in 28 years, three times right beside "The river is ready", which says to wait.
+**Measured** (16 valleys × 2 bots that plant only 10 dabs, in Years 3 and 4, 80 years: 32 runs): the ring note is told 10 times a
+valley (median; 16 at most), since it is told whenever a ring comes back; the salmon died out 10 times, in 7 of the 32. The novice bot, 150 dabs, had
+none in 16: it plants far more than a new player does.
+**Rules**
+1. The ring joins the teller (`ui/needs.js`): one gap (`SALMON_NEED_GAP`) for rings and needs together, the same one again after
+   `SALMON_NEED_AGAIN`. With a ring there and none told in that time, the ring is the need; it says where. While salmon run, the ring is told once a visit.
+2. **The end is news:** in the autumn the run has been empty `SALMON_RETURN` years, one line says it ended and why, in place of that autumn's
+   need. After such an end, the next run says "back". Known from the page's own run numbers; a reload forgets it (harmless).
+3. Beavers, replies, hints and plates go first, as today. The rings themselves, and Invite, do not change.
+**Words** (two lines at 320 px): shade "The salmon run died out: too little shade. Plant woods along its river" · mud "The salmon run died out: mud on
+its gravel. Plant the slopes upstream" · way "The salmon run died out: fish can no longer climb in from the sea" · soon "The salmon run died out. Its river
+is clean again: more should come" · back "Salmon are back in the river".
+**Tried** in a scratch copy on seeds 9 to 16 (not those it was thought up on): 9 → 1 ring notes a valley, 12 → 3 salmon notes in
+80 years, and no ring beside "ready" within 2 years (17 times before).
+**Testing it needs:** `npm test` (`needs.test`, `key.test`: each rule by hand; the end told once; "back"; a gap shared; 320 px), and **a screen of 8 seeds**
+to count notes: add a bot `light` (10 dabs, Years 3 and 4) to `tools/salmon-run.cjs`. No big sweep: the sim does not change.
