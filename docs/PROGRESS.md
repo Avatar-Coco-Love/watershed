@@ -1,14 +1,14 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 130
-Version: 0.3.131
+PR counter: 131
+Version: 0.3.132
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). Runs of 6 (D-010)
 up to PR 113: `ROADMAP.md` M3, `archive/progress-milestone.md`. From the owner's playtests: D-284 to D-296.
 Seventh run of 6 (D-297): 114 Space always pauses (B-025), 115 Design (D-298), 116 salmon bots,
 117 every tap gets an answer, 118 how your salmon fare, 119 lake salmon feed the shore trees
 (D-299, D-303). Done. Audit 120 done; 121 and 123 curved meadows, on for new valleys
-(D-309); 122 and 124 the towers' fix, off (D-311); 125 fast sweeps (D-313); 126 Design (D-314); 127 river lines; 128 salmon notes; 129 first-time lines; Audit 130.
+(D-309); 122 and 124 the towers' fix, on since 131 (D-316); 125 fast sweeps (D-313); 126 Design (D-314); 127 river lines; 128 salmon notes; 129 first-time lines; Audit 130.
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -24,11 +24,10 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 131: the towers' fix on (`SCOUR_LAY` 1, `MEANDER_HEAP` 0.015; the owner's yes to Q-062, 2026-12-26; `systems/erosion.md` § towers).
-Then Build 132: the map's signs in How to play (`systems/happenings.md` § Build 131).
+Build 132: beavers you can see: a swimming beaver, a bigger dam and lodge, news that points to the spot (D-317; `systems/beaver-look.md`).
 
 ## Waiting on the owner
-- **Play 0.3.131** at 10×: do the lower hills and lines change with the rivers now?
+- **Play 0.3.132** at 10×, your own valley: are the odd towers gone from the lakes within a year? Do the lower hills change with the rivers?
 - **Play 0.3.124:** Menu → New valley: do the meadows look like land now?
 - **Play 0.3.130** (New valley, 10×): does each first-time line come when you wonder, and read well?
 - **Play 0.3.129:** zoom in: are the rivers right? Do the salmon notes read well?

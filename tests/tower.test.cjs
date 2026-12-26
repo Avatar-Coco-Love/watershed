@@ -1,6 +1,6 @@
-// Builds 122 and 124 (B-032, D-311): no more towers by the lakes, once switched on (off in config until Q-062 is answered). What the floods scour is laid out over the slack water it comes
+// Builds 122, 124 and 131 (B-032, D-316): no more towers by the lakes, on since 0.3.132. What the floods scour is laid out over the slack water it comes
 // to (sim/lay.js: half as a delta, half over the lowest beds), what finds no room runs on down the river, and a lone pillar slides down
-// (MEANDER_HEAP). Today's rule (SCOUR_LAY and MEANDER_HEAP 0) still raises towers: checked here, so these fail on it.
+// (MEANDER_HEAP). The rule up to 0.3.131 (SCOUR_LAY and MEANDER_HEAP 0) still raises towers: checked here, so these fail on it.
 const fs = require('fs'), os = require('os'), path = require('path');
 const { towers } = require('../tools/tower-run.cjs');
 async function run() {
@@ -37,14 +37,14 @@ async function run() {
     const u0 = sum(o.soil.depth); flood(o, 1);
     check('... with a river running on, it goes down it and out at the mouth, counted', o.w.scourOut > 0.9 && Math.abs(sum(o.soil.depth) + o.w.scourOut - u0) < 1e-4, `${o.w.scourOut}`);
   }
-  // § in the valley: a copy of src with both switches on, against the game as it is, 96² to Year 25
+  // § in the valley: the game as it is, against a copy of src with both switches off (the rule up to 0.3.131), 96² to Year 25
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tower-'));
   try {
     fs.cpSync(path.join(__dirname, '..', 'src'), tmp, { recursive: true });
     const cf = path.join(tmp, 'config.js'), text = fs.readFileSync(cf, 'utf8');
-    fs.writeFileSync(cf, text.replace(/SCOUR_LAY = [^;]+;/, 'SCOUR_LAY = 1;').replace(/MEANDER_HEAP = [^;]+;/, 'MEANDER_HEAP = 0.015;'));
+    fs.writeFileSync(cf, text.replace(/SCOUR_LAY = [^;]+;/, 'SCOUR_LAY = 0;').replace(/MEANDER_HEAP = [^;]+;/, 'MEANDER_HEAP = 0;'));
     const load = async dir => { const f = p => import(require('url').pathToFileURL(path.join(dir, p)).href); return { W: await f('sim/water.js'), S: await f('sim/soil.js'), T: await f('sim/terrain.js'), Fo: await f('sim/forest.js'), V: await f('sim/save.js') }; };
-    const now = await load(path.join(__dirname, '..', 'src')), on = await load(tmp), sz = 96, seed = 2;
+    const on = await load(path.join(__dirname, '..', 'src')), before = await load(tmp), sz = 96, seed = 2;
     const grow = (m, years, from = null, steps = Infinity) => {
       const h = from ? Float32Array.from(from.h) : m.T.makeTerrain(seed, sz, 2).height, w = m.W.makeWater(sz, seed), soil = m.S.makeSoil(h, sz, from && from.soil), fo = m.Fo.makeForest(sz);
       if (from) { w.depth.set(from.depth); w.fx.set(from.fx); w.fy.set(from.fy); w.flowN = SS; w.steps = from.steps; }
@@ -52,14 +52,14 @@ async function run() {
       for (let y = 0; y < years; y++) { for (let left = 4 * SS; left > 0; left -= steps) m.W.advanceWater(w, h, Math.min(left, steps), true, soil, fo); const t = towers(h, sz); tall = Math.max(tall, t.tall); count = Math.max(count, t.count); }
       return { h, soil: soil.depth, depth: w.depth, fx: w.fx, fy: w.fy, steps: w.steps, tall, count, end: towers(h, sz), slip: sum(h) + (w.scourOut || 0) + (w.soilOut || 0) + (soil.out || 0) - (soil.silted || 0) - h0 };
     };
-    const a = grow(now, 25), b = grow(on, 25), c = grow(on, 25, null, 37);
-    check('an untouched valley: today towers, with the switches on none at any autumn\'s end', a.count > 0 && b.count === 0, `today ${a.count} (${a.tall.toFixed(3)}), on ${b.count} (${b.tall.toFixed(3)})`);
+    const a = grow(before, 25), b = grow(on, 25), c = grow(on, 25, null, 37);
+    check('an untouched valley: towers by the old rule, none in the game at any autumn\'s end', a.count > 0 && b.count === 0, `before ${a.count} (${a.tall.toFixed(3)}), now ${b.count} (${b.tall.toFixed(3)})`);
     check('... soil neither made nor lost', Math.abs(b.slip) < 1e-2, `${b.slip.toExponential(1)}`);
     check('... and the same land in any batches', b.h.every((v, i) => v === c.h[i]));
-    const old = grow(now, 6), later = grow(on, 20, old);
+    const old = grow(before, 6), later = grow(on, 20, old);
     check('a saved valley\'s towers wear down within 20 years', old.end.count > 0 && later.end.count === 0, `${old.end.count} (${old.end.tall.toFixed(3)}) to ${later.end.count} (${later.end.tall.toFixed(3)})`);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
-  check('both switches are off in config (D-311, Q-062)', C.SCOUR_LAY === 0 && C.MEANDER_HEAP === 0);
+  check('both switches are on in config (D-316)', C.SCOUR_LAY === 1 && C.MEANDER_HEAP === 0.015);
   // § the gates (tools/tower-gates.cjs): two runs over the same valleys, met or missed
   {
     const { read, gates } = require('../tools/tower-gates.cjs');

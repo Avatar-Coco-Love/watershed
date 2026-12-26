@@ -1,4 +1,4 @@
-# Decisions: M3 wetlands and meanders, Claude's code picks (D-245 to D-250, D-261, D-273; D-238 to D-240 archived)
+# Decisions: M3 wetlands and meanders, Claude's code picks (D-246 to D-250, D-261, D-273; the towers' fix: D-308 to D-316; D-238 to D-240, D-245 archived)
 
 Moved word for word from `life.md` (near its cap) in PR 68; newest first. The owner's M3 decisions stay in `life.md`.
 
@@ -52,17 +52,6 @@ step, not 1/30). Cost: ~350 KB more (1.05 → 1.41 MB grown), the autosave's wri
 still not the flow as it was); keeping it sparse (54% of cells run over a tenth of `RIVER_FLOW`); 8 bits (~9% steps
 at `RIVER_FLOW`, where gravel and dam sites are judged).
 
-### D-245 Salmon 2: rings tried as if invited, an invite joins the water near it, banks fed by the run's share (Claude-led code, PR 69)
-On Q-035 a, Q-037 a and Q-041 a. Once a year (`fishRings`, at the run): sites where the way climbed again with steps up
-to `SALMON_STEP` leaves it, and the way cell nearest each patch of water off the way within `SALMON_NEAR` (6); the best
-12 are tried as if invited and kept if that wins 6+ gravel cells, 3 at most, 10 apart. An invite (`forest.fishInvite`,
-format 10) joins the water within 6 cells of the ring once the way reaches it, and brings strays only when no fish came
-for 4 years. Fed banks: land within 2 cells of the spawning gravel, soil 0.0002 and growth 0.1 × c(1 − c) a year at a
-full run, kept through an empty autumn; drawn as red dots, one per 9 px. Not chosen: a step lift at the ring only (on
-8 seeds no step just over the leap had gravel above, so it opened nothing); `SALMON_NEAR` 3 (rings on 1 seed in 8);
-rings from raw gravel counts (cut-off fragments of 2 cells won none); strays on every empty autumn once invited (it
-undid Q-040 a); rings worked out every season (30 to 100 ms in the Worker).
-
 ### D-308 The towers' fix built, not switched on (Claude: code, Build 122; B-032, Q-060)
 No towers in 32 valleys, but two gates missed (`systems/erosion.md` § towers). Not chosen: leaving out the look that failed;
 the soil allowed up to the river's edge only (bends 20% weaker); wearing towers down after they rise (the cause stays).
@@ -74,5 +63,11 @@ It stays off until a version passes its gates (Build 124, `ROADMAP.md` M3). Not 
 Half laid as a delta, half lowest first, the rest sent on down the river (`systems/erosion.md` § towers). It missed one gate by one valley, so by
 D-310 it stays off, and no third try without the owner. Not chosen: moving the gate; lowest first only (rivers wander less); a delta only
 (fewer reach the sea); more soil on the river's bed (Build 122); faster bends (`MEANDER_RATE` 1.2: no more wander).
+**Superseded in part by D-316:** it is on.
 
-D-238 to D-240: `archive/decisions-life-water-238-240.md` (moved word for word in Build 76). D-249: `archive/decisions-life-water-249.md` (Build 124).
+### D-316 The towers' fix is on (owner, 2026-12-26; answers Q-062 a; supersedes D-311's "off")
+`SCOUR_LAY` 1 and `MEANDER_HEAP` 0.015, exactly as built and judged in Build 124, on from 0.3.132, in saved valleys too. The owner accepts the one
+missed gate: 93 of 128 untouched valleys reach the sea at Year 60, where 92 were allowed (84 before). Nothing retuned, no gate moved, the 128 valleys
+not run again. Not chosen: (b) a third try on new valleys; (c) leaving the towers as they are.
+
+D-238 to D-240: `archive/decisions-life-water-238-240.md` (moved word for word in Build 76). D-249: `archive/decisions-life-water-249.md` (Build 124). D-245: `archive/decisions-life-water-245.md` (Build 131).

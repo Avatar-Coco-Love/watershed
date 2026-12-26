@@ -57,18 +57,18 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] PRs 104 to 107 (Build 104 to Build 107): moved word for word to `archive/roadmap-done.md` in Build 112
 - [x] PRs 108 to 112 (Build 108 to Build 112): moved word for word to `archive/roadmap-done.md` in Design 115
 - [x] PRs 114 to 116 (Build 114 to Build 116): moved word for word to `archive/roadmap-done.md` in Build 117
-- The seventh run of 6 (D-297), PRs 114 to 119 (done):
-- [x] PRs 117 and 118: moved word for word to `archive/roadmap-done.md` in Build 119
-- [x] Build 119: moved word for word to `archive/roadmap-done.md` in Audit 120. The run is done
+- [x] The seventh run of 6 (D-297), PRs 114 to 119: `archive/roadmap-done.md`
 - After the run (was Build 119, D-298; moved by D-299):
-- [x] Builds 121 to 125: moved word for word to `archive/roadmap-done.md` (125: `systems/sweeps.md`). The towers' fix is built, off (Q-062)
+- [x] Builds 121 to 125: moved word for word to `archive/roadmap-done.md` (125: `systems/sweeps.md`)
 - [x] Design 126: moved word for word to `archive/roadmap-done.md`. Its picks (D-314), each ready, none waits on the owner:
 - [x] Build 127: moved word for word to `archive/roadmap-done.md`. Built: `systems/river-lines.md`
 - [x] Build 128: moved word for word to `archive/roadmap-done.md`. Built: `systems/salmon-notes.md`
 - [x] Build 129: moved word for word to `archive/roadmap-done.md`. Built: `systems/happenings.md`
-- [x] Audit 130: the map keeps up at 10× (B-034, D-315)
-- [ ] Build 131: the towers' fix on (B-032; the owner's yes to Q-062; `systems/erosion.md` § towers)
-- [ ] Build 132: the map's signs, in How to play (`systems/happenings.md` § Build 131). `npm test`, `npm run touch`; no sweep
+- [x] Audit 130 and Build 131 (the towers' fix on, D-316): moved word for word to `archive/roadmap-done.md`
+- [ ] Build 132: beavers you can see: a swimming beaver, a bigger dam and lodge, news that points (D-317; `systems/beaver-look.md`)
+- [ ] Build 133: the Animals button, Salmon | Beavers above it (D-318; `systems/animals.md`)
+- [ ] Build 134: the map's signs, in How to play (`systems/happenings.md` § Build 134). `npm test`, `npm run touch`; no sweep
+- [ ] Design 135 (`ORCHESTRATION.md`)
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)

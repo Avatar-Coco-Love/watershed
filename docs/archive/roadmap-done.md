@@ -337,3 +337,11 @@ From Later:
 ## Moved in Audit 130 (word for word from ROADMAP M3)
 - [ ] ⏳ The towers' fix on, or a third try (B-032; the owner's go-ahead, Q-062; `systems/erosion.md` § towers)
 - [ ] Audit 130 (`ORCHESTRATION.md`)
+
+## Moved in Build 131 (word for word from ROADMAP M3)
+- [x] Audit 130: the map keeps up at 10× (B-034, D-315)
+- [ ] Build 131: the towers' fix on (B-032; the owner's yes to Q-062; `systems/erosion.md` § towers)
+- [ ] Build 132: the map's signs, in How to play (`systems/happenings.md` § Build 131). `npm test`, `npm run touch`; no sweep
+- The seventh run of 6 (D-297), PRs 114 to 119 (done):
+- [x] PRs 117 and 118: moved word for word to `archive/roadmap-done.md` in Build 119
+- [x] Build 119: moved word for word to `archive/roadmap-done.md` in Audit 120. The run is done

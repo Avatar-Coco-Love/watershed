@@ -79,8 +79,10 @@ export function laySoil(soil, height, water, ends, fast, settle) {
   const fan = (p, e, amount) => {
     const R = C.SCOUR_FAN_REACH, ex = e % size, ey = (e - ex) / size, cells = [], limit = [], fall = [];
     for (let y = Math.max(0, ey - R); y <= Math.min(last, ey + R); y++) for (let x = Math.max(0, ex - R); x <= Math.min(last, ex + R); x++) {
-      const i = y * size + x, d = Math.hypot(x - ex, y - ey);
-      if (poolOf[i] === p.id && d <= R) { cells.push(i); limit.push(p.top[at[i]]); fall.push(C.SCOUR_FAN * d); }
+      const i = y * size + x;
+      if (poolOf[i] !== p.id) continue; // most cells round a lake's edge: asked before the square root (Build 131: the same land, sooner)
+      const d = Math.hypot(x - ex, y - ey);
+      if (d <= R) { cells.push(i); limit.push(p.top[at[i]]); fall.push(C.SCOUR_FAN * d); }
     }
     return fill(amount, cells, limit, fall);
   };
