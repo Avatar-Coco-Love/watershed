@@ -35,11 +35,11 @@ Lower exists on touch, or what the keys are. On a PC the keys are named only in 
 - **Where:** at the foot of the How to play plate, a button **Show the first hints again**.
 - **What it does:** clears the hints' flag (`HINT_KEY`) and starts the hint steps over from "shape" on this visit,
   then closes the menu (the clock resumes as before). Since Build 104 it also forgets the sheets' first-time plates
-  (`views.md`), so each shows again. The valley and its save are untouched. With no storage it
+  (`views.md`), and since Build 129 the first-time lines (`happenings.md`), so each shows again. The valley and its save are untouched. With no storage it
   still works for this visit. The sheet key (Build 56) yields to the hints as usual.
 - **Tests (in `help.test.cjs` and `hint.test.cjs`):** after the button the shape hint shows; a stroke moves it on as on
-  a first visit; a reload keeps the steps where they got to; the save is byte for byte the same; the hint flag is
-  the only storage key touched.
+  a first visit; a reload keeps the steps where they got to; the save is byte for byte the same; only the hints',
+  the plates' and the first-time lines' storage keys are touched.
 
 ## Space always pauses (Build 114, built in 0.3.115; B-025; Claude: UI, change any with one line)
 - **Why:** on a PC, click a bar button and it keeps the browser's focus, so the next Space presses it again and does not

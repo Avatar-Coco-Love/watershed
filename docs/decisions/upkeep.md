@@ -65,3 +65,9 @@ test that runs the tool in `npm test` (two minutes more per run; the tool stays 
 `tools/sweep.cjs` and `sweep.yml` (`systems/sweeps.md`). Saved by a key of the rules, the numbers, the tool and the settings, 90 days on GitHub.
 Not chosen: results committed to a branch (needs a token that may write); artifact files (this container cannot download them); starting
 by hand only (possible once on `main`); saving each valley by itself (finer, but no sweep yet asked for half of another); rewriting every tool now.
+
+### D-315 Worn land is redrawn the longest waiting first; audits compare a valley with itself reloaded (Claude: code, Audit 130; B-034)
+At 10× more blocks of land move each season than frames can redraw. The queue was made anew each season from the top row, so the lower
+two thirds of the map never got a turn. Blocks that wait now keep their place (`ui/wornwork.js`), one on screen and one off it a frame. An audit
+now also pauses an old valley, saves, opens it again and compares the two pictures: that is how this was seen; the queue
+dates from Build 11. Not chosen: more blocks a frame (each strokes lines: the frame's cost); the biggest change first (a slow change may never come).

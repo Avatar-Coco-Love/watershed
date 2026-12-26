@@ -25,6 +25,21 @@ async function run() {
   check('the queue empties', ww.queue.length === 0 && redrawn.length === blocks.size && frames === Math.ceil(blocks.size / C.LAND_REDRAW_BLOCKS));
   check('redrawn blocks are noted as drawn', far.every(i => ww.drawn[i] === height[i]) && ww.drawn[tiny] !== height[tiny]);
   check('the same land again queues nothing', ww.take({ seq: 2, height: height.slice() }, 2, false) && ww.queue.length === 0 && ww.worn === 2);
+
+  // § fairness (B-034, Audit 130): at 10× more blocks move each season than are redrawn in one. Every block gets its turn, the
+  // longest waiting first; on screen before off it, and those off it are not forgotten.
+  {
+    const all = (n / chunk) ** 2, seen = [], land = { size: n, height: new Float32Array(N) };
+    const w = makeWornWork(land, { redraw: b => { seen.push(b.y0 * n + b.x0); w.mark(b); } });
+    let h = land.height, seasons = 0;
+    const season = (ww, frames) => { h = h.map(v => v + C.LAND_REDRAW_DELTA * 2); ww.take({ seq: 0, height: h }, 0, false); for (let k = 0; k < frames; k++) ww.move(); };
+    const frames = Math.floor(all / 4 / C.LAND_REDRAW_BLOCKS), turns = all / (frames * C.LAND_REDRAW_BLOCKS);
+    for (; seasons < turns; seasons++) season(w, frames);
+    check('all the land moving every season, each block is redrawn in turn', new Set(seen).size === all && seen.length === all, `${new Set(seen).size} of ${all}`);
+    const half = n / 2, on = [], off = [], z = makeWornWork({ size: n, height: new Float32Array(N) }, { onScreen: b => b.y0 >= half, redraw: b => { (b.y0 >= half ? on : off).push(b.y0 * n + b.x0); z.mark(b); } });
+    season(z, 1);
+    check('a frame redraws a block on screen first, and one off it', on.length === C.LAND_REDRAW_BLOCKS && off.length === C.LAND_REDRAW_BLOCKS, `${on.length} on, ${off.length} off`);
+  }
   return out;
 }
 module.exports = { run };

@@ -69,3 +69,4 @@ On 128 valleys nobody had looked at, the odd one-cell towers are gone from all o
 miss: in valleys nobody touches, 93 rivers reach the sea at Year 60, where at most 92 were allowed (today 84): one river too many. (a, recommended)
 switch it on as built: more rivers to the sea is good for salmon, and a saved valley's towers go within a year; (b) a third try, about as long
 as this one (it needs new valleys to judge on); (c) leave the towers as they are.
+**Answered 2026-12-26 (owner): (a), on.** Build 131 switches it on, records the decision and moves this to the archive.

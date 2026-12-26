@@ -46,8 +46,8 @@ the river's way is worn down. Nothing on screen says "erosion": the map just kee
 ## § the Worker and the map
 - The Worker owns the wearing land. Once a season (`LAND_SYNC_STEPS`) its reply carries the land, with the number of the
   last stroke it has applied. The main thread takes it only when no stroke is in hand and none is still on its way, so
-  a stroke is never undone; then it queues the 16-cell blocks whose land has moved `LAND_REDRAW_DELTA` since last drawn (~15 a season) and
-  redraws one a frame, never in a frame that repaints the water (all at once: the water sheet at 10× fell to 40 fps).
+  a stroke is never undone; then it queues the 16-cell blocks whose land has moved `LAND_REDRAW_DELTA` since last drawn (60 to 140 wait at 10×) and
+  redraws one a frame (and one off screen), the longest waiting first (B-034), never in a frame that repaints the water (all at once: the water sheet at 10× fell to 40 fps).
 - A stroke still sends the whole land to the Worker (as before); erosion since the last season's land is replaced by it.
   At most a season of wear on a few cells: too small to see.
 

@@ -3,45 +3,6 @@
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
 Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
-## PR 125 · v0.3.126 · Build: valley sweeps in minutes, not hours (2026-12-24)
-- **What:** `tools/sweep.cjs` and `sweep.yml` (`systems/sweeps.md`, D-313): a screen here (16 seeds at most), a big sweep on up to 20 GitHub machines,
-  results saved by key. The 60-minute limit and testing sized to the stakes are in CLAUDE.md, `ORCHESTRATION.md` and its brief. The game is unchanged.
-- **Measured:** towers, seeds 129 to 256, both bots, 60 years: 35 min here, 4 min 38 s on GitHub, 3 s when asked again. Every line and both
-  summaries match Build 124's own run to the last character, so the machines agree. A screen of 8 valleys: 70 s.
-- **Observed:** this container cannot download artifact files (their host is closed to it), but it can read a job's log: the result is there.
-- **Tests:** `sweeptool.test`, 12; `docs.test` lets a moved turn be named. The new test caught the join losing every line of `salmon-run`. 1966 in all, green.
-- **Not checked:** `sea-run` and `salmon-run` on GitHub (sea ran here, salmon's lines only in the test); starting by hand, possible once on `main`.
-- **Picks (Claude-led, change any with one line):** 16 seeds a screen, 256 a big sweep; saved 90 days; the last request stays in the tree;
-  three tools fit now, the others join when next needed.
-- **Moved word for word:** ROADMAP 125.
-
-## PR 126 · v0.3.127 · Design: 127 to 129 and 131 specced (2026-12-25)
-- **What:** no game code but the version number. 0.3.126 played by script: a new player on No. 7 to Year 52 (390×844, touch), No. 2 and 3 (phone)
-  and No. 11 (1280×800) untouched to Year 61, then up close; saves paused and opened again.
-- **Found, not fixed (B-033):** a valley left paused opens with no rivers until Play. Build 127.
-- **Observed:** the red-ring note comes back 10 times in 80 years, often beside "The river is ready"; a run dies out without a word (10 times in 32 runs with a
-  light planter, none in 16 with the novice and streamside bots: they plant 150 dabs, a new player perhaps 10). Rivers up close zigzag. Wet and dry years,
-  fire, marsh and snow are never explained. Good: menu, time-lapse, first-time plates read well; no console errors.
-- **Seen again:** No. 2 up close at Year 18 has dozens of the lake towers (B-032): the strongest case yet for Q-062 (a).
-- **Tried in scratch copies, not built in:** the smoothed river line; the salmon notes' new rules on seeds 9 to 16.
-- **Not checked:** a real phone or player; why the river ink stays away on a paused load even with the flow given.
-- **Tests:** 1966 in all, green; none new (no game code).
-- **Picks (Claude-led, change any with one line; D-314):** the four items and their order; their words. **Questions:** none new.
-- **Moved word for word:** LOG PR 122, ROADMAP 125, changelog 0.3.108 to 0.3.110.
-
-## PR 127 · v0.3.128 · Build: rivers there on a paused load, and smooth up close (2026-12-25)
-- **What:** B-033 fixed, and river lines smoothed (`systems/river-lines.md` § As built). No sim change, no save change.
-- **B-033's cause:** the line layer was stroked before the saved water was in, and the "whole redraw" that followed only copied it. Lake shores were
-  missing too, and a sheet changed while paused kept its old lines: one fix for all three (`fr.restroke`). The flow is also made from the save.
-- **Observed:** the first smoothing traced 40% slower; finding each cell's inflows once brought it level. `npm run perf` twice each in turn against 0.3.127:
-  within the noise (10× work p95 9.2 and 9.3 → 9.5 and 8.4 ms).
-- **Looked at** No. 2, Year 18, 390×844, fitted and 5× up close, one save, before and after. Loose ends on the wide beds remain, as specced.
-- **Tests:** `riverlines.test`, 9. Six fail on 0.3.127; with the flow given but no restroke the ink checks still fail. The "whole equals block" check holds
-  on the old code too (it guards the new one): shown to fail with the inflows searched one cell short. 1975 in all, green.
-- **Not checked:** a real phone or player; the high water's dashes by eye on a sheet change while paused.
-- **Picks (Claude-led, change any with one line):** lines are stroked whole at each sheet change; on a tie the first inflow in reading order leads.
-- **Moved word for word:** ROADMAP 127.
-
 ## PR 128 · v0.3.129 · Build: salmon notes that agree, and say when a run ends (2026-12-25)
 - **What:** the red ring joined the needs' teller (`ui/needs.js`): one gap, one memory. A run empty 4 autumns says it died out and why; the next says
   "back" (`systems/salmon-notes.md`). No sim change (8 valleys, 80 years: every other number the same as 0.3.128), no save change.
@@ -67,3 +28,23 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
   by anything (also the menu, the time-lapse, or leaving the map for snow and marsh) is dropped and may come again two years on. It shows while the thing is there when
   it starts: at 10× five seconds are over a year, so a fire or the snow may be gone before its line is.
 - **Moved word for word:** LOG PR 124, ROADMAP 129, changelog 0.3.111 and 0.3.112, two lines of Waiting on the owner.
+
+## PR 130 · v0.3.131 · Audit: four sweeps of PRs 121 to 129 (2026-12-26)
+- **How:** no subagent tool in this run either: the four sweeps in turn, performance with nothing else running, from git worktrees.
+- **Correctness. B-034, fixed:** at 10× the lower two thirds of the map kept the land and contour lines of Year 1. Each season's worn land made the
+  redraw queue anew from the top row, and frames redraw only part of it a season. No. 2, 50 s at 10×, with or without 4× throttle: blocks waited 12 years,
+  as long as the run; now 2.2 at most, and none 6 s after a pause. Seen by opening a paused valley again: the lake towers "appeared". They were
+  there all along (B-032), so towers show more in play until Build 131.
+- **Found, not fixed: B-035**, thin lines after a stroke in a grown wood at 10×: 188 blocks still waiting 9 s on (No. 3, planted all over, 4×; ROADMAP Debt).
+- **Looked into, no bug:** whether the 2-year gap hides the first fire's line (its dry year speaks first): on 8 valleys (seeds 17 to 24, 80 years, 10 dabs) all 7 that
+  burned told it at the first fire. A line's 5 s over a year at 10×: a known limit, nothing worse found.
+- **Performance** against Audit 120's build, 4 runs each in turn: no change beyond the noise (ROADMAP Debt); with the fix (2 runs) 10× is 8.6 / 19.8–21.1. Two runs hinted that fish
+  cost more; two more did not. Profile (10 s, 10×, 4×), top self time: `drawImage` 756 ms (Audit 120's build 930), `renderWater` 215 (228), garbage collector 106 (123).
+- **Touch:** `npm run touch` clean at all 7 sizes; every note's plate clear of the bar, map and brush at 12 sizes; a quick pinch changes nothing with any tool.
+- **Docs drift fixed:** `fire.md` (2 strikes, 10 in the game), `help.md` (what the hints button forgets), `erosion.md` (blocks waiting). Dead code: one unused import in `ui/lapse.js`.
+- **Tests:** `wornwork.test` +2, both fail on 0.3.130 (4 of 16 blocks ever redrawn; none on screen first). 2070 in all, green.
+- **Not checked:** a real phone or player.
+- **Picks (Claude-led, change any with one line):** the longest waiting block first, one on screen and one off it a frame (D-315); the map's signs move to Build 132.
+- **Moved word for word:** LOG PRs 125 to 127, changelog 0.3.113 and 0.3.114, two ROADMAP lines, Audit 120's perf line.
+- **Workflow review:** too much: re-reading code that tests already cover; it found nothing. Too little: nobody compared the map on screen with the land under it, so
+  B-034 lived beside a passing test for 77 PRs (its test never sent a second season). Change: audits compare a valley with itself reloaded (D-315).

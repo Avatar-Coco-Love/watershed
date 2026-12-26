@@ -32,3 +32,9 @@ Audit 110 (2 runs, work / gap p95):
   10× 9.0–9.3 / 23.8–23.9, water sheet 8.5–10.0 / 25.6–28.6, fire front 11.3–11.4 / 25.7–26.2, pinch 7.5–7.9 / 18.5–21.7,
   growing wood 12.2–14.1 / 26.5–31.1; Audit 100's build (2 runs): 10× 9.5–10.9 / 24.2–26.7, water sheet 9.9–11.8 /
   24.4–36.9, fire front 9.1–12.0 / 26.5–31.5, pinch 7.7–10.3 / 19.3–24.1, growing wood 13.8–15.2 / 29.3–32.4.
+
+## Audit 120's perf line (moved word for word from `ROADMAP.md` Debt in Audit 130)
+Audit 120 (2 runs, work / gap p95;
+  this machine is faster, compare within a line): 10× 5.7–6.8 / 17.5–18.4, water sheet 6.8–7.2 / 17.6–19.0, fire front 7.3–7.3 / 17.5–18.9,
+  pinch 5.0–5.0 / 17.6–17.8, growing wood 9.5–10.9 / 19.9–24.0; Audit 110's build (2 runs): 10× 6.7–6.9 / 18.0–18.9, water sheet
+  6.5–7.6 / 17.4–17.9, fire front 7.1–7.7 / 17.6–17.7, pinch 5.3–6.3 / 18.0–18.4, growing wood 10.3–10.7 / 21.6–22.2.

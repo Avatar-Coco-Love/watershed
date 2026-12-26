@@ -112,7 +112,7 @@ const relines = box => fr.relines(box);
 const shoreWork = makeShoreWork(shores, { onScreen, relines, full: () => fr.restroke() });
 // § worn land (ui/wornwork.js, systems/water.md § erosion, D-211): once a season the Worker sends back the land its
 // rivers have worn; it waits while a stroke is in hand, and only blocks that moved are redrawn, a few a frame.
-const wornWork = makeWornWork(terrain, { redraw });
+const wornWork = makeWornWork(terrain, { redraw, onScreen });
 const wornLand = r => wornWork.take(r, link.seq, !!(stroke || brush.key));
 // § water sweep (ui/sweep.js, Build 34): a repaint of the water sheet is spread over WATER_SWEEP_BANDS frames, a band of
 // rows a frame, each from the same water; only the box a band changed is copied, composed and redrawn on screen.
