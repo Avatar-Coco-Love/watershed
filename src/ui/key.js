@@ -10,6 +10,7 @@ import { LOST, GAINED } from '../render/change.js';
 import * as C from '../config.js';
 import { makeViews, introText } from './views.js';
 import { makeNeeds, NEEDS, ENDS } from './needs.js';
+import { makeFirsts, seen, FIRSTS, MAP_ONLY } from './firsts.js';
 import { STOCK_NEWS } from './stockwords.js';
 
 // § wording (Claude-led; change any with one line). Two lines at most at 320 px (tests/key.test.cjs).
@@ -23,7 +24,7 @@ export const KEYS = {
 };
 // A note (Beavers 1, systems/beavers.md § look): one line in the key's place for one season
 // (NOTE_SECONDS at least, B-024: at 10× a season is a second), on any sheet, then the key.
-export const NOTES = { ...STOCK_NEWS, ...ENDS, beavers: 'Beavers have dammed a stream',
+export const NOTES = { ...STOCK_NEWS, ...ENDS, ...FIRSTS, beavers: 'Beavers have dammed a stream',
   // Beavers 2: leaving, and the Invite tool (ui/invite.js).
   left: 'Beavers have left their pond', invited: 'Invited: beavers come next spring',
   inviteMiss: 'Tap a lake or river to add salmon, or a brown ring to invite beavers', 
@@ -45,8 +46,9 @@ export const swatchColour = c => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${c[3]})`;
 // Build 106: the run takes the dashes' place (all three do not fit two lines at 320 px; the other seasons name them).
 export const salmonNote = (note, run) => `${note.split(' · dashes')[0]} · salmon: ${run}`;
 // § wiring. sync() is called every frame and after layout; it touches the page only when the key or its spot changes.
-// `run()` gives the salmon run to show on the Water sheet, or 0 for none; `fish()` the salmon's { need, salmon, ring } (Build 108, 128).
-export function makeKey(game, hint, run = () => 0, fish = () => null) {
+// `run()` gives the salmon run to show on the Water sheet, or 0 for none; `fish()` the salmon's { need, salmon, ring } (Build 108, 128);
+// `land()` what a first-time line may name: { signs, water, forest, covered } (seen, ui/firsts.js), covered while the menu or the time-lapse hides the plate (Build 129).
+export function makeKey(game, hint, run = () => 0, fish = () => null, land = () => null) {
   const el = document.getElementById('key');
   let shown = null;
   function build(k) {
@@ -69,14 +71,15 @@ export function makeKey(game, hint, run = () => 0, fish = () => null) {
   // Build 117 (systems/replies.md): cover: the note stands in a first-minute hint's place; held: news told while a reply
   // is up, or cut short by one: it is told again when the reply ends.
   let cover = false, held = null, later = null; // later: news that gives way to all other notes (Build 118: news())
-  const needs = makeNeeds(), views = makeViews(), bar = document.getElementById('bar');
+  let first = null; // Build 129: the first-time line up (ui/firsts.js), a note that is dropped, never held, when anything else comes
+  const needs = makeNeeds(), firsts = makeFirsts(), views = makeViews(), bar = document.getElementById('bar');
   const coarse = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   function uncover(now) { if (over !== null && intro) { intro.from += now - over; intro.until += now - over; } over = null; }
   function setNote(text, isReply = false) {
     const now = performance.now();
     if (note && reply && !isReply) { held = text; return; }
-    if (note && !reply && isReply && (waits || unread(now))) held = note;
-    uncover(now);
+    if (note && !reply && isReply && !first && (waits || unread(now))) held = note;
+    uncover(now); first = null;
     note = text; noteUntil = game.clock.seasons + 1; noteFrom = null; waits = false; reply = isReply;
     if (reply && intro) over = now;
   }
@@ -94,8 +97,13 @@ export function makeKey(game, hint, run = () => 0, fish = () => null) {
     if (intro) { intro.from += d; intro.until += d; }
   });
   function sync() {
-    const spot = hint.spot, hinting = hint.showing, room = !!spot && !hinting, now = performance.now();
-    if (note && isOver(now)) { note = null; reply = false; uncover(now); if (held) { const h = held; held = null; setNote(h); } }
+    const spot = hint.spot, hinting = hint.showing, room = !!spot && !hinting, now = performance.now(), l = land();
+    if (first) {
+      const plateDue = intro || (KEYS[game.sheet] && !views.seen(game.sheet)), gone = MAP_ONLY.includes(first) && game.sheet !== 'map';
+      if (noteFrom !== null) firsts.up(first, now - noteFrom);
+      if (!room || plateDue || gone || (l && l.covered)) first = note = null;
+    }
+    if (note && isOver(now)) { note = first = null; reply = false; uncover(now); if (held) { const h = held; held = null; setNote(h); } }
     if (later && !note) { setNote(later); later = null; }
     if (note && hinting && !cover) { // under a first-minute hint: a reply goes over it, news waits its turn
       if (reply || hint.givesWay) cover = true; else { waits = true; noteFrom = null; }
@@ -112,6 +120,8 @@ export function makeKey(game, hint, run = () => 0, fish = () => null) {
     const f = fish(), whole = Math.floor(game.clock.seasons + 1e-9); // Build 108, 128: a salmon need, a red ring or a run's end, when nothing else holds the plate
     if (f) { const w = needs.pick({ year: Math.floor(whole / 4) + 1, season: whole % 4, need: f.need, salmon: f.salmon, ring: f.ring, busy: !room || !!note || !!intro });
       if (w) setNote(NOTES[w] || NEEDS[w]); }
+    if (l) { const w = firsts.pick({ years: game.clock.seasons / 4, sheet: game.sheet, there: seen(l.signs, l.water, l.forest), busy: !room || !!note || !!intro || l.covered });
+      if (w) { setNote(FIRSTS[w]); first = w; } }
     const runs = !intro && !note && game.sheet === 'water' ? run() : 0, plate = intro && over === null && !cover, says = plate ? intro.text : note;
     const k = says ? { name: says, steps: [], note: '' } : runs ? { ...KEYS.water, note: salmonNote(KEYS.water.note, runs) } : KEYS[game.sheet];
     const on = !!k && (room || cover);
@@ -131,8 +141,8 @@ export function makeKey(game, hint, run = () => 0, fish = () => null) {
   function ran() { tell(needs.ran()); }
   // News that waits until no other note is up, and is then told as any news; a newer one takes its place.
   function news(which) { later = NOTES[which]; }
-  // again(): How to play's "Show the first hints again" brings the sheets' first-time plates back too.
-  function again() { views.again(); intro = null; over = null; cover = false; sync(); }
-  return { sync, tell, ran, news, again, needs, get note() { return note; }, get intro() { return intro && intro.sheet; },
+  // again(): How to play's "Show the first hints again" brings the sheets' first-time plates and the first-time lines back too.
+  function again() { views.again(); firsts.again(); if (first) first = note = null; intro = null; over = null; cover = false; sync(); }
+  return { sync, tell, ran, news, again, needs, firsts, get first() { return first; }, get note() { return note; }, get intro() { return intro && intro.sheet; },
     get sheet() { return shown && !note && !intro ? shown.split(' ')[0] : null; } };
 }

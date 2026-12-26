@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.130 (2026-12-26)
+- **The first time something happens, a line says what it is.** The first snow, marsh, wet year, dry year and fire each get one short line
+  under the map: what you are looking at and what it does. Each comes once, never two at a time, and gives way to everything else.
+  Menu → How to play → "Show the first hints again" brings them back.
+
 ## v0.3.129 (2026-12-25)
 - **You hear when the salmon are gone, and why.** Four autumns without a fish and a line says the run died out: too little shade,
   mud on its gravel, or no way in from the sea. When they return, it says salmon are back.
@@ -94,13 +99,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **Trees stand where you put them.** Planting fills the ring at once, right to its edge. At its smallest, Plant sets
   one tree exactly where you tap, and dragging draws a line of them. Young woods show as small trees that grow.
 - On a computer: **[** and **]** change the size, **G** the speed.
-
-## v0.3.112 (2026-12-22)
-- **No news lost behind a first-time note.** The first time you open a sheet, a note explains it. News that came
-  meanwhile ("Beavers have dammed a stream") could be gone at 10× before you saw it. It now waits its turn: the
-  explanation makes way after 5 seconds and the news then stays its full time.
-- The answer to a tap with Invite shows at once, even over a first-time note, which then comes back.
-
-## v0.3.111 (2026-12-22)
-- **Nothing you see changes.** Behind the scenes, the game can now keep score of a valley's goals: reach something
-  once, hold it for years, or never let it slip. The scenarios that will use it are still to be written.

@@ -59,3 +59,7 @@ Moved word for word from `PROGRESS.md` in Build 128:
 
 - **Play 0.3.109**: Menu → New valley. Does a river run from the top to the sea, and salmon come by Year 10?
   Your saved valley is unchanged.
+
+## Moved in Build 129 (word for word from PROGRESS.md)
+- **Play 0.3.121:** choose Invite and pinch: no salmon go in. Slide before you lift: is the spot easier to hit?
+- **Play 0.3.112** at 10×: can you read each note under the map before it goes (5 s)?
