@@ -66,7 +66,7 @@ let sharpQueue = []; // drafted lines to stroke sharp, a block a frame (§ loop)
 document.getElementById('version').textContent = C.VERSION;
 document.getElementById('seed').textContent = 'No. ' + seed;
 
-const game = { seed, clock: resume ? Object.assign(makeClock(), resume.clock) : makeClock(), tool: 'raise', sheet: 'map', resumed: !!resume };
+const game = { seed, clock: resume ? Object.assign(makeClock(), resume.clock) : makeClock(), tool: 'raise', animal: 'salmon', sheet: 'map', resumed: !!resume };
 
 // § water (systems/water.md): the clock owes WATER_STEPS_PER_SEASON steps a season; the Worker runs them (ui/waterlink.js)
 // and sends back depth and flow, painted into a one-pixel-per-cell layer over the map. A valley saved before water
@@ -89,8 +89,8 @@ const link = makeWaterLink({ size: terrain.size, seed, land: terrain.land, heigh
 const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), marks: b => marksKey(forest, water && water.depth, view, b), arrived: c => swim.news(c, 'beavers'), left: c => swim.news(c, 'left'),
   ran: () => key.ran(), // Salmon 1: a valley's first run; Build 128: or its return
   fedBanks: () => key.tell('fed'), news: w => key.news(w) }); // Salmon 2: the banks fed
-// § invite (ui/invite.js, Beavers 2): a tap on a site's ring brings beavers the next spring.
-const invite = makeInvite(forest, terrain.size, { link, tell: (w, text) => key.tell(w, text), relines: b => relines(b), box: treeWork.box,
+// § animals (ui/invite.js; the tool `invite`): a tap adds salmon, or on a site's ring brings beavers the next spring.
+const invite = makeInvite(forest, terrain.size, { link, animal: () => game.animal, tell: (w, text) => key.tell(w, text), relines: b => relines(b), box: treeWork.box,
   water: () => water, height: terrain.height, stocked: (list, spots, pale) => treeWork.stocks(list, spots, pale) });
 invite.show(); // a loaded valley shows its fish at once
 const planter = makePlant(forest, terrain.size, { soil, water: () => water, planted: b => treeWork.planted(b), relines: b => relines(b),
@@ -133,7 +133,7 @@ const hint = makeHint(game); // first-minute hints (ui/hint.js)
 const key = makeKey(game, hint, () => (forest.gravel && forest.gravel.length ? forest.salmon[4] : 0), () => ({ need: forest.need, salmon: forest.salmon, ring: ringWaits(forest) }), () => ({ signs: hud.signs, water: sweeper.shown, forest, covered: menu.open || lapse.isOpen })); // the shown sheet's key, in the hint's place (ui/key.js); the run in autumn
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
-const brushes = makeBrushPlate(game, () => { fr.dirty = true; }); // its size and speed (ui/brush.js), and
+const brushes = makeBrushPlate(game, () => { fr.dirty = true; }, { forest, hint }); // its size and speed (ui/brush.js), and
 const strokeWay = makeStroke(); // the way it was dragged
 const cam = makeCamera();
 const saver = makeSaver(() => [terrain, game.clock, water, soil.depth, forest]); // when the valley is kept (§ save)
@@ -252,7 +252,7 @@ const hud = makeHud(game, (dx, dy, held) => {
   fr.dirty = true;
 });
 hud.setFire(fireWork.burning()); // a valley saved mid-fire says so at once
-// I (after the bar's own key listener has chosen Invite) steps the keyboard brush to the next ring (ui/invite.js).
+// I (after the bar's own key listener has chosen Animals) steps the keyboard brush to the chosen animal's next ring (ui/invite.js).
 window.addEventListener('keydown', e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.key !== 'i' && e.key !== 'I')) return;
   const at = invite.next(); if (!at) return;

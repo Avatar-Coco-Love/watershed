@@ -72,7 +72,7 @@ async function run() {
     const is = async (name, ok) => { const v = await key(page); check(name, ok(v), JSON.stringify(v)); };
     await signs(page, 'wet'); await is('a wet year on the plate tells its line', v => v.text === FIRSTS.wet && v.first === 'wet');
     await on(page, 2); await page.evaluate(() => window.__ws.key.tell('inviteMiss'));
-    await is('a reply takes its place at once', v => v.text.startsWith('Tap a lake'));
+    await is('a reply takes its place at once', v => v.text.startsWith('No water here'));
     await on(page, 5.1); await is('and it does not come back after the reply', v => v.text === '' && v.kept === '');
     await on(page, 0, 2.01); await is('two years on it comes again', v => v.text === FIRSTS.wet);
     await page.evaluate(() => window.__ws.key.tell('beavers')); await is('other news takes its place', v => v.text.startsWith('Beavers') && v.kept === '');

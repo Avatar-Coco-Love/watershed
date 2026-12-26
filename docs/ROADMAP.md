@@ -66,7 +66,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Build 129: moved word for word to `archive/roadmap-done.md`. Built: `systems/happenings.md`
 - [x] Audit 130 and Build 131 (the towers' fix on, D-316): moved word for word to `archive/roadmap-done.md`
 - [x] Build 132: moved word for word to `archive/roadmap-done.md`. Built: `systems/beaver-look.md`
-- [ ] Build 133: the Animals button, Salmon | Beavers above it (D-318; `systems/animals.md`)
+- [x] Build 133: moved word for word to `archive/roadmap-done.md`. Built: `systems/animals.md`
 - [ ] Build 134: the map's signs, in How to play (`systems/happenings.md` § Build 134). `npm test`, `npm run touch`; no sweep
 - [ ] Design 135 (`ORCHESTRATION.md`)
 

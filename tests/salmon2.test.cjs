@@ -105,19 +105,18 @@ async function run() {
     check('a format-9 save loads with no salmon invite, its run kept', !up.error && up.forest.fishInvite === -1 && up.forest.salmon.length === 5, up.error || '');
     check('a new valley has no salmon invite, rings or fed banks', Fo.makeForest(n).fishInvite === -1 && Fo.makeForest(n).fishRings.length === 0 && Fo.makeForest(n).fed.length === 0);
   }
-  // § the Invite tool: a red ring takes a salmon invite; a brown one stays the beavers'
+  // § the Animals tool: a red ring takes a salmon invite; a brown one stays the beavers'
   {
     const fo = Fo.makeForest(N), view = { x: 0, y: 0, side: 400 }, k = view.side / N, sent = [], told = [];
-    fo.rings = [5 * N + 5]; fo.fishRings = [30 * N + 30];
-    const inv = makeInvite(fo, N, { link: { invite: (c, fish) => sent.push([c, fish]) }, tell: w => told.push(w), relines: () => {}, box: () => ({}) });
-    const kind = {}, c = ringAt(fo, view, N, 30.5 * k, 30.5 * k, kind);
-    check('ringAt finds a red ring and says it is the salmon\'s', c === 30 * N + 30 && kind.fish === true);
+    fo.rings = [5 * N + 5]; fo.fishRings = [30 * N + 30]; let animal = 'salmon';
+    const inv = makeInvite(fo, N, { link: { invite: (c, fish) => sent.push([c, fish]) }, tell: w => told.push(w), relines: () => {}, box: () => ({}), animal: () => animal });
+    check('ringAt finds a red ring', ringAt(fo.fishRings, view, N, 30.5 * k, 30.5 * k) === 30 * N + 30);
     inv.tap(view, 30.5 * k + 3, 30.5 * k);
     check('a tap on a red ring invites salmon there (and tells so)', fo.fishInvite === 30 * N + 30 && fo.invite === -1 && sent[0][1] === true && told[0] === 'fishInvited' && !!NOTES.fishInvited);
-    inv.tap(view, 5.5 * k, 5.5 * k);
-    check('a tap on a brown ring still invites beavers, the salmon invite kept', fo.invite === 5 * N + 5 && fo.fishInvite === 30 * N + 30 && sent[1][1] === false && told[1] === 'invited');
-    const a = inv.next(), b = inv.next();
-    check('I steps through both kinds of ring', a && b && (a.x !== b.x || a.y !== b.y));
+    animal = 'beavers'; inv.tap(view, 5.5 * k, 5.5 * k);
+    check('with Beavers a tap on a brown ring still invites beavers, the salmon invite kept', fo.invite === 5 * N + 5 && fo.fishInvite === 30 * N + 30 && sent[1][1] === false && told[1] === 'invited');
+    const a = inv.next(); animal = 'salmon'; const b = inv.next();
+    check('I steps through the rings of the chosen animal', a && b && (a.x !== b.x || a.y !== b.y));
   }
   // § marks: red rings (the invited one solid) and fed banks, thinned on screen
   {

@@ -348,3 +348,6 @@ From Later:
 
 ## Moved in Build 132 (word for word from ROADMAP M3)
 - [ ] Build 132: beavers you can see: a swimming beaver, a bigger dam and lodge, news that points (D-317; `systems/beaver-look.md`)
+
+## Moved in Build 133 (word for word from ROADMAP M3)
+- [ ] Build 133: the Animals button, Salmon | Beavers above it (D-318; `systems/animals.md`)

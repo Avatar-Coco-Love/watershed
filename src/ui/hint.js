@@ -23,6 +23,8 @@ const TEXT = {
 export function makeHint(game) {
   const el = document.getElementById('hint'), flag = loadFlag(C.HINT_KEY);
   let step = flag === C.HINT_ALL_DONE ? 'done' : flag === 'done' ? 'plant' : 'shape', shownFor = 0, spot = null, planted = false;
+  let roof = null; // Build 133: the top of the Animals line under it, which it stands clear of
+  const where = () => spot && roof !== null && spot.y + C.HINT_MIN_HEIGHT > roof ? { ...spot, y: Math.max(0, roof - C.HINT_MIN_HEIGHT) } : spot;
   let covered = false; // Build 117 (systems/replies.md): a reply or a due note stands in the hint's place; its time stands still
   const fast = () => !!game && game.clock.speed > 1;
   let wasFast = fast();
@@ -31,7 +33,7 @@ export function makeHint(game) {
     el.hidden = !on;
     if (!on) return;
     el.firstElementChild.textContent = TEXT[step === 'time' && fast() ? 'sheet' : step]();
-    Object.assign(el.style, { left: spot.x + 'px', top: spot.y + 'px', width: spot.w + 'px' });
+    const at = where(); Object.assign(el.style, { left: at.x + 'px', top: at.y + 'px', width: at.w + 'px' });
   }
   function next(to) {
     if (to === 'plant' && planted) to = 'done'; // planted already: nothing to teach
@@ -42,11 +44,12 @@ export function makeHint(game) {
   }
   return {
     get step() { return step; },
-    get spot() { return spot; }, // where the hint goes, shared with the sheet key (ui/key.js)
+    get spot() { return where(); }, // where the hint goes, shared with the sheet key (ui/key.js)
     get showing() { return step !== 'done' && spot !== null; }, // it holds the place, covered or not
     // News may take its place: it has been up NOTE_SECONDS, and the first stroke is made (ui/key.js).
     get givesWay() { return step !== 'shape' && shownFor >= C.NOTE_SECONDS; },
     cover(on) { if (on !== covered) { covered = on; show(); } },
+    under(top) { if (top !== roof) { roof = top; show(); } }, // ui/animals.js
     // Below the map if there is room above the tool bar, else left of the map under the title plate, else nowhere.
     place(view, barTop) {
       const t = document.getElementById('title').getBoundingClientRect(), w = window.innerWidth;

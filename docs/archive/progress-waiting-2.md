@@ -63,3 +63,7 @@ Moved word for word from `PROGRESS.md` in Build 128:
 ## Moved in Build 129 (word for word from PROGRESS.md)
 - **Play 0.3.121:** choose Invite and pinch: no salmon go in. Slide before you lift: is the spot easier to hit?
 - **Play 0.3.112** at 10×: can you read each note under the map before it goes (5 s)?
+
+## Moved in Build 133 (word for word)
+- **Play 0.3.124:** Menu → New valley: do the meadows look like land now?
+- **Play 0.3.129:** zoom in: are the rivers right? Do the salmon notes read well?

@@ -3,6 +3,7 @@
 // only. All three choices are remembered beside the save (ui/store.js). Keys: [ and ] size, G speed.
 import * as C from '../config.js';
 import { loadFlag, saveFlag } from './store.js';
+import { makeAnimals } from './animals.js';
 
 const clampInt = (v, n, d) => Number.isInteger(v) && v >= 0 && v < n ? v : d;
 // § what was remembered, read safely: anything unreadable falls back to the defaults.
@@ -39,12 +40,13 @@ export function makeStroke(now = () => performance.now()) {
   } };
 }
 
-// § plate. `changed()` redraws the brush ring.
-export function makeBrushPlate(game, changed) {
+// § plate. `changed()` redraws the brush ring; `parts` ({ forest, hint }) go to the Animals plate that takes its place.
+export function makeBrushPlate(game, changed, parts) {
   const el = document.getElementById('brush'), label = document.getElementById('brush-size'), speed = document.getElementById('brush-speed');
   const less = document.getElementById('brush-less'), more = document.getElementById('brush-more');
   const now = readBrush(loadFlag(C.BRUSH_KEY));
   const slot = () => game.tool === 'plant' ? 'plant' : 'land';
+  const animals = makeAnimals(game, parts);
   let shown = '';
   // game.clearing: Plant's second button, planting or clearing trees (Build 114). Never remembered; choosing any tool,
   // Plant too, turns it off (ui/hud.js, Build 117).
@@ -59,8 +61,9 @@ export function makeBrushPlate(game, changed) {
       else now[slot()] = Math.min(C.BRUSH_SIZES.length - 1, Math.max(0, v));
       saveFlag(C.BRUSH_KEY, JSON.stringify(now)); p.sync(); changed();
     },
-    // Every frame: written only when something changed. Invite has no brush: the plate hides but keeps its place.
+    // Every frame: written only when something changed. Animals has no brush: its own plate stands here.
     sync() {
+      animals.sync();
       const s = now[slot()], clear = p.clearing, key = game.tool + s + now.speed + clear, plant = slot() === 'plant';
       if (key === shown) return;
       shown = key;
@@ -74,6 +77,7 @@ export function makeBrushPlate(game, changed) {
     place(beside, barTop) {
       el.classList.toggle('beside', beside);
       el.style.bottom = window.innerHeight - barTop + (beside ? 12 : 0) + 'px';
+      animals.place(beside, el.style.bottom);
     },
   };
   const second = () => slot() === 'plant' ? p.set('clear', !p.clearing) : p.set('speed', now.speed + 1);
@@ -83,7 +87,8 @@ export function makeBrushPlate(game, changed) {
     if (e.detail) b.blur(); // a tap or click never leaves Space or Enter on this button
   });
   window.addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || game.tool === 'invite') return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (animals.on) { if ((e.key === 'g' || e.key === 'G') && !e.repeat) animals.turn(); return; }
     if (e.key === '[' || e.key === ']') p.set('size', p.step + (e.key === ']' ? 1 : -1));
     else if (e.key === 'g' || e.key === 'G') { if (!e.repeat) second(); }
     else return;

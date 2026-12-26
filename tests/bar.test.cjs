@@ -1,7 +1,7 @@
 // Browser: the tool bar in one row (Build 39, D-113). Where the full bar would wrap (a portrait phone), the three sheet
 // buttons fold into one that steps map → water → soil → forest → change (Build 47), and the three speeds into one that steps 1× → 3× → 10×.
 // Phones 360 px and wider keep one row of 44 px targets; landscape and PC keep the full bar. At 320 px the compact
-// bar's groups join into one plate (Build 41) so it stays one row; with the Invite tool (Build 67) Raise and Lower share one place.
+// bar's groups join into one plate (Build 41) so it stays one row; with the Animals tool (Build 67) Raise and Lower share one place.
 const { serve } = require('./serve.cjs');
 const SIZES = [[390, 844, true], [320, 568, true], [375, 667, true], [360, 740, true], [844, 390, true], [568, 320, true], [1280, 800, false]];
 
@@ -50,8 +50,8 @@ async function run() {
         await page.tap('[data-tool="raise"]'); turns.push(await land());
         await page.tap('[data-tool="lower"]'); turns.push(await land());
         await page.tap('[data-tool="invite"]'); turns.push(await land());
-        check('320: Raise and Lower share one button that turns between them; Plant and Invite show', turns.join() ===
-          'raise:Raise/Plant/Invite,lower:Lower/Plant/Invite,raise:Raise/Plant/Invite,invite:Raise/Plant/Invite', turns.join());
+        check('320: Raise and Lower share one button that turns between them; Plant and Animals show', turns.join() ===
+          'raise:Raise/Plant/Animals,lower:Lower/Plant/Animals,raise:Raise/Plant/Animals,invite:Raise/Plant/Animals', turns.join());
         check('320: still one row of 44 px targets', (await look(page)).rows === 1);
       }
       check(`${w}×${h}: no errors`, errors.length === 0, errors.join(' | '));

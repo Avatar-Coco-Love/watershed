@@ -66,7 +66,7 @@ The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys
      `NOTE_SECONDS` both start when it first shows (`noteUntil` is set again then).
   2. While a note waits, the plate gives way once it has been up `NOTE_SECONDS` (5 s) in place of
      `VIEW_INTRO_SECONDS` (12 s); it counts as seen. So a note is at most 5 s late.
-  3. A reply to the player's own tap (`invited`, `fishInvited`, `inviteMiss`, `inviteNone`) shows at once over the
+  3. A reply to the player's own tap (`REPLIES` in `ui/key.js`) shows at once over the
      plate; the plate then comes back for the time it had left, if its sheet still shows.
      A reply never waits itself: a plate that comes up later goes over it.
   4. A newer note takes a waiting one's place, as now. Leaving the sheet ends the plate, and a waiting note shows then

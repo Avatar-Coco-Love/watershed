@@ -4,7 +4,7 @@
 // always starts on Planting; the time hint follows the speed; two lines at 320 px; the keyboard gets the same replies.
 const { serve } = require('./serve.cjs');
 const frame = page => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-const MISS = 'Tap a lake or river to add salmon', DAM = 'Beavers have dammed a stream';
+const MISS = 'No water here. Tap a lake or river to add salmon', DAM = 'Beavers have dammed a stream';
 const SAYS = { water: 'No tree takes root in water or marsh', rock: 'No tree takes root on bare rock', full: 'This ground is full of trees already', clear: 'No trees here to clear' };
 
 async function pure(check) {
@@ -158,7 +158,7 @@ async function run() {
     for (const text of fare) lines.push(['stocked', text]);
     const long = [];
     for (const [k, text] of lines) { await S.page.evaluate(([k, t]) => window.__ws.key.tell(k, t), [k, text]); await frame(S.page); r = await read(S.page); if (r.key !== text || r.rows > 2 || !r.clear) long.push([k, r]); await on(S.page, 5.1); }
-    check('320 px: every reply shows over the hint, whole, in two lines at most', lines.length === 12 && !long.length, long.length ? long : `${lines.length}`);
+    check('320 px: every reply shows over the hint, whole, in two lines at most', lines.length === 19 && !long.length, long.length ? long : `${lines.length}`);
     const ds = await spotOf(S.page, 'dry'); await S.page.touchscreen.tap(ds.px, ds.py); await S.page.keyboard.press('3'); await frame(S.page);
     r = await read(S.page); check('320 px: the 10× hint is two lines at most', r.hint && r.hint.startsWith('Now tap') && r.rows <= 2 && r.clear, r);
     check('320 px: no errors', !S.errors.length, S.errors.join(' | ')); await S.page.context().close();

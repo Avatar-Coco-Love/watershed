@@ -81,7 +81,7 @@ async function run() {
     await page.keyboard.press('r'); await page.waitForTimeout(60);
     check('the land tools keep a size of their own', (await page.textContent('#brush-size')) === 'Size 3');
     await page.keyboard.press(']'); await page.keyboard.press('i'); await page.waitForTimeout(60);
-    check('with Invite the plate hides', await page.evaluate(() => getComputedStyle(document.getElementById('brush')).visibility === 'hidden'));
+    check('with Animals the plate hides', await page.evaluate(() => getComputedStyle(document.getElementById('brush')).visibility === 'hidden'));
     await page.reload(); await page.waitForFunction(() => window.__ws && window.__ws.game);
     const kept = [await page.textContent('#brush-size'), await page.textContent('#brush-speed')]; await page.keyboard.press('p'); await page.waitForTimeout(60); kept.push(await page.textContent('#brush-size'));
     check('sizes and speed are remembered', kept.join() === 'Size 4,Strong,1 tree', kept.join());

@@ -67,7 +67,7 @@ export function makeHud(game, onKeyBrush) {
   });
   // One row or compact: called by layout() in ui/layout.js once the Menu button is placed. True if compact.
   // Still two rows (the narrowest phones, 320 px): the groups join into one plate, inked rules between them (Build 41).
-  // Still two rows (the Invite tool, Build 67): Raise and Lower show as one button, the land tool in use; a tap on it
+  // Still two rows (the Animals tool, Build 67): Raise and Lower show as one button, the land tool in use; a tap on it
   // while it is chosen turns it to the other (keys R and L, and the right button or Shift, still work).
   function fitBar() {
     bar.classList.remove('compact', 'joined', 'tight');
@@ -80,7 +80,7 @@ export function makeHud(game, onKeyBrush) {
   // Keep a button press from also painting the map underneath.
   bar.addEventListener('pointerdown', e => e.stopPropagation());
 
-  // § keyboard: R raise, L lower, P plant, I invite, W the water sheet, S the soil sheet, F the forest sheet, C the change sheet, Space pause, 1/2/3 speeds, arrows move the brush, Enter or E holds it down
+  // § keyboard: R raise, L lower, P plant, I animals, W the water sheet, S the soil sheet, F the forest sheet, C the change sheet, Space pause, 1/2/3 speeds, arrows move the brush, Enter or E holds it down
   const SPEED_KEYS = { 1: 1, 2: 3, 3: 10 };
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -89,7 +89,7 @@ export function makeHud(game, onKeyBrush) {
     if (k === 'r' || k === 'R') actions.tool('raise');
     else if (k === 'l' || k === 'L') actions.tool('lower');
     else if (k === 'p' || k === 'P') actions.tool('plant');
-    else if (k === 'i' || k === 'I') actions.tool('invite'); // Beavers 2 (main.js steps the brush to a ring)
+    else if (k === 'i' || k === 'I') actions.tool('invite'); // Animals (main.js steps the brush to a ring)
     else if (k === 'w' || k === 'W') actions.sheet('water');
     else if (k === 's' || k === 'S') actions.sheet('soil');
     else if (k === 'f' || k === 'F') actions.sheet('forest');

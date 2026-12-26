@@ -76,8 +76,8 @@ async function run() {
       const nt = await key(page);
       check(`${label}: the beavers' note shows on the map, clear of the bar and the map, its words inside`, !nt.hidden && nt.text === 'Beavers have dammed a stream' && nt.clear && nt.inside, JSON.stringify(nt));
       if (nt.below) check(`${label}: the note takes two lines at most`, nt.lines <= 2, `${nt.lines} lines`);
-      // Beavers 2: the leaving note and the Invite tool's notes fit the same plate.
-      for (const w of ['left', 'invited', 'inviteMiss', 'stockBare', 'stockSmall', 'stockSoon', 'stockJoined', 'stockFull', 'stockFeeds', 'salmon', 'fishRing', 'fishInvited', 'plantWater', 'plantRock', 'plantFull', 'plantClear', 'fed', 'way', 'shade', 'mud', 'soon', 'wayEnd', 'shadeEnd', 'mudEnd', 'soonEnd', 'back']) { // Salmon 1 and 2's notes too; Build 108's needs; Build 117's replies; Build 118's news; Build 128's ends
+      // Beavers 2: the leaving note and the Animals tool's replies fit the same plate.
+      for (const w of ['left', 'invited', 'inviteMiss', 'noRed', 'brownRing', 'redRing', 'beaverMiss', 'beaverWater', 'beaverNone', 'beaverFull', 'stockBare', 'stockSmall', 'stockSoon', 'stockJoined', 'stockFull', 'stockFeeds', 'salmon', 'fishRing', 'fishInvited', 'plantWater', 'plantRock', 'plantFull', 'plantClear', 'fed', 'way', 'shade', 'mud', 'soon', 'wayEnd', 'shadeEnd', 'mudEnd', 'soonEnd', 'back']) { // Salmon 1 and 2's notes too; Build 108's needs; Build 117's replies; Build 118's news; Build 128's ends
         const want = await page.evaluate(async w => { // the last reply has had its time (news does not cut it short)
           const C = await import('./src/config.js'), real = performance.now;
           performance.now = () => real.call(performance) + C.NOTE_SECONDS * 1000; window.__ws.key.sync(); performance.now = real;
@@ -114,7 +114,7 @@ async function run() {
         on += C * 1000 + 100; w.game.clock.seasons += 1; w.key.sync();
         w.key.ran(); r.back = says(); f.fishRings = []; f.fishInvite = -1; f.need = ''; performance.now = real; return r;
       }, 5);
-      check(`${label}: a run that ends, a ring, a ring invited, and salmon back each say their line`, ends.end.startsWith('The salmon run died out: mud') && ends.ring.startsWith('Red ring') && ends.invited.startsWith('The river is ready') && ends.back === 'Salmon are back in the river', JSON.stringify(ends));
+      check(`${label}: a run that ends, a ring, a ring invited, and salmon back each say their line`, ends.end.startsWith('The salmon run died out: mud') && ends.ring.startsWith('Red circle') && ends.invited.startsWith('The river is ready') && ends.back === 'Salmon are back in the river', JSON.stringify(ends));
       check(`${label}: no errors`, errors.length === 0, errors.join(' | '));
       await ctx.close();
     }

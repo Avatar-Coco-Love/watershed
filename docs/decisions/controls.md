@@ -68,5 +68,5 @@ message has gone to the Worker, and an oldest stock may have been pushed out); a
 
 ### D-318 The Invite button becomes "Animals", with Salmon | Beavers above it (owner, 2026-12-26)
 "Invite" does not say what it does. From mock-ups the owner chose A: the bar button reads "Animals"; choosing it opens a plate above the bar (like the brush
-plate) with "Salmon" | "Beavers" and one line that says where to tap. Spec: `systems/animals.md` (Build 133). What a tap does stays D-125's, D-295's and D-305's.
+plate) with "Salmon" | "Beavers" and one line that says where to tap. Built: `systems/animals.md` (Build 133). What a tap does stays D-125's, D-295's and D-305's.
 Not chosen: B, "Animals" with no choice and one line for both; C, a "Fish" button, with beaver rings tapped directly by any tool.

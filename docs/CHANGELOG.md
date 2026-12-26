@@ -2,6 +2,13 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.134 (2026-12-26)
+- **Invite is now Animals.** Tap it and two buttons open above the bar: Salmon and Beavers. A line over them says what to tap: a lake or river to add
+  salmon, or a brown dotted circle for beavers next spring. If the map has no brown circle, it says what beavers need.
+- **Each tap is for the animal you chose.** A tap meant for the other one changes nothing, and tells you which to choose. Key I opens Animals and steps
+  between that animal's circles; G switches between the two.
+- **The brown circles stand out.** They have a pale band under them, as the red ones do; among dark trees they were hard to find.
+
 ## v0.3.133 (2026-12-26)
 - **You can see the beavers.** Each colony has a small brown beaver, swimming slowly by its dam: in the pond, the stream or the marsh, or resting on its
   lodge when nothing there is wet. The dam looks like a pile of logs, the lodge is a dome, and all of them grow as you zoom in.
