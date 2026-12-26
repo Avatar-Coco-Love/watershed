@@ -345,3 +345,6 @@ From Later:
 - The seventh run of 6 (D-297), PRs 114 to 119 (done):
 - [x] PRs 117 and 118: moved word for word to `archive/roadmap-done.md` in Build 119
 - [x] Build 119: moved word for word to `archive/roadmap-done.md` in Audit 120. The run is done
+
+## Moved in Build 132 (word for word from ROADMAP M3)
+- [ ] Build 132: beavers you can see: a swimming beaver, a bigger dam and lodge, news that points (D-317; `systems/beaver-look.md`)

@@ -32,10 +32,8 @@ Design 65's play and first measurements: `archive/beavers-design65.md` (valleys 
 - **Leaving:** Beavers 1 kept a colony until a fire took every tree in reach; Beavers 2 (below) has it leave when its
   wood runs low, a fire's work included.
 
-## Look (Claude-led, within D-101's survey map; Build 132 replaces it: `beaver-look.md`, D-317)
-- **Dam:** a short bar across the stream in the land's dark brown ink, 2 CSS px, with three small ticks on the
-  downstream side (the survey sign for a weir), on every sheet. **Lodge:** a small filled half-disc (6 CSS px) in the
-  pond just upstream, same ink. Drawn from the colony list, in the tree marks' pass, over the trees (no new layer).
+## Look (Build 132, D-317)
+- **Dam, lodge and the swimming beaver**, and the mark that points to beaver news: `beaver-look.md`.
 - **Arrival note:** a one-line plate in the hint's place for one season (5 s at least, B-024), "Beavers have dammed a stream", with no
   button (the sheet key's spot rule, `hint.place`). Widths checked at 320 px.
 - **Close sites** show a dotted ring (Beavers 2, below; Q-035).

@@ -3,6 +3,24 @@
 html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); overflow: hidden;
   font-family: Georgia, "Times New Roman", serif; touch-action: none; -webkit-user-select: none; user-select: none; }
 canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+/* § beavers (ui/swim.js): in a layer cut to the map; their news: a ring that pulses on the spot, or an arrow at the edge */
+.beavers { position: fixed; overflow: hidden; pointer-events: none; }
+.beaver { position: absolute; left: 0; top: 0; will-change: transform; transition: opacity 0.25s; }
+.point { position: fixed; left: 0; top: 0; pointer-events: none; }
+.point > * { position: absolute; }
+.point .ring { left: calc(-1 * var(--r, 30px)); top: calc(-1 * var(--r, 30px)); width: calc(2 * var(--r, 30px)); height: calc(2 * var(--r, 30px));
+  box-sizing: border-box; border: 2.5px solid #46341e; border-radius: 50%; box-shadow: 0 0 0 2px #f4eedd, inset 0 0 0 2px #f4eedd;
+  animation: point 1.4s ease-in-out infinite alternate; }
+.point .badge, .point .arrow { display: none; }
+.point.off .ring { display: none; }
+.point.off .badge { display: block; left: -17px; top: -17px; width: 34px; height: 34px; padding: 4px; box-sizing: border-box; background: var(--plate);
+  border: 1px solid var(--ink); border-radius: 50%; }
+.point.off .arrow { display: block; left: 0; top: 0; width: 0; height: 0; }
+.point.off .arrow::after { content: ''; position: absolute; left: 17px; top: -7px; border: 7px solid transparent; border-left: 13px solid #46341e; border-right: 0;
+  animation: nudge 0.7s ease-in-out infinite alternate; }
+@keyframes point { from { transform: scale(0.8); opacity: 1; } to { transform: scale(1.1); opacity: 0.55; } }
+@keyframes nudge { to { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .point .ring, .point.off .arrow::after { animation: none; } }
 #title { position: fixed; left: max(12px, env(safe-area-inset-left)); top: max(10px, env(safe-area-inset-top));
   background: var(--plate); border: 1px solid var(--ink); padding: 6px 12px; pointer-events: none; }
 #title h1 { margin: 0; font-size: 20px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: normal; }

@@ -20,6 +20,7 @@ import { makeSweep } from './ui/sweep.js';
 import { makeWornWork } from './ui/wornwork.js';
 import { makeFireWork } from './ui/firework.js';
 import { makeTreeWork } from './ui/treework.js';
+import { makeSwim } from './ui/swim.js';
 import { makeInvite, ringWaits } from './ui/invite.js';
 import { seasonLook } from './render/seasons.js';
 import { makeSheets } from './ui/sheets.js';
@@ -73,8 +74,7 @@ const game = { seed, clock: resume ? Object.assign(makeClock(), resume.clock) : 
 const waterTarget = () => Math.floor(game.clock.seasons * C.WATER_STEPS_PER_SEASON + 1e-9);
 let water = resume && resume.water ? { steps: resume.water.steps, depth: resume.water.depth, flow: flowOf(resume.water), fx: resume.water.fx || null, fy: resume.water.fy || null, snow: resume.water.snow || null } : null;
 let waterFresh = !!water, waterDrawnAt = -1e9, waterDrawnSteps = -1e9;
-const waterSheet = document.createElement('canvas');
-waterSheet.width = waterSheet.height = terrain.size;
+const waterSheet = document.createElement('canvas'); waterSheet.width = waterSheet.height = terrain.size;
 const waterCtx = waterSheet.getContext('2d'), waterImg = waterCtx.createImageData(terrain.size, terrain.size);
 // § soil (systems/soil.md): the Worker owns it with the land; once a season its reply carries the soil depth and moisture.
 // A valley saved before soil existed has it laid on its land as a new valley does (sim/soil.js).
@@ -86,7 +86,7 @@ const forest = makeForest(terrain.size, resume && resume.forest);
 const link = makeWaterLink({ size: terrain.size, seed, land: terrain.land, height: terrain.height, depth: water && water.depth, fx: water && water.fx, fy: water && water.fy, snow: water && water.snow, steps: water ? water.steps : waterTarget(), soil: soil.depth, forest },
   r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 // The tree marks (ui/treework.js, Build 59): taken on the worn land's terms, redrawn a block a frame.
-const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), marks: b => marksKey(forest, water && water.depth, view, b), arrived: () => key.tell('beavers'), left: () => key.tell('left'),
+const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), marks: b => marksKey(forest, water && water.depth, view, b), arrived: c => swim.news(c, 'beavers'), left: c => swim.news(c, 'left'),
   ran: () => key.ran(), // Salmon 1: a valley's first run; Build 128: or its return
   fedBanks: () => key.tell('fed'), news: w => key.news(w) }); // Salmon 2: the banks fed
 // § invite (ui/invite.js, Beavers 2): a tap on a site's ring brings beavers the next spring.
@@ -142,9 +142,10 @@ let view = viewOf(cam);
 // § draw (render/frame.js): the frame on screen, redrawn only where something changed (D-207).
 const fr = makeFrame({ canvas, ctx, sheet, terrain, contours, shores, forest, brush, game, view: () => view, water: () => water,
   brushRadius, takesAt, clearing: () => brushes.clearing !== brush.invert, overlay: () => sheets.drawArrows(view), restored, stroked: box => treeWork.stroked(box) });
+const swim = makeSwim(forest, terrain.size, { water: () => sweeper.shown, view: () => view, key, box: () => cam.box }); // § beavers: their own small layer over the map, and news that points (ui/swim.js, Build 132)
 // A canvas handed back blank by the phone (B-013): the sheets are painted again from the images kept in memory, the
 // screen canvases sized and scaled again, and the lines restroked whole.
-function restored() { sheets.show(); layout(); }
+function restored() { sheets.show(); swim.redraw(); layout(); }
 for (const c of [sheet, land, waterSheet]) c.addEventListener('contextrestored', restored);
 
 // § layout (ui/layout.js, Build 107): the map placed among the plates; main.js keeps the view.
@@ -206,8 +207,7 @@ const onMap = e => e.clientX >= view.x && e.clientX <= view.x + view.side && e.c
 // § input: touch, pen, mouse and wheel (ui/input.js). Hold to keep shaping; right button or Shift does the opposite
 // tool. A stroke remembers the land before it, so a pinch that starts with one finger can take its first touch back.
 let stroke = null;
-const input = makeInput(canvas, cam, {
-  onMap,
+const input = makeInput(canvas, cam, { onMap,
   press(e, invert) {
     brush.pointer = e.pointerId; brush.invert = invert;
     stroke = { before: terrain.height.slice(), cover: forest.cover.slice(), age: forest.age.slice(), box: null, invite: game.tool === 'invite', lift: false };
@@ -343,7 +343,7 @@ function frame(now) {
   if (saveNow) saver.slice();
   lapse.tick(!paint && !saveNow); // a frame noted as Autumn begins, its write never with a save slice (ui/lapse.js)
   sound.tick(now); // the voices follow the valley (audio/sound.js): a light read once a second
-  fr.settle(now); // the view rested: sharpen the lines
+  swim.tick(dt, game.clock.paused); fr.settle(now); // the view rested: sharpen the lines
   if (fr.dirty) fr.draw();
   requestAnimationFrame(frame);
 }
@@ -356,4 +356,4 @@ layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, lapse, sound, terrain, game, brush, brushes, brushRadius, hud, invite, treeWork, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return sheets.arrows; }, get sheet() { return sheets.shown; }, get baseHeight() { return sheets.baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get drawnWater() { return sweeper.shown; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, lapse, sound, terrain, game, brush, brushes, brushRadius, hud, invite, swim, treeWork, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return sheets.arrows; }, get sheet() { return sheets.shown; }, get baseHeight() { return sheets.baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get drawnWater() { return sweeper.shown; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
