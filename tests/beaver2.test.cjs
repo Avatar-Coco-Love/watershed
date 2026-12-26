@@ -2,8 +2,8 @@
 // its dam (left as deadwood), leaves when the wood near runs low and its dam is kept no more; sites close to ready show
 // rings, spaced, none when the cap is full; an invite brings a colony the next spring (and only where it can); the
 // Worker carries rings and the invite; the save keeps the invite (7 → 8); rings and the invited ring are drawn; a tap
-// within BEAVER_HIT_PX of a ring invites (ui/invite.js). In the browser: the Invite button, a tap, I and Enter.
-// Each fails on Build 66 (no eatWood, ringSites, canInvite, SAVE_FORMAT 7, no Invite button).
+// within BEAVER_HIT_PX of a ring invites (ui/invite.js). In the browser: the Animals button, a tap, I and Enter.
+// Each fails on Build 66 (no eatWood, ringSites, canInvite, SAVE_FORMAT 7, no such button).
 const { serve } = require('./serve.cjs');
 async function run() {
   const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
@@ -95,17 +95,17 @@ async function run() {
     const view = { x: 0, y: 0, side: 400 }, m = R.ringMarks(fo, view);
     check('one ring mark a site, the invited one marked', m.length === 2 && m[0].invited && !m[1].invited && m[0].x === 205);
     const dashes = []; const ctx = new Proxy({}, { get: (t, k) => k in t ? t[k] : k === 'setLineDash' ? d => dashes.push(d.join('-')) : () => {}, set: (t, k, val) => { t[k] = val; return true; } });
-    check('drawn: one dotted ring, one solid', R.drawRings(ctx, fo, view, 0, 0, 400, 400) === 2 && dashes.slice(0, 2).sort().join() === ',2-3', dashes.join());
-    check('a tap within BEAVER_HIT_PX of a ring finds it; one just past does not', I.ringAt(fo, view, 40, 205 + C.BEAVER_HIT_PX - 1, 205) === site && I.ringAt(fo, view, 40, 205 + C.BEAVER_HIT_PX + 1, 205) === -1);
+    check('drawn: one dotted ring, one solid', R.drawRings(ctx, fo, view, 0, 0, 400, 400) === 2 && dashes.filter((_, i) => i % 2 === 0).join() === ',2-3', dashes.join());
+    check('a tap within BEAVER_HIT_PX of a ring finds it; one just past does not', I.ringAt(fo.rings, view, 40, 205 + C.BEAVER_HIT_PX - 1, 205) === site && I.ringAt(fo.rings, view, 40, 205 + C.BEAVER_HIT_PX + 1, 205) === -1);
     const sent = [], told = [], lined = [];
     fo.invite = -1;
-    const inv = I.makeInvite(fo, 40, { link: { invite: c => sent.push(c) }, tell: w => told.push(w), relines: b => lined.push(b), box: c => ({ c }) });
+    const inv = I.makeInvite(fo, 40, { link: { invite: c => sent.push(c) }, tell: w => told.push(w), relines: b => lined.push(b), box: c => ({ c }), animal: () => 'beavers' });
     inv.tap(view, 300, 300); inv.tap(view, 206, 203);
-    check('a tap off every ring says how; on one it invites, tells the Worker and relines it', told.join() === 'inviteMiss,invited' && sent.join() === String(site) && fo.invite === site && lined.length === 1, told.join() + ' ' + sent.join());
+    check('a tap off every ring says how; on one it invites, tells the Worker and relines it', told.join() === 'beaverMiss,invited' && sent.join() === String(site) && fo.invite === site && lined.length === 1, told.join() + ' ' + sent.join());
     const a = inv.next(), b = inv.next(), c = inv.next();
     check('I steps from ring to ring, round again', a.x === 20.5 && a.y === 20.5 && b.y === 5.5 && c.y === 20.5, JSON.stringify([a, b, c]));
   }
-  // § the browser: the Invite button (44 px at 390×844), a tap on a ring, I then Enter, a mouse click
+  // § the browser: the Animals button (44 px at 390×844), a tap on a ring, I then Enter, a mouse click
   {
     let chromium;
     try { ({ chromium } = require('playwright')); } catch (_) { out.push({ name: 'playwright is available', ok: false, detail: 'npm i --no-save playwright' }); return out; }
@@ -117,18 +117,18 @@ async function run() {
         await page.goto(srv.url + '?seed=3'); await page.waitForFunction(() => window.__ws && window.__ws.water, null, { timeout: 20000 });
         await page.evaluate(() => { window.__ws.game.clock.paused = true; window.__ws.hud.sync(); }); await page.waitForTimeout(300); // no replies replace the rings
         const btn = await page.evaluate(() => { const b = document.querySelector('[data-tool="invite"]').getBoundingClientRect(); return { w: b.width, h: b.height }; });
-        check(`${w}×${h}: an Invite button of 44 px or more`, btn.w >= 44 && btn.h >= 44, JSON.stringify(btn));
+        check(`${w}×${h}: an Animals button of 44 px or more`, btn.w >= 44 && btn.h >= 44, JSON.stringify(btn));
         // Two rings put in place of the Worker's (a fresh valley has none), then the Worker's own invite is read back.
         const at = await page.evaluate(() => { const ws = window.__ws, n = ws.terrain.size, v = ws.view, k = v.side / n; ws.forest.rings = [100 * n + 100, 160 * n + 60];
           return ws.forest.rings.map(c => ({ c, x: v.x + (c % n + 0.5) * k, y: v.y + (Math.floor(c / n) + 0.5) * k })); });
-        if (touch) { await page.tap('[data-tool="invite"]'); await page.touchscreen.tap(at[0].x + 15, at[0].y + 10); }
-        else { await page.click('[data-tool="invite"]'); await page.mouse.click(at[0].x + 15, at[0].y + 10); }
+        if (touch) { await page.tap('[data-tool="invite"]'); await page.tap('[data-animal="beavers"]'); await page.touchscreen.tap(at[0].x + 15, at[0].y + 10); }
+        else { await page.click('[data-tool="invite"]'); await page.click('[data-animal="beavers"]'); await page.mouse.click(at[0].x + 15, at[0].y + 10); }
         const s1 = await page.evaluate(() => ({ tool: window.__ws.game.tool, invite: window.__ws.forest.invite, note: window.__ws.key.note }));
-        check(`${w}×${h}: ${touch ? 'a tap' : 'a click'} 18 px from a ring's centre invites it`, s1.tool === 'invite' && s1.invite === at[0].c && /Invited/.test(s1.note || ''), JSON.stringify(s1));
+        check(`${w}×${h}: ${touch ? 'a tap' : 'a click'} 18 px from a ring's centre invites it`, s1.tool === 'invite' && s1.invite === at[0].c && /Beavers will come here/.test(s1.note || ''), JSON.stringify(s1));
         await page.evaluate(() => document.activeElement && document.activeElement.blur()); // Enter on a focused button presses it (B-004)
         await page.keyboard.press('r'); await page.keyboard.press('i'); await page.keyboard.press('i'); await page.keyboard.press('Enter'); await page.keyboard.up('Enter');
         const s2 = await page.evaluate(() => ({ tool: window.__ws.game.tool, invite: window.__ws.forest.invite, land: window.__ws.terrain.height[100 * 256 + 100] }));
-        check(`${w}×${h}: I chooses Invite and steps the brush to the next ring; Enter invites it`, s2.tool === 'invite' && s2.invite === at[1].c, JSON.stringify(s2));
+        check(`${w}×${h}: I chooses Animals and steps the brush to the next ring; Enter invites it`, s2.tool === 'invite' && s2.invite === at[1].c, JSON.stringify(s2));
         check(`${w}×${h}: no errors`, errors.length === 0, errors.join(' | '));
         await page.close();
       }

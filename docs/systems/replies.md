@@ -32,6 +32,8 @@ Words (change any with one line; two lines at most at 320 px, under 80 letters):
 - clear: "No trees here to clear"
 - the time hint, compact bar: "Now tap Map to see where the water runs"; full bar: "Now tap Water to see where it runs"
 
+Build 133 (`animals.md`): Invite is now Animals, and its replies (`ui/key.js` `NOTES`) are for the animal chosen; a tap meant for the other says which to choose.
+
 ## As built, where the spec was silent
 - A reply lasts `NOTE_SECONDS` of real time everywhere, paused or not, hint or not. A new first-time plate still goes over it.
 - News told while a reply is up, or cut short by one, is told again when the reply ends (its full time).

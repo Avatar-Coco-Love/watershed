@@ -136,22 +136,20 @@ function drawMarks(ctx, m, sizes) {
   ctx.fill();
 }
 // § rings (Beavers 2, Claude-led look): a site a colony could be invited to, a dotted circle BEAVER_RING_PX round its
-// stream cell in the dam ink; the site invited, a solid circle with the lodge inside. On every sheet.
+// stream cell in brown; the site invited, a solid circle with the lodge inside. On every sheet.
 export function ringMarks(forest, view, size = forest.size) {
   const k = view.side / size, out = [];
   for (const c of forest.rings || []) out.push({ cell: c, x: view.x + (c % size + 0.5) * k, y: view.y + (Math.floor(c / size) + 0.5) * k, invited: c === forest.invite });
   return out;
 }
 export function drawRings(ctx, forest, view, x0, y0, x1, y1) {
-  const R = C.BEAVER_RING_PX, marks = ringMarks(forest, view).filter(m => m.x + R + 2 >= x0 && m.x - R - 2 <= x1 && m.y + R + 2 >= y0 && m.y - R - 2 <= y1);
+  const R = C.BEAVER_RING_PX, marks = ringMarks(forest, view).filter(m => m.x + R + 3 >= x0 && m.x - R - 3 <= x1 && m.y + R + 3 >= y0 && m.y - R - 3 <= y1);
   if (!marks.length) return 0;
-  ctx.strokeStyle = C.BEAVER_INK; ctx.lineWidth = 1.5;
-  for (const m of marks) {
-    ctx.setLineDash(m.invited ? [] : [2, 3]);
-    ctx.beginPath(); ctx.arc(m.x, m.y, R, 0, Math.PI * 2); ctx.stroke();
-    if (m.invited) { drawLodge(ctx, m.x, m.y + 3, C.BEAVER_Z[0]); ctx.strokeStyle = C.BEAVER_INK; ctx.lineWidth = 1.5; } // as a colony's, far out
+  for (const m of marks) { // on a pale band (Build 133), as the red rings are: among dark trees the brown alone was lost
+    ctx.strokeStyle = C.BEAVER_RING_PALE; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(m.x, m.y, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash(m.invited ? [] : [2, 3]); ctx.strokeStyle = C.BEAVER_RING_INK; ctx.lineWidth = 2.4; ctx.stroke(); ctx.setLineDash([]);
+    if (m.invited) drawLodge(ctx, m.x, m.y + 3, C.BEAVER_Z[0]); // as a colony's, far out
   }
-  ctx.setLineDash([]);
   return marks.length;
 }
 // § smoke: a thin grey wash over each burning cell in the screen box, drawn before (under) the contours.

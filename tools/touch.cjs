@@ -1,7 +1,7 @@
 // An Audit's touch and layout sweep (Audit 40, D-016): at each phone, tablet and PC size, for a new player (hints on)
 // and a returning one, with the clock plate at its widest ("Winter", "Year 500", "Wet year", "Dry year · Fire", "Snowy winter": Audit 100): every button
 // at least 44 px and on screen, no overlap between the plates, the map, the hint and the bar, the bar's rows, and any
-// console error; then the menu's buttons, opened, and the time-lapse plate's (Audit 90); then the menu's other steps
+// console error; the Animals plate with each animal (Build 133); then the menu's buttons, opened, and the time-lapse plate's (Audit 90); then the menu's other steps
 // (Build 103): How to play and the confirm plate as New valley, Today's valley and a link ask it. One line per size.
 // Run: `npm run touch`.
 const { serve } = require('../tests/serve.cjs');
@@ -39,6 +39,19 @@ const SIZES = [[390, 844, 1], [375, 667, 1], [360, 740, 1], [320, 568, 1], [568,
         out.hint = window.__ws.hint.step; out.zoom = window.__ws.cam.zoom.toFixed(2);
         return out;
       });
+      // The Animals plate (Build 133): each animal's buttons and line on screen, over none of the others, a reply showing.
+      r.animalsBad = {};
+      for (const a of ['salmon', 'beavers']) {
+        await page.click('[data-tool="invite"]'); await page.click(`[data-animal="${a}"]`); await page.evaluate(() => window.__ws.key.tell('beaverNone')); await page.waitForTimeout(100);
+        const bad = await page.evaluate(() => {
+          const q = document.getElementById('animals').getBoundingClientRect(), at = id => { const e = document.getElementById(id); return e.hidden ? null : (id === 'key' || id === 'hint' ? e.firstElementChild : e).getBoundingClientRect(); };
+          const out = ['title', 'clock', 'menu-btn', 'bar', 'hint', 'key'].filter(id => { const b = at(id); return b && q.left < b.right - 0.5 && q.right > b.left + 0.5 && q.top < b.bottom - 0.5 && q.bottom > b.top + 0.5; });
+          for (const b of document.querySelectorAll('#animals button')) if (b.offsetWidth < 44 || b.offsetHeight < 44) out.push('small ' + b.textContent);
+          if (q.left < 0 || q.top < 0 || q.right > innerWidth || q.bottom > innerHeight) out.push('off screen');
+          return out; });
+        if (bad.length) r.animalsBad[a] = bad;
+      }
+      await page.click('[data-tool="raise"]');
       // The menu open (Audit 80): its buttons, Sound's − and + among them, are 44 px or more too (the plate scrolls, so
       // a button below its fold is not off screen).
       await page.click('#menu-btn'); await page.waitForTimeout(200);

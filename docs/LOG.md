@@ -3,26 +3,6 @@
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
 Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
-## PR 130 · v0.3.131 · Audit: four sweeps of PRs 121 to 129 (2026-12-26)
-- **How:** no subagent tool in this run either: the four sweeps in turn, performance with nothing else running, from git worktrees.
-- **Correctness. B-034, fixed:** at 10× the lower two thirds of the map kept the land and contour lines of Year 1. Each season's worn land made the
-  redraw queue anew from the top row, and frames redraw only part of it a season. No. 2, 50 s at 10×, with or without 4× throttle: blocks waited 12 years,
-  as long as the run; now 2.2 at most, and none 6 s after a pause. Seen by opening a paused valley again: the lake towers "appeared". They were
-  there all along (B-032), so towers show more in play until Build 131.
-- **Found, not fixed: B-035**, thin lines after a stroke in a grown wood at 10×: 188 blocks still waiting 9 s on (No. 3, planted all over, 4×; ROADMAP Debt).
-- **Looked into, no bug:** whether the 2-year gap hides the first fire's line (its dry year speaks first): on 8 valleys (seeds 17 to 24, 80 years, 10 dabs) all 7 that
-  burned told it at the first fire. A line's 5 s over a year at 10×: a known limit, nothing worse found.
-- **Performance** against Audit 120's build, 4 runs each in turn: no change beyond the noise (ROADMAP Debt); with the fix (2 runs) 10× is 8.6 / 19.8–21.1. Two runs hinted that fish
-  cost more; two more did not. Profile (10 s, 10×, 4×), top self time: `drawImage` 756 ms (Audit 120's build 930), `renderWater` 215 (228), garbage collector 106 (123).
-- **Touch:** `npm run touch` clean at all 7 sizes; every note's plate clear of the bar, map and brush at 12 sizes; a quick pinch changes nothing with any tool.
-- **Docs drift fixed:** `fire.md` (2 strikes, 10 in the game), `help.md` (what the hints button forgets), `erosion.md` (blocks waiting). Dead code: one unused import in `ui/lapse.js`.
-- **Tests:** `wornwork.test` +2, both fail on 0.3.130 (4 of 16 blocks ever redrawn; none on screen first). 2070 in all, green.
-- **Not checked:** a real phone or player.
-- **Picks (Claude-led, change any with one line):** the longest waiting block first, one on screen and one off it a frame (D-315); the map's signs move to Build 132.
-- **Moved word for word:** LOG PRs 125 to 127, changelog 0.3.113 and 0.3.114, two ROADMAP lines, Audit 120's perf line.
-- **Workflow review:** too much: re-reading code that tests already cover; it found nothing. Too little: nobody compared the map on screen with the land under it, so
-  B-034 lived beside a passing test for 77 PRs (its test never sent a second season). Change: audits compare a valley with itself reloaded (D-315).
-
 ## PR 131 · v0.3.132 · Build: the towers' fix on (2026-12-26)
 - **What:** `SCOUR_LAY` 1 and `MEANDER_HEAP` 0.015 (D-316, the owner's yes to Q-062), nothing retuned. `sim/lay.js` measures a delta's cells only in its own water: the same land
   to the last bit (3 valleys, 3 years), a little sooner. Docs only: the visible beaver (D-317, `systems/beaver-look.md`) and the Animals button (D-318, `systems/animals.md`).
@@ -52,3 +32,20 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
   a lodge turns to the other side where another colony is within 24 cells; the news mark is a brown ring that pulses, or an arrow with a lodge at the edge, 10 s or as long as the words;
   the beaver shows on every sheet, in winter too; the share picture has the new dam and lodge (it draws the map's own marks), without the beaver.
 - **Moved word for word:** LOG PR 129, changelog 0.3.115 and 0.3.116, one ROADMAP line.
+
+## PR 133 · v0.3.134 · Build: the Animals button (2026-12-26)
+- **What:** `ui/animals.js` (new: the plate and its line), `ui/invite.js` (a tap is for the animal chosen), made and placed by `ui/brush.js`; `ui/hint.js` lifts the hint and the
+  sheet key clear of the line. No sim change, no save change; no sweep. In the code the tool is still `invite`.
+- **320 px:** "Animals" made the bar 321 px wide. The tight bar (320 to 360 px wide) now has letters of 12.5 px (13 before), 1 px beside each word and no side margins: 314 px, still one
+  row with letters 7% wider. Wider phones keep the bar they had, with Raise and Lower apart from 375 px.
+- **Seen on the first screenshots** (No. 12, Year 16, woods all over): "Tap a brown dotted circle" with two on the map, both lost among the trees. They got the pale band the red rings
+  have, and a clearer brown.
+- **Looked at** 390×844 and 320×568, each choice, with a hint; 568×320 and 844×390. `npm run touch` clean at all 7 sizes; it now opens the plate too.
+- **Tests:** `animals.test` (new, 72; it cannot load on 0.3.133); `beaver2`, `salmon2`, `bar`, `key` and `replies` follow the words and the choice, as do `firsts` and `views`. 2195 in all.
+- **Found, not fixed:** `budget.test`'s wheel check (one draw at most in 6 notches) fails now and then on this machine: 3 of 5 runs here, 1 of 3 on 0.3.133. Probably notches over
+  `WHEEL_REST_MS` apart on a slow machine, not checked; this PR does not touch it.
+- **Not checked:** a real phone or player; Georgia, which phones use, is not on the test machine (hence the 7%).
+- **Picks (Claude-led, change any with one line):** a brown ring tapped with Salmon chosen adds no salmon there, though it is on a stream; where a red and a brown ring overlap, the
+  chosen animal's wins; the notes say "circle", as your line does; "Beavers will come here next spring" (was "Invited: ..."); with three colonies the line says the valley has all the
+  beavers it can hold; G switches; beside the map (landscape, PC) the line wraps over the two buttons; it takes no taps, so the map under it still works.
+- **Moved word for word:** LOG PR 130, two "Play" lines from PROGRESS.

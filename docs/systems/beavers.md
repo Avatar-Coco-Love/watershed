@@ -54,10 +54,10 @@ Beavers 1 (PR 66, D-242): measured and tested as in `archive/beavers1-built.md` 
 - **They leave (Q-033 a):** when the wood within reach falls under half of `BEAVER_WOOD`. The dam is no longer kept:
   the stream wears it down by its own rule, the pond drains, and its silt is left as rich flat ground (a meadow);
   the wetland fades after 3 dry years. When the wood grows back the site is ready again: a cycle over decades.
-- **Invite (Q-035 a):** a close site shows a dotted ring; an Invite tool beside Plant, then a tap on a ring, brings
+- **Invite (Q-035 a):** a close site shows a dotted ring; the Animals tool beside Plant (Invite until Build 133, `animals.md`), Beavers, then a tap on a ring, brings
   a colony the next spring if the cap allows (keyboard I; 44 px targets). Built: rings at fit streams with half of
-  `BEAVER_WOOD` or more, the most wooded first, `BEAVER_APART` apart, as many as the cap leaves; 12 px dotted in the dam
-  ink, solid with the lodge once invited; a tap within 22 px; I steps the brush between rings, Enter invites. The
+  `BEAVER_WOOD` or more, the most wooded first, `BEAVER_APART` apart, as many as the cap leaves; 12 px dotted in
+  brown on a pale band, solid with the lodge once invited; a tap within 22 px; I steps the brush between rings, Enter invites. The
   Worker sends rings each season (not saved); the invite is (`forest.invite`, format 8). At 320 px Raise and Lower
   share a button.
 - **Measured** (256², seeds 1 to 4, 100 years): stays 14 to 61 years left alone (novice; aim 20 to 60), 3 to 47 by a

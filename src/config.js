@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.133';
+export const VERSION = '0.3.134';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -302,6 +302,7 @@ export const BEAVER_LEAVE = 0.5;
 // its cells seep to the cell below (Proposed; measured with tools/beaver-run.cjs).
 export const BEAVER_LEAK = 0.05;   // 0.02 hardly showed; 0.1 drained most ponds (D-248)
 export const BEAVER_RING_PX = 12;  // a site's dotted ring, radius in CSS px (Claude-led look)
+export const BEAVER_RING_INK = '#7a451a', BEAVER_RING_PALE = 'rgba(246, 240, 226, 0.85)'; // its dots, a clear brown, and the pale band under them (Build 133)
 export const BEAVER_HIT_PX = 22;   // a tap this near a ring's centre invites (a 44 px target)
 export const BEAVER_INK = 'rgba(70, 52, 30, 0.95)'; // dam and lodge: the land's dark brown ink (Claude-led look)
 // Beavers one can see (Build 132, systems/beaver-look.md, D-317): the marks' size goes with zoom (CSS px a cell ÷ 5) between two limits.

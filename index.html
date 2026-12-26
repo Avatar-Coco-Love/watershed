@@ -22,12 +22,16 @@
   <div class="sizes"><button type="button" id="brush-less" aria-label="Smaller brush" title="Smaller brush ([)">&minus;</button><span id="brush-size" aria-live="polite">Size 3</span><button type="button" id="brush-more" aria-label="Bigger brush" title="Bigger brush (])">+</button></div>
   <button type="button" id="brush-speed" title="How fast land rises or falls (G)">Gentle</button>
 </div>
+<div id="animals" role="group" aria-label="Animals" hidden>
+  <p id="animals-line"></p>
+  <div class="pair"><button type="button" data-animal="salmon" aria-pressed="true" title="Salmon (G)">Salmon</button><button type="button" data-animal="beavers" aria-pressed="false" title="Beavers (G)">Beavers</button></div>
+</div>
 <nav id="bar" aria-label="Tools and time">
   <div class="group" role="group" aria-label="Land">
     <button type="button" data-tool="raise" aria-pressed="true" title="Raise land (R)">Raise</button>
     <button type="button" data-tool="lower" aria-pressed="false" title="Lower land (L)">Lower</button>
     <button type="button" data-tool="plant" aria-pressed="false" title="Plant trees on soil (P)">Plant</button>
-    <button type="button" data-tool="invite" aria-pressed="false" title="Add salmon to a lake or river, or invite beavers to a ring (I)">Invite</button>
+    <button type="button" data-tool="invite" aria-pressed="false" title="Add salmon or beavers (I)">Animals</button>
   </div>
   <div class="group" role="group" aria-label="Sheets">
     <button type="button" id="sheet-step" class="step" aria-pressed="false" title="Next sheet: map, water, soil, forest, change (W, S, F, C)">Map</button>

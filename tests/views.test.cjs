@@ -97,7 +97,7 @@ async function run() {
 
 // § notes wait (Build 112): the page's own clock is held and moved on by hand, and the seasons too
 // (a season a second, as at 10×), so each step is exact; then once live at 10×, with a pause, other speeds and a hidden page.
-const DAM = 'Beavers have dammed a stream', MISS = 'Tap a lake or river';
+const DAM = 'Beavers have dammed a stream', MISS = 'No water here. Tap a lake or river';
 async function notesWait(browser, load, key, check) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   await ctx.addInitScript(() => { try { localStorage.setItem('watershed.hints', 'all'); localStorage.removeItem('watershed.views'); } catch (_) { /* none */ } });

@@ -12,7 +12,7 @@ system already built feeds it (pillar 1), and a bare, eroding valley has none (p
 Salmon come after beavers (D-112), so the ponds are there to help them.
 
 ## Stocked (Build 114, D-295; `src/sim/stock.js`; next: `stocked.md`)
-- Invite on any water puts 20 salmon in there: `forest.stocks`, [cell, fish, ...]. Each autumn, after the run: on its way with
+- Animals, Salmon: a tap on any water puts 20 salmon in there: `forest.stocks`, [cell, fish, ...]. Each autumn, after the run: on its way with
   gravel they join it; elsewhere they grow (12 cells of water, trees on a quarter of the shore) or halve (paler fish, D-301).
 - Drawn all year as fish (`forest.fishSpots`). The run's chevrons are fish too; fed banks are no longer drawn.
 
@@ -68,7 +68,7 @@ the same run; save round-trip and the 8 → 9 upgrade; chevrons in autumn only (
   `SALMON_NEAR` (6) cells of it, or the way climbed with steps up to `SALMON_STEP` (0.04) leaves it, each site is tried
   as if invited; a ring where that wins `SALMON_RING_GAIN` (6) gravel cells or more, the most first, 3 at most, 10 apart.
   Drawn as a dotted red circle with a chevron inside; the invited one solid. Notes for a ring (`salmon-notes.md` § Build 128) and the invite.
-- **Invite:** the Invite tool's tap on a red ring sets `forest.fishInvite` (format 10; rings and fed banks saved from format 11, D-246). Once the way reaches the ring,
+- **Invite:** a tap on a red ring (Animals, with Salmon chosen: `animals.md`) sets `forest.fishInvite` (format 10; rings and fed banks saved from format 11, D-246). Once the way reaches the ring,
   the water within 6 cells joins it and the climb goes on from there; strays come at once if no fish came for 4 years
   (an invite starts a run, it does not fill a flood's gap: Q-040 a). Lowering a way by hand still works without one.
 - **Fed banks:** each run, land within `SALMON_FEED_R` (2) of the spawning gravel gains `SALMON_FEED_SOIL` (0.0002) of

@@ -88,6 +88,9 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
    land tool in use showing; tapping it while chosen turns it to the other (ui/hud.js) */
 #bar.tight [data-tool="lower"], #bar.tight.lowering [data-tool="raise"] { display: none; }
 #bar.tight.lowering [data-tool="lower"] { display: block; }
+/* Build 133: "Animals" is wider than "Invite" was: a slightly smaller letter and no side margins keep all seven on one row */
+#bar.tight { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+#bar.tight button, #bar.tight #menu-btn.in-bar { padding: 0 1px; font-size: 12.5px; }
 
 /* § brush plate (Build 113): size and speed, one row over the tool bar, or two rows beside the map (ui/layout.js) */
 #brush { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; display: flex; border: 1px solid var(--ink); background: var(--plate); }
@@ -104,6 +107,22 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
 #brush #brush-speed.ink { background: var(--ink); color: var(--paper); }
 #brush.off { visibility: hidden; }
 
+/* § animals plate (Build 133, D-318): Salmon | Beavers in the brush plate's place, over them one line; only the buttons take taps */
+#animals { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; max-width: calc(100vw - 8px); display: flex; flex-direction: column;
+  align-items: center; gap: 4px; pointer-events: none; }
+#animals[hidden] { display: none; }
+#animals p { margin: 0; padding: 3px 10px; border: 1px solid var(--ink); background: var(--plate); font-size: 14px; line-height: 18px; text-align: center; text-wrap: balance; }
+#animals .pair { display: flex; border: 1px solid var(--ink); background: var(--plate); pointer-events: auto; }
+#animals button { min-width: 92px; min-height: 44px; padding: 0 10px; font: inherit; font-size: 15px; color: var(--ink); background: transparent; border: 0;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#animals button + button { border-left: 1px solid rgba(59, 52, 40, 0.35); }
+#animals button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#animals button:focus-visible { outline: 2px solid #7a3b1d; outline-offset: -4px; }
+/* beside the map: as wide as the room there */
+#animals.beside { left: auto; right: max(8px, env(safe-area-inset-right)); margin: 0; width: 130px; }
+#animals.beside p { padding: 3px 6px; font-size: 13px; line-height: 16px; }
+#animals.beside button { min-width: 0; width: 64px; padding: 0; font-size: 14px; }
+
 /* § narrow screens: a tighter bar, so a short landscape phone (568 px) keeps all eleven buttons and Menu on one row */
 @media (max-width: 600px) {
   #bar { gap: 5px; padding-left: max(4px, env(safe-area-inset-left)); padding-right: max(4px, env(safe-area-inset-right)); }
@@ -115,6 +134,7 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
   #title h1 { font-size: 16px; letter-spacing: 0.12em; }
   #title { padding: 5px 8px; }
   #clock { font-size: 13px; padding: 7px 8px; }
+  #animals p { padding: 3px 6px; font-size: 13px; }
 }
 
 /* § main menu (systems/menu.md): a Menu button by the title plate, a plate over a 25% paper wash */
