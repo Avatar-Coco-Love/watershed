@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.136 (2026-12-26)
+- **Nothing you see changes.** The next steps are planned: a ring that shows you where a fire or the first salmon are, a time-lapse that runs right up to
+  today, and a line in the Menu that says how your valley fares.
+
 ## v0.3.135 (2026-12-26)
 - **A key to the map's signs.** Menu → How to play has a new part, "Signs on the map": a small drawing and a few words for each sign, from contour
   lines, rivers and marsh to the beaver, its dam and lodge, the salmon, and the brown and red circles. They are drawn just as the map draws them.
@@ -93,7 +97,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **Plant says why no tree took:** water or marsh, bare rock, or ground already full. Clearing says so where there are no trees.
 - **Choosing Plant always starts on Planting,** so Clearing no longer waits behind another tool to surprise you.
 - Once the years run faster, the second hint only says what is left to do. An answer stays 5 seconds, also while paused.
-
-## v0.3.117 (2026-12-22)
-- **Measured; nothing you see changes.** Five test players put salmon into 32 valleys for 30 years. Plant a lake's shore and
-  its salmon stay; leave it bare and they are gone in about 5 years. Salmon put in a river to the sea nearly always join the run.

@@ -1,6 +1,6 @@
 # Time-lapse: the valley's 500 years in a few seconds, and a picture to share
 
-Status: **Proposed** (Design 85, D-264, D-265; asked for by the owner in D-259). Build 87 built in 0.3.87 (D-267). Pillars 3 (slow cause, visible
+Next: it ends today, `valley-now.md` (Build 137). Status: **Proposed** (Design 85, D-264, D-265; asked for by the owner in D-259). Build 87 built in 0.3.87 (D-267). Pillars 3 (slow cause, visible
 effect) and 7 (made to be shared, `VISION.md`). The look stays the living topographic map (D-101, Confirmed); how the
 frames and the picture are drawn inside it is Claude-led. Code to come: `src/sim/lapse.js` (take and read a frame,
 pure), `src/ui/lapse.js` (the store, the plate, the player), `src/render/lapse.js` (a frame and the share picture).

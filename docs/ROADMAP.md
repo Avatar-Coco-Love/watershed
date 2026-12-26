@@ -53,9 +53,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
   picture. Mock-up: https://claude.ai/artifact/FGEvyF2UijEjMrCathbKK8. Names, story and goals are the owner's
   (Q-004); Spec: `systems/scenarios.md` (Design 75). (Later's first-scenario line: archived)
 - [x] PRs 75 to 97 (Design 75 to Build 97): moved word for word to `archive/roadmap-done.md` (the last in Build 98)
-- [x] PRs 98 to 103 (Build 98 to Build 103): moved word for word to `archive/roadmap-done.md` in Build 104
-- [x] PRs 104 to 107 (Build 104 to Build 107): moved word for word to `archive/roadmap-done.md` in Build 112
-- [x] PRs 108 to 112 (Build 108 to Build 112): moved word for word to `archive/roadmap-done.md` in Design 115
+- [x] PRs 98 to 112 (Build 98 to Build 112): moved word for word to `archive/roadmap-done.md` in Builds 104 and 112 and Design 115
 - [x] PRs 114 to 116 (Build 114 to Build 116): moved word for word to `archive/roadmap-done.md` in Build 117
 - [x] The seventh run of 6 (D-297), PRs 114 to 119: `archive/roadmap-done.md`
 - After the run (was Build 119, D-298; moved by D-299):
@@ -65,10 +63,11 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Build 128: moved word for word to `archive/roadmap-done.md`. Built: `systems/salmon-notes.md`
 - [x] Build 129: moved word for word to `archive/roadmap-done.md`. Built: `systems/happenings.md`
 - [x] Audit 130 and Build 131 (the towers' fix on, D-316): moved word for word to `archive/roadmap-done.md`
-- [x] Build 132: moved word for word to `archive/roadmap-done.md`. Built: `systems/beaver-look.md`
-- [x] Build 133: moved word for word to `archive/roadmap-done.md`. Built: `systems/animals.md`
-- [x] Build 134: moved word for word to `archive/roadmap-done.md`. Built: `systems/happenings.md`
-- [ ] Design 135 (`ORCHESTRATION.md`)
+- [x] Builds 132 to 134 and Design 135: moved word for word to `archive/roadmap-done.md`. Design 135's picks (D-319), each ready, none waits on the owner:
+- [ ] Build 136: fire and salmon news show you where (`systems/news.md`)
+- [ ] Build 137: the time-lapse ends today (`systems/valley-now.md` § Build 137)
+- [ ] Build 138: how the valley fares, in the Menu (`systems/valley-now.md` § Build 138)
+- [ ] Build 139: B-035, thin lines after a stroke (Debt, below); then Audit 140
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
@@ -84,4 +83,4 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
 - **B-035** (Audit 130): in a grown wood at 10×, lines round a finished stroke can stay thin for many seconds: `main.js` § loop gives
-  `sharpQueue` a turn only when no land, trees or shores wait. A pause, or the block's next redraw, puts them right. Claude: code
+  `sharpQueue` a turn only when no land, trees or shores wait. A pause, or the block's next redraw, puts them right. Build 139: `sharpQueue` gets every fourth free frame; `npm run perf` before and after. Claude: code
