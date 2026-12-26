@@ -3,21 +3,6 @@
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
 Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
-## PR 132 · v0.3.133 · Build: beavers you can see (2026-12-26)
-- **What:** the owner's look (D-317, `systems/beaver-look.md`): `render/beaver.js` (new: dam, lodge, beaver, where it swims) and `ui/swim.js` (new: the beavers' own layer
-  and the news marks). No sim change, no save change.
-- **Is there a pond?** 12 valleys (seeds 1 to 12, novice, 50 years, 3424 colony-seasons): open water upstream within 9 cells in 25%, only a drawn river in 41%, only marsh in 21%,
-  nothing wet in 12%. So it takes the best of these near its dam, and rests on its lodge when there is none. About once in 11 seasons its water moves away from it: it dives and comes up elsewhere.
-- **Frames** (390×844, 4× throttled, No. 12 from Year 41, one colony, 3 runs each in turn, 8 s): 10× work median 7.0 to 7.3 → 7.3 to 7.6 ms, p95 15.7 to 17.7 → 15.8 to 16.7,
-  gap p95 32 to 39 → 34 to 37; 1× work median 5.7 to 6.0 → 5.9 to 6.5, 59 frames a second both. A small cost, about 0.3 ms a frame. `npm run perf` was not run: its valley has no beavers.
-- **Looked at** Nos. 3 and 12, Years 26 and 42, 390×844, the whole valley and close up: no ring hidden. The edge arrow's badge sat off its middle; fixed.
-- **Tests:** `beaverlook.test` (new, 18; it cannot load on 0.3.132: no `render/beaver.js`); `beaver.test` counts the new dam's strokes. 2088 in all, green.
-- **Not checked:** a real phone or player; two colonies 12 cells apart in ordinary play (a test sets them by hand).
-- **Picks (Claude-led, change any with one line):** 6 px a second far out, 12 close up; it waits 2 s at each end; at most 9 cells upstream of its dam; the dam at least 18 px long far out;
-  a lodge turns to the other side where another colony is within 24 cells; the news mark is a brown ring that pulses, or an arrow with a lodge at the edge, 10 s or as long as the words;
-  the beaver shows on every sheet, in winter too; the share picture has the new dam and lodge (it draws the map's own marks), without the beaver.
-- **Moved word for word:** LOG PR 129, changelog 0.3.115 and 0.3.116, one ROADMAP line.
-
 ## PR 133 · v0.3.134 · Build: the Animals button (2026-12-26)
 - **What:** `ui/animals.js` (new: the plate and its line), `ui/invite.js` (a tap is for the animal chosen), made and placed by `ui/brush.js`; `ui/hint.js` lifts the hint and the
   sheet key clear of the line. No sim change, no save change; no sweep. In the code the tool is still `invite`.
@@ -48,3 +33,16 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
 - **Picks (Claude-led, change any with one line):** the 13 signs, their order and words (`SIGNS`); fire added, and the beaver apart from its dam; signs 44 × 30 px, not 28 (a red ring fits);
   the map a little closer than the whole valley; on a PC after Mouse and Keys; snow without its melt, no autumn or frost; the solid ring of a circle already tapped is not shown.
 - **Moved word for word:** LOG PR 131, one "Play" line from PROGRESS, one ROADMAP line.
+
+## PR 135 · v0.3.136 · Design: fire and salmon point, the time-lapse reaches today, the valley's numbers (2026-12-26)
+- **What:** no game code but the version number. 0.3.135 played by script: a light planter on No. 5 (390×844) and No. 14 (1280×800) to Year 56, No. 9 untouched to Year 56,
+  No. 7 to Year 202 at four times 10×, No. 4 until its first fire; every sheet, close up, the menu, the time-lapse. No console errors.
+- **Found, worst first:** a fire at 10× was on the plate 0.12 s, one 3 px dot, and its first-time line lost to the dry year's (Build 136). The time-lapse stops at the last
+  tenth year (Build 137). Nothing in the game says how much wood, wetland or salmon there is, but the share picture (Build 138).
+- **Measured** (scratch script, seeds 1 to 8, 60 years, the novice's planting): 38 fire years, 0 to 11 a valley, 0.2 to 2 seasons each, 1 to 8 cells lit, at most 44 burning at once.
+- **Seen, not a bug by itself:** at 10× a new brown circle can stand half drawn for a moment, as its blocks are relined one a frame (No. 4, Year 23).
+- **Not checked:** a real phone or player; the untouched run was set to 10× by the script, so its first hint never left (a player's first stroke ends it).
+- **Tests:** 2218 in all, green; none new (no game code). No sweep: nothing in the valley changes.
+- **Picks (Claude-led, change any with one line; D-319):** the four items and their order; at most 3 rings a fire, 10 s; no words after the first fire; "Year 56, today"; the Menu's line.
+  **Questions:** none new.
+- **Moved word for word:** LOG PR 132, changelog 0.3.117, three ROADMAP lines, one "Play" line from PROGRESS.

@@ -70,3 +70,7 @@ Moved word for word from `PROGRESS.md` in Build 128:
 
 ## Moved in Build 134 (word for word)
 - **Play 0.3.130** (New valley, 10×): does each first-time line come when you wonder, and read well?
+
+## Moved in Design 135 (word for word from PROGRESS)
+- **Play 0.3.115 to 0.3.120:** Animals, Salmon on a few waters: is each answer clear, do you see which fish are paler? Then plant round a lake
+  with salmon at 10×: a note tells when they fill it and feed its woods. Space pauses, always.

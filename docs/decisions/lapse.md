@@ -2,6 +2,11 @@
 
 Newest first. Spec: `systems/timelapse.md`. The owner asked for it in the fourth run of 6 (D-259).
 
+### D-319 Design 135's picks: 136 news shows you where, 137 the lapse ends today, 138 the valley's numbers, 139 B-035 (Claude, 2026-12-26)
+From sessions played as a new player (`LOG.md` PR 135), worst first. All Claude-led (UI, wording, a bug); none changes the valley. Specs: `systems/news.md`, `valley-now.md`.
+Not chosen: steeper meadows (the owner's: Q-061); Scenarios 1 (Q-004); fallen wood in the rivers (`systems/links.md` D: new mechanics, after Scenarios);
+a slower clock while a fire burns (mechanics, Shared); sharper time-lapse frames (four times the storage, D-264).
+
 ### D-270 Build 89's sheet switch picks (Claude, Build 89; D-268)
 One row of three buttons, Map / Forest / Water, under the year line, the pressed one inked; F, W, M on keys (F or W
 again goes back to the Map, as the game's own sheet keys do). Forest: the land paled by `OVERLAY_FADE`, woods steps in
