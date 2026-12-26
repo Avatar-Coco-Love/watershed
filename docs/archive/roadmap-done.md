@@ -351,3 +351,6 @@ From Later:
 
 ## Moved in Build 133 (word for word from ROADMAP M3)
 - [ ] Build 133: the Animals button, Salmon | Beavers above it (D-318; `systems/animals.md`)
+
+## Moved in Build 134 (word for word from ROADMAP M3)
+- [ ] Build 134: the map's signs, in How to play (`systems/happenings.md` § Build 134). `npm test`, `npm run touch`; no sweep

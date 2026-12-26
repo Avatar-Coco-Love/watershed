@@ -1,7 +1,8 @@
 // How to play (Build 57, systems/help.md, D-117): a plate in the menu that lists how to play with touch, mouse and
 // keys, the device's own input first (a coarse pointer puts touch first). Key H or ? opens the menu straight onto it.
 // The wording is a Claude-led pick (change any line with one line). Every key named here does something
-// (tests/help.test.cjs presses each one listed in `press`).
+// (tests/help.test.cjs presses each one listed in `press`). After the device's own rows: the map's signs (Build 134).
+import { SIGNS, drawSign } from '../render/signs.js';
 
 // § wording. Each row: [what you do, what it does]. Key rows also carry `press`, the keys the test presses.
 export const HELP = {
@@ -48,8 +49,8 @@ export const HELP = {
   goal: 'Plant woods to hold the soil; watch the water, the floods, the dry years and the fires shape the valley.',
 };
 
-// § order: the input this device has comes first.
-export function helpOrder(coarse) { return coarse ? ['touch', 'mouse', 'keys'] : ['mouse', 'keys', 'touch']; }
+// § order: the input this device has comes first, then the map's signs, then the rest.
+export function helpOrder(coarse) { return coarse ? ['touch', 'signs', 'mouse', 'keys'] : ['mouse', 'keys', 'signs', 'touch']; }
 export function coarsePointer() { try { return matchMedia('(pointer: coarse)').matches; } catch (_) { return false; } }
 export function barCompact() { const b = document.getElementById('bar'); return !!b && b.classList.contains('compact'); }
 // The rows of one part; the touch part names the bar's buttons as this screen shows them.
@@ -58,19 +59,38 @@ export function helpRows(id, compact) {
   return id === 'touch' ? [...part.rows, ...(compact ? part.compact : part.full)] : part.rows;
 }
 
+// § signs (systems/happenings.md § Build 134): a small drawing and a few words for each sign on the Map sheet, by the map's
+// own code (render/signs.js). Drawn when the page first opens and kept, so later openings cost nothing. A canvas a phone
+// took away and hands back blank (B-013) is drawn again.
+let signs = null;
+function signsPart() {
+  if (signs) return signs;
+  signs = partOf('signs', 'Signs on the map');
+  for (const sign of SIGNS) {
+    const li = document.createElement('li'), c = document.createElement('canvas'), words = document.createElement('span');
+    c.setAttribute('aria-hidden', 'true'); c.dataset.sign = sign[0]; drawSign(c, sign);
+    c.addEventListener('contextrestored', () => drawSign(c, sign));
+    words.textContent = sign[1]; li.append(c, words); signs.lastChild.append(li);
+  }
+  return signs;
+}
+function partOf(id, name) {
+  const sec = document.createElement('section'), h = document.createElement('h3');
+  sec.className = 'help-part'; sec.dataset.part = id; h.textContent = name; sec.append(h, document.createElement('ul'));
+  return sec;
+}
+
 // § fill: writes the sections into `box` on each open, and again while it shows if the bar or the pointer changes.
 export function fillHelp(box, coarse = coarsePointer(), compact = barCompact()) {
   box.textContent = ''; box.dataset.fit = (coarse ? 'coarse' : 'fine') + (compact ? ' compact' : ' full');
   for (const id of helpOrder(coarse)) {
-    const part = HELP[id], sec = document.createElement('section');
-    sec.className = 'help-part'; sec.dataset.part = id;
-    const h = document.createElement('h3'); h.textContent = part.name; sec.appendChild(h);
-    const ul = document.createElement('ul');
+    if (id === 'signs') { box.appendChild(signsPart()); continue; }
+    const sec = partOf(id, HELP[id].name);
     for (const [what, does] of helpRows(id, compact)) {
       const li = document.createElement('li'), b = document.createElement('b');
-      b.textContent = what; li.append(b, ' ' + does); ul.appendChild(li);
+      b.textContent = what; li.append(b, ' ' + does); sec.lastChild.appendChild(li);
     }
-    sec.appendChild(ul); box.appendChild(sec);
+    box.appendChild(sec);
   }
   const p = document.createElement('p'); p.className = 'help-goal'; p.textContent = HELP.goal; box.appendChild(p);
 }

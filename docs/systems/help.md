@@ -20,6 +20,7 @@ Lower exists on touch, or what the keys are. On a PC the keys are named only in 
   - Mouse: hold the left button to shape (right button lowers) · the wheel zooms · middle button or Alt + drag moves.
   - Keys: R, L, P tools · I Animals (steps between circles) · W, S, F, C sheets · Space pause · 1, 2, 3 speeds · arrows move the brush, Enter or E
     holds it down · + and − zoom, 0 fits · N sound on or off (Build 72) · M or Esc the menu · H this page.
+  - Signs on the map (Build 134, `happenings.md`): after the device's own rows, a small drawing and a few words for each.
   - One closing line on the goal, in today's words only (no new story, `VISION.md` pitch): "Plant woods to hold the
     soil; watch the water, the floods, the dry years and the fires shape the valley."
   - Built in Build 92 (D-272): a phone turned while the page shows refills the touch rows for the new bar at once.

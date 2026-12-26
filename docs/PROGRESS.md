@@ -1,7 +1,7 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 133
-Version: 0.3.134
+PR counter: 134
+Version: 0.3.135
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). Runs of 6 (D-010)
 up to PR 113: `ROADMAP.md` M3, `archive/progress-milestone.md`. From the owner's playtests: D-284 to D-296.
@@ -24,13 +24,13 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 134: the map's signs, in How to play (`systems/happenings.md` § Build 134).
+Design 135 (`ORCHESTRATION.md` § PR types).
 
 ## Waiting on the owner
+- **Play 0.3.135:** Menu → How to play, scroll to the signs: is each one like what you see on the map?
 - **Play 0.3.134:** tap Animals: is it clear what Salmon and Beavers do, and can you find the brown circles?
 - **Play 0.3.133:** plant a wood by a stream, 10×: do you both see the beavers now, and where they are?
 - **Play 0.3.132** at 10×, your own valley: are the odd towers gone from the lakes within a year? Do the lower hills change with the rivers?
-- **Play 0.3.130** (New valley, 10×): does each first-time line come when you wonder, and read well?
 - **Meadows a touch steeper still (Q-061)?** 191 of 256 valleys reach the sea at Year 10 (before: 201); steeper gives 199.
 - **Your girlfriend's list:** play 0.3.114: brush sizes, one tree, Clear, salmon in a lake.
 - **Play 0.3.115 to 0.3.120:** Animals, Salmon on a few waters: is each answer clear, do you see which fish are paler? Then plant round a lake
