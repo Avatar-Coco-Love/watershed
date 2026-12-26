@@ -67,3 +67,6 @@ Moved word for word from `PROGRESS.md` in Build 128:
 ## Moved in Build 133 (word for word)
 - **Play 0.3.124:** Menu → New valley: do the meadows look like land now?
 - **Play 0.3.129:** zoom in: are the rivers right? Do the salmon notes read well?
+
+## Moved in Build 134 (word for word)
+- **Play 0.3.130** (New valley, 10×): does each first-time line come when you wonder, and read well?

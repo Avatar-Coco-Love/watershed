@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.135 (2026-12-26)
+- **A key to the map's signs.** Menu → How to play has a new part, "Signs on the map": a small drawing and a few words for each sign, from contour
+  lines, rivers and marsh to the beaver, its dam and lodge, the salmon, and the brown and red circles. They are drawn just as the map draws them.
+
 ## v0.3.134 (2026-12-26)
 - **Invite is now Animals.** Tap it and two buttons open above the bar: Salmon and Beavers. A line over them says what to tap: a lake or river to add
   salmon, or a brown dotted circle for beavers next spring. If the map has no brown circle, it says what beavers need.

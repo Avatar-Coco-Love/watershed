@@ -51,32 +51,37 @@ async function run() {
     const cdp = await page.context().newCDPSession(page);
     const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
     const v = await page.evaluate(() => window.__ws.view), cx = v.x + v.side / 2, cy = v.y + v.side / 2;
+    // Frames are counted from the first move to reach the page, not from before it is sent (Build 134): the valley runs, and
+    // its water is drawn a band a frame (up to 3 frames seen in the 30 to 50 ms a notch or a finger takes to arrive).
+    const css = () => page.evaluate(() => ({ drawn: window.__ws.drawn, from: window.__from, css: document.getElementById('map').style.transform }));
+    const countFrom = type => page.evaluate(type => { window.__from = null;
+      document.getElementById('map').addEventListener(type, () => { window.__from = window.__ws.drawn; }, { capture: true, once: true }); }, type);
     await page.waitForTimeout(300);
-    const s0 = await page.evaluate(() => window.__ws.fullStrokes), n0 = await page.evaluate(() => window.__ws.drawn);
+    const s0 = await page.evaluate(() => window.__ws.fullStrokes);
+    await countFrom('pointermove');
     await touch('touchStart', [[cx - 30, cy], [cx + 30, cy]]);
     for (let i = 1; i <= 8; i++) { await touch('touchMove', [[cx - 30 - i * 12, cy], [cx + 30 + i * 12, cy]]); await page.waitForTimeout(20); }
     const s1 = await page.evaluate(() => window.__ws.fullStrokes);
-    const g1 = await page.evaluate(() => ({ drawn: window.__ws.drawn, css: document.getElementById('map').style.transform }));
+    const g1 = await css();
     await touch('touchEnd', []); await page.waitForTimeout(400);
     const s2 = await page.evaluate(() => window.__ws.fullStrokes);
-    const g2 = await page.evaluate(() => ({ drawn: window.__ws.drawn, css: document.getElementById('map').style.transform }));
+    const g2 = await css();
     // Build 61 (§ glide): while the fingers are down the drawn frame is moved by a CSS transform, not redrawn.
-    check('a pinch moves the drawn frame by a CSS transform instead of redrawing it', /scale\(/.test(g1.css) && g1.drawn - n0 <= 1, `${g1.drawn - n0} draws in 8 moves, transform "${g1.css}"`);
+    check('a pinch moves the drawn frame by a CSS transform instead of redrawing it', /scale\(/.test(g1.css) && g1.from !== null && g1.drawn - g1.from <= 1, `${g1.drawn - g1.from} draws in 8 moves, transform "${g1.css}"`);
     check('the lift draws the frame at its new view and clears the transform', g2.css === '' && g2.drawn > g1.drawn, `transform "${g2.css}", draws ${g1.drawn} → ${g2.drawn}`);
     check('a pinch does not re-stroke every contour line on each move', s1 - s0 <= 1, `${s1 - s0} full strokes in 8 moves`);
     check('the lines are stroked sharp again once the pinch rests', s2 > s1, `${s0} → ${s1} → ${s2}`);
     // Build 94 (D-274): the wheel and a mouse pan glide the same way; the frame is drawn once they stop.
-    const css = () => page.evaluate(() => ({ drawn: window.__ws.drawn, css: document.getElementById('map').style.transform }));
     await page.mouse.move(cx, cy); await page.waitForTimeout(250);
-    const w0 = await css();
+    await countFrom('wheel');
     for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, -60); await page.waitForTimeout(30); }
     const w1 = await css(); await page.waitForTimeout(450); const w2 = await css();
-    check('the wheel moves the drawn frame by a CSS transform instead of redrawing it', /scale\(/.test(w1.css) && w1.drawn - w0.drawn <= 1, `${w1.drawn - w0.drawn} draws in 6 notches, transform "${w1.css}"`);
+    check('the wheel moves the drawn frame by a CSS transform instead of redrawing it', /scale\(/.test(w1.css) && w1.from !== null && w1.drawn - w1.from <= 1, `${w1.drawn - w1.from} draws in 6 notches, transform "${w1.css}"`);
     check('once the wheel rests the frame is drawn and the transform cleared', w2.css === '' && w2.drawn > w1.drawn, `transform "${w2.css}", draws ${w1.drawn} → ${w2.drawn}`);
-    await page.mouse.down({ button: 'middle' });
+    await countFrom('pointermove'); await page.mouse.down({ button: 'middle' });
     for (let i = 1; i <= 6; i++) { await page.mouse.move(cx + i * 10, cy + i * 5); await page.waitForTimeout(30); }
     const p1 = await css(); await page.mouse.up({ button: 'middle' }); await page.waitForTimeout(250); const p2 = await css();
-    check('a mouse pan moves the drawn frame by a CSS transform, and its end draws it', /translate\(/.test(p1.css) && p1.drawn - w2.drawn <= 1 && p2.css === '' && p2.drawn > p1.drawn, `${p1.drawn - w2.drawn} draws in 6 moves, transform "${p1.css}" → "${p2.css}"`);
+    check('a mouse pan moves the drawn frame by a CSS transform, and its end draws it', /translate\(/.test(p1.css) && p1.from !== null && p1.drawn - p1.from <= 1 && p2.css === '' && p2.drawn > p1.drawn, `${p1.drawn - p1.from} draws in 6 moves, transform "${p1.css}" → "${p2.css}"`);
     await page.keyboard.press('0'); await page.waitForTimeout(300); // back to the whole valley for the checks below
 
     // Brush strokes repaint only the damaged box; the result must match a full repaint pixel for pixel (no seams, no trails).

@@ -158,6 +158,8 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
 .help-part ul { margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.35; }
 .help-part li { margin: 3px 0; }
 .help-part b { font-weight: bold; }
+.help-part[data-part="signs"] li { display: flex; align-items: center; gap: 10px; margin: 6px 0; text-wrap: balance; }
+.help-part canvas { flex: none; width: 44px; height: 30px; outline: 1px solid var(--ink); } /* render/signs.js SIGN_W, SIGN_H */
 .help-goal { margin: 8px 0 0; font-size: 15px; font-style: italic; text-align: center; text-wrap: balance; }
 .menu-text { margin: 0 0 4px; font-size: 16px; font-style: italic; text-align: center; text-wrap: balance; }
 #menu button { min-height: 48px; width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: transparent;
