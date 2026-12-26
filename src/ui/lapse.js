@@ -10,7 +10,7 @@ import { colonies } from '../sim/beaver.js';
 import { runOf } from '../sim/salmon.js';
 import { makeSoil } from '../sim/soil.js';
 import { clockLabel } from '../sim/clock.js';
-import { frameCanvas, drawFrame, drawCard, SHEETS } from '../render/lapse.js';
+import { frameCanvas, drawFrame, SHEETS } from '../render/lapse.js';
 
 // § store: one key a frame, base64, and the index. A store from another seed, or a New valley, is cleared.
 const frameKey = y => C.LAPSE_KEY + '.' + y;

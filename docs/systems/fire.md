@@ -19,7 +19,7 @@ game over: some woods always survive (water and rock break every valley up).
 - The list of burning cells is rebuilt from `burn` on load, so nothing else is saved.
 
 ## § lightning (Fire 1; Q-024 a, Q-025 a placeholders)
-- Only in dry years (drought.md), once at the start of summer: `FIRE_STRIKES` (2) strikes at cells drawn from (seed, year,
+- Only in dry years (drought.md), once at the start of summer: `FIRE_STRIKES` (10; D-111) strikes at cells drawn from (seed, year,
   strike) with their own salt (901). A strike lights a cell with fuel ≥ `FIRE_LIGHT` (0.3); else nothing happens.
 - Fuel = cover + `FIRE_DEAD_FUEL` (0.5) × deadwood / `FOREST_WOOD`, at most 1.5: an old wood that has dropped trees
   burns hotter than a young one.

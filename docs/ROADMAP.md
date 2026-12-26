@@ -62,13 +62,13 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Build 119: moved word for word to `archive/roadmap-done.md` in Audit 120. The run is done
 - After the run (was Build 119, D-298; moved by D-299):
 - [x] Builds 121 to 125: moved word for word to `archive/roadmap-done.md` (125: `systems/sweeps.md`). The towers' fix is built, off (Q-062)
-- [ ] ⏳ The towers' fix on, or a third try (B-032; the owner's go-ahead, Q-062; `systems/erosion.md` § towers)
 - [x] Design 126: moved word for word to `archive/roadmap-done.md`. Its picks (D-314), each ready, none waits on the owner:
 - [x] Build 127: moved word for word to `archive/roadmap-done.md`. Built: `systems/river-lines.md`
 - [x] Build 128: moved word for word to `archive/roadmap-done.md`. Built: `systems/salmon-notes.md`
 - [x] Build 129: moved word for word to `archive/roadmap-done.md`. Built: `systems/happenings.md`
-- [ ] Audit 130 (`ORCHESTRATION.md`)
-- [ ] Build 131: the map's signs, in How to play (`systems/happenings.md` § Build 131). `npm test`, `npm run touch`; no sweep
+- [x] Audit 130: the map keeps up at 10× (B-034, D-315)
+- [ ] Build 131: the towers' fix on (B-032; the owner's yes to Q-062; `systems/erosion.md` § towers)
+- [ ] Build 132: the map's signs, in How to play (`systems/happenings.md` § Build 131). `npm test`, `npm run touch`; no sweep
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
@@ -76,11 +76,12 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
 - Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
-  has not grown its cost since (each audit against the last one's build, D-017). Audit 120 (2 runs, work / gap p95;
-  this machine is faster, compare within a line): 10× 5.7–6.8 / 17.5–18.4, water sheet 6.8–7.2 / 17.6–19.0, fire front 7.3–7.3 / 17.5–18.9,
-  pinch 5.0–5.0 / 17.6–17.8, growing wood 9.5–10.9 / 19.9–24.0; Audit 110's build (2 runs): 10× 6.7–6.9 / 18.0–18.9, water sheet
-  6.5–7.6 / 17.4–17.9, fire front 7.1–7.7 / 17.6–17.7, pinch 5.3–6.3 / 18.0–18.4, growing wood 10.3–10.7 / 21.6–22.2.
+  has not grown its cost since (each audit against the last one's build, D-017). Audit 130 (4 runs each, work / gap p95): 10× 8.4–10.1 / 19.2–26.0,
+  water sheet 8.8–10.2 / 19.6–26.9, fire front 9.6–12.1 / 19.6–25.0, pinch 6.3–7.4 / 18.4–19.7, growing wood 16.0–16.9 / 26.6–32.3; Audit
+  120's build: 7.7–9.7 / 20.2–22.8, 8.5–10.7 / 22.5–27.6, 9.0–11.1 / 19.3–22.9, 6.2–7.7 / 18.0–21.9, 13.6–18.6 / 26.3–39.0.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
+- **B-035** (Audit 130): in a grown wood at 10×, lines round a finished stroke can stay thin for many seconds: `main.js` § loop gives
+  `sharpQueue` a turn only when no land, trees or shores wait. A pause, or the block's next redraw, puts them right. Claude: code

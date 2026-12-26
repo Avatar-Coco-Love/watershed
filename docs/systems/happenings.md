@@ -1,6 +1,6 @@
 # Happenings: the first time something happens, a line says what it is (spec, Design 126, D-314)
 
-Status: Build 129 **built** (0.3.130); Build 131 **Proposed**. Claude-led (wording, UI). No story, no names, no rule changes, no save change.
+Status: Build 129 **built** (0.3.130); § Build 131 **Proposed** (now Build 132: the towers' fix went first). Claude-led (wording, UI). No story, no names, no rule changes, no save change.
 
 ## Why
 Played as a new player (0.3.126, 390×844, No. 7, 52 years): notes cover salmon and beavers only. "Wet year", "Dry year" and "Fire"

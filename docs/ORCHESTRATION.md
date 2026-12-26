@@ -9,7 +9,8 @@
   touch/mobile UX; docs drift against code plus dead code). The performance sweep also profiles 10 s at 10× (4×
   throttle, `npm run profile`) and logs the top three functions by self time (D-014), and runs `npm run perf` once on the last audit's merge (a git
   worktree) to compare like with like (D-017); the touch sweep starts from
-  `npm run touch` (D-016), pinches with each tool chosen, and looks up close at an untouched valley past Year 10 (D-306). Verify each finding yourself, fix the top ones in
+  `npm run touch` (D-016), pinches with each tool chosen, and looks up close at an untouched valley past Year 10 (D-306), then pauses
+  it, saves and opens it again: the two screenshots must match (D-315). Verify each finding yourself, fix the top ones in
   one PR, log the rest under Debt in `ROADMAP.md`. Archive `LOG.md` entries older than the last audit, word for word. Write a 3-line workflow
   review in `LOG.md` (too much of what, too little of what), and record any change as a D-xxx.
 - **Any PR:** a test seen failing at random gets its cause found (or a B-xxx and a check that fails on it) in that PR,

@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.131 (2026-12-26)
+- **The whole map keeps up at 10×.** At the fastest speed only the top of the valley was redrawn as rivers wore the land: further down, the
+  hills and contour lines stayed as they were in Year 1 until you opened the game again. Now every part takes its turn, about two
+  years behind at most, and catches up when you pause. You may meet more of the odd little lake towers: they were always there, and their cure is next.
+
 ## v0.3.130 (2026-12-26)
 - **The first time something happens, a line says what it is.** The first snow, marsh, wet year, dry year and fire each get one short line
   under the map: what you are looking at and what it does. Each comes once, never two at a time, and gives way to everything else.
@@ -82,20 +87,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **Space always pauses.** On a computer, after a click on a button in the bar, Space pressed that button again; after
   Menu → Continue it opened the menu. Now Space pauses or plays, whatever you clicked last, and Enter holds the brush.
 - Holding Space down pauses once instead of flickering. Moving through the buttons with Tab works as before.
-
-## v0.3.114 (2026-12-22)
-- **Put salmon where you want them.** Choose Invite, then tap any lake or river: 20 salmon go in there. In a lake with
-  trees on its shore they stay and grow; on a bare shore they dwindle over a few years, time to plant. In a river to the
-  sea they join the autumn run once there is clean, shaded gravel. Rings work as before.
-- **Fish, not red dots.** Salmon now show as small fish in the water. The red dots along the banks are gone; those banks
-  still grow faster.
-- **Clear trees.** With Plant chosen, the button beside the size turns from Planting to Clearing. On a computer, G or
-  the right mouse button.
-
-## v0.3.113 (2026-12-22)
-- **A brush you can aim.** A new plate by the tools sets the brush: − and + for five sizes, from a small point to a
-  broad hill, and a button for how fast land moves: **Gentle** (the new start), **Steady** or **Strong** (as it was).
-  A quick tap is now only a small nudge, never the start of a mountain. Your choices are remembered.
-- **Trees stand where you put them.** Planting fills the ring at once, right to its edge. At its smallest, Plant sets
-  one tree exactly where you tap, and dragging draws a line of them. Young woods show as small trees that grow.
-- On a computer: **[** and **]** change the size, **G** the speed.
