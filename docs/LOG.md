@@ -3,20 +3,6 @@
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
 Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
-## PR 124 · v0.3.125 · Build: the towers' fix, second try, built but off (2026-12-24)
-- **What:** `sim/lay.js` (new): a flood's soil is laid half as a delta, half over the lowest beds, and what finds no room runs on down the river or out at
-  the mouth; any lone pillar slides down. Both switches 0: the land is today's to the last bit (two valleys, 20 years). No save change.
-- **Gates:** tuned on seeds 1 to 64, rule and gates committed, then seeds 129 to 256 once. 11 of 12 met: no towers in 256 runs (today: all 256). **Missed:**
-  idle, sea at Year 60 84 → 93, +10.7%; 92 allowed. Not moved, not retuned. All: `systems/erosion.md` § towers. The owner's call: Q-062.
-- **Observed:** a "within a tenth" gate on a count near 90 is about as wide as chance; six such counts together miss one now and then even for a good
-  version. A first version made soil from nothing (the delta's height search started too high): the tower tool says nothing of it, `slip` did.
-- **Slow:** ~10 sweeps of 32 to 256 valleys, 6 to 50 minutes each, one after another on 4 cores: most of the hours (D-312, Build 125).
-- **Old saves** (4 valleys, lands 2 and 3, 14 to 30 years of 0.3.124): load the same to the last cell; once on, their towers go within a year.
-- **Tests:** `tower.test` rewritten for the new rule (switched on in a copy) and the gates tool. 1954 in all, green.
-- **Not checked:** the new lakes by eye, a real phone or player, past Year 60, the fix with a player shaping the land.
-- **Picks (Claude-led, change any with one line):** the delta's numbers (`SCOUR_FAN*`, `SCOUR_EDGE`); rock pillars slide too; the gates are a tool.
-- **Moved word for word:** LOG PR 121, D-249, ROADMAP 123 and 124, changelog 0.3.106 and 0.3.107, the first fix's measurements.
-
 ## PR 125 · v0.3.126 · Build: valley sweeps in minutes, not hours (2026-12-24)
 - **What:** `tools/sweep.cjs` and `sweep.yml` (`systems/sweeps.md`, D-313): a screen here (16 seeds at most), a big sweep on up to 20 GitHub machines,
   results saved by key. The 60-minute limit and testing sized to the stakes are in CLAUDE.md, `ORCHESTRATION.md` and its brief. The game is unchanged.
@@ -68,3 +54,16 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
 - **Picks (Claude-led, change any with one line):** a ring already invited to is not named; an end ignores the 3-year gap, counts as that need told, and if the plate is
   busy waits for the next autumn (dropped if fish come first); no ring note before Year 3, as for needs.
 - **Moved word for word:** LOG PR 123, ROADMAP 128.
+
+## PR 129 · v0.3.130 · Build: first-time lines (2026-12-26)
+- **What:** `ui/firsts.js` (new), asked by `key.sync()`: the first snow, marsh, wet year, dry year and fire each get one line, once ever, under
+  `watershed.firsts` (`systems/happenings.md` § Build 129, all five rules). No sim change, no save change.
+- **Observed:** the first screenshot had the snow line up over a map with no snow on it yet: the Worker's water is ahead of the drawn map. The line now
+  reads the water as last drawn. Counting snow and marsh every frame cost up to 1 ms; each array the Worker sends is now counted once.
+- **Looked at** Nos. 3, 7 and 12, 21 to 23 years at 10×, 390×844: snow in Year 1, marsh in Year 4, a dry or wet year from Year 8 to 19; each line up 5 s.
+- **Tests:** `firsts.test`, 42 (the file cannot load on 0.3.129: there is no `ui/firsts.js`). 2068 in all, green.
+- **Not checked:** a real phone or player; a fire's line in ordinary play (the sign was set by hand; none burned in the three valleys).
+- **Picks (Claude-led, change any with one line):** two years apart from start to start, by the clock; 50 marsh cells and 1% snow kept as specced; a line cut short
+  by anything (also the menu, the time-lapse, or leaving the map for snow and marsh) is dropped and may come again two years on. It shows while the thing is there when
+  it starts: at 10× five seconds are over a year, so a fire or the snow may be gone before its line is.
+- **Moved word for word:** LOG PR 124, ROADMAP 129, changelog 0.3.111 and 0.3.112, two lines of Waiting on the owner.

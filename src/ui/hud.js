@@ -107,5 +107,5 @@ export function makeHud(game, onKeyBrush) {
   function setFire(on) { if (fireEl.hidden === on) fireEl.hidden = !on; }
 
   sync();
-  return { sync, updateClock, actions, setFire, fitBar, get compact() { return bar.classList.contains('compact'); } };
+  return { sync, updateClock, actions, setFire, fitBar, get signs() { return { wet: !wetEl.hidden, dry: !dryEl.hidden, fire: !fireEl.hidden }; }, get compact() { return bar.classList.contains('compact'); } };
 }

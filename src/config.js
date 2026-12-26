@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.129';
+export const VERSION = '0.3.130';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -76,6 +76,10 @@ export const HINT_ALL_DONE = 'all';          // the flag once the Plant hint is 
 export const VIEWS_KEY = 'watershed.views';  // the sheets whose first-time plate was shown (Build 104, systems/views.md)
 export const VIEW_INTRO_SECONDS = 12;       // a sheet's first-time plate shows this long (or until the sheet changes), then its key
 export const NOTE_SECONDS = 5;               // a note in the key's plate stays up this long at least (a season is 1 s at 10×; Audit 110, B-024)
+export const FIRSTS_KEY = 'watershed.firsts'; // the first-time lines told (Build 129, ui/firsts.js, systems/happenings.md)
+export const FIRST_GAP_YEARS = 2;            // years at least from one first-time line's start to the next's
+export const FIRST_MARSH_CELLS = 50;         // marsh cells before "Blue tufts are marsh" may show
+export const FIRST_SNOW_SHARE = 0.01;        // share of the map under snow before "White with blue dots is snow" may show
 // § menu (systems/menu.md, D-106). Claude-led picks; change any with one line.
 export const NEW_SEED_MAX = 99999;   // New valley picks a random survey sheet from 1 to this, never the current one
 export const MENU_BUTTON_GAP_PX = 56; // the Menu button sits right of the title plate when this much room is left before the clock

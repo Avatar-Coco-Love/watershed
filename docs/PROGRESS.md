@@ -1,14 +1,14 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 128
-Version: 0.3.129
+PR counter: 129
+Version: 0.3.130
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). Runs of 6 (D-010)
 up to PR 113: `ROADMAP.md` M3, `archive/progress-milestone.md`. From the owner's playtests: D-284 to D-296.
 Seventh run of 6 (D-297): 114 Space always pauses (B-025), 115 Design (D-298), 116 salmon bots,
 117 every tap gets an answer, 118 how your salmon fare, 119 lake salmon feed the shore trees
 (D-299, D-303). Done. Audit 120 done; 121 and 123 curved meadows, on for new valleys
-(D-309); 122 and 124 the towers' fix, off (D-311); 125 fast sweeps (D-313); 126 Design (D-314); 127 river lines; 128 salmon notes.
+(D-309); 122 and 124 the towers' fix, off (D-311); 125 fast sweeps (D-313); 126 Design (D-314); 127 river lines; 128 salmon notes; 129 first-time lines.
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -24,19 +24,18 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 129: first-time lines (`systems/happenings.md` § Build 129). Then 130, an Audit (`ROADMAP.md` M3).
+Audit 130 (`ORCHESTRATION.md`, Audit). Then Build 131: the map's signs in How to play (`systems/happenings.md`).
 
 ## Waiting on the owner
 - **The towers' fix (Q-062):** all towers gone, but one river too many reaches the sea. On (recommended)?
 - **Play 0.3.124:** Menu → New valley: do the meadows look like land now?
+- **Play 0.3.130** (New valley, 10×): does each first-time line come when you wonder, and read well?
 - **Play 0.3.129:** zoom in: are the rivers right? Do the salmon notes read well?
 - **Meadows a touch steeper still (Q-061)?** 191 of 256 valleys reach the sea at Year 10 (before: 201); steeper gives 199.
 - **Your girlfriend's list:** play 0.3.114: brush sizes, one tree, Clear, Invite on a lake.
 - **Play 0.3.115 to 0.3.120:** Invite on a few waters: is each answer clear, do you see which fish are paler? Then plant round a lake
   with salmon at 10×: a note tells when they fill it and feed its woods. Space pauses, always.
-- **Play 0.3.121:** choose Invite and pinch: no salmon go in. Slide before you lift: is the spot easier to hit?
-- **Play 0.3.112** at 10×: can you read each note under the map before it goes (5 s)?
-- Still open from 0.3.83 to 0.3.109 (first-time notes, dark arrows, salmon notes, Today's valley, fewer save pauses, old woods' ages, a river to the sea): `archive/progress-waiting-2.md`.
+- Still open from 0.3.83 to 0.3.121 (first-time notes, dark arrows, salmon notes, Today's valley, fewer save pauses, old woods' ages, a river to the sea): `archive/progress-waiting-2.md`.
 - **No rush, for scenarios:** a Keep not met at the start waits (Q-050); a passed year only marks a goal late (Q-051)?
 - **No rush:** Today's valley turns at midnight UTC (Q-046) and replaces your one save (Q-047): keep both, or
   change either? A line of story on the Year-500 share picture? (Q-045; 0.3.87 has facts only.)

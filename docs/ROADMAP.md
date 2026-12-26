@@ -66,7 +66,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Design 126: moved word for word to `archive/roadmap-done.md`. Its picks (D-314), each ready, none waits on the owner:
 - [x] Build 127: moved word for word to `archive/roadmap-done.md`. Built: `systems/river-lines.md`
 - [x] Build 128: moved word for word to `archive/roadmap-done.md`. Built: `systems/salmon-notes.md`
-- [ ] Build 129: a line the first time a flood, dry year, fire, marsh or snow comes (`systems/happenings.md`). `npm test`; no sweep
+- [x] Build 129: moved word for word to `archive/roadmap-done.md`. Built: `systems/happenings.md`
 - [ ] Audit 130 (`ORCHESTRATION.md`)
 - [ ] Build 131: the map's signs, in How to play (`systems/happenings.md` § Build 131). `npm test`, `npm run touch`; no sweep
 
