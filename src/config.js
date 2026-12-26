@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.132';
+export const VERSION = '0.3.133';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -304,6 +304,15 @@ export const BEAVER_LEAK = 0.05;   // 0.02 hardly showed; 0.1 drained most ponds
 export const BEAVER_RING_PX = 12;  // a site's dotted ring, radius in CSS px (Claude-led look)
 export const BEAVER_HIT_PX = 22;   // a tap this near a ring's centre invites (a 44 px target)
 export const BEAVER_INK = 'rgba(70, 52, 30, 0.95)'; // dam and lodge: the land's dark brown ink (Claude-led look)
+// Beavers one can see (Build 132, systems/beaver-look.md, D-317): the marks' size goes with zoom (CSS px a cell ÷ 5) between two limits.
+export const BEAVER_Z = [1.2, 2.4];
+export const BEAVER_PALE = '#e9e2cf';     // the lines on the lodge
+export const BEAVER_CLOSE = 24;           // cells: a lodge turns away from a colony nearer than this
+export const BEAVER_SWIM_REACH = 9;       // cells upstream of its dam a beaver swims, at most
+export const BEAVER_SWIM = 5;             // its speed: this × the marks' size, in CSS px a real second (6 far out, 12 close up)
+export const BEAVER_WAIT = 2;             // seconds it waits at each end
+export const BEAVER_DIVE = 0.3;           // seconds it is out of sight where its water dried up under it (style.css .beaver fades it)
+export const POINT_SECONDS = 10;          // beaver news marks its spot at least this long
 // § salmon (systems/salmon.md, Salmon 1; D-123, D-241, Q-036 a and Q-037 a, Confirmed: D-125). Each autumn the run climbs
 // from the mouth through water that runs down to it, no step of water surface over SALMON_LEAP (a beaver dam leapt);
 // gravel: a reached stream (RIVER_FLOW to BEAVER_FLOW × it) with this year's silt under SALMON_SILT, soil under

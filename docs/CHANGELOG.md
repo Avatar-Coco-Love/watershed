@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.133 (2026-12-26)
+- **You can see the beavers.** Each colony has a small brown beaver, swimming slowly by its dam: in the pond, the stream or the marsh, or resting on its
+  lodge when nothing there is wet. The dam looks like a pile of logs, the lodge is a dome, and all of them grow as you zoom in.
+- **Beaver news shows you where.** When beavers come or leave, a ring pulses on the spot. If it is off the screen, an arrow at the edge points to it.
+
 ## v0.3.132 (2026-12-26)
 - **No more little towers in the lakes.** Floods used to drop all their soil on single spots, which grew into odd dark and pale pillars. Now a flood lays
   its soil out as a gentle delta and carries the rest on down the river. In the valley you already have, the towers wear away within a year of play.
@@ -81,13 +86,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 ## v0.3.117 (2026-12-22)
 - **Measured; nothing you see changes.** Five test players put salmon into 32 valleys for 30 years. Plant a lake's shore and
   its salmon stay; leave it bare and they are gone in about 5 years. Salmon put in a river to the sea nearly always join the run.
-
-## v0.3.116 (2026-12-22)
-- **Plans only; nothing you see changes.** We played as a newcomer and chose what to fix next: every tap gets an
-  answer (Invite stays silent while the first hints show), the salmon you put in tell you how they fare, and the
-  meadows on new valleys lose their ruler-straight contour lines.
-
-## v0.3.115 (2026-12-22)
-- **Space always pauses.** On a computer, after a click on a button in the bar, Space pressed that button again; after
-  Menu → Continue it opened the menu. Now Space pauses or plays, whatever you clicked last, and Enter holds the brush.
-- Holding Space down pauses once instead of flickering. Moving through the buttons with Tab works as before.

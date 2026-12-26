@@ -51,15 +51,15 @@ export function makeTreeWork(forest, size, { onScreen, relines, marks = null, ar
       tw.add(changedBoxes(tw.drawn, now, n, CH, 0.5).map(b => ({ ...b, trees: true }))); tw.drawn = now;
       return true;
     },
-    // The colonies as the Worker has them: a dam that came or went is relined (a box round it, wide enough for the
-    // lodge at any zoom), and each new one is told to `arrived`.
+    // The colonies as the Worker has them: when a dam came or went all are relined (a box round each, wide enough for its
+    // lodge at any zoom; a colony near another turns its lodge the other way, render/beaver.js), and each new one is told to `arrived`.
     beavers(list) {
       const old = forest.beavers || [], had = new Set(), have = new Set();
       for (let q = 0; q < old.length; q += 3) had.add(old[q]);
       for (let q = 0; q < list.length; q += 3) have.add(list[q]);
       forest.beavers = list;
-      const box = tw.box, gone = [...had].filter(c => !have.has(c)), came = [...have].filter(c => !had.has(c));
-      tw.add([...gone, ...came].map(box));
+      const gone = [...had].filter(c => !have.has(c)), came = [...have].filter(c => !had.has(c));
+      if (gone.length || came.length) tw.add([...new Set([...had, ...have])].map(c => tw.box(c, 28)));
       if (arrived) for (const c of came) arrived(c);
       if (left) for (const c of gone) left(c);
     },
@@ -118,8 +118,9 @@ export function makeTreeWork(forest, size, { onScreen, relines, marks = null, ar
       }
       return out;
     },
-    // A box of cells round a dam or ring, wide enough for its marks at any zoom (BEAVER_HIT_PX at zoom 1 is ~16 cells).
-    box(c) { const x = c % n, y = Math.floor(c / n), R = 16; return { x0: Math.max(0, x - R), y0: Math.max(0, y - R), x1: Math.min(n - 1, x + R), y1: Math.min(n - 1, y + R) }; },
+    // A box of cells round a dam or ring, wide enough for its marks at any zoom (BEAVER_HIT_PX at zoom 1 is ~16 cells; a
+    // dam's lodge reaches 24 px from it, 28 cells on the smallest map).
+    box(c, R = 16) { const x = c % n, y = Math.floor(c / n); return { x0: Math.max(0, x - R), y0: Math.max(0, y - R), x1: Math.min(n - 1, x + R), y1: Math.min(n - 1, y + R) }; },
     // Blocks of marks to redraw, each block queued once; `first` puts them at the head of the queue. Only blocks queued
     // for the trees alone (`trees`) may be passed over: anything else queued on the same block makes it a must.
     add(boxes, first = false) {

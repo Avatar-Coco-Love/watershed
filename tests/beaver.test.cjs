@@ -104,8 +104,9 @@ async function run() {
     check('a broken colony is dropped, the rest kept', Sv.readSave(JSON.stringify(bad)).forest.beavers.join() === '10,4,37');
     check('a new valley has no beavers', Fo.makeForest(N).beavers.length === 0);
   }
-  // § marks: a bar across the stream with three ticks downstream, and a lodge upstream
+  // § marks: a dam of two logs and its sticks across the stream, and a lodge upstream (Build 132: render/beaver.js)
   {
+    const R = await import('../src/render/beaver.js');
     const v = valley(), site = 20 * 40 + 20; v.forest.beavers = [site, 0, B.layDam(v.water, v.height, site)];
     const view = { x: 0, y: 0, side: 400 }, m = R.damMarks(v.forest, view);
     check('one dam mark per colony', m.length === 1);
@@ -114,7 +115,8 @@ async function run() {
     check('the lodge sits upstream of the dam', d.ly < d.ay && d.uy > 0);
     const calls = []; const ctx = new Proxy({}, { get: (t, k) => k in t ? t[k] : (...a) => calls.push(k), set: (t, k, val) => { t[k] = val; return true; } });
     const n = R.drawDams(ctx, v.forest, view, 0, 0, 400, 400);
-    check('drawn: one bar, three ticks, one lodge, in the dam ink', n === 1 && calls.filter(c => c === 'lineTo').length === 4 && calls.includes('arc') && ctx.fillStyle === C.BEAVER_INK, calls.join(' '));
+    const sticks = Math.max(3, Math.round(len / (5 * d.z))) + 1;
+    check('drawn: two logs, their sticks, one lodge with three lines, in the dam ink', n === 1 && calls.filter(c => c === 'lineTo').length === 2 + sticks + 3 && calls.includes('arc') && ctx.fillStyle === C.BEAVER_INK, calls.join(' '));
     check('nothing drawn off its box', R.drawDams(ctx, v.forest, view, 0, 0, 20, 20) === 0);
   }
   return out;

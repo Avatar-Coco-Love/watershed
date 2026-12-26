@@ -1,7 +1,7 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 131
-Version: 0.3.132
+PR counter: 132
+Version: 0.3.133
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). Runs of 6 (D-010)
 up to PR 113: `ROADMAP.md` M3, `archive/progress-milestone.md`. From the owner's playtests: D-284 to D-296.
@@ -24,9 +24,10 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 132: beavers you can see: a swimming beaver, a bigger dam and lodge, news that points to the spot (D-317; `systems/beaver-look.md`).
+Build 133: the Animals button, Salmon | Beavers above it (D-318; `systems/animals.md`).
 
 ## Waiting on the owner
+- **Play 0.3.133:** plant a wood by a stream, 10×: do you both see the beavers now, and where they are?
 - **Play 0.3.132** at 10×, your own valley: are the odd towers gone from the lakes within a year? Do the lower hills change with the rivers?
 - **Play 0.3.124:** Menu → New valley: do the meadows look like land now?
 - **Play 0.3.130** (New valley, 10×): does each first-time line come when you wonder, and read well?

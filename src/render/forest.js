@@ -7,11 +7,11 @@
 import * as C from '../config.js';
 import { hash32 } from '../sim/rng.js';
 import { isWet } from '../sim/wetland.js';
-import { damCells, belowDam } from '../sim/beaver.js';
+import { drawDams, drawLodge } from './beaver.js';
 import { drawChevrons, drawFishRings, drawStocks } from './salmon.js';
 
 const SALT_X = 701, SALT_Y = 702, SALT_KEEP = 703, SALT_TUFT = 704;
-const HEAD_PX = 2.3, STEM_PX = 2.6; // Claude-led look picks
+const HEAD_PX = 2.3, STEM_PX = 2.6, LODGE_PX = 3; // Claude-led look picks
 
 // Cells between candidate spots at this zoom (`k` CSS px a cell): a power of two, never under a quarter cell.
 export function markSpacing(k) {
@@ -135,47 +135,8 @@ function drawMarks(ctx, m, sizes) {
   for (let i = 0; i < m.length; i += 2) { const r = HEAD_PX * sizes[i / 2]; ctx.moveTo(m[i] + r, m[i + 1] - r); ctx.arc(m[i], m[i + 1] - r, r, 0, Math.PI * 2); }
   ctx.fill();
 }
-// § dams (systems/beavers.md § look, Claude-led): each colony's dam as a short bar across the stream in the land's dark
-// brown ink, 2 CSS px, with three small ticks on its downstream side (the survey sign for a weir), and its lodge, a
-// small filled half-disc (6 CSS px across) in the pond just upstream. On every sheet; never under DAM_MIN_PX long.
-const DAM_MIN_PX = 8, TICK_PX = 3, LODGE_PX = 3;
-export function damMarks(forest, view, size = forest.size) {
-  const b = forest.beavers, k = view.side / size, out = [];
-  if (!b || !b.length) return out;
-  const at = c => [view.x + (c % size + 0.5) * k, view.y + (Math.floor(c / size) + 0.5) * k];
-  for (let q = 0; q < b.length; q += 3) {
-    const cells = damCells(size, b[q], b[q + 2]), [sx, sy] = at(b[q]), [bx, by] = at(belowDam(size, b[q], b[q + 2]));
-    let [ax, ay] = at(cells[0]), [ex, ey] = at(cells[cells.length - 1]);
-    const dx = bx - sx, dy = by - sy, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d; // downstream, unit
-    const px = -uy, py = ux, half = Math.max(DAM_MIN_PX, Math.hypot(ex - ax, ey - ay) + k) / 2;
-    const mx = (ax + ex) / 2, my = (ay + ey) / 2;
-    ax = mx - px * half; ay = my - py * half; ex = mx + px * half; ey = my + py * half;
-    const up = Math.max(k, LODGE_PX * 2 + 1);
-    out.push({ ax, ay, ex, ey, ux, uy, lx: sx - ux * up, ly: sy - uy * up });
-  }
-  return out;
-}
-export function drawDams(ctx, forest, view, x0, y0, x1, y1) {
-  const pad = 12, marks = damMarks(forest, view).filter(m => Math.max(m.ax, m.ex, m.lx) >= x0 - pad && Math.min(m.ax, m.ex, m.lx) <= x1 + pad &&
-    Math.max(m.ay, m.ey, m.ly) >= y0 - pad && Math.min(m.ay, m.ey, m.ly) <= y1 + pad);
-  if (!marks.length) return 0;
-  ctx.strokeStyle = C.BEAVER_INK; ctx.fillStyle = C.BEAVER_INK; ctx.lineWidth = 2; ctx.lineCap = 'butt';
-  ctx.beginPath();
-  for (const m of marks) { ctx.moveTo(m.ax, m.ay); ctx.lineTo(m.ex, m.ey); }
-  ctx.stroke();
-  ctx.lineWidth = 1; ctx.beginPath();
-  for (const m of marks) for (const t of [0.2, 0.5, 0.8]) {
-    const x = m.ax + (m.ex - m.ax) * t + m.ux, y = m.ay + (m.ey - m.ay) * t + m.uy;
-    ctx.moveTo(x, y); ctx.lineTo(x + m.ux * TICK_PX, y + m.uy * TICK_PX);
-  }
-  ctx.stroke();
-  ctx.beginPath(); // the lodge: flat side down, the dome up the page
-  for (const m of marks) { ctx.moveTo(m.lx + LODGE_PX, m.ly); ctx.arc(m.lx, m.ly, LODGE_PX, 0, Math.PI, true); ctx.closePath(); }
-  ctx.fill();
-  return marks.length;
-}
 // § rings (Beavers 2, Claude-led look): a site a colony could be invited to, a dotted circle BEAVER_RING_PX round its
-// stream cell in the dam ink; the site invited, a solid circle with the lodge's half-disc inside. On every sheet.
+// stream cell in the dam ink; the site invited, a solid circle with the lodge inside. On every sheet.
 export function ringMarks(forest, view, size = forest.size) {
   const k = view.side / size, out = [];
   for (const c of forest.rings || []) out.push({ cell: c, x: view.x + (c % size + 0.5) * k, y: view.y + (Math.floor(c / size) + 0.5) * k, invited: c === forest.invite });
@@ -184,11 +145,11 @@ export function ringMarks(forest, view, size = forest.size) {
 export function drawRings(ctx, forest, view, x0, y0, x1, y1) {
   const R = C.BEAVER_RING_PX, marks = ringMarks(forest, view).filter(m => m.x + R + 2 >= x0 && m.x - R - 2 <= x1 && m.y + R + 2 >= y0 && m.y - R - 2 <= y1);
   if (!marks.length) return 0;
-  ctx.strokeStyle = C.BEAVER_INK; ctx.fillStyle = C.BEAVER_INK; ctx.lineWidth = 1.5;
+  ctx.strokeStyle = C.BEAVER_INK; ctx.lineWidth = 1.5;
   for (const m of marks) {
     ctx.setLineDash(m.invited ? [] : [2, 3]);
     ctx.beginPath(); ctx.arc(m.x, m.y, R, 0, Math.PI * 2); ctx.stroke();
-    if (m.invited) { ctx.beginPath(); ctx.moveTo(m.x + LODGE_PX, m.y + 1); ctx.arc(m.x, m.y + 1, LODGE_PX, 0, Math.PI, true); ctx.closePath(); ctx.fill(); }
+    if (m.invited) { drawLodge(ctx, m.x, m.y + 3, C.BEAVER_Z[0]); ctx.strokeStyle = C.BEAVER_INK; ctx.lineWidth = 1.5; } // as a colony's, far out
   }
   ctx.setLineDash([]);
   return marks.length;

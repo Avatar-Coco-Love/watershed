@@ -1,7 +1,7 @@
-# Beavers you can see (spec for Build 132; D-317)
+# Beavers you can see (built, Build 132; D-317)
 
 Status: the look is **Confirmed** by the owner from a mock-up (2026-12-26). Sizes on screen, movement, words and code are Claude-led. The beavers' rules
-do not change (`beavers.md`). Until it is built, `beavers.md` § Look says what is drawn.
+do not change (`beavers.md`). Built: `src/render/beaver.js`, `src/ui/swim.js`; `tests/beaverlook.test.cjs`.
 
 ## § found (0.3.130; the owner's partner saw no beavers anywhere)
 8 valleys, 60 years each. Nothing planted: no colony in any. Random planting (the novice bot): a colony in all 8, the first in Years 1 to 11, mostly 7 to 11.
@@ -30,18 +30,12 @@ One wood by a stream: all 8, first in Years 7 to 13. So the rules work and nothi
   - the wake: rgba(50, 90, 120, 0.75), 0.7 thick: (9, 0) to (2, 4.4), and (−9, 3) to (−13, 4).
   Swimming the other way it is mirrored.
 
-## To settle in the build (Claude-led)
-- **Is there a pond to swim in?** In the valley photographed there was no clear open water behind the dam, only damp ground and marsh. Count over 8 to 16 valleys how often a
-  colony has open drawn water within a few cells of its lodge, then choose where it swims when there is none (in the stream above the dam, among the marsh, or
-  resting on the lodge). It never crosses dry land.
-- **Frame cost.** It is the first thing on the map that moves by itself. Not through the tree marks' block redraw each frame: over the finished map, or as its own small
-  layer. Three colonies at most. Measure at 10×, 4× throttled, before and after.
-- **Paused** the beaver holds still. **Reduced motion** (the phone's setting): it is drawn and stays put. Page hidden: nothing runs. The swim's speed is in screen time, the same at 1× and 10×.
-- **Far out** (the whole valley on a phone, k about 1.5): z stops at 1.2, so the marks cover about 15 cells; see that they hide no ring, and that two colonies 12 cells
-  apart do not lie on each other.
-- The brown invite ring once invited shows the lodge's half-disc: keep the two alike. The time-lapse and the share picture draw their own marks: leave them.
-- The redraw box round a dam (`treework.js`) must hold the bigger marks. Every sheet shows dam and lodge as now; the beaver too, unless it hides the sheet's reading.
-
-## Testing it needs
-`npm test`, screenshots at 390×844 far out and close up, `npm run perf`; no big sweep. Tests: the marks grow with zoom between their limits; the beaver stays on water; paused and
-reduced motion hold it still; the news names or marks the right place, on screen and off; a colony that leaves takes its beaver with it.
+## Built (Build 132, Claude-led)
+- **Where it swims:** 12 valleys, 50 years: open water near a dam in 25% of a colony's seasons, only a drawn river in 41%, only marsh in 21%, nothing wet in 12%. So: the wet
+  cells (joined edge to edge) upstream of its dam within `BEAVER_SWIM_REACH` 9; open water first, else river, else marsh; else it rests on its lodge. It swims from
+  end to end in straight legs that never cross a dry cell, `BEAVER_SWIM` × z px a real second, and waits `BEAVER_WAIT` at each end. When its water goes, it dives and comes up elsewhere.
+- **Its own layer:** a page element a beaver, moved by CSS over the map: no redraw of the map. About 0.3 ms a frame at 4× throttle.
+- **Still** when paused, and with the phone's reduced motion; page hidden, nothing runs. On every sheet.
+- **Far out:** z stops at 1.2; the dam is at least 15z long; a lodge turns to the other side where a colony lives within `BEAVER_CLOSE` 24 cells, so two never lie on each other.
+- **News:** a ring pulses on the spot, or an arrow with a small lodge stands at the screen's edge, for `POINT_SECONDS` 10 and as long as the note is up. The view never moves by itself.
+- The invited ring holds the same lodge. The share picture draws the map's marks, so it has the new dam and lodge, not the beaver; the time-lapse is as it was.
