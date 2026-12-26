@@ -3,19 +3,6 @@
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
 Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
-## PR 128 · v0.3.129 · Build: salmon notes that agree, and say when a run ends (2026-12-25)
-- **What:** the red ring joined the needs' teller (`ui/needs.js`): one gap, one memory. A run empty 4 autumns says it died out and why; the next says
-  "back" (`systems/salmon-notes.md`). No sim change (8 valleys, 80 years: every other number the same as 0.3.128), no save change.
-- **Screen** (new bot `light`, 10 dabs in Years 3 and 4; seeds 17 to 24, 80 years): ring notes a valley 8 → 1 (median; 15 → 2 at most). Runs died
-  out 4 times, on 2 of 8 valleys; each end was told, 3 "clean again" and 1 "too little shade", and each return said "back".
-- **Observed:** the sweep tool's key knew only `src/sim`, so a changed teller would have handed back an old result: it now also covers the `src/ui` file a tool reads.
-- **Tests:** 51 new: `needs.test` 20, `key.test` 30 (5 sizes), `sweeptool.test` 1. 46 fail on 0.3.128; the other 5 ("the end is told once", "a run back drops it") guard
-  the new code: they fail with an end left pending. 2026 in all, green.
-- **Not checked:** a real phone or player; an end met in ordinary play in the browser (the numbers were set by hand there; the screen met them headless).
-- **Picks (Claude-led, change any with one line):** a ring already invited to is not named; an end ignores the 3-year gap, counts as that need told, and if the plate is
-  busy waits for the next autumn (dropped if fish come first); no ring note before Year 3, as for needs.
-- **Moved word for word:** LOG PR 123, ROADMAP 128.
-
 ## PR 129 · v0.3.130 · Build: first-time lines (2026-12-26)
 - **What:** `ui/firsts.js` (new), asked by `key.sync()`: the first snow, marsh, wet year, dry year and fire each get one line, once ever, under
   `watershed.firsts` (`systems/happenings.md` § Build 129, all five rules). No sim change, no save change.
@@ -48,3 +35,18 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
 - **Moved word for word:** LOG PRs 125 to 127, changelog 0.3.113 and 0.3.114, two ROADMAP lines, Audit 120's perf line.
 - **Workflow review:** too much: re-reading code that tests already cover; it found nothing. Too little: nobody compared the map on screen with the land under it, so
   B-034 lived beside a passing test for 77 PRs (its test never sent a second season). Change: audits compare a valley with itself reloaded (D-315).
+
+## PR 131 · v0.3.132 · Build: the towers' fix on (2026-12-26)
+- **What:** `SCOUR_LAY` 1 and `MEANDER_HEAP` 0.015 (D-316, the owner's yes to Q-062), nothing retuned. `sim/lay.js` measures a delta's cells only in its own water: the same land
+  to the last bit (3 valleys, 3 years), a little sooner. Docs only: the visible beaver (D-317, `systems/beaver-look.md`) and the Animals button (D-318, `systems/animals.md`).
+- **Screen** (seeds 129 to 136, both bots, 60 years): the config switch gives Build 124's 16 lines to the last character. Off → on: valleys with a tower 16 → 0 of 16;
+  to the sea at Year 60, idle 4 → 5, novice 6 → 6.
+- **Old saves** (0.3.131, Year 24, seeds 2 and 8): 14 and 30 towers at load, 0 within two seasons.
+- **Frames** (390×844, 10×, the page 4× throttled and the Worker made 4× slower, Years 24 to 27, wet in 24 to 26; nothing else running; seeds 8 and 11, 10 runs before, 7 after, in turn):
+  48 to 54 a second → 50 to 55; gap p95 30 to 41 → 29 to 37 ms. The water's updates pause longer at a flood step (the longest 0.2 to 0.8 → 0.4 to 0.9 s) and it runs further behind
+  the clock (at worst 1.7 → 2.1 s, then catches up). Not visible in the frames, so left.
+- **Looked at** No. 8, Year 25, 390×844, one save in both versions, far out and close: 161 towers against none; rivers, woods and lakes otherwise alike.
+- **Tests:** `tower.test` now compares the game with a copy that has the switches off (it was the other way round), 2 of its checks fail with the old config; `sweeptool.test` changes the same number from 1 to 0. 2070 in all, green.
+- **Not checked:** a real phone or player.
+- **Picks (Claude-led, change any with one line):** the two specs' open points are listed in each; order 132 beaver, 133 Animals, 134 the map's signs, Design 135.
+- **Moved word for word:** LOG PR 128, D-244, D-245, Q-062, six ROADMAP lines.

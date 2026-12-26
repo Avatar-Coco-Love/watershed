@@ -2,6 +2,13 @@
 
 Wetlands, meanders, beavers and salmon (D-112). Split from `design.md` (near its cap) in PR 62; newest first.
 D-238 to D-240 (wetlands and meanders code picks) moved to `life-water.md` in PR 68.
+D-244 (Salmon 1's code picks): `archive/decisions-life-244.md` (Build 131).
+
+### D-317 Beavers are drawn to be seen: a swimming beaver, a bigger dam and lodge, news that points (owner, 2026-12-26)
+The owner's partner saw no beavers anywhere. The rules work (`systems/beaver-look.md` § found); the marks are tiny. From mock-ups, the owner chose: a small
+brown beaver with a pale outline, swimming slowly in the pond; a log-like dam and a domed lodge that grow with zoom; beaver news that points to the spot.
+The look is **Confirmed** from the mock-up. Built in Build 132. Supersedes D-241's "not chosen: animals drawn moving each frame". Not chosen: only bigger
+marks; leaving it as it is; a smaller, quieter beaver; a one-colour ink silhouette.
 
 ### D-126 Everything is deeply connected: a Confirmed pillar, and Design 75 maps the links (owner, 2026-12-14)
 In the owner's words: "Everything in the game is deeply connected: an evolving, interactive ecosystem that responds to
@@ -26,15 +33,6 @@ The run is 68 Salmon 1, 69 Salmon 2, 70 Audit, 71 Meanders 2, 72 Sound 1, 73 Sou
 code, no audio files (D-200): Sound 1 is ambient wind, rain and river that follow the map; Sound 2 is event sounds
 (fire, flood, beavers, salmon) and a mute and volume control. Aim: lots to see and hear for a new player. Not chosen
 for 72 and 73: a year-500 time-lapse, snowmelt, the first scenario.
-
-### D-244 Salmon 1: a 4-way climb, gravel counted each autumn, chevrons thinned on screen (Claude-led code, Proposed numbers; PR 68)
-On Q-036 a and Q-037 a. `sim/salmon.js` runs at the start of autumn: the way from the mouth climbs 4 ways to water no
-lower than here (1e-4 slack in a lake) and at most `SALMON_LEAP` higher, a dam `BEAVER_DAM` more; this year's silt is
-`soil.siltYear`; ponds (dams and wetland patches on the way) count only beside gravel; the flood falls on the spring
-after spawning. The run rides with the trees (format 9). Chevrons: one per 16 px square, √share of them, at least 6.
-Not chosen: the spec's 8-way steepest descent (lake surfaces are near flat, so a lake's cells end at its own low
-point); ponds that make a run alone (seeds 2 and 4 ran on marsh with no chevron to show); one chevron per gravel cell
-(a smear at phone size); the plain share (a first run of 20 fish showed one chevron); the run at the year's end.
 
 ### D-243 Beavers 2: they eat 3 a year, leave at half, rings and an Invite tool (Claude-led code, Proposed numbers; PR 67)
 On Q-033 a and Q-035 a. Each year a colony fells `BEAVER_EAT` 3 of cover nearest its dam (whole cells, as deadwood)
@@ -61,6 +59,7 @@ Shared picks wait as Q-033 to Q-037; Beavers 1 builds on their recommended optio
 Measured: valleys start bare, so no stream is ready until the player plants (idle: none in 60 years); water reaches
 the mouth from 1 to 59% of river cells by seed. Not chosen: a dam as its own layer over the land (one more array in
 the hot water loop); animals drawn moving each frame; a dam that holds unkept; a salmon run per stream.
+**Superseded in part by D-317:** the beaver is drawn, and swims.
 
 ### D-123 Beavers and salmon come on their own when the land is ready; the player can invite one when it is close (owner, 2026-12-14; Q-002 a)
 Animals are life, not tools: they arrive when the conditions are right, and the player can invite one when the

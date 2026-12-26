@@ -1,6 +1,6 @@
 # Happenings: the first time something happens, a line says what it is (spec, Design 126, D-314)
 
-Status: Build 129 **built** (0.3.130); § Build 131 **Proposed** (now Build 132: the towers' fix went first). Claude-led (wording, UI). No story, no names, no rule changes, no save change.
+Status: Build 129 **built** (0.3.130); § Build 134 **Proposed** (specced as Build 131; the towers' fix, the visible beaver and the Animals button go first). Claude-led (wording, UI). No story, no names, no rule changes, no save change.
 
 ## Why
 Played as a new player (0.3.126, 390×844, No. 7, 52 years): notes cover salmon and beavers only. "Wet year", "Dry year" and "Fire"
@@ -32,11 +32,11 @@ what the page already has (as built: the water as last drawn, so no line comes b
 **Testing it needs:** `npm test`; **no sweep**. A new `firsts.test`: `pick` by hand for each rule; live at 10×, one shows for 5 s, is not
 repeated after a reload, waits under a hint and a reply, comes back by "hints again"; every line two rows at 320 px. One screenshot at 390×844.
 
-## § Build 131: the map's signs, in How to play
+## § Build 134: the map's signs, in How to play
 **Why.** A first-time line is gone in 5 seconds. Every survey map has a key to its signs; this one has none for the Map sheet itself.
 **What.** In Menu → How to play, after the device's own rows, a part "Signs on the map": a small drawing and a few words each:
 contour line (every fifth darker) · river · lake · marsh · snow · young and old trees · burnt stumps · beaver dam · salmon ·
-brown ring and red ring (Invite there).
+brown ring and red ring (Animals there, D-318). The dam and beaver as Build 132 draws them.
 **Rules.** Each drawing is made by the map's own drawing code and colours, never a copy, on canvases of 44 × 28 CSS px drawn when the
 page opens (nothing at start-up). A sign the code cannot draw alone is left out and listed in the PR, not faked. Row text under 40 letters.
 **Testing it needs:** `npm test`, `npm run touch` (all 7 sizes), one screenshot at 390×844; **no sweep**. Tests: every sign has ink; the plate

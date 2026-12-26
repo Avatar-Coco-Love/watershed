@@ -65,3 +65,8 @@ live (79%), and stocking brings a bigger run sooner; the gravel still caps it. N
 By touch, pen or mouse, Invite puts salmon in, or invites, at the spot where the press ends, if one finger did it and it ends on the map.
 A second finger makes it a pinch, which never invites. Enter or E still act on the press. Not chosen: undoing the invite when a pinch starts (its
 message has gone to the Worker, and an oldest stock may have been pushed out); a wait of `PINCH_GRACE_MS` before acting (slower, and a late second finger still invites).
+
+### D-318 The Invite button becomes "Animals", with Salmon | Beavers above it (owner, 2026-12-26)
+"Invite" does not say what it does. From mock-ups the owner chose A: the bar button reads "Animals"; choosing it opens a plate above the bar (like the brush
+plate) with "Salmon" | "Beavers" and one line that says where to tap. Spec: `systems/animals.md` (Build 133). What a tap does stays D-125's, D-295's and D-305's.
+Not chosen: B, "Animals" with no choice and one line for both; C, a "Fish" button, with beaver rings tapped directly by any tool.

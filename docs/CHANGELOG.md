@@ -2,6 +2,10 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.132 (2026-12-26)
+- **No more little towers in the lakes.** Floods used to drop all their soil on single spots, which grew into odd dark and pale pillars. Now a flood lays
+  its soil out as a gentle delta and carries the rest on down the river. In the valley you already have, the towers wear away within a year of play.
+
 ## v0.3.131 (2026-12-26)
 - **The whole map keeps up at 10×.** At the fastest speed only the top of the valley was redrawn as rivers wore the land: further down, the
   hills and contour lines stayed as they were in Year 1 until you opened the game again. Now every part takes its turn, about two

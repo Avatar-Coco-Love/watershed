@@ -63,10 +63,3 @@ cannot be completed; (c) goals never carry a year.
 You chose the curved meadows on "24 of 32 valleys reach the sea, as now". That holds on those 32, but over 256 valleys it is 191 at Year 10,
 where the old straight-lined meadows had 201. (a, recommended) steeper, 7e-4: 199 of 256, but 8% more land raised than the old meadows
 (now 1%); (b) keep it as built, 6e-4: the flattest curved meadows, a river to the sea on 3 valleys in 4. Changes only valleys started after it (land 4).
-
-## Q-062 The towers' fix: on, though it missed one gate by one valley? (Shared: balance, Build 124, `systems/erosion.md` § towers, D-310, D-311)
-On 128 valleys nobody had looked at, the odd one-cell towers are gone from all of them (today: in every valley). 11 of 12 checks were met. The
-miss: in valleys nobody touches, 93 rivers reach the sea at Year 60, where at most 92 were allowed (today 84): one river too many. (a, recommended)
-switch it on as built: more rivers to the sea is good for salmon, and a saved valley's towers go within a year; (b) a third try, about as long
-as this one (it needs new valleys to judge on); (c) leave the towers as they are.
-**Answered 2026-12-26 (owner): (a), on.** Build 131 switches it on, records the decision and moves this to the archive.

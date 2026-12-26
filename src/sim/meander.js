@@ -65,7 +65,7 @@ export function stepMeander(water, height, rate = C.MEANDER_RATE, soil = null, c
     const e = Math.min(over, dh[p] > 0 ? dh[p] : 0) * beach; // only this pass's deposit moves on
     if (e > 0 && height[d] + dh[d] + e <= 1) { dh[p] -= e; dh[d] += e; carried += e; }
   };
-  // Build 124 (B-032; off, D-311): a beach laid on one cell, or a cell the water cut all round, stands alone as a pillar. What stands over
+  // Build 124 (B-032; on since Build 131, D-316): a beach laid on one cell, or a cell the water cut all round, stands alone as a pillar. What stands over
   // MEANDER_HEAP above all four neighbours, soil or rock, slides down onto them, the lowest first. Kept exactly.
   const at = k => height[k] + dh[k], around = [0, 0, 0, 0];
   let slid = 0;

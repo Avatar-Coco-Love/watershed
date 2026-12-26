@@ -32,7 +32,7 @@ Design 65's play and first measurements: `archive/beavers-design65.md` (valleys 
 - **Leaving:** Beavers 1 kept a colony until a fire took every tree in reach; Beavers 2 (below) has it leave when its
   wood runs low, a fire's work included.
 
-## Look (Claude-led, within D-101's survey map)
+## Look (Claude-led, within D-101's survey map; Build 132 replaces it: `beaver-look.md`, D-317)
 - **Dam:** a short bar across the stream in the land's dark brown ink, 2 CSS px, with three small ticks on the
   downstream side (the survey sign for a weir), on every sheet. **Lodge:** a small filled half-disc (6 CSS px) in the
   pond just upstream, same ink. Drawn from the colony list, in the tree marks' pass, over the trees (no new layer).
@@ -76,5 +76,5 @@ Beavers 1 (PR 66, D-242): measured and tested as in `archive/beavers1-built.md` 
 
 ## Not chosen (D-241)
 A dam as a separate layer over the land (every water step would read one more array; the hot loop measured 15% for
-one closure in D-239); beavers as moving animals on the map (a cost per frame for little reading of the land); a dam
+one closure in D-239); beavers as moving animals on the map (**now chosen**, D-317); a dam
 that holds without repair (no reason for the colony to matter after it is built).

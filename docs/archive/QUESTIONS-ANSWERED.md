@@ -272,3 +272,12 @@ ground, and some valleys reach the sea later (128 valleys: 87 by Year 10, now 96
 the rivers closer to today's. Either way towers in a saved valley wear down in about ten years once it is on.
 
 Q-060 answered (b), wait for a second try, by the owner, 2026-12-23: D-310.
+
+## Q-062 The towers' fix: on, though it missed one gate by one valley? (Shared: balance, Build 124, `systems/erosion.md` § towers, D-310, D-311)
+On 128 valleys nobody had looked at, the odd one-cell towers are gone from all of them (today: in every valley). 11 of 12 checks were met. The
+miss: in valleys nobody touches, 93 rivers reach the sea at Year 60, where at most 92 were allowed (today 84): one river too many. (a, recommended)
+switch it on as built: more rivers to the sea is good for salmon, and a saved valley's towers go within a year; (b) a third try, about as long
+as this one (it needs new valleys to judge on); (c) leave the towers as they are.
+**Answered 2026-12-26 (owner): (a), on.** Build 131 switches it on, records the decision and moves this to the archive.
+
+Q-062 answered (a), on, by the owner, 2026-12-26: D-316.
