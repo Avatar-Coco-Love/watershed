@@ -21,7 +21,7 @@ export function makeShoreWork(shores, { onScreen, relines, full, still = () => f
     turn() { return sw.due && !!(++turn & 1); },
     // One frame of shore work.
     move() {
-      // A new water waits while blocks are queued, up to SHORE_TAKE_GAP_MS: taking every repaint at 10× left no turns to
+      // A new water waits while blocks are queued, up to SHORE_TAKE_GAP_MS: taking every repaint at 30× left no turns to
       // retrace in (measured: the queue stuck at 220 blocks).
       const t0 = now();
       if (!taking && waiting && (!shores.queue.length || t0 - takenAt >= C.SHORE_TAKE_GAP_MS)) {

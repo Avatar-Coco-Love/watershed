@@ -37,3 +37,18 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
 - **Picks (Claude-led, change any with one line):** 5 failing years before a circle goes; 10 years before a poor one gives way; limits 3 times looser to stay than to come; red circles hide too; the wording of "All 3 of your beaver families live here",
   of the first-time line, of the red circle's note, and of "No beavers came: the woods by the circle are gone"; beavers that come by themselves prefer a stream away from your circles.
 - **Moved word for word:** LOG PR 139, changelog 0.3.123, D-241.
+
+## PR 142 · v0.3.143 · Build: a slower clock, and a 30× speed (2026-12-27; a playtest fix)
+- **From play:** the owner's girlfriend finds the valley changes far too fast at 1×. Owner: 2 minutes a year at 1×, and 30× as fast as the old 10× (D-324, Q-005 answered). Split: Build 143 slows the land's own wear.
+- **What:** `SEASON_SECONDS` 30, `SPEEDS` 1, 3, 10, 30, key 4, a fourth button on the full bar. No simulation file changed: a game year is the same 120 steps.
+- **Three things leaned on the old clock, now in real time or a share of a season:** the map's water waited for 6 steps (6 s at 1×): now also any new step a second after the last repaint.
+  In the spring melt of a wet year (No. 1, Year 9, looked at every half second) the largest change at once was 39% of the screen before, 24% with a 2 s wait, 19% with 1 s. News sat a whole season (30 s): now a third, 10 s as before.
+  The timed save's longer gap goes with the fastest speed, now 30×.
+- **First two minutes at 1×** (390×844, No. 1, side by side with 0.3.142): the hints come at the same seconds; at 30 s the map shows hardly any water where the old one had streams, so Q-063. First snow at 90 s.
+- **Performance** (`npm run perf`, 2 runs each in turn, old 10× against new 30×), work p95: plain 8.2, 15.4 → 9.9, 11.3; water sheet 8.5, 11.3 → 10.0, 10.9; fire 13.3, 15.9 → 15.3, 15.2; growing wood 28.7, 23.6 → 19.3, 25.5: level
+  within the noise of a busy machine. Idle at 1×, repainting each second: 3.5 (before: 3.0, 4.2).
+- **Bar:** one row, 44 px or more, at 320 to 1280 px (568, 768 and 820 too). A window 600 to about 750 px wide now folds to the compact bar (the fourth speed button does not fit).
+- **Tests:** `pace.test` (new, 6; 3 fail on 0.3.142), `clock.test` one more; `bar.test` two tablets; live tests that meant the fastest speed use 30×.
+- **Not checked:** a real phone or player; a wild fire watched at 1× (it now moves a step a second); the sounds by ear.
+- **Picks (Claude-led, change any with one line):** old saves keep their speed's number, so one at 10× slows too; repaint after 1 s; news a third of a season; the hint on a full bar still says 10× (a year in 12 s); m2's message to share says 30×.
+- **Moved word for word:** changelog 0.3.124 and 0.3.125, two "Play" lines from PROGRESS, Q-005.

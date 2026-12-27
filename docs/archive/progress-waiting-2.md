@@ -92,3 +92,7 @@ Moved word for word from `PROGRESS.md` in Build 128:
 
 ## Moved in Build 141 (word for word from PROGRESS)
 - **Play 0.3.138:** plant a wood, then Menu → Time-lapse: does its last picture look like your valley now?
+
+## Moved from `PROGRESS.md` in Build 142 (word for word)
+- **Play 0.3.141:** pause, close, open again: is it the valley you left, brown circles too?
+- **Play 0.3.140** in a big wood at 10×: after a stroke, do the lines look right within three seconds?

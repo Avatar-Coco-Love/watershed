@@ -46,7 +46,7 @@ export function loadStore(seed, fresh = false) {
   return { meta, frames };
 }
 
-// The store can be ahead of the save (a frame is written at once, the save up to 15 s later: 4 years at 10×), and a page that
+// The store can be ahead of the save (a frame is written at once, the save up to 15 s later: 4 years at 30×), and a page that
 // died in between opens on the older year. What was noted after it never happened in this valley (B-037, Audit 140): dropped,
 // so those years are noted again as they come.
 export function dropAfter(meta, frames, year) {

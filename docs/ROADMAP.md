@@ -61,9 +61,9 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Build 139 (B-035): moved word for word to `archive/roadmap-done.md`. Built: `decisions/frame.md` D-320
 - [x] Audit 140 (B-036 to B-038; D-321)
 - [x] Build 141: the beavers' circles stay put, and only yours count (playtest; `systems/beaver-rings.md`, D-322, D-323)
-- [ ] Build 142: the land changes slower over the years (playtest): a year at 1× three times longer (2 minutes; owner)
-- [ ] Build 143: the land itself changes about 3× slower a year (owner)
-- [ ] After 143: a growing wood at 10× runs lighter: the heaviest scenario of `npm run perf` (work p95 13 to 20 ms, budget 8). Profile that scenario first, cut its top
+- [x] Build 142: a year at 1× lasts 2 minutes, and a 30× speed (playtest; `systems/time.md`, D-324)
+- [ ] Build 143: the land wears about 3× slower a year (owner)
+- [ ] After 143: a growing wood at 30× runs lighter: the heaviest scenario of `npm run perf` (work p95 13 to 20 ms, budget 8). Profile that scenario first, cut its top
   cost with the map looking the same, compare 3 runs each in turn; nothing found in 60 minutes: write down what was tried. Then the Debt line on news marks if there is room
 
 ## Later (order to be decided in Design PRs)
@@ -71,7 +71,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
-- Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
+- Frames at 30× (the 10× before 142; 4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
   has not grown its cost since (each audit against the last one's build, D-017). Audit 140 (3 runs each, work / gap p95):
   10× 8.2–8.9 / 20.6–24.8, water sheet 8.2–9.0 / 21.9–25.0, fire front 9.5–11.9 / 21.5–26.2, pinch 6.0–6.7 / 18.4–18.8, growing wood 13.3–16.5 / 27.4–35.6;
   Audit 130's build: 7.3–8.0 / 20.0–21.7, 9.0–9.9 / 21.6–27.9, 10.1–12.5 / 21.1–26.0, 6.1–7.8 / 18.2–18.8, 16.3–19.7 / 33.8–46.3.

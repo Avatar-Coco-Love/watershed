@@ -96,7 +96,7 @@ async function run() {
 }
 
 // § notes wait (Build 112): the page's own clock is held and moved on by hand, and the seasons too
-// (a season a second, as at 10×), so each step is exact; then once live at 10×, with a pause, other speeds and a hidden page.
+// (a season a second, as at 30×), so each step is exact; then once live at 30×, with a pause, other speeds and a hidden page.
 const DAM = 'Beavers have dammed a stream', MISS = 'No water here. Tap a lake or river';
 async function notesWait(browser, load, key, check) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
@@ -117,11 +117,11 @@ async function notesWait(browser, load, key, check) {
   await on(1.1); await says('then the Water key', 'Water', k => k.swatches === 3);
   await press('s'); await on(11.5); await says('with no note a plate keeps its 12 s', 'Soil view: ');
   await on(0.6); await says('then its key', 'Soil', k => k.swatches === 3);
-  // A note late in a plate's time shows at once; a newer one takes a waiting one's place; its season starts when it shows.
+  // A note late in a plate's time shows at once; a newer one takes a waiting one's place; its time (a third of a season, Build 142) starts when it shows.
   await press('f'); await tell('left'); await tell('beavers'); await on(6, 0);
   await says('a newer note takes the waiting one\'s place', DAM);
-  await on(6, 0.9); await says('a waiting note\'s season starts when it shows', DAM);
-  await on(0, 0.2); await says('and ends with it', 'Forest', k => k.swatches === 3);
+  await on(6, 0.3); await says('a waiting note\'s time starts when it shows', DAM);
+  await on(0, 0.05); await says('and ends with it', 'Forest', k => k.swatches === 3);
 
   // A reply goes over the plate, which then has the time it had left.
   await load(page); await hold();
@@ -149,12 +149,12 @@ async function notesWait(browser, load, key, check) {
   const h = await key(page); check('a hint hides the plate and the waiting note', h.hidden, JSON.stringify(h));
   await page.evaluate(() => { localStorage.setItem('watershed.hints', 'all'); });
 
-  // Live at 10×: a pause, a speed change and the page hidden then shown while the note waits lose nothing.
+  // Live at 30×: a pause, a speed change and the page hidden then shown while the note waits lose nothing.
   await load(page); await press('w'); await tell('beavers');
-  await page.evaluate(() => { window.__ws.game.clock.speed = 10; });
-  await page.keyboard.press(' '); await page.waitForTimeout(500); await page.keyboard.press(' '); await page.keyboard.press('2'); await page.waitForTimeout(300); await page.keyboard.press('3');
+  await page.evaluate(() => { window.__ws.game.clock.speed = 30; });
+  await page.keyboard.press(' '); await page.waitForTimeout(500); await page.keyboard.press(' '); await page.keyboard.press('2'); await page.waitForTimeout(300); await page.keyboard.press('4');
   await page.evaluate(() => { let hid = true; Object.defineProperty(document, 'hidden', { configurable: true, get: () => hid }); document.dispatchEvent(new Event('visibilitychange')); hid = false; document.dispatchEvent(new Event('visibilitychange')); });
-  await page.waitForTimeout(1700); await says('live at 10×, after a pause, 3× and a hidden page, the plate still shows', 'Water view: ');
+  await page.waitForTimeout(1700); await says('live at 30×, after a pause, 3× and a hidden page, the plate still shows', 'Water view: ');
   await page.waitForFunction(d => document.getElementById('key').textContent === d, DAM, { timeout: 6000 }).catch(() => {});
   await says('then the note', DAM); await page.waitForTimeout(3500); await says('and it can be read', DAM);
   if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });

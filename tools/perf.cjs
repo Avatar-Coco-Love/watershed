@@ -2,6 +2,7 @@
 // measures each scenario: frame gaps (what the player sees) and the game's own work per frame (our JavaScript).
 // Also times the stand-in water step there. Run: `npm run perf` (add a number to change the throttle, e.g. 6;
 // DPR=1 npm run perf draws at 1× pixels).
+// The fastest speed was 10× before 0.3.143 (a season is 1 s at both), so its "10×" lines compare with these "30×" ones.
 // Headless Chromium draws in software, so the frame numbers are worse than a real phone's GPU: a fair upper bound.
 const { serve } = require('../tests/serve.cjs');
 const C = { budget: null };
@@ -75,17 +76,17 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
       await page.mouse.up({ button: 'middle' });
     });
     await page.keyboard.press('0'); await page.waitForTimeout(300); // the whole valley again for the scenarios below
-    await page.evaluate(() => window.__ws.hud.actions.speed(10));
+    await page.evaluate(() => window.__ws.hud.actions.speed(30));
     const s0 =await page.evaluate(() => window.__ws.link.done);
-    await record('10× (the game: water in its Worker)', wait);
+    await record('30× (the game: water in its Worker)', wait);
     const s1 = await page.evaluate(() => ({ done: window.__ws.link.done, mode: window.__ws.link.mode }));
     results['the game\'s water steps'] = { perSecond: (s1.done - s0) / seconds, mode: s1.mode };
-    // The water overlay sheet at 10×: depth steps and flow arrows repainted as the water changes (Water 2).
+    // The water overlay sheet at 30×: depth steps and flow arrows repainted as the water changes (Water 2).
     await page.evaluate(() => window.__ws.hud.actions.sheet('water'));
-    await record('10× on the water sheet', wait);
+    await record('30× on the water sheet', wait);
     await page.evaluate(() => window.__ws.hud.actions.sheet('water'));
 
-    // A fire at 10× (systems/fire.md § cost): a ring-shaped front a third of the valley wide moves out a cell per water
+    // A fire at 30× (systems/fire.md § cost): a ring-shaped front a third of the valley wide moves out a cell per water
     // step (30 a second), its embers and smoke redrawn by block; the clock runs on as usual.
     await page.evaluate(() => {
       const ws = window.__ws, n = ws.terrain.size; let r = 4;
@@ -98,7 +99,7 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
         }
       };
     });
-    await record('10× with a fire front', wait);
+    await record('30× with a fire front', wait);
     await page.evaluate(() => { window.__perf.extra = null; });
     // One fire step with a front of about 300 cells, timed on the throttled main thread (the Worker runs it unthrottled).
     results['fire step'] = await page.evaluate(async () => {
@@ -137,7 +138,7 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
       times.sort((a, b) => a - b); return { med: times[20], p95: times[38] };
     });
     results['water step'] = step;
-    // § 10× with water: the steps the clock asks for (30 a second at 10×), on the main thread, then in the Worker
+    // § 30× with water: the steps the clock asks for (30 a second at 30×), on the main thread, then in the Worker
     await page.evaluate(async () => {
       const { makeWater, advanceWater } = await import('./src/sim/water.js'), c = await import('./src/config.js');
       const t = window.__ws.terrain, w = makeWater(t.size), clock = window.__ws.game.clock;
@@ -147,7 +148,7 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
         while (owed >= 1) { advanceWater(w, t.height, 1); owed--; }
       };
     });
-    await record('10× + water, main thread', wait);
+    await record('30× + water, main thread', wait);
     await page.evaluate(async () => {
       const c = await import('./src/config.js'), t = window.__ws.terrain, clock = window.__ws.game.clock;
       const wk = new Worker('./src/sim/worker.js', { type: 'module' }), got = window.__wk = { steps: 0, ms: 0, replies: 0 };
@@ -159,12 +160,12 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
         const n = Math.floor(owed); if (n) { owed -= n; wk.postMessage({ type: 'steps', n }); }
       };
     });
-    await record('10× + water, Worker', wait);
+    await record('30× + water, Worker', wait);
     const wk = await page.evaluate(() => { window.__perf.extra = null; return window.__wk; });
     results['water steps done in the Worker'] = { steps: wk.steps, perSecond: wk.steps / seconds, ms: wk.ms / Math.max(1, wk.steps) };
     // Last (Audit 80: run earlier, it left the valley wooded and its queue full for the scenarios after it, so they
-    // measured the tree marks too). A valley wooded end to end, growing at 10× (Build 77, ROADMAP Debt from Audit 70): each cell's cover starts
-    // anywhere from 0.1 to 1 and grows a canopy in 30 years (1/120 a season, a season is 1 s at 10×), so about one cell
+    // measured the tree marks too). A valley wooded end to end, growing at 30× (Build 77, ROADMAP Debt from Audit 70): each cell's cover starts
+    // anywhere from 0.1 to 1 and grows a canopy in 30 years (1/120 a season, a season is 1 s at 30×), so about one cell
     // in six crosses a mark step each season and nearly every block on screen is queued. The Worker's replies are taken
     // as usual with their cover swapped for this one. The queue's length is sampled each frame.
     await page.evaluate(async () => {
@@ -180,15 +181,15 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
       let last = 0; window.__trees.cleared = 0;
       window.__perf.extra = () => { const q = ws.treeWork.queue.filter(on).length; window.__trees.samples.push(q); window.__trees.cleared += Math.max(0, last - q); last = q; };
     });
-    await record('10× in a growing wood', wait);
-    results['tree marks at 10×'] = await page.evaluate(() => {
+    await record('30× in a growing wood', wait);
+    results['tree marks at 30×'] = await page.evaluate(() => {
       const t = window.__trees, s = t.samples, ws = window.__ws; window.__perf.extra = null; ws.treeWork.take = t.take;
       return { mean: s.reduce((a, b) => a + b, 0) / Math.max(1, s.length), max: Math.max(0, ...s), cleared: t.cleared };
     });
     // § stocked fish (Audit 120): the valley as it is now, then with salmon in STOCK_MAX of its waters, ten taps in each (the
     // most fish a stock shows), then what one more tap costs: all of ui/invite.js tap. After the wood, once its blocks are done.
     await page.waitForTimeout(5000);
-    await record('10×, the same valley, no fish', wait);
+    await record('30×, the same valley, no fish', wait);
     const fish = await page.evaluate(async () => {
       const ws = window.__ws, c = await import('./src/config.js'), n = ws.terrain.size, d = ws.water.depth, at = [], out = [];
       for (let i = 0; i < n * n; i++) if (d[i] > c.WATER_SHOW) at.push(i);
@@ -202,7 +203,7 @@ async function measure({ throttle = 4, seconds = 3 } = {}) {
       }
       out.sort((a, b) => a - b); return { med: out[4], max: out[8], spots: ws.forest.fishSpots.length };
     });
-    await record('10× with fish in 24 waters', wait);
+    await record('30× with fish in 24 waters', wait);
     results['a tap that adds salmon'] = fish;
     results.throttle = throttle; results.seconds = seconds;
     await page.close();
@@ -216,10 +217,10 @@ function report({ results, budget }) {
   const lines = [`CPU throttled ${results.throttle}×, 390×844 at 2× pixels. Budgets: frame gap p95 ≤ ${budget.frame} ms, our work p95 ≤ ${budget.work} ms, water step ≤ ${budget.water} ms`];
   for (const [k, r] of Object.entries(results)) {
     if (k === 'throttle' || k === 'seconds') continue;
-    if (k.startsWith('water steps done')) { lines.push(`${k.padEnd(32)} ${f(r.perSecond)} a second (${(budget.steps * 10 / budget.season).toFixed(0)} asked), ${r.ms.toFixed(1)} ms each (unthrottled there)`); continue; }
-    if (k === 'the game\'s water steps') { lines.push(`${k.padEnd(32)} ${f(r.perSecond)} a second (${(budget.steps * 10 / budget.season).toFixed(0)} asked), in the ${r.mode === 'worker' ? 'Worker' : 'main thread'}`); continue; }
+    if (k.startsWith('water steps done')) { lines.push(`${k.padEnd(32)} ${f(r.perSecond)} a second (${(budget.steps * 30 / budget.season).toFixed(0)} asked), ${r.ms.toFixed(1)} ms each (unthrottled there)`); continue; }
+    if (k === 'the game\'s water steps') { lines.push(`${k.padEnd(32)} ${f(r.perSecond)} a second (${(budget.steps * 30 / budget.season).toFixed(0)} asked), in the ${r.mode === 'worker' ? 'Worker' : 'main thread'}`); continue; }
     if (k === 'fire step') { lines.push(`${k.padEnd(32)} median ${f(r.med)} ms, p95 ${f(r.p95)} ms (a 300-cell front; spec target 0.3 ms unthrottled)`); continue; }
-    if (k === 'tree marks at 10×') { const rate = r.cleared / results.seconds; lines.push(`${k.padEnd(32)} on screen: queue mean ${f(r.mean)}, max ${f(r.max)} blocks, ${f(rate)} cleared a second (a block waits ~${(r.mean / Math.max(1, rate)).toFixed(1)} s)`); continue; }
+    if (k === 'tree marks at 30×') { const rate = r.cleared / results.seconds; lines.push(`${k.padEnd(32)} on screen: queue mean ${f(r.mean)}, max ${f(r.max)} blocks, ${f(rate)} cleared a second (a block waits ~${(r.mean / Math.max(1, rate)).toFixed(1)} s)`); continue; }
     if (k === 'autosave') { lines.push(`${k.padEnd(32)} largest slice ${f(r.slice)} ms (one slice a frame, every AUTOSAVE_SECONDS; all at once ${f(r.whole)} ms, on hide)`); continue; }
     if (k === 'a tap that adds salmon') { lines.push(`${k.padEnd(32)} median ${f(r.med)} ms, worst of 9 ${f(r.max)} ms (${r.spots} fish drawn in 24 waters)`); continue; }
     if (k === 'water step') { lines.push(`${k.padEnd(32)} median ${f(r.med)} ms, p95 ${f(r.p95)} ms ${r.p95 <= budget.water ? 'ok' : 'OVER'}`); continue; }

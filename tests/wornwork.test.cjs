@@ -26,7 +26,7 @@ async function run() {
   check('redrawn blocks are noted as drawn', far.every(i => ww.drawn[i] === height[i]) && ww.drawn[tiny] !== height[tiny]);
   check('the same land again queues nothing', ww.take({ seq: 2, height: height.slice() }, 2, false) && ww.queue.length === 0 && ww.worn === 2);
 
-  // § fairness (B-034, Audit 130): at 10× more blocks move each season than are redrawn in one. Every block gets its turn, the
+  // § fairness (B-034, Audit 130): at 30× more blocks move each season than are redrawn in one. Every block gets its turn, the
   // longest waiting first; on screen before off it, and those off it are not forgotten.
   {
     const all = (n / chunk) ** 2, seen = [], land = { size: n, height: new Float32Array(N) };

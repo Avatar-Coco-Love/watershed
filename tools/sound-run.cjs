@@ -3,9 +3,9 @@
 // voice, the loudest flood and whether it was a wet or dry year; then the share of seasons with any flood, by year kind.
 // Bot (CLAUDE.md: evidence, not players): `novice` plants at random in the first 30 years; `idle` plants nothing.
 // Sound 2: every look also notices the event sounds (src/audio/events.js) and puts them through the rate limits as if
-// at `--speed` (a look every third of a season: 10× is 3.3 looks a real second, more than the game's one); prints how
+// at `--speed` (a look every third of a season: 30× is 3.3 looks a real second, more than the game's one); prints how
 // many of each kind passed, a real minute, and how many were noticed.
-// Run: `node tools/sound-run.cjs --seed 1 --years 60 --bot novice [--every 5] [--speed 10]`.
+// Run: `node tools/sound-run.cjs --seed 1 --years 60 --bot novice [--every 5] [--speed 30]`.
 const path = require('path'), url = require('url');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 (async () => {
@@ -16,7 +16,7 @@ const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ?
   const seed = +arg('seed', 1), years = +arg('years', 60), bot = arg('bot', 'novice'), every = +arg('every', 5), size = 256, n = size * size;
   const SS = C.WATER_STEPS_PER_SEASON, t = makeTerrain(seed, size), w = W.makeWater(size, seed), soil = S.makeSoil(t.height, size), fo = Fo.makeForest(size);
   const flow = new Float32Array(n);
-  const speed = +arg('speed', 10), lim = E.makeLimiter(), heard = {}, noticed = {}; let seen = null, looks = 0;
+  const speed = +arg('speed', 30), lim = E.makeLimiter(), heard = {}, noticed = {}; let seen = null, looks = 0;
   let usual = 0; const floods = { wet: [0, 0], dry: [0, 0], usual: [0, 0] };
   const fmt = v => v.toFixed(2);
   for (let y = 0; y < years; y++) {

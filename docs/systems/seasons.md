@@ -5,7 +5,7 @@ shows and how it looks is **Proposed** and Claude-led (look details). Code: `src
 `src/render/water.js` § seasons (how), numbers in `src/config.js` § seasons on the map.
 
 ## Why
-A year passes in 40 s at 1× (4 s at 10×), and woods, soil and rivers change over decades: between two glances the map
+A year passes in 2 minutes at 1× (4 s at 30×; D-324), and woods, soil and rivers change over decades: between two glances the map
 looked the same. Each season now has its own face, so time passing reads at a glance, even paused.
 
 ## What shows (map sheet only; the Water, Soil and Forest sheets stay analytic)

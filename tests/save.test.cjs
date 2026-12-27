@@ -61,7 +61,7 @@ async function run() {
     const v = await page.evaluate(() => window.__ws.view);
     const px = v.x + v.side * 0.4, py = v.y + v.side * 0.55;
     for (let i = 0; i < 4; i++) await page.touchscreen.tap(px, py);
-    await page.tap('#speed-step'); await page.tap('#speed-step'); await page.waitForTimeout(1200); await page.tap('#pause');
+    for (let i = 0; i < 3; i++) await page.tap('#speed-step'); await page.waitForTimeout(1200); await page.tap('#pause');
     await page.waitForTimeout(800); // a save follows a button press within SAVE_MIN_GAP
     const before = await page.evaluate(() => ({ h: Array.from(window.__ws.terrain.height), c: { ...window.__ws.game.clock } }));
     await page.reload(); await ready(page);
@@ -71,7 +71,7 @@ async function run() {
     check('browser: a new visit starts fresh', fresh === false);
     check('browser: after a reload the shaped valley is back', after.resumed && after.seed === 5 && worst <= 1 / 65535, `resumed ${after.resumed}, worst ${worst}`);
     check('browser: after a reload the clock, speed and pause are back, and the plate shows them',
-      after.c.seasons === before.c.seasons && after.c.speed === 10 && after.c.paused && after.pause === 'Play' && after.season !== 'Spring',
+      after.c.seasons === before.c.seasons && after.c.speed === 30 && after.c.paused && after.pause === 'Play' && after.season !== 'Spring',
       JSON.stringify({ before: before.c, after: after.c, season: after.season }));
     await page.goto(srv.url); await ready(page);
     check('browser: with no seed in the address, the saved valley loads', await page.evaluate(() => window.__ws.seed === 5 && window.__ws.game.resumed));
@@ -81,7 +81,7 @@ async function run() {
     // The autosave runs a slice a frame (Audit 30): spread over several frames, and it lands in storage.
     const sliced = await page.evaluate(async () => {
       const ws = window.__ws, before = localStorage.getItem('watershed.valley');
-      ws.hud.actions.speed(3); // 3×: its clock saves every AUTOSAVE_SECONDS (10× waits AUTOSAVE_FAST_SECONDS, Build 99)
+      ws.hud.actions.speed(3); // 3×: its clock saves every AUTOSAVE_SECONDS (30× waits AUTOSAVE_FAST_SECONDS, Build 99)
       const t0 = performance.now(); while (!ws.saving && performance.now() - t0 < 8000) await new Promise(r => requestAnimationFrame(r));
       let frames = 0; while (ws.saving && frames < 200) { await new Promise(r => requestAnimationFrame(r)); frames++; }
       ws.hud.actions.togglePause();

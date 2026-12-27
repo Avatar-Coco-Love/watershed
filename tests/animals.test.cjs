@@ -96,7 +96,7 @@ async function run() {
       check(`${name}: the Water sheet's key stands clear of the plate`, good(s) && s.key.startsWith('Water'), s);
       if (w === 320) {
         const bar = await page.evaluate(() => { const st = document.createElement('style'); st.textContent = '#bar button { letter-spacing: 0.4px }'; document.head.append(st);
-          document.getElementById('sheet-step').textContent = 'Change'; document.getElementById('speed-step').textContent = '10×'; window.__ws.hud.fitBar();
+          document.getElementById('sheet-step').textContent = 'Change'; document.getElementById('speed-step').textContent = '30×'; window.__ws.hud.fitBar();
           return new Set([...document.getElementById('bar').children].map(c => Math.round(c.getBoundingClientRect().top))).size; });
         check('320×568: one row still with letters 7% wider (Georgia is wider than the test machine\'s serif)', bar === 1, `${bar} rows`);
       }

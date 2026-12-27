@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md); the sound's in config-sound.js, read through this file. Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.142';
+export const VERSION = '0.3.143';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -57,9 +57,9 @@ export const BRUSH_RING_MIN_PX = 5; // the ring is never drawn smaller than this
 export const BRUSH_LINES_MS = 100, THIN_TURN_EVERY = 4; // while held, contour lines under the brush are redrawn this often, as 1-pixel drafts (D-218); after the lift, every this many free frames redraws them at full width (D-322)
 export const CURSOR_STEP = 4;       // cells the keyboard brush moves per arrow press
 
-// § time (D-103). SEASON_SECONDS is a placeholder until Q-005 is answered.
-export const SEASON_SECONDS = 10;   // real seconds per season at 1×: a year is 40 s, 500 years ≈ 33 min at 10×
-export const SPEEDS = [1, 3, 10];
+// § time (D-103, D-324). Before 0.3.143 a season was 10 s and 10× the fastest: what was measured "at 10×" then is 30× now.
+export const SEASON_SECONDS = 30;   // real seconds per season at 1×: a year is 2 minutes, 500 years ≈ 33 min at 30×
+export const SPEEDS = [1, 3, 10, 30]; // keys 1 to 4, in this order (ui/hud.js)
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
@@ -75,7 +75,8 @@ export const HINT_PLANT_SECONDS = 40;        // the Plant hint (Build 39) goes a
 export const HINT_ALL_DONE = 'all';          // the flag once the Plant hint is done ('done' meant steps 1 and 2 only)
 export const VIEWS_KEY = 'watershed.views';  // the sheets whose first-time plate was shown (Build 104, systems/views.md)
 export const VIEW_INTRO_SECONDS = 12;       // a sheet's first-time plate shows this long (or until the sheet changes), then its key
-export const NOTE_SECONDS = 5;               // a note in the key's plate stays up this long at least (a season is 1 s at 10×; Audit 110, B-024)
+export const NOTE_SECONDS = 5;               // a note in the key's plate stays up this long at least (a season is 1 s at 30×; Audit 110, B-024)
+export const NOTE_SEASONS = 1 / 3;           // ... and news this share of a season: 10 s at 1× (a whole season sat 30 s; Build 142)
 export const FIRSTS_KEY = 'watershed.firsts'; // the first-time lines told (Build 129, ui/firsts.js, systems/happenings.md)
 export const FIRST_GAP_YEARS = 2;            // years at least from one first-time line's start to the next's
 export const FIRST_MARSH_CELLS = 50;         // marsh cells before "Blue tufts are marsh" may show
@@ -85,7 +86,7 @@ export const NEW_SEED_MAX = 99999;   // New valley picks a random survey sheet f
 export const MENU_BUTTON_GAP_PX = 56; // the Menu button sits right of the title plate when this much room is left before the clock
 export const CLOCK_GROWTH_PX = 28;   // room kept for the clock plate's widest label ("Autumn · Year 500", +24 px measured)
 export const AUTOSAVE_SECONDS = 5;  // real seconds between saves while the clock runs; also saved when the page is hidden
-export const AUTOSAVE_FAST_SECONDS = 15; // ...at the fastest speed instead (Build 99: a write is ~30 ms on a slow phone; 15 s at 10× is 15 seasons; hiding the page still saves)
+export const AUTOSAVE_FAST_SECONDS = 15; // ...at the fastest speed instead (Build 99: a write is ~30 ms on a slow phone; 15 s at 30× is 15 seasons; hiding the page still saves)
 export const SAVE_MIN_GAP = 0.5;    // after a stroke, button or key, save once this many real seconds have passed since the last
 
 // § water (D-206, spec docs/systems/water.md). Water 1 numbers; the three placeholders stand in for open questions.
@@ -301,7 +302,7 @@ export const BEAVER_LEAVE = 0.5;
 // Build 74 (Q-038 a, Confirmed: D-125): each water step a kept dam lets this share of the water just upstream of each of
 // its cells seep to the cell below (Proposed; measured with tools/beaver-run.cjs).
 export const BEAVER_LEAK = 0.05;   // 0.02 hardly showed; 0.1 drained most ponds (D-248)
-// Build 141 (systems/beaver-rings.md, D-323): a brown ring is chosen once a year and stays put. It goes only when its place
+// Build 141 (systems/beaver-rings.md, D-324): a brown ring is chosen once a year and stays put. It goes only when its place
 // has failed limits BEAVER_RING_EASE times looser, or its wood fallen under BEAVER_RING_WOOD of BEAVER_WOOD, for
 // BEAVER_RING_YEARS in a row, or the wood is all but gone (BEAVER_RING_BARE of it); one that never got ready in
 // BEAVER_RING_STAY years gives way to a ready site.
@@ -384,7 +385,8 @@ export const WATER_DEEP = 0.04;  // this deep or more is drawn at the full lake 
 export const RIVER_FLOW = 0.0015;  // a season-long average flow through a cell above this draws it as river
 export const RIVER_FULL = 0.006;  // flow at which a river line is drawn at its darkest
 export const WATER_REDRAW_SECONDS = 0.2; // the water on the map is repainted at most this often (real seconds)
-export const WATER_REDRAW_STEPS = 6;     // ... and only once this many steps have passed (a fifth of a season)
+export const WATER_REDRAW_STEPS = 6;     // ... and only once this many steps have passed (a fifth of a season) ...
+export const WATER_REDRAW_REST_SECONDS = 1; // ... or any at all since a repaint this long ago: at 1× a step is a second, and a stroke's water showed only after 6 (Build 142)
 export const WATER_SWEEP_BANDS = 4;      // a repaint is spread over this many frames, a band of rows each (Build 34, Claude-led)
 // Shore lines (systems/shores.md, Build 37). Claude-led picks; change any with one line.
 export const SHORE_LINE = { color: 'rgba(32, 66, 116, 0.85)', width: 1.1 }; // deep survey blue, CSS px at every zoom
@@ -410,7 +412,7 @@ export const WATER_MAIN_STEPS_PER_FRAME = 2; // where no Worker can run, at most
 
 // § seasons on the map (systems/seasons.md, D-109): when in the year each look shows, as [starts, full, fading, gone]
 // in seasons from the start of spring (0 spring, 1 summer, 2 autumn, 3 winter; past 4 is next spring). Claude-led look
-// picks; change any with one line. The map sheet is repainted every WATER_REDRAW_STEPS, so a look comes in over ~2 repaints.
+// picks; change any with one line. The map sheet is repainted at least every WATER_REDRAW_STEPS, so a look comes in over ~2 repaints.
 export const AUTUMN_SHOW = [1.8, 2.35, 2.9, 3.2]; // woods turn in late summer, full mid-autumn, bare early in winter
 export const FROST_SHOW = [2.9, 3.25, 3.75, 4.15]; // frost from late autumn, full through winter, gone early in spring
 export const AUTUMN_ALPHA = 0.6;   // the autumn wash under a closed wood at full autumn (less under thinner cover)
@@ -461,7 +463,7 @@ export const LAPSE_CARD = [1080, 1350]; // the share picture, px (a phone post)
 // § performance budget (D-207), checked by `npm run perf` at 390×844 on a 4× throttled CPU. Claude-led; change any with one line.
 export const FRAME_BUDGET_MS = 20;     // p95 gap between frames: 60 fps with the odd late frame
 export const FRAME_WORK_BUDGET_MS = 8; // p95 of the game's own JavaScript per frame: half a frame, the rest is the browser's
-export const WATER_STEP_BUDGET_MS = 16; // one 256² water step, run in the Worker: 30 a second at 10× then fills half its core
+export const WATER_STEP_BUDGET_MS = 16; // one 256² water step, run in the Worker: 30 a second at 30× then fills half its core
 
 // § sound: its own file since Audit 140 (this one was at the 500-line cap). Read from here as before.
 export * from './config-sound.js';

@@ -20,7 +20,7 @@ async function run() {
   check('the land stays in 0..1 and never NaN', t.height.every(h => h >= 0 && h <= 1 && Number.isFinite(h)));
   const t2 = makeTerrain(5, 64), w2 = W.makeWater(64);
   for (let k = 0; w2.steps < 8 * S; k++) W.advanceWater(w2, t2.height, Math.min(8 * S - w2.steps, 1 + (k * 7) % 13), true);
-  check('the same steps in any batches wear exactly the same land (1× and 10× alike)', t.height.every((h, i) => h === t2.height[i]));
+  check('the same steps in any batches wear exactly the same land (1× and 30× alike)', t.height.every((h, i) => h === t2.height[i]));
   const tn = makeTerrain(5, 64), wn = W.makeWater(64); W.advanceWater(wn, tn.height, 8 * S);
   check('without erosion the land never moves (the water tests\' valleys stay put)', tn.height.every((h, i) => h === h0[i]));
 

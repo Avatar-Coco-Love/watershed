@@ -26,7 +26,7 @@ Status: **Proposed**. Code: `src/sim/save.js` (pure), `src/ui/store.js` (localSt
   every tree age as it was (8 bits, 255 at most, widened to 16; Build 101); ages that can't be read drop only the trees. Format 14 upgrades to 15 with no stocked salmon (`forest.stocks`, Build 114). Format 15 upgrades to 16 with its one invite in the new list and its brown circles chosen as it is read (`beaver-rings.md`, Build 141). Not saved: the water the woods hold in the ground (`water.soak`,
   Links 1, D-254; a loaded valley's ground starts empty and fills within a season).
 - It saves `SAVE_MIN_GAP` (0.5 s) after a stroke is lifted or a button or key is pressed, every `AUTOSAVE_SECONDS` (5 s)
-  while the clock runs (`AUTOSAVE_FAST_SECONDS`, 15 s, at 10×; Build 99, D-280), and when the page is hidden or closed.
+  while the clock runs (`AUTOSAVE_FAST_SECONDS`, 15 s, at 30×; Build 99, D-280), and when the page is hidden or closed.
   A save the same as the last one written is not written again (D-280). Never in the middle of a stroke, except on hide.
   The timed saves run in slices, one a frame (`saveSteps`, D-222: the largest ~10 ms at 4×, against ~80 ms at once),
   from a copy taken at the first slice; on hide, close and the menu the whole save is written at once.

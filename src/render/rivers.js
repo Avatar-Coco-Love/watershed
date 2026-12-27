@@ -7,10 +7,10 @@ import * as C from '../config.js';
 // river), the way it runs, one of eight (0 east, then clockwise), and its line's width step (`wid`, 0: no river). Only a
 // change in the way or the width step queues a retrace, and the width step holds within RIVER_LINE.hold of a step
 // either side (and a river stays one until its flow falls under RIVER_LINE.off × `min`): the flow swells and ebbs
-// within a season, and retracing at every step of it nearly doubled the blocks retraced at 10× (Build 38). Cells
+// within a season, and retracing at every step of it nearly doubled the blocks retraced at 30× (Build 38). Cells
 // inside a lake's shore are no river (they are never drawn, and their flow churns most). The finer `lev`, used to find
 // a channel's strongest line, is taken only with those changes: else a block retraced for its shore would find its
-// river moved a little, and be redrawn (most of the frames' extra drawing at 10×).
+// river moved a little, and be redrawn (most of the frames' extra drawing at 30×).
 const DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1];
 // A cell's flow or course can change pieces this many cells away (§ tracing): a lone line's length and its end's ring
 // (Shores 3, Build 49; was 6). Measured on Nos. 3, 14, 21: 19% more blocks queued, ~5% more shore time; marking far only

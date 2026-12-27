@@ -28,7 +28,7 @@ export const SOUND_FLOOD_FROM = 1.3;  // a river this many times its usual start
 export const SOUND_FLOOD_FULL = 2.5;  // ... full here
 export const SOUND_GUST_LOW = 0.45;   // the wind's lull between gusts, as a share of a gust
 // § event sounds and volume (Sound 2, docs/systems/sound.md, D-128): a few short sounds made in code when something
-// happens on the map. Real seconds throughout, so 10× is no busier than 1×. Claude-led picks; change any with one line.
+// happens on the map. Real seconds throughout, so 30× is no busier than 1×. Claude-led picks; change any with one line.
 export const SOUND_VOLUME_KEY = 'watershed.volume'; // '1' to '5' (its own storage key: the save shape is unchanged)
 export const SOUND_VOLUMES = [0.1, 0.25, 0.45, 0.7, 1]; // the menu's five steps, × SOUND_MASTER (about −20, −12, −7, −3, 0 dB)
 export const SOUND_VOLUME_START = 4;  // the step on a first visit (1 to 5)

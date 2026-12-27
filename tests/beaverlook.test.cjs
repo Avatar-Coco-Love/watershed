@@ -75,8 +75,8 @@ async function run() {
     const pace = async speed => { await page.evaluate(s => window.__ws.hud.actions.speed(s), speed); // px it swims a real second, waits left out
       return page.evaluate(() => new Promise(done => { const ws = window.__ws, s = ws.swim.swimmers[0], k = ws.view.side / 256, steps = []; ws.game.clock.paused = false; let x = s.x, y = s.y, last = performance.now(), n = 0;
         const f = () => { const now = performance.now(), d = Math.hypot(s.x - x, s.y - y) * k; if (d > 0 && now - last < 90) steps.push(d / (now - last) * 1000); x = s.x; y = s.y; last = now; if (++n < 90) requestAnimationFrame(f); else { ws.game.clock.paused = true; steps.sort((a, b) => a - b); done(steps[steps.length >> 1] || 0); } }; requestAnimationFrame(f); })); };
-    const slow = await pace(1), fast = await pace(10);
-    check('it swims, and as fast at 1× as at 10×', slow > 2 && fast > 2 && slow / fast < 1.6 && fast / slow < 1.6, `${slow} ${fast}`);
+    const slow = await pace(1), fast = await pace(30);
+    check('it swims, and as fast at 1× as at 30×', slow > 2 && fast > 2 && slow / fast < 1.6 && fast / slow < 1.6, `${slow} ${fast}`);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.evaluate(() => { window.__ws.game.clock.paused = false; }); const c = await see(); await wait(500); const d = await see();
     check('with reduced motion it is drawn and stays put', c.n === 1 && c.at === d.at); await page.emulateMedia({ reducedMotion: 'no-preference' });

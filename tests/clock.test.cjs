@@ -1,4 +1,4 @@
-// The season clock (D-103): real time with pause and 1× / 3× / 10× speed.
+// The season clock (D-103): real time with pause and 1× / 3× / 10× / 30× speed.
 async function run() {
   const { makeClock, tickClock, clockLabel, setSpeed, SEASONS } = await import('../src/sim/clock.js');
   const C = await import('../src/config.js');
@@ -9,6 +9,8 @@ async function run() {
   check('one season passes in SEASON_SECONDS at 1×', clockLabel(c).season === 'Summer', JSON.stringify(clockLabel(c)));
   tickClock(c, C.SEASON_SECONDS * 3);
   check('after four seasons it is spring of year 2', clockLabel(c).season === 'Spring' && clockLabel(c).year === 2, JSON.stringify(clockLabel(c)));
+  // Build 142 (D-324): a year at 1× is two minutes, and the fastest speed runs as the old 10× did, a season a second.
+  check('a year at 1× is 2 minutes; at 30×, 4 seconds', C.SEASON_SECONDS * 4 === 120 && C.SPEEDS.join() === '1,3,10,30' && C.SEASON_SECONDS / 30 === 1, C.SEASON_SECONDS + ' ' + C.SPEEDS);
   const p = makeClock(); p.paused = true; tickClock(p, 999);
   check('paused, no time passes', p.seasons === 0);
   for (const s of C.SPEEDS) {

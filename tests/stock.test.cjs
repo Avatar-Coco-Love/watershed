@@ -44,7 +44,7 @@ async function run() {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), page = await ctx.newPage(), errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(srv.url + '?seed=1&new=1'); await page.waitForFunction(() => window.__ws && window.__ws.water);
-    await page.evaluate(() => window.__ws.hud.actions.speed(10)); await page.waitForFunction(() => window.__ws.water.steps > 100, null, { timeout: 60000 });
+    await page.evaluate(() => window.__ws.hud.actions.speed(30)); await page.waitForFunction(() => window.__ws.water.steps > 100, null, { timeout: 60000 });
     const at = await page.evaluate(async C => {
       const w = window.__ws; w.game.clock.paused = true; await new Promise(r => setTimeout(r, 800));
       const n = 256, v = w.view, k = v.side / n, d = w.water.depth, wet = i => d[i] > C.WATER_SHOW; let lake = null, land = null, tree = null;

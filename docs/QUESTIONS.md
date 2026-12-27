@@ -17,12 +17,6 @@ What story does the first scenario tell? Options to start the thinking: (a, reco
 eroded valley, bring the river back to life in 100 years; (b) "The Dam Comes Down": an old dam is removed, guide what happens;
 (c) your own idea.
 
-## Q-005 How long is a season? (Shared: balance)
-At 1×, how many real seconds does one season last? It sets how long 500 years takes. The terrain toy uses (a) as a
-placeholder. (a, recommended) 10 s: a year in 40 s, 500 years in about 33 minutes at 10×; (b) 5 s: 500 years in about
-17 minutes at 10×, faster to see change, harder to watch a single flood; (c) 20 s: 500 years in about 67 minutes at 10×,
-a slower, calmer valley.
-
 ## Q-011 Should CLAUDE.md's PR cap mention D-010? (Owner: how we work, Audit 10)
 CLAUDE.md's work loop says "up to **3 PRs** this conversation (hard cap, D-004)", but D-010 lets you name the count
 for a run (you asked for 6). `ORCHESTRATION.md` already says so; CLAUDE.md does not. (a, recommended) change the line
@@ -63,3 +57,7 @@ cannot be completed; (c) goals never carry a year.
 You chose the curved meadows on "24 of 32 valleys reach the sea, as now". That holds on those 32, but over 256 valleys it is 191 at Year 10,
 where the old straight-lined meadows had 201. (a, recommended) steeper, 7e-4: 199 of 256, but 8% more land raised than the old meadows
 (now 1%); (b) keep it as built, 6e-4: the flattest curved meadows, a river to the sea on 3 valleys in 4. Changes only valleys started after it (land 4).
+
+## Q-063 Should a new valley open with its streams already running? (Shared: feel, Build 142, `systems/time.md`)
+Rain starts on dry land, so at the new 1× the first streams take about a minute to show (before: 20 s), and lakes some minutes. (a, recommended) a new
+valley opens after a year or two of rain has run unseen, still called Spring of Year 1; (b) leave it: watching the first water find its way is part of it.

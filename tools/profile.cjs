@@ -1,4 +1,4 @@
-// An Audit's profile (D-014, a tool since Audit 40: D-016): 10 s at 10× on a 4× throttled CPU, 390×844 at 2× pixels,
+// An Audit's profile (D-014, a tool since Audit 40: D-016): 10 s at 30× on a 4× throttled CPU, 390×844 at 2× pixels,
 // seed 1 with the hints done; prints the top functions by self time. Run: `npm run profile` (add a number for the throttle).
 const { serve } = require('../tests/serve.cjs');
 (async () => {
@@ -9,7 +9,7 @@ const { serve } = require('../tests/serve.cjs');
   await page.goto(srv.url + '?seed=1');
   await page.waitForFunction(() => window.__ws && window.__ws.game);
   await page.waitForTimeout(1500);
-  await page.evaluate(() => window.__ws.hud.actions.speed(10));
+  await page.evaluate(() => window.__ws.hud.actions.speed(30));
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: +process.argv[2] || 4 });
   await page.waitForTimeout(2000);

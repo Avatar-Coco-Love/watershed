@@ -48,7 +48,7 @@ async function run() {
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     await page.goto(srv.url + '?seed=3');
     await page.waitForFunction(() => window.__ws && window.__ws.game, null, { timeout: 10000 });
-    await page.evaluate(() => window.__ws.hud.actions.speed(10));
+    await page.evaluate(() => window.__ws.hud.actions.speed(30));
     await page.waitForTimeout(2500);
     // Frames from the start of a sweep to its end. Counted only from a sweep's first band (B-015): one caught part way
     // through, under a loaded test run, ended a frame later and read as "1 frame".

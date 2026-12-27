@@ -51,7 +51,7 @@ export function soundLevels(s, seed, seasons, usual = 0) {
 }
 
 // § showers: a season is cut into SOUND_SHOWERS stretches; each rains or not (seeded), so the rain comes and goes. A
-// dry stretch keeps a SOUND_DRIZZLE of it. At 10× the stretches pass faster than the sound's fade: it rains steadily.
+// dry stretch keeps a SOUND_DRIZZLE of it. At 30× the stretches pass faster than the sound's fade: it rains steadily.
 export function shower(seed, seasons) {
   const k = Math.floor(seasons * C.SOUND_SHOWERS);
   return rand01(seed || 1, SALT_SHOWER, k) < C.SOUND_SHOWER_CHANCE ? 1 : C.SOUND_DRIZZLE;

@@ -6,7 +6,7 @@
   screenshots; write specs for the next 3–5 roadmap items into `systems/` or `ROADMAP.md`; turn answered questions into
   decisions; put new owner questions in `QUESTIONS.md`; cut what doesn't serve the pillars in `VISION.md`.
 - **Audit** (PR number % 10 == 0): fan out 4 subagents in parallel (correctness bugs; performance on a throttled phone;
-  touch/mobile UX; docs drift against code plus dead code). The performance sweep also profiles 10 s at 10× (4×
+  touch/mobile UX; docs drift against code plus dead code). The performance sweep also profiles 10 s at 30× (4×
   throttle, `npm run profile`) and logs the top three functions by self time (D-014), and runs `npm run perf` once on the last audit's merge (a git
   worktree) to compare like with like (D-017); the touch sweep starts from
   `npm run touch` (D-016), pinches with each tool chosen, and looks up close at an untouched valley past Year 10 (D-306), then pauses
