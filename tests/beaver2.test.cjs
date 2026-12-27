@@ -50,22 +50,22 @@ async function run() {
     check('a close stream shows rings, BEAVER_APART apart, no more than BEAVER_MAX', r.length >= 2 && r.length <= C.BEAVER_MAX && apart && r.every(c => c % 40 === 20), r.join(' '));
     const bare = valley();
     check('no rings without woods', B.ringSites(bare.forest, bare.water, bare.height).length === 0);
-    v.forest.beavers = [5 * 40 + 20, 0, 0, 18 * 40 + 20, 0, 0, 34 * 40 + 20, 0, 0];
-    check('no rings when the valley has BEAVER_MAX colonies', B.ringSites(v.forest, v.water, v.height).length === 0);
+    v.forest.beavers = [5 * 40 + 20, 0, 256, 18 * 40 + 20, 0, 256, 34 * 40 + 20, 0, 256];
+    check('no rings when the player has placed BEAVER_MAX colonies', B.ringSites(v.forest, v.water, v.height).length === 0);
     v.forest.beavers = [18 * 40 + 20, 0, 0];
     check('a ring keeps BEAVER_APART from every colony', B.ringSites(v.forest, v.water, v.height).every(c => Math.abs(Math.floor(c / 40) - 18) >= C.BEAVER_APART));
   }
   // § inviting: the next year's end brings them, and only where they can come
   {
     const seedNoDraw = [...Array(200).keys()].find(s => { const v = valley(); v.forest.cover.fill(1); return B.yearBeavers(v.forest, v.soil, v.height, v.water, s, 0) < 0; });
-    const v = valley(); v.forest.cover.fill(C.BEAVER_WOOD / 81 * 0.6); v.forest.invite = site;
+    const v = valley(); v.forest.cover.fill(C.BEAVER_WOOD / 81 * 0.6); v.forest.invites = [site];
     check('an invited close site can take a colony', B.canInvite(v.forest, v.water, v.height, site));
     const came = B.yearBeavers(v.forest, v.soil, v.height, v.water, seedNoDraw, 0);
-    check('an invite brings a colony at the year\'s end, though the arrival draw did not fall', came === site && B.colonies(v.forest) === 1 && v.forest.invite === -1, `came ${came}, seed ${seedNoDraw}`);
-    const bare = valley(); bare.forest.invite = site; B.yearBeavers(bare.forest, bare.soil, bare.height, bare.water, seedNoDraw, 0);
-    check('an invite where the land is not close brings none, and is cleared', B.colonies(bare.forest) === 0 && bare.forest.invite === -1);
-    const off = valley(); off.forest.cover.fill(1); off.forest.invite = 20 * 40 + 5;
-    check('an invite off the stream brings none', !B.canInvite(off.forest, off.water, off.height, off.forest.invite) && B.yearBeavers(off.forest, off.soil, off.height, off.water, seedNoDraw, 0) < 0);
+    check('an invite brings a colony at the year\'s end, though the arrival draw did not fall', came === site && B.colonies(v.forest) === 1 && !v.forest.invites.length, `came ${came}, seed ${seedNoDraw}`);
+    const bare = valley(); bare.forest.invites = [site]; B.yearBeavers(bare.forest, bare.soil, bare.height, bare.water, seedNoDraw, 0);
+    check('an invite where the land is not close brings none, and is cleared', B.colonies(bare.forest) === 0 && !bare.forest.invites.length);
+    const off = valley(); off.forest.cover.fill(1); off.forest.invites = [20 * 40 + 5];
+    check('an invite off the stream brings none', !B.canInvite(off.forest, off.water, off.height, off.forest.invites[0]) && B.yearBeavers(off.forest, off.soil, off.height, off.water, seedNoDraw, 0) < 0);
   }
   // § the Worker: an invite message, and rings with the season's trees
   {
@@ -74,34 +74,34 @@ async function run() {
     host({ type: 'init', size: N, seed: 3, height, steps: 0 });
     host({ type: 'invite', cell: 16 * N + 16, seq: 4 });
     const r = host({ type: 'steps', n: C.LAND_SYNC_STEPS });
-    check('the Worker takes an invite and its replies carry it, with rings at each season', r.invite === 16 * N + 16 && Array.isArray(r.rings) && r.seq === 4, JSON.stringify({ invite: r.invite, rings: r.rings, seq: r.seq }));
+    check('the Worker takes an invite and its replies carry it, with rings at each season', r.invites.join() === String(16 * N + 16) && Array.isArray(r.rings) && r.seq === 4, JSON.stringify({ invites: r.invites, rings: r.rings, seq: r.seq }));
   }
   // § saved: the invite round-trips; format 7 → 8; a broken invite reads as none
   {
     const N = 8, terrain = { seed: 5, size: N, height: new Float32Array(N * N).fill(0.3) }, clock = { seasons: 9, speed: 1, paused: false };
-    const fo = Fo.makeForest(N); fo.beavers = [10, 4, 37]; fo.invite = 50;
+    const fo = Fo.makeForest(N); fo.beavers = [10, 4, 37]; fo.invites = [50];
     const text = Sv.makeSave(terrain, clock, null, null, fo), back = Sv.readSave(text);
-    check(`the save is format 8 or later (SAVE_FORMAT ${C.SAVE_FORMAT}) and keeps the invite`, C.SAVE_FORMAT >= 8 && JSON.parse(text).format === C.SAVE_FORMAT && back.forest.invite === 50 && back.forest.beavers.join() === '10,4,37');
-    const old = JSON.parse(text); old.format = 7; delete old.forest.invite;
+    check(`the save is format 8 or later (SAVE_FORMAT ${C.SAVE_FORMAT}) and keeps the invite`, C.SAVE_FORMAT >= 8 && JSON.parse(text).format === C.SAVE_FORMAT && back.forest.invites.join() === '50' && back.forest.beavers.join() === '10,4,37');
+    const old = JSON.parse(text); old.format = 7; delete old.forest.invites;
     const up = Sv.readSave(JSON.stringify(old));
-    check('a format-7 save loads with no invite, its colonies kept', !up.error && up.forest.invite === -1 && up.forest.beavers.join() === '10,4,37', up.error || '');
-    const bad = JSON.parse(text); bad.forest.invite = 9999;
-    check('an invite off the map reads as none', Sv.readSave(JSON.stringify(bad)).forest.invite === -1);
-    check('a new valley has no invite and no rings', Fo.makeForest(N).invite === -1 && Fo.makeForest(N).rings.length === 0);
+    check('a format-7 save loads with no invite, its colonies kept', !up.error && !up.forest.invites.length && up.forest.beavers.join() === '10,4,37', up.error || '');
+    const bad = JSON.parse(text); bad.forest.invites = [9999];
+    check('an invite off the map reads as none', Sv.readSave(JSON.stringify(bad)).forest.invites.length === 0);
+    check('a new valley has no invite and no rings', Fo.makeForest(N).invites.length === 0 && Fo.makeForest(N).rings.length === 0);
   }
   // § drawn: a dotted ring; the invited one solid with a lodge; a tap's reach
   {
-    const fo = Fo.makeForest(40); fo.rings = [site, 5 * 40 + 20]; fo.invite = site;
+    const fo = Fo.makeForest(40); fo.rings = [site, 5 * 40 + 20]; fo.invites = [site];
     const view = { x: 0, y: 0, side: 400 }, m = R.ringMarks(fo, view);
     check('one ring mark a site, the invited one marked', m.length === 2 && m[0].invited && !m[1].invited && m[0].x === 205);
     const dashes = []; const ctx = new Proxy({}, { get: (t, k) => k in t ? t[k] : k === 'setLineDash' ? d => dashes.push(d.join('-')) : () => {}, set: (t, k, val) => { t[k] = val; return true; } });
     check('drawn: one dotted ring, one solid', R.drawRings(ctx, fo, view, 0, 0, 400, 400) === 2 && dashes.filter((_, i) => i % 2 === 0).join() === ',2-3', dashes.join());
     check('a tap within BEAVER_HIT_PX of a ring finds it; one just past does not', I.ringAt(fo.rings, view, 40, 205 + C.BEAVER_HIT_PX - 1, 205) === site && I.ringAt(fo.rings, view, 40, 205 + C.BEAVER_HIT_PX + 1, 205) === -1);
     const sent = [], told = [], lined = [];
-    fo.invite = -1;
+    fo.invites = [];
     const inv = I.makeInvite(fo, 40, { link: { invite: c => sent.push(c) }, tell: w => told.push(w), relines: b => lined.push(b), box: c => ({ c }), animal: () => 'beavers' });
     inv.tap(view, 300, 300); inv.tap(view, 206, 203);
-    check('a tap off every ring says how; on one it invites, tells the Worker and relines it', told.join() === 'beaverMiss,invited' && sent.join() === String(site) && fo.invite === site && lined.length === 1, told.join() + ' ' + sent.join());
+    check('a tap off every ring says how; on one it invites, tells the Worker and relines it', told.join() === 'beaverMiss,invited' && sent.join() === String(site) && fo.invites.join() === String(site) && lined.length === 1, told.join() + ' ' + sent.join());
     const a = inv.next(), b = inv.next(), c = inv.next();
     check('I steps from ring to ring, round again', a.x === 20.5 && a.y === 20.5 && b.y === 5.5 && c.y === 20.5, JSON.stringify([a, b, c]));
   }
@@ -123,11 +123,11 @@ async function run() {
           return ws.forest.rings.map(c => ({ c, x: v.x + (c % n + 0.5) * k, y: v.y + (Math.floor(c / n) + 0.5) * k })); });
         if (touch) { await page.tap('[data-tool="invite"]'); await page.tap('[data-animal="beavers"]'); await page.touchscreen.tap(at[0].x + 15, at[0].y + 10); }
         else { await page.click('[data-tool="invite"]'); await page.click('[data-animal="beavers"]'); await page.mouse.click(at[0].x + 15, at[0].y + 10); }
-        const s1 = await page.evaluate(() => ({ tool: window.__ws.game.tool, invite: window.__ws.forest.invite, note: window.__ws.key.note }));
+        const s1 = await page.evaluate(() => ({ tool: window.__ws.game.tool, invite: window.__ws.forest.invites.slice(-1)[0], note: window.__ws.key.note }));
         check(`${w}×${h}: ${touch ? 'a tap' : 'a click'} 18 px from a ring's centre invites it`, s1.tool === 'invite' && s1.invite === at[0].c && /Beavers will come here/.test(s1.note || ''), JSON.stringify(s1));
         await page.evaluate(() => document.activeElement && document.activeElement.blur()); // Enter on a focused button presses it (B-004)
         await page.keyboard.press('r'); await page.keyboard.press('i'); await page.keyboard.press('i'); await page.keyboard.press('Enter'); await page.keyboard.up('Enter');
-        const s2 = await page.evaluate(() => ({ tool: window.__ws.game.tool, invite: window.__ws.forest.invite, land: window.__ws.terrain.height[100 * 256 + 100] }));
+        const s2 = await page.evaluate(() => ({ tool: window.__ws.game.tool, invite: window.__ws.forest.invites.slice(-1)[0], land: window.__ws.terrain.height[100 * 256 + 100] }));
         check(`${w}×${h}: I chooses Animals and steps the brush to the next ring; Enter invites it`, s2.tool === 'invite' && s2.invite === at[1].c, JSON.stringify(s2));
         check(`${w}×${h}: no errors`, errors.length === 0, errors.join(' | '));
         await page.close();

@@ -28,14 +28,14 @@ export const NOTES = { ...STOCK_NEWS, ...ENDS, ...FIRSTS, beavers: 'Beavers have
   // Beavers 2: leaving, and the replies of Animals (ui/invite.js; Build 133: each for the animal chosen).
   left: 'Beavers have left their pond', invited: 'Beavers will come here next spring',
   inviteMiss: 'No water here. Tap a lake or river to add salmon', noRed: 'No red circle now. Arrows move the brush, Enter adds salmon',
-  brownRing: 'A brown circle is for beavers. Choose Beavers, then tap it', redRing: 'A red circle is for salmon. Choose Salmon, then tap it',
   beaverMiss: 'Beavers come only to a brown dotted circle', beaverWater: 'Beavers come only to a brown dotted circle. For salmon, choose Salmon',
   beaverNone: 'Plant woods beside a small stream: a brown circle shows once they have grown',
-  beaverFull: 'No more circles: this valley has all the beavers it can hold',
+  beaverFull: `All ${C.BEAVER_MAX} of your beaver families live here. Should one leave, you can call another`,
+  inviteLost: 'No beavers came: the woods by the circle are gone', // Build 141
   // Salmon 1 (systems/salmon.md § look): a valley's first run; Build 128: the next after one died out.
   salmon: 'Salmon are running up the river', back: 'Salmon are back in the river',
   // Salmon 2: the red rings, inviting salmon, and the banks they feed.
-  fishRing: 'Red circle: salmon nearly reach clean gravel. Tap it with Animals, or dig a way with Lower',
+  fishRing: 'Salmon nearly reach clean gravel. Animals shows where: tap the red circle',
   fishInvited: 'Salmon will climb here from next autumn',
   // Build 117: a Plant stroke that took nowhere (ui/plant.js miss).
   plantWater: 'No tree takes root in water or marsh. Try drier ground beside it',
@@ -43,7 +43,7 @@ export const NOTES = { ...STOCK_NEWS, ...ENDS, ...FIRSTS, beavers: 'Beavers have
   plantFull: 'This ground is full of trees already', plantClear: 'No trees here to clear', fed: 'Salmon feed the banks: woods there grow faster' };
 // Replies to the player's own tap: these show at once, for NOTE_SECONDS, even over a sheet's first-time plate (Build 112) or a
 // first-minute hint (Build 117).
-export const REPLIES = ['invited', 'fishInvited', 'inviteMiss', 'noRed', 'brownRing', 'redRing', 'beaverMiss', 'beaverWater', 'beaverNone', 'beaverFull', 'stocked',
+export const REPLIES = ['invited', 'fishInvited', 'inviteMiss', 'noRed', 'beaverMiss', 'beaverWater', 'beaverNone', 'beaverFull', 'stocked',
   'plantWater', 'plantRock', 'plantFull', 'plantClear'];
 export const swatchColour = c => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${c[3]})`;
 

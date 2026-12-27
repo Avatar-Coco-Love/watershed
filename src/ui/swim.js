@@ -1,6 +1,6 @@
 // The beavers on the map, and the news that points to them (systems/beaver-look.md, Build 132, D-317). They lie in a small
 // layer of page elements over the map canvas, moved by CSS transforms: the first thing on the map that moves by itself
-// costs no redraw of the map. Three beavers at most; where they swim: render/beaver.js.
+// costs no redraw of the map. Six beavers at most (three the player placed, three that came by themselves); where they swim: render/beaver.js.
 // News of beavers (they came, or left) marks its spot: ui/points.js.
 import * as C from '../config.js';
 import { make, makePoints, put } from './points.js';

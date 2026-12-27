@@ -2,7 +2,15 @@
 
 Wetlands, meanders, beavers and salmon (D-112). Split from `design.md` (near its cap) in PR 62; newest first.
 D-238 to D-240 (wetlands and meanders code picks) moved to `life-water.md` in PR 68.
-D-244 (Salmon 1's code picks): `archive/decisions-life-244.md` (Build 131).
+D-244 (Salmon 1's code picks): `archive/decisions-life-244.md` (Build 131). D-241 (beavers and salmon specs): `archive/decisions-life-241.md` (Build 141).
+
+### D-323 The beaver circles show only while placing beavers, and stay put for years (owner, 2026-12-27)
+From the owner's girlfriend's play: circles came and went within a season, and a tap could bring nothing. Built in Build 141 (`systems/beaver-rings.md`). Not chosen: a soft tint with no
+circles; always on, but steady. Claude-led with it: the red salmon circles do the same with Salmon; how long a circle stands and when it gives way; every circle tapped is kept.
+
+### D-322 Only the player's own beavers count against the three places (owner, 2026-12-27)
+"Only yours count": up to 3 colonies the player invited, and apart from them up to 3 that came by themselves. **Supersedes** the cap of 3 for all in D-125 (Q-034 a). Beavers in a
+valley saved before this count as come by themselves, so it opens with all 3 places free. Not chosen: raise the cap to 6; keep 3.
 
 ### D-317 Beavers are drawn to be seen: a swimming beaver, a bigger dam and lodge, news that points (owner, 2026-12-26)
 The owner's partner saw no beavers anywhere. The rules work (`systems/beaver-look.md` § found); the marks are tiny. From mock-ups, the owner chose: a small
@@ -23,7 +31,7 @@ Not chosen: leaving it with pillar 1 (Proposed), or one more system before the l
 
 ### D-125 Q-032 to Q-041 answered with the recommended option (owner, 2026-12-14; D-018)
 Confirmed: standing trees stay when a wetland forms (Q-032 a); beavers eat out their wood and leave, then may return
-(Q-033 a); at most 3 colonies, 12+ cells apart (Q-034 a); rings and an Invite tool (Q-035 a); salmon leap dams and
+(Q-033 a); at most 3 colonies (**superseded by D-322**), 12+ cells apart (Q-034 a); rings and an Invite tool (Q-035 a); salmon leap dams and
 ponds rear young (Q-036 a); the run starts only at the mouth, opening a lake is the player's task (Q-037 a); **a dam
 leaks a little** (Q-038 a: not built yet, on the roadmap); early invites give short stays (Q-039 a); a flood's empty
 autumn stays (Q-040 a); a salmon invite brings the fish over the strip by its ring (Q-041 a). Not chosen: each (b), (c).
@@ -50,16 +58,6 @@ a site's bed must fall gently as well as its surface. Colonies ride with the tre
 7); the dam and lodge are drawn in the tree marks' pass; a one-season note shares the key's plate. Not chosen: the
 spec's 0.008 crest (ponds of 0 to 3 cells), ends at the first dry bank (water ran round), requiring both ends to meet
 a bank as high (almost no site qualifies on these floors), a site scan every year (0.5 to 0.9 ms; only on draw years).
-
-### D-241 Beavers and salmon specs: a kept dam of land, colonies and the run with the trees (Claude-led, Design 65; D-123)
-`systems/beavers.md`, `systems/salmon.md`. A dam is soil laid on the stream's cells, topped up each year by its
-colony, so water, wetlands (D-238), meanders (D-240), silt and drowning act on it by their own rules; colonies
-(`forest.beavers`, format 7) and the run's last 4 years (`salmon`, format 8) ride with the trees as D-238's wetlands do.
-Shared picks wait as Q-033 to Q-037; Beavers 1 builds on their recommended options (Proposed), and needs none of them.
-Measured: valleys start bare, so no stream is ready until the player plants (idle: none in 60 years); water reaches
-the mouth from 1 to 59% of river cells by seed. Not chosen: a dam as its own layer over the land (one more array in
-the hot water loop); animals drawn moving each frame; a dam that holds unkept; a salmon run per stream.
-**Superseded in part by D-317:** the beaver is drawn, and swims.
 
 ### D-123 Beavers and salmon come on their own when the land is ready; the player can invite one when it is close (owner, 2026-12-14; Q-002 a)
 Animals are life, not tools: they arrive when the conditions are right, and the player can invite one when the

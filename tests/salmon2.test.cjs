@@ -92,7 +92,7 @@ async function run() {
     host({ type: 'init', size: N, seed: 3, height: v.height, forest: { cover: v.forest.cover, age: v.forest.age, dead: v.forest.dead } });
     host({ type: 'invite', cell: 25 * N + cx, fish: true, seq: 2 });
     const r = host({ type: 'steps', n: C.LAND_SYNC_STEPS });
-    check('the Worker keeps a salmon invite apart from the beavers\' and sends rings and fed banks', r.fishInvite === 25 * N + cx && r.invite === -1 && Array.isArray(r.fishRings) && Array.isArray(r.fed), JSON.stringify([r.fishInvite, r.invite]));
+    check('the Worker keeps a salmon invite apart from the beavers\' and sends rings and fed banks', r.fishInvite === 25 * N + cx && !r.invites.length && Array.isArray(r.fishRings) && Array.isArray(r.fed), JSON.stringify([r.fishInvite, r.invites]));
   }
   // § saved: round trip and the 9 → 10 upgrade
   {
@@ -112,9 +112,9 @@ async function run() {
     const inv = makeInvite(fo, N, { link: { invite: (c, fish) => sent.push([c, fish]) }, tell: w => told.push(w), relines: () => {}, box: () => ({}), animal: () => animal });
     check('ringAt finds a red ring', ringAt(fo.fishRings, view, N, 30.5 * k, 30.5 * k) === 30 * N + 30);
     inv.tap(view, 30.5 * k + 3, 30.5 * k);
-    check('a tap on a red ring invites salmon there (and tells so)', fo.fishInvite === 30 * N + 30 && fo.invite === -1 && sent[0][1] === true && told[0] === 'fishInvited' && !!NOTES.fishInvited);
+    check('a tap on a red ring invites salmon there (and tells so)', fo.fishInvite === 30 * N + 30 && !fo.invites.length && sent[0][1] === true && told[0] === 'fishInvited' && !!NOTES.fishInvited);
     animal = 'beavers'; inv.tap(view, 5.5 * k, 5.5 * k);
-    check('with Beavers a tap on a brown ring still invites beavers, the salmon invite kept', fo.invite === 5 * N + 5 && fo.fishInvite === 30 * N + 30 && sent[1][1] === false && told[1] === 'invited');
+    check('with Beavers a tap on a brown ring still invites beavers, the salmon invite kept', fo.invites.join() === String(5 * N + 5) && fo.fishInvite === 30 * N + 30 && sent[1][1] === false && told[1] === 'invited');
     const a = inv.next(); animal = 'salmon'; const b = inv.next();
     check('I steps through the rings of the chosen animal', a && b && (a.x !== b.x || a.y !== b.y));
   }
@@ -134,7 +134,7 @@ async function run() {
     tw.fishRings([10 * N + 10], -1);
     check('red rings that came are relined', tw.queue.length > 0);
     tw.queue.length = 0; tw.add([{ x0: 0, y0: 0, x1: 3, y1: 3 }]); tw.fishRings([20 * N + 20], -1);
-    check('a ring that came is relined first, ahead of the queue', tw.queue.length > 1 && tw.queue[0].x0 === 4);
+    check('a ring that came is relined first, ahead of the queue', tw.queue.length === 3 && tw.queue.slice(0, 2).some(b => b.x0 === 4) && tw.queue[2].x1 === 3); // with the one that went, whole (B-039)
     tw.fishRings([10 * N + 10, 30 * N + 5], 10 * N + 10);
     check('an invite is taken from the reply', fo.fishInvite === 10 * N + 10);
     tw.salmon([0, 0, 0, 0, 20], [5 * N + 3, 6], 1, [5 * N + 4]);

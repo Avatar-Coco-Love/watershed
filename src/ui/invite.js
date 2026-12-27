@@ -1,14 +1,14 @@
 // The Animals tool (Beavers 2, Q-035 a; systems/animals.md, beavers.md § Beavers 2). In the code it is still `invite`, the
 // button's name until Build 133. A site close to ready shows a brown dotted ring (render/forest.js § rings): with Beavers
 // chosen, a tap on it, or Enter (or E) with the keyboard brush there, has a colony come the next spring if the site still
-// can take one (sim/beaver.js canInvite). With Salmon chosen a tap on water puts 20 salmon in (sim/stock.js, Build 114; the
+// can take one (sim/beaver.js canInvite; from Build 141 a ring stands for years, and every one tapped is kept). With Salmon chosen a tap on water puts 20 salmon in (sim/stock.js, Build 114; the
 // reply says how they will fare, Build 118), and one on a red ring (`forest.fishRings`, sim/salmon.js, Salmon 2) has them climb
-// there. One invite of each kind at a time: a new one replaces the last. A tap meant for the other animal changes nothing and
-// says which to choose. I steps the keyboard brush between the chosen animal's rings. No DOM: tests run it.
+// there; of these one at a time: a new one replaces the last. The other animal's rings do not show (Build 141), so they take
+// no tap. I steps the keyboard brush between the chosen animal's rings. No DOM: tests run it.
 import * as C from '../config.js';
 import { addStock, bodyOf, fishIn, stockSpots, stockState, waterNear } from '../sim/stock.js';
 import { salmonWay } from '../sim/salmon.js';
-import { ringSites } from '../sim/beaver.js';
+import { placesLeft } from '../sim/beaver.js';
 import { stockedText } from './stockwords.js';
 
 // The ring of a list of cells whose centre is nearest a screen point, within BEAVER_HIT_PX (a 44 px target), or −1.
@@ -34,28 +34,24 @@ export function makeInvite(forest, size, { link, tell, relines, box, water = () 
   const room = () => (forest.room < 0 ? 1 : forest.room);
   const show = (w, way) => { if (stocked) { const { spots, pale } = stockSpots(forest, w, size, way, room()); stocked(forest.stocks, spots, pale); } };
   // Why no brown ring is on the map (ui/animals.js says it in the line too), or '' when one is.
-  const noBrown = () => (forest.rings || []).length ? '' : (forest.beavers || []).length >= 3 * C.BEAVER_MAX ? 'beaverFull' : 'beaverNone';
+  const noBrown = () => (forest.rings || []).length ? '' : placesLeft(forest) ? 'beaverNone' : 'beaverFull';
   return {
-    // A loaded valley shows its fish at once, before the Worker's first season, and its brown rings (not saved; Audit 140: a
-    // valley opened paused had none, and the plate said beavers need woods).
+    // A loaded valley shows its fish at once, before the Worker's first season (its brown rings come with the save, Build 141).
     show() {
       const w = water(); if (!w) return;
-      if (w.fx) forest.rings = ringSites(forest, { ...w, size }, height);
       if (forest.stocks.length) show(w, wayOf(w));
     },
     // A tap at a screen point, for the animal chosen; its reply says what came of it. Returns the cell that took it, or −1.
-    // Where two rings of different kinds are in reach, the chosen animal's own wins.
     tap(view, px, py) {
-      const beavers = animal() === 'beavers', brown = ringAt(forest.rings, view, size, px, py), red = ringAt(forest.fishRings, view, size, px, py);
-      const c = beavers ? brown : red;
+      const beavers = animal() === 'beavers', c = ringAt(beavers ? forest.rings : forest.fishRings, view, size, px, py);
       if (c >= 0) {
-        const slot = beavers ? 'invite' : 'fishInvite', was = forest[slot];
-        forest[slot] = c; link.invite(c, !beavers); tell(beavers ? 'invited' : 'fishInvited');
+        const was = beavers ? -1 : forest.fishInvite;
+        if (!beavers) forest.fishInvite = c; else if (!forest.invites.includes(c)) forest.invites.push(c);
+        link.invite(c, !beavers); tell(beavers ? 'invited' : 'fishInvited');
         if (was >= 0 && was !== c) relines(box(was));
         relines(box(c));
         return c;
       }
-      if (beavers ? red >= 0 : brown >= 0) { tell(beavers ? 'redRing' : 'brownRing'); return -1; }
       const w = water(), k = view.side / size, at = w ? waterNear(w, forest.wet, size, (px - view.x) / k - 0.5, (py - view.y) / k - 0.5, Math.max(1, C.STOCK_TAP_PX / k)) : -1;
       if (beavers) { tell(at >= 0 ? 'beaverWater' : noBrown() || 'beaverMiss'); return -1; }
       if (at < 0) { tell('inviteMiss'); return -1; }

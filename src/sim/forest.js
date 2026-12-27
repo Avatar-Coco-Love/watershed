@@ -6,7 +6,7 @@
 import * as C from '../config.js';
 import { hashStart, hashMore } from './rng.js';
 import { makeWet, isWet } from './wetland.js';
-import { readBeavers, readInvite } from './beaver.js';
+import { readBeavers, readInvite, readRings } from './beaver.js';
 import { readSalmon } from './salmon.js';
 import { readStocks } from './stock.js';
 
@@ -14,14 +14,14 @@ const SALT_SPREAD = 801, SALT_DIE = 802, SALT_DROUGHT = 803;
 
 // § state per cell: cover 0 (none) to 1 (closed canopy), the stand's age in years (cover-weighted when stands mix),
 // deadwood on the ground in soil-depth units, `burn` (sim/fire.js: burning, or years since a fire) and `wet` (sim/wetland.js:
-// soaked years, signed), `beavers` (sim/beaver.js: the colonies), `invite` (a site invited, or −1) and `rings` (the
-// sites one could be invited to, not saved), `salmon` (sim/salmon.js: the run; `gravel` and `share` for its chevrons, not saved; Salmon 2:
+// soaked years, signed), `beavers` (sim/beaver.js: the colonies), `invites` (the sites invited) and `rings` (the
+// sites one could be invited to, with `ringAge`), `salmon` (sim/salmon.js: the run; `gravel` and `share` for its chevrons, not saved; Salmon 2:
 // `fishInvite` a salmon ring invited or −1, `fishRings` and `fed` cells, saved from Audit 70). A new valley has no trees, wetlands or beavers.
 export function makeForest(size, saved = null) {
   const n = size * size, f = a => a && a.length === n ? Float32Array.from(a) : new Float32Array(n);
   const b = saved && saved.burn && saved.burn.length === n ? Uint8Array.from(saved.burn) : new Uint8Array(n); // sim/fire.js
   return { size, cover: f(saved && saved.cover), age: f(saved && saved.age), dead: f(saved && saved.dead), burn: b, wet: makeWet(n, saved && saved.wet),
-    beavers: readBeavers(saved && saved.beavers, n), invite: readInvite(saved && saved.invite, n), rings: [], drowned: 0, // sim/beaver.js
+    beavers: readBeavers(saved && saved.beavers, n), ...readRings(saved, n), drowned: 0, // sim/beaver.js
     salmon: readSalmon(saved && saved.salmon), gravel: [], share: 0, need: '', // sim/salmon.js (need: Build 108, not saved)
     fishInvite: readInvite(saved && saved.fishInvite, n), fishRings: cellsOf(saved && saved.fishRings, n), fed: cellsOf(saved && saved.fed, n),
     stocks: readStocks(saved && saved.stocks, n), fishSpots: [], fishPale: [], room: -1, stockNews: '' }; // Salmon 2: the ring invited, the rings, the banks fed (kept from Audit 70); sim/stock.js, room: spawners the gravel holds, −1 not known yet

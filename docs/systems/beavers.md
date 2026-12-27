@@ -19,7 +19,7 @@ Design 65's play and first measurements: `archive/beavers-design65.md` (valleys 
   `BEAVER_DEEP` 0.03, so not a lake or a big river), gentle (its water surface drops less than `MEANDER_SLOPE` to its
   lowest neighbour, and its bed two cells apart along the flow under 2 × that), with woods near: the cover summed over the cells within `BEAVER_REACH` (4) is `BEAVER_WOOD` (12)
   or more, about a closed wood on a third of the square. **Close:** that sum is half of it or more.
-- **Arrival (once a year, after the wetland count):** if fewer than `BEAVER_MAX` (3, Q-034 a) colonies live in the
+- **Arrival (once a year, after the wetland count):** if fewer than `BEAVER_MAX` (3; only those that came by themselves count, D-322) live in the
   valley, the ready site with the most wood that lies `BEAVER_APART` (12) cells or more from every colony gets one
   with chance `BEAVER_ARRIVE` (0.1) a year (about a decade), a seeded draw with its own salt. Nothing arrives anywhere else.
 - **The dam:** across the stream at the site, perpendicular to the season's flow (4 ways, as the water's pipes): the
@@ -36,10 +36,10 @@ Design 65's play and first measurements: `archive/beavers-design65.md` (valleys 
 - **Dam, lodge and the swimming beaver**, and the mark that points to beaver news: `beaver-look.md`.
 - **Arrival note:** a one-line plate in the hint's place for one season (5 s at least, B-024), "Beavers have dammed a stream", with no
   button (the sheet key's spot rule, `hint.place`). Widths checked at 320 px.
-- **Close sites** show a dotted ring (Beavers 2, below; Q-035).
+- **Close sites** show a dotted ring while beavers are being placed (`beaver-rings.md`, Build 141).
 
 ## Saved
-`forest.beavers`: up to `BEAVER_MAX` × 3 numbers (dam cell, year come, flags), kept with the trees and wetlands as
+`forest.beavers`: up to 2 × `BEAVER_MAX` × 3 numbers (dam cell, year come, flags), kept with the trees and wetlands as
 D-238 did (the Worker owns all three; one reply a season carries them; the save already writes the trees).
 `SAVE_FORMAT` 6 → 7, an upgrade step that starts with no colonies, plus a test. The dam itself is land (saved).
 A stroke sent while the Worker built a dam may cover it for a season; the colony tops it up the next year.
@@ -55,10 +55,8 @@ Beavers 1 (PR 66, D-242): measured and tested as in `archive/beavers1-built.md` 
   the stream wears it down by its own rule, the pond drains, and its silt is left as rich flat ground (a meadow);
   the wetland fades after 3 dry years. When the wood grows back the site is ready again: a cycle over decades.
 - **Invite (Q-035 a):** a close site shows a dotted ring; the Animals tool beside Plant (Invite until Build 133, `animals.md`), Beavers, then a tap on a ring, brings
-  a colony the next spring if the cap allows (keyboard I; 44 px targets). Built: rings at fit streams with half of
-  `BEAVER_WOOD` or more, the most wooded first, `BEAVER_APART` apart, as many as the cap leaves; 12 px dotted in
-  brown on a pale band, solid with the lodge once invited; a tap within 22 px; I steps the brush between rings, Enter invites. The
-  Worker sends rings each season (not saved; a loaded page finds them itself, Audit 140); the invite is (`forest.invite`, format 8). At 320 px Raise and Lower
+  a colony the next spring (keyboard I; 44 px targets). Which streams get a ring, how long it stands and whose colonies count: `beaver-rings.md` (Build 141). 12 px dotted in
+  brown on a pale band, solid with the lodge once invited; a tap within 22 px; I steps the brush between rings, Enter invites. At 320 px Raise and Lower
   share a button.
 - **Measured** (256², seeds 1 to 4, 100 years): stays 14 to 61 years left alone (novice; aim 20 to 60), 3 to 47 by a
   small streamside wood; back within 12 cells 7 to 70 years after (aim 50 to 150); a left dam's crest under half in 1

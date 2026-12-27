@@ -13,7 +13,7 @@ Status: button, plate and lines are **Confirmed** by the owner from a mock-up (2
 - Over it one line, on the same paper with the same thin ink border; it takes no taps, they reach the map:
   - Salmon: "Tap a lake or river to add salmon"
   - Beavers: "Tap a brown dotted circle: beavers come next spring"
-  - Beavers, no such circle: "No brown circle yet: beavers need woods by a stream"; with `BEAVER_MAX` colonies: "This valley has all the beavers it can hold"
+  - Beavers, no such circle: "No brown circle yet: beavers need woods by a stream"; with the player's three placed (D-322): "All 3 of your beaver families live here"
 
 ## Settled in the build (Claude-led)
 - **320 px:** the tight bar (320 to 360 px) has 12.5 px letters, 1 px beside each word and no side margins: one row, 44 px targets (tested with letters 7% wider).
@@ -21,8 +21,8 @@ Status: button, plate and lines are **Confirmed** by the owner from a mock-up (2
 
 | Chosen | red ring | brown ring | water | dry land |
 | --- | --- | --- | --- | --- |
-| Salmon | they climb there | "choose Beavers, then tap it" | 20 salmon, and how they will fare | "No water here" |
-| Beavers | "choose Salmon, then tap it" | they come next spring | "For salmon, choose Salmon" | where, or what they need |
+| Salmon | they climb there | not shown (Build 141): as the ground under it | 20 salmon, and how they will fare | "No water here" |
+| Beavers | not shown: as the ground under it | they come next spring | "For salmon, choose Salmon" | where, or what they need |
 
 - **The red rings' note** says "Tap it with Animals". The player's words say "circle" for both rings, as the owner's line does.
 - **The brown rings** have a pale band under brown dots (`BEAVER_RING_PALE`, `BEAVER_RING_INK`), as the red ones: dark on dark trees they could not be found.

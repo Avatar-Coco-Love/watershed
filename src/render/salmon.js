@@ -40,6 +40,7 @@ export function drawChevrons(ctx, forest, view, x0, y0, x1, y1) {
 // the way cell in the red ink, a small chevron inside pointing up the page; the ring invited, solid, its chevron bolder.
 export function fishRingMarks(forest, view, size = forest.size) {
   const k = view.side / size, out = [];
+  if (forest.calling !== undefined && forest.calling !== 'salmon') return out; // only while Animals is chosen with Salmon (Build 141)
   for (const c of forest.fishRings || []) out.push({ cell: c, x: view.x + (c % size + 0.5) * k, y: view.y + (Math.floor(c / size) + 0.5) * k, invited: c === forest.fishInvite });
   return out;
 }

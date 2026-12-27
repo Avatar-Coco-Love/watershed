@@ -60,7 +60,10 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Builds 136 to 138: moved word for word to `archive/roadmap-done.md`. Built: `systems/news.md`, `systems/valley-now.md`
 - [x] Build 139 (B-035): moved word for word to `archive/roadmap-done.md`. Built: `decisions/frame.md` D-320
 - [x] Audit 140 (B-036 to B-038; D-321)
-- [ ] Build 141: a growing wood at 10× runs lighter: the heaviest scenario of `npm run perf` (work p95 13 to 20 ms, budget 8). Profile that scenario first, cut its top
+- [x] Build 141: the beavers' circles stay put, and only yours count (playtest; `systems/beaver-rings.md`, D-322, D-323)
+- [ ] Build 142: the land changes slower over the years (playtest): a year at 1× three times longer (2 minutes; owner)
+- [ ] Build 143: the land itself changes about 3× slower a year (owner)
+- [ ] After 143: a growing wood at 10× runs lighter: the heaviest scenario of `npm run perf` (work p95 13 to 20 ms, budget 8). Profile that scenario first, cut its top
   cost with the map looking the same, compare 3 runs each in turn; nothing found in 60 minutes: write down what was tried. Then the Debt line on news marks if there is room
 
 ## Later (order to be decided in Design PRs)

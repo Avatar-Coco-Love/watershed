@@ -89,3 +89,6 @@ Moved word for word from `PROGRESS.md` in Build 128:
 
 ## Moved in Audit 140 (word for word from PROGRESS)
 - **Play 0.3.137** at 10×, woods planted: when a fire starts, do you see where? Is ten seconds of ring right?
+
+## Moved in Build 141 (word for word from PROGRESS)
+- **Play 0.3.138:** plant a wood, then Menu → Time-lapse: does its last picture look like your valley now?

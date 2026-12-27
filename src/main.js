@@ -89,11 +89,11 @@ const link = makeWaterLink({ size: terrain.size, seed, land: terrain.land, heigh
 // The tree marks (ui/treework.js, Build 59): taken on the worn land's terms, redrawn a block a frame.
 const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), marks: b => marksKey(forest, water && water.depth, view, b), arrived: c => swim.news(c, 'beavers'), left: c => swim.news(c, 'left'),
   ran: () => swim.point(gravelSpot(forest.gravel, terrain.size), key.ran(), 'salmon'), // Salmon 1: a valley's first run; Build 128: or its return; Build 136: and where
-  fedBanks: () => key.tell('fed'), news: w => key.news(w) }); // Salmon 2: the banks fed
+  fedBanks: () => key.tell('fed'), news: w => key.news(w), lost: () => key.tell('inviteLost') }); // Salmon 2: the banks fed
 // § animals (ui/invite.js; the tool `invite`): a tap adds salmon, or on a site's ring brings beavers the next spring.
 const invite = makeInvite(forest, terrain.size, { link, animal: () => game.animal, tell: (w, text) => key.tell(w, text), relines: b => relines(b), box: treeWork.box,
   water: () => water, height: terrain.height, stocked: (list, spots, pale) => treeWork.stocks(list, spots, pale) });
-invite.show(); // a loaded valley shows its fish and its brown rings at once
+invite.show(); // a loaded valley shows its fish at once
 const planter = makePlant(forest, terrain.size, { soil, water: () => water, planted: b => treeWork.planted(b), relines: b => relines(b),
   forestShown: () => sheets.shown === 'forest', paintForest: b => { const w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1;
     renderForestSheet(waterImg, terrain.size, forest, soil.depth, water.depth, b); putWater(b.x0, b.y0, w, h); compose(b.x0, b.y0, w, h); } });
@@ -313,7 +313,7 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min(C.MAX_FRAME_SECONDS, Math.max(0, (now - last) / 1000)); last = now;
   if (tickClock(game.clock, dt)) hud.updateClock();
-  hint.tick(dt, game); key.sync(); brushes.sync();
+  hint.tick(dt, game); key.sync(); brushes.sync(); treeWork.calling(game.tool === 'invite' ? game.animal : ''); // circles show only for their animal (Build 141)
   if (game.sheet !== sheets.shown) sheets.show();
   link.tick(waterTarget());
   // Repaint the water once enough has changed: WATER_REDRAW_STEPS new steps, and not more often than WATER_REDRAW_SECONDS.

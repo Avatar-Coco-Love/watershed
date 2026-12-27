@@ -2,6 +2,13 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.142 (2026-12-27)
+- **The beavers' circles stay put.** They used to come and go with every season. Now a brown circle stands for years, often decades, and goes only if its woods or its stream are truly gone.
+- **A tap on a circle always works.** Beavers come there the next spring, and you can tap more than one.
+- **Only your beavers count.** You have three places of your own. Beavers that come by themselves no longer take them, so a valley can hold six families. When your three are placed, the line over the buttons says so. In a valley you
+  already have, all three places are free.
+- **A calmer map.** Circles show only when you choose Animals: the brown ones with Beavers, the red ones with Salmon. The first time beavers could live in your valley, a line tells you where to look.
+
 ## v0.3.141 (2026-12-27)
 - **A paused valley opens as you left it.** The brown circles for beavers are there at once; they used to be missing until the next season, and Animals said there were none.
 - When you pause, the rivers finish drawing sooner, and the map shows the very last water.
@@ -90,6 +97,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
   used to run ruler-straight. The meadows are a touch steeper, so the rivers still find the sea on about three valleys in four.
 - Your saved valley keeps its land. A numbered valley (a link, or Today's valley) started from now on gets the new meadows.
 
-## v0.3.123 (2026-12-23)
-- **Nothing you see changes yet.** The odd little towers that rise in the lakes come from floods dropping all their soil on
-  one spot. A version that spreads it over the lake bed is ready, but it changed some rivers more than it should, so it stays off for now.

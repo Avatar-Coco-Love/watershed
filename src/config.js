@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md); the sound's in config-sound.js, read through this file. Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.141';
+export const VERSION = '0.3.142';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -54,7 +54,7 @@ export const BRUSH_PATH_MAX = 64;   // points shaped along one frame's drag at m
 export const BRUSH_KEY = 'watershed.brush'; // the sizes and speed chosen, beside the save
 export const BRUSH_SIDE_PX = 140;   // the size plate goes beside the map where there is this much room (its 130 and a margin), else over the bar
 export const BRUSH_RING_MIN_PX = 5; // the ring is never drawn smaller than this, so a fine brush still shows
-export const BRUSH_LINES_MS = 100, THIN_TURN_EVERY = 4; // while held, contour lines under the brush are redrawn this often, as 1-pixel drafts (D-218); after the lift, every this many free frames redraws them at full width (D-320)
+export const BRUSH_LINES_MS = 100, THIN_TURN_EVERY = 4; // while held, contour lines under the brush are redrawn this often, as 1-pixel drafts (D-218); after the lift, every this many free frames redraws them at full width (D-322)
 export const CURSOR_STEP = 4;       // cells the keyboard brush moves per arrow press
 
 // § time (D-103). SEASON_SECONDS is a placeholder until Q-005 is answered.
@@ -63,7 +63,7 @@ export const SPEEDS = [1, 3, 10];
 export const MAX_FRAME_SECONDS = 0.25; // a long frame (tab hidden, slow phone) never jumps the clock more than this
 
 // § save (D-205). One valley, kept in localStorage. Bump SAVE_FORMAT when the save shape changes (and add an upgrade).
-export const SAVE_FORMAT = 15;  // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers; 8: and an invite; 9: and the salmon run; 10: and a salmon invite; 11: and the flow, the red rings and the fed banks (Audit 70); 12: and the snow (Snowmelt 1); 13: tree ages in 16 bits (Build 101); 14: and the land it was made as (Build 109); 15: and the salmon put in by hand (Build 114)
+export const SAVE_FORMAT = 16;  // 2: the valley's water is kept too (an older save starts dry); 3: and its soil (D-213); 4: and its trees; 5: and its fires and scars; 6: and its wetlands; 7: and its beavers; 8: and an invite; 9: and the salmon run; 10: and a salmon invite; 11: and the flow, the red rings and the fed banks (Audit 70); 12: and the snow (Snowmelt 1); 13: tree ages in 16 bits (Build 101); 14: and the land it was made as (Build 109); 15: and the salmon put in by hand (Build 114); 16: and the brown rings, with every site invited (Build 141)
 export const FLOW_SAVE_MAX = 0.05; // the strongest season-long flow a save keeps exactly (Audit 70; rivers reach ~0.011 at 256²)
 export const SAVE_KEY = 'watershed.valley';
 
@@ -285,7 +285,7 @@ export const MARSH_DENSITY = 0.55;  // share of tree-mark spots on a wetland tha
 // BEAVER_FLOW times it, water under BEAVER_DEEP), gentle (surface drop under MEANDER_SLOPE, bed two cells apart under
 // twice that), with cover summed over the square within BEAVER_REACH of BEAVER_WOOD or more. Proposed numbers (Shared:
 // balance; Q-034 a), measured in the spec (D-242).
-export const BEAVER_MAX = 3;        // colonies at a time in a valley (Q-034 a)
+export const BEAVER_MAX = 3;        // colonies the player can place, and as many more that come by themselves (D-322)
 export const BEAVER_FLOW = 6;
 export const BEAVER_DEEP = 0.03;
 export const BEAVER_REACH = 4;
@@ -301,6 +301,15 @@ export const BEAVER_LEAVE = 0.5;
 // Build 74 (Q-038 a, Confirmed: D-125): each water step a kept dam lets this share of the water just upstream of each of
 // its cells seep to the cell below (Proposed; measured with tools/beaver-run.cjs).
 export const BEAVER_LEAK = 0.05;   // 0.02 hardly showed; 0.1 drained most ponds (D-248)
+// Build 141 (systems/beaver-rings.md, D-323): a brown ring is chosen once a year and stays put. It goes only when its place
+// has failed limits BEAVER_RING_EASE times looser, or its wood fallen under BEAVER_RING_WOOD of BEAVER_WOOD, for
+// BEAVER_RING_YEARS in a row, or the wood is all but gone (BEAVER_RING_BARE of it); one that never got ready in
+// BEAVER_RING_STAY years gives way to a ready site.
+export const BEAVER_RING_EASE = 3;
+export const BEAVER_RING_WOOD = 0.4;
+export const BEAVER_RING_YEARS = 5;
+export const BEAVER_RING_BARE = 0.2;
+export const BEAVER_RING_STAY = 10;
 export const BEAVER_RING_PX = 12;  // a site's dotted ring, radius in CSS px (Claude-led look)
 export const BEAVER_RING_INK = '#7a451a', BEAVER_RING_PALE = 'rgba(246, 240, 226, 0.85)'; // its dots, a clear brown, and the pale band under them (Build 133)
 export const BEAVER_HIT_PX = 22;   // a tap this near a ring's centre invites (a 44 px target)

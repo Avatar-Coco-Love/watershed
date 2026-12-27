@@ -138,11 +138,12 @@ function drawMarks(ctx, m, sizes) {
   ctx.fill();
 }
 // § rings (Beavers 2, Claude-led look): a site a colony could be invited to, a dotted circle BEAVER_RING_PX round its
-// stream cell in brown; the site invited, a solid circle with the lodge inside. On every sheet.
+// stream cell in brown; the site invited, a solid circle with the lodge inside. On every sheet. Only while the Animals tool
+// is chosen with Beavers (`forest.calling`, ui/treework.js; none set: always, as on the signs); an invited one always (Build 141).
 export function ringMarks(forest, view, size = forest.size) {
   const k = view.side / size, out = [];
-  for (const c of forest.rings || []) out.push({ cell: c, x: view.x + (c % size + 0.5) * k, y: view.y + (Math.floor(c / size) + 0.5) * k, invited: c === forest.invite });
-  return out;
+  for (const c of forest.rings || []) out.push({ cell: c, x: view.x + (c % size + 0.5) * k, y: view.y + (Math.floor(c / size) + 0.5) * k, invited: (forest.invites || []).includes(c) });
+  return forest.calling === undefined || forest.calling === 'beavers' ? out : out.filter(m => m.invited);
 }
 export function drawRings(ctx, forest, view, x0, y0, x1, y1) {
   const R = C.BEAVER_RING_PX, marks = ringMarks(forest, view).filter(m => m.x + R + 3 >= x0 && m.x - R - 3 <= x1 && m.y + R + 3 >= y0 && m.y - R - 3 <= y1);

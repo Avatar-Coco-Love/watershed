@@ -25,8 +25,9 @@ const same = (a, b) => a.length === b.length && a.every((v, k) => v === b[k]);
 // `arrived(cell)` hears of each colony new since the last reply (sim/beaver.js), for the note (ui/key.js); `left(cell)` of
 // each that left (Beavers 2); `marks(box)` gives one number for the marks a block shows now (render/forest.js marksKey; null:
 // every block is relined); `ran()` of a run of salmon in a valley that had none (Salmon 1); `fedBanks()` of a run
-// that fed the banks (once, and not in the first run's season; Salmon 2).
-export function makeTreeWork(forest, size, { onScreen, relines, marks = null, arrived = null, left = null, ran = null, fedBanks = null, news = null }) {
+// that
+// fed the banks (`lost(cell)`: an invited site that got no beavers, Build 141; once, and not in the first run's season; Salmon 2).
+export function makeTreeWork(forest, size, { onScreen, relines, marks = null, arrived = null, left = null, ran = null, fedBanks = null, news = null, lost = null }) {
   const n = size, CH = C.CONTOUR_CHUNK, per = Math.ceil(n / CH);
   // The marks key each block was last stroked with (by block index), and those relined but not yet stroked.
   let shown = new Map(), pend = new Map();
@@ -42,7 +43,7 @@ export function makeTreeWork(forest, size, { onScreen, relines, marks = null, ar
       pend.clear(); // new trees: keys taken before them are not what will be stroked
       forest.cover = r.cover; forest.age = r.age; forest.dead = r.dead; if (r.wet) forest.wet = r.wet;
       if (r.beavers) tw.beavers(r.beavers);
-      if (r.rings) tw.rings(r.rings, r.invite);
+      if (r.rings) tw.rings(r.rings, r.invites, r.ringAge);
       if (r.salmon) tw.salmon(r.salmon, r.gravel || [], r.share || 0, r.fed || []);
       if (r.fishRings) tw.fishRings(r.fishRings, r.fishInvite);
       if (r.stocks) { tw.stocks(r.stocks, r.fishSpots || [], r.fishPale || []); forest.room = r.room; }
@@ -63,14 +64,21 @@ export function makeTreeWork(forest, size, { onScreen, relines, marks = null, ar
       if (arrived) for (const c of came) arrived(c);
       if (left) for (const c of gone) left(c);
     },
-    // Beavers 2: the rings (sites one could invite a colony to) and the site invited (or −1), as the Worker has them;
-    // a ring that came, went or changed is relined.
-    rings(list, invite = -1) {
-      const old = forest.rings || [], was = forest.invite, on = new Set(list), had = new Set(old);
-      forest.rings = list; forest.invite = invite;
-      const moved = [...old.filter(c => !on.has(c)), ...list.filter(c => !had.has(c))];
-      if (was !== invite) moved.push(was, invite);
-      tw.add(moved.filter(c => c >= 0).map(c => tw.box(c)));
+    // Beavers 2: the rings (sites one could invite a colony to) and the sites invited, as the Worker has them; a ring that
+    // came, went or changed is relined. An invite that brought no beavers (its wood gone) is told to `lost` (Build 141).
+    rings(list, invites = [], age = []) {
+      const old = forest.rings || [], was = forest.invites || [], homes = (forest.beavers || []).filter((_, q) => q % 3 === 0);
+      forest.rings = list; forest.invites = invites; forest.ringAge = age;
+      const other = (a, b) => a.filter(c => !b.includes(c));
+      tw.add([...other(old, list), ...other(list, old), ...other(was, invites), ...other(invites, was)].map(c => tw.box(c)));
+      if (lost) for (const c of other(was, invites)) if (!homes.includes(c)) lost(c);
+    },
+    // Build 141: the rings show only while the Animals tool is chosen with their animal ('beavers', 'salmon', or '' for
+    // neither; render/forest.js); a change relines them, first in the queue.
+    calling(name) {
+      if (forest.calling === name) return;
+      forest.calling = name;
+      tw.add([...forest.rings || [], ...forest.fishRings || []].map(c => tw.box(c)), true);
     },
     // Salmon 1: the run as the Worker has it (sim/salmon.js). The blocks under the chevrons that came or went are
     // relined (a chevron reaches SALMON_PX past its cell, ~4 cells at the widest view); a valley that had no run at all
@@ -124,8 +132,8 @@ export function makeTreeWork(forest, size, { onScreen, relines, marks = null, ar
     // Blocks of marks to redraw, each block queued once; `first` puts them at the head of the queue. Only blocks queued
     // for the trees alone (`trees`) may be passed over: anything else queued on the same block makes it a must.
     add(boxes, first = false) {
-      const have = new Map(tw.queue.map(b => [b.x0 + ',' + b.y0, b])), fresh = [];
-      for (const b of boxes) { const q = have.get(b.x0 + ',' + b.y0); if (!q) fresh.push(b); else if (!b.trees) q.trees = false; }
+      const id = b => `${b.x0},${b.y0},${b.x1},${b.y1}`, have = new Map(tw.queue.map(b => [id(b), b])), fresh = []; // whole boxes: a ring's is wider than a block at its corner (B-039)
+      for (const b of boxes) { const q = have.get(id(b)); if (!q) fresh.push(b); else { if (!b.trees) q.trees = false; if (first) { tw.queue.splice(tw.queue.indexOf(q), 1); fresh.push(q); } } } // `first` moves one already waiting too
       if (first) tw.queue.unshift(...fresh); else tw.queue.push(...fresh);
       if (boxes.length) pend.clear(); // the valley changed: keys taken before it are not what will be stroked
     },

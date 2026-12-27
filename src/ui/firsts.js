@@ -14,6 +14,7 @@ export const FIRSTS = {
   fire: 'Fire! Water, marsh and bare rock stop it. The ash feeds the soil',
   wet: 'A wet year: heavy rain. Rivers spread over flat ground and leave new soil',
   dry: 'A dry year: little rain. Streams shrink, and lightning can start fires',
+  circle: 'Beavers could live by your woods: tap Animals, then Beavers', // Build 141: the circles show only there
   marsh: 'Blue tufts are marsh: soaked ground that holds water and never burns',
   snow: 'White with blue dots is snow. It melts into the rivers in spring',
 };
@@ -28,7 +29,8 @@ function enough(list, need, is) {
   return counted.get(list);
 }
 export function seen(signs, water, forest) {
-  return k => k === 'marsh' ? enough(forest.wet, C.FIRST_MARSH_CELLS, isWet)
+  return k => k === 'circle' ? (forest.rings || []).length > 0 && forest.calling !== 'beavers'
+    : k === 'marsh' ? enough(forest.wet, C.FIRST_MARSH_CELLS, isWet)
     : k === 'snow' ? !!water && !!water.snow && enough(water.snow, water.snow.length * C.FIRST_SNOW_SHARE, s => s > C.SNOW_SHOW)
     : !!signs[k];
 }
