@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.140 (2026-12-27)
+- **Lines go back to full width soon after you lift.** While you shape or plant, the map's lines are drawn thin to keep up with your finger. In a big wood at 10×
+  some stayed thin until you paused; now they are put right in about two or three seconds, those nearest your brush first.
+- A second stroke right after the first no longer leaves the first one's lines thin.
+
 ## v0.3.139 (2026-12-27)
 - **See how your valley fares.** Open the Menu: under the survey sheet's name a line gives your woods and wetlands as a share of the map, this
   year's salmon run and how many beaver families live there. Look again some years later to see what has changed.
@@ -86,10 +91,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 ## v0.3.122 (2026-12-23)
 - **Nothing you see changes yet.** The straight lines across the meadows of new valleys can now curve like the land round
   them, but fewer rivers reached the sea, so it stays off until that is settled.
-
-## v0.3.121 (2026-12-23)
-- **Pinching with Invite chosen no longer puts salmon in.** Zooming in dropped 20 fish, or an invite, under your first finger.
-  Invite now acts when you lift the finger, so you can slide to the right spot first; slide off the map to change your mind.
-- **Adding salmon is instant** on a phone, also with many lakes stocked (it could stutter for a moment).
-- **Fish are always drawn whole:** one that came or went could leave a neighbour cut in half.
-- **Holding a letter key does its job once** on a computer: a held W no longer flickers between map and water, nor M the menu.

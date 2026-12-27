@@ -124,7 +124,7 @@ async function run() {
     for (let i = 0; i < 30; i++) { await touch('touchMove', [[cx + 20 * Math.sin(i / 4), cy + 20 * Math.cos(i / 5)]]); await page.waitForTimeout(20); }
     const d1 = await page.evaluate(() => window.__ws.drafts);
     await touch('touchEnd', []);
-    await page.waitForFunction(() => window.__ws.sharpQueue === 0, null, { timeout: 5000 }).catch(() => {});
+    await page.waitForFunction(() => window.__ws.thinLines === 0, null, { timeout: 5000 }).catch(() => {});
     await page.waitForTimeout(150);
     const sharp = await page.evaluate(async () => {
       const c = document.getElementById('map'), g = c.getContext('2d'), grab = () => g.getImageData(0, 0, c.width, c.height).data;

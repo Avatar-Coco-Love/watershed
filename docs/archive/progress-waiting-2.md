@@ -83,3 +83,6 @@ Moved word for word from `PROGRESS.md` in Build 128:
 
 ## Moved in Build 138 (word for word from PROGRESS)
 - **Play 0.3.134:** tap Animals: is it clear what Salmon and Beavers do, and can you find the brown circles?
+
+## Moved in Build 139 (word for word from PROGRESS)
+- **Play 0.3.135:** Menu → How to play, scroll to the signs: is each one like what you see on the map?
