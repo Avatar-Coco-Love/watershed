@@ -39,6 +39,16 @@ async function run() {
     check('the fire line does not wait 2 years; it waits for what is up, and the others wait still', pick(5.3, ['fire'], true) === null && pick(5.3, ['wet']) === null && pick(5.3, ['fire', 'wet']) === 'fire' && pick(6, ['wet']) === null);
   }
 
+  // § two kinds off the screen the same way (B-036, Audit 140)
+  {
+    const P = await import('../src/ui/points.js'), box = { x: 0, y: 100, w: 390, h: 600 }, put = (list, taken = []) => { for (const [x, y, kind] of list) { const p = P.pointAt(x, y, box); taken.push({ ...(P.besideOthers ? P.besideOthers(p, kind, taken, box) : p), kind }); } return taken; };
+    const apart = l => l.every((a, i) => l.every((b, j) => i === j || a.kind === b.kind || Math.hypot(a.x - b.x, a.y - b.y) >= (C.POINT_APART || 52) - 1e-6)), inside = l => l.every(p => p.x >= 34 && p.x <= 356 && p.y >= 134 && p.y <= 666);
+    const three = ['beavers', 'salmon', 'fire'], left = put(three.map(k => [-80, 300, k])), corner = put(three.map(k => [900, 2000, k])), top = put(three.map(k => [200, -50, k]));
+    check('three kinds the same way off the left edge, a corner or the top stand apart, on the edge', [left, corner, top].every(l => apart(l) && inside(l)) && left.every(p => p.x === 34) && corner.every(p => p.x === 356) && top.every(p => p.y === 134), JSON.stringify([left, corner, top]));
+    const same = put([[-80, 300, 'fire'], [-80, 300, 'fire'], [100, 300, 'salmon']]);
+    check('two fires the same way share a spot; a mark on the screen stays on its spot', same[0].y === same[1].y && same[2].x === 100 && same[2].y === 300);
+  }
+
   let chromium;
   try { ({ chromium } = require('playwright')); } catch (_) { check('playwright is available', false, 'npm i --no-save playwright'); return out; }
   const srv = await serve(), browser = await chromium.launch(), errors = [];

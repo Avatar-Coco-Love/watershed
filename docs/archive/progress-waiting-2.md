@@ -86,3 +86,6 @@ Moved word for word from `PROGRESS.md` in Build 128:
 
 ## Moved in Build 139 (word for word from PROGRESS)
 - **Play 0.3.135:** Menu → How to play, scroll to the signs: is each one like what you see on the map?
+
+## Moved in Audit 140 (word for word from PROGRESS)
+- **Play 0.3.137** at 10×, woods planted: when a fire starts, do you see where? Is ten seconds of ring right?

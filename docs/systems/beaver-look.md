@@ -16,7 +16,7 @@ One wood by a stream: all 8, first in Years 7 to 13. So the rules work and nothi
 
 ## § the drawing (from the approved mock-up; CSS px)
 `k` is the CSS px a cell takes; `z` = k ÷ 5, kept between 1.2 and 2.4 (the approved picture is at z = 2.4). `u` is downstream, `p` along the dam, unit vectors as in
-`damMarks` (`src/render/forest.js`; p = (−u.y, u.x)); its `lx, ly` is the lodge point just upstream of the dam. Ink: rgb(70, 52, 30). Round line ends.
+`damMarks` (`src/render/beaver.js`; p = (−u.y, u.x)); its `lx, ly` is the lodge point just upstream of the dam. Ink: rgb(70, 52, 30). Round line ends.
 - **Dam:** two logs along the dam's whole length, 1.5z either side of its middle line, 1.8z thick. Across them n + 1 sticks, z thick, evenly spaced, n = the length
   ÷ 5z, rounded, at least 3. Each runs from 3.5z upstream to 4z downstream and leans: its upstream end moved 2z along p and its downstream end 2z the other way,
   the sign turning at every stick, so they read as a zigzag.

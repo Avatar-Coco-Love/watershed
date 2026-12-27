@@ -34,6 +34,8 @@ A mock-up with today's ring on the burning cell reads at once (seen at 390×844)
 marks once; the next reply of the same year does not; 5 groups give 3 rings; a save opened mid-fire marks nothing; the fire line comes 5 s after a dry line; off screen gives
 the arrow; the ring stays when the fire is out; the first run marks a gravel cell. It must fail on 0.3.136.
 
+**Side by side (B-036, Audit 140):** marks of two kinds off the screen the same way stand `POINT_APART` 52 px apart along the edge; two of one kind may share a spot.
+
 ## Not chosen
 Moving the view to the fire (the view is the player's, D-317); slowing or pausing the clock at a fire (mechanics, Shared); bigger flames at the
 widest view (the marks are to scale, and the fire is gone before the eye finds it); a ring on the red-circle note (it is a ring already).

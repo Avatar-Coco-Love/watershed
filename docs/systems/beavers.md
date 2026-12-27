@@ -58,7 +58,7 @@ Beavers 1 (PR 66, D-242): measured and tested as in `archive/beavers1-built.md` 
   a colony the next spring if the cap allows (keyboard I; 44 px targets). Built: rings at fit streams with half of
   `BEAVER_WOOD` or more, the most wooded first, `BEAVER_APART` apart, as many as the cap leaves; 12 px dotted in
   brown on a pale band, solid with the lodge once invited; a tap within 22 px; I steps the brush between rings, Enter invites. The
-  Worker sends rings each season (not saved); the invite is (`forest.invite`, format 8). At 320 px Raise and Lower
+  Worker sends rings each season (not saved; a loaded page finds them itself, Audit 140); the invite is (`forest.invite`, format 8). At 320 px Raise and Lower
   share a button.
 - **Measured** (256², seeds 1 to 4, 100 years): stays 14 to 61 years left alone (novice; aim 20 to 60), 3 to 47 by a
   small streamside wood; back within 12 cells 7 to 70 years after (aim 50 to 150); a left dam's crest under half in 1

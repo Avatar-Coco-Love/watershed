@@ -21,6 +21,19 @@ export function pointAt(x, y, box, pad = 34) {
   const X = Math.min(x1, Math.max(x0, x)), Y = Math.min(y1, Math.max(y0, y));
   return { on: false, x: X, y: Y, angle: Math.atan2(y - Y, x - X) };
 }
+// Marks of two kinds off the screen the same way would lie on one spot, the later over the other (B-036): it stands POINT_APART
+// px or more along the edge instead, on the nearer free side. Two of a kind may share: they say the same. `taken`: marks placed.
+export function besideOthers(at, kind, taken, box, pad = 34) {
+  if (at.on) return at;
+  const side = at.x <= box.x + pad || at.x >= box.x + box.w - pad, hits = p => taken.some(t => !t.on && t.kind !== kind && Math.hypot(t.x - p.x, t.y - p.y) < C.POINT_APART);
+  const lo = (side ? box.y : box.x) + pad, hi = (side ? box.y + box.h : box.x + box.w) - pad, from = side ? at.y : at.x;
+  for (let step = 0; from - step >= lo || from + step <= hi; step += 4) for (const v of [from + step, from - step]) {
+    if (v < lo || v > hi) continue;
+    const p = side ? { ...at, y: v } : { ...at, x: v };
+    if (!hits(p)) return p;
+  }
+  return at;
+}
 // The run's spot: the gravel cell nearest the middle of it all, or −1 with none. `gravel` is [cell, way, ...] (sim/salmon.js).
 export function gravelSpot(gravel, size) {
   if (!gravel || !gravel.length) return -1;
@@ -52,11 +65,12 @@ export function makePoints(size, { view, box, key }) {
       for (let i = spots.length - 1; i >= 0; i--) { const p = spots[i]; p.age += dt; if (p.age >= C.POINT_SECONDS && key.note !== NOTES[p.which]) { p.el.remove(); spots.splice(i, 1); } }
       if (!spots.length) return;
       const v = view(), k = v.side / size, b = box(), edge = { x: 0, y: b.y, w: window.innerWidth, h: b.h };
+      const taken = [];
       for (const p of spots) {
-        const at = pointAt(v.x + (p.cell % size + 0.5) * k, v.y + (Math.floor(p.cell / size) + 0.5) * k, edge), cls = at.on ? 'point' : 'point off';
+        const at = besideOthers(pointAt(v.x + (p.cell % size + 0.5) * k, v.y + (Math.floor(p.cell / size) + 0.5) * k, edge), p.kind, taken, edge), cls = at.on ? 'point' : 'point off';
         if (p.el.className !== cls) p.el.className = cls;
         if (at.on) p.el.style.setProperty('--r', 26 * markZ(k) + 'px'); else p.arrow.style.transform = `rotate(${at.angle}rad)`;
-        put(p, at.x, at.y);
+        put(p, at.x, at.y); taken.push({ ...at, kind: p.kind });
       }
     },
     has: kind => spots.some(p => p.kind === kind),

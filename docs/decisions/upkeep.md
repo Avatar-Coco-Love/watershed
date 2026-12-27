@@ -71,3 +71,9 @@ At 10× more blocks of land move each season than frames can redraw. The queue w
 two thirds of the map never got a turn. Blocks that wait now keep their place (`ui/wornwork.js`), one on screen and one off it a frame. An audit
 now also pauses an old valley, saves, opens it again and compares the two pictures: that is how this was seen; the queue
 dates from Build 11. Not chosen: more blocks a frame (each strokes lines: the frame's cost); the biggest change first (a slow change may never come).
+
+### D-321 The sound's numbers in a file of their own; a paused map is brought up to date (Claude: code, Audit 140; B-036 to B-038)
+`src/config.js` was at 499 of 500 lines. Its sound sections are now `src/config-sound.js`, passed on by `config.js`, so nothing that reads a number changed; no valley
+reads them, so changing one no longer makes saved sweeps stale. `config.js`: 458 lines. Not chosen: the look's numbers first (many sections, more to keep in step);
+the salmon's (the sweep tools set numbers in `config.js` by name). Paused, the last water is painted and river ink takes every shore turn; a load finds the
+brown rings itself. Not chosen: saving the rings (a new save format for what 1 to 5 ms finds again); faster ink at 10× too (dearer frames).

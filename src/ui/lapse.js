@@ -46,6 +46,18 @@ export function loadStore(seed, fresh = false) {
   return { meta, frames };
 }
 
+// The store can be ahead of the save (a frame is written at once, the save up to 15 s later: 4 years at 10×), and a page that
+// died in between opens on the older year. What was noted after it never happened in this valley (B-037, Audit 140): dropped,
+// so those years are noted again as they come.
+export function dropAfter(meta, frames, year) {
+  const late = meta.years.filter(y => y > year), marks = meta.marks.filter(m => m[0] <= year);
+  if (!late.length && marks.length === meta.marks.length) return;
+  for (const y of late) { frames.delete(y); drop(frameKey(y)); }
+  for (const [kind, seen] of [[DAM, 'dam'], [RUN, 'run']]) if (meta.seen && meta.marks.some(m => m[1] === kind) && !marks.some(m => m[1] === kind)) meta.seen[seen] = false;
+  meta.years = meta.years.filter(y => y <= year); meta.marks = marks;
+  set(C.LAPSE_KEY, JSON.stringify(meta));
+}
+
 // § wiring. hooks: hud (sync), layers() → { land, water, forest, soil } or null, base() → the start land or null (asked
 // of the Worker; gotBase brings it), busy() (the menu is open), opened() (end a held brush), card(canvas) (the picture).
 export function makeLapse(game, hooks, fresh = false) {
@@ -54,6 +66,7 @@ export function makeLapse(game, hooks, fresh = false) {
   const yearLine = $('lapse-year'), scrub = $('lapse-scrub'), knob = scrub.querySelector('.knob'), play = $('lapse-play');
   const ticks = scrub.querySelector('.ticks'), shareBtn = $('lapse-share'), pic = $('lapse-card'), note = $('lapse-note');
   const { meta, frames } = loadStore(game.seed, fresh);
+  dropAfter(meta, frames, clockLabel(game.clock).year);
   let unsaved = [], open = false, wasPaused = false, playing = false, t = 0, last = 0, seenYear = 0, pending = false, side = 0, showingCard = false;
   const canvases = new Map(); // year → its frame drawn small on the shown sheet, kept while the plate is open
   const sheetBtns = SHEETS.map(k => $('lapse-' + k));

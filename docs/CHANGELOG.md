@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.141 (2026-12-27)
+- **A paused valley opens as you left it.** The brown circles for beavers are there at once; they used to be missing until the next season, and Animals said there were none.
+- When you pause, the rivers finish drawing sooner, and the map shows the very last water.
+- Two pieces of news off the screen the same way no longer hide each other: their pictures stand side by side at the edge.
+- If your phone closes the game before it could save, the time-lapse no longer shows years that never happened.
+
 ## v0.3.140 (2026-12-27)
 - **Lines go back to full width soon after you lift.** While you shape or plant, the map's lines are drawn thin to keep up with your finger. In a big wood at 10×
   some stayed thin until you paused; now they are put right in about two or three seconds, those nearest your brush first.
@@ -87,7 +93,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 ## v0.3.123 (2026-12-23)
 - **Nothing you see changes yet.** The odd little towers that rise in the lakes come from floods dropping all their soil on
   one spot. A version that spreads it over the lake bed is ready, but it changed some rivers more than it should, so it stays off for now.
-
-## v0.3.122 (2026-12-23)
-- **Nothing you see changes yet.** The straight lines across the meadows of new valleys can now curve like the land round
-  them, but fewer rivers reached the sea, so it stays off until that is settled.

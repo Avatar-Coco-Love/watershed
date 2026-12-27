@@ -37,3 +37,6 @@ closing, planting and opening again shows the new wood; Year 50 opened in winter
 ## Not chosen
 A score or a grade (goals and what counts as good are the owner's, Q-004); numbers always on the map (calm to hold, pillar 5); an arrow up or down against ten years ago
 (a dry year would read as failure; the time-lapse shows the change); frames every year (ten times the storage).
+
+## Opened on an older save (B-037, Audit 140)
+A frame is written at once, the save up to 15 s later. A page that dies in between opens on the older year: `dropAfter` (`ui/lapse.js`) drops the frames and marks after it.

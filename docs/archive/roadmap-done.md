@@ -373,3 +373,15 @@ From Later:
 - [ ] Build 139: B-035, thin lines after a stroke (Debt, below); then Audit 140
 - **B-035** (Audit 130): in a grown wood at 10×, lines round a finished stroke can stay thin for many seconds: `main.js` § loop gives
   `sharpQueue` a turn only when no land, trees or shores wait. A pause, or the block's next redraw, puts them right. Build 139: `sharpQueue` gets every fourth free frame; `npm run perf` before and after. Claude: code
+
+## Moved in Audit 140 (word for word from ROADMAP M3 and Debt)
+- [ ] Audit 140
+- **B-036** (Build 137): two news marks off the screen the same way stand on one spot at the edge; the later hides the other (`ui/points.js`). Claude: code
+- `src/config.js` is at 499 of its 500 lines (Build 139): the next PR that adds a number splits it by topic. Claude: code
+- [x] PRs 62 to 65 (Wetlands 1 to Design 65): moved word for word to `archive/roadmap-done.md` in Build 71
+- [x] PRs 66 to 69 (Beavers 1 to Salmon 2): moved word for word to `archive/roadmap-done.md` in Build 71
+- [x] Audit 70: moved word for word to `archive/roadmap-done.md` in Design 75
+- [x] PRs 71 to 74 (Meanders 2 to a leaking dam): moved word for word to `archive/roadmap-done.md` in Build 76
+- [x] PRs 75 to 97 (Design 75 to Build 97): moved word for word to `archive/roadmap-done.md` (the last in Build 98)
+- [x] PRs 98 to 112 (Build 98 to Build 112): moved word for word to `archive/roadmap-done.md` in Builds 104 and 112 and Design 115
+- [x] PRs 114 to 116 (Build 114 to Build 116): moved word for word to `archive/roadmap-done.md` in Build 117
