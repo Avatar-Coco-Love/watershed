@@ -6,10 +6,10 @@ import * as C from '../config.js';
 import { setWater, takeWater, finishWater, stepShores, staleRiver } from '../render/shores.js';
 
 // § shore work. `shores` from render/shores.js `makeShores`; `onScreen(box)` says whether a box of cells shows;
-// `relines(box)` redraws the lines over a box; `full()` asks for a whole redraw, lines too (B-033). `now()` gives real ms.
-export function makeShoreWork(shores, { onScreen, relines, full, now = () => performance.now() }) {
+// `relines(box)` redraws the lines over a box; `full()` asks for a whole redraw, lines too (B-033); `still()`: the clock is paused. `now()` gives real ms.
+export function makeShoreWork(shores, { onScreen, relines, full, still = () => false, now = () => performance.now() }) {
   let waiting = null, taking = null, turn = 0, takenAt = -1e9;
-  let riverTurn = 0; // a block whose river alone changed is relined every RIVER_RELINE_EVERY shore turns
+  let riverTurn = 0; // a block whose river alone changed is relined every RIVER_RELINE_EVERY shore turns; paused, every turn
   const sw = {
     // A sweep of the water sheet ended: this water is next to take (a newer one replaces it while it waits).
     give(water) { waiting = water; },
@@ -36,7 +36,8 @@ export function makeShoreWork(shores, { onScreen, relines, full, now = () => per
         if (t.row >= n) { finishWater(shores); taking = null; }
         return;
       }
-      const b = stepShores(shores, C.SHORE_BLOCKS, onScreen) || ++riverTurn % C.RIVER_RELINE_EVERY === 0 && staleRiver(shores, onScreen);
+      // Paused, with no block left to retrace, the rivers need not wait their turn: old river ink stood up to 14 s (Audit 140).
+      const b = stepShores(shores, C.SHORE_BLOCKS, onScreen) || (++riverTurn % C.RIVER_RELINE_EVERY === 0 || still() && !shores.queue.length) && staleRiver(shores, onScreen);
       if (b) relines(b);
     },
   };

@@ -63,6 +63,13 @@ async function run() {
     await to(56, 1); await page.evaluate(() => window.__ws.lapse.open()); const e = await see();
     check('a noted year after today waits: today is the last', e.years.join() === '1,10,20,30,40,50,56' && e.at === 6, JSON.stringify(e)); await page.keyboard.press('Escape');
 
+    // § opened on a save older than the store (a page that died before its save; B-037, Audit 140): what was noted later is dropped
+    await page.evaluate(() => { const m = window.__ws.lapse.meta; m.marks.push([30, 1], [60, 3]); m.seen = { dam: true, run: true }; localStorage.setItem('watershed.lapse', JSON.stringify(m)); window.__ws.game.clock.paused = true; window.__ws.save(); });
+    await page.goto(srv.url); await ready();
+    const late = await page.evaluate(() => { const l = window.__ws.lapse, m = JSON.parse(localStorage.getItem('watershed.lapse')); return [Math.floor(window.__ws.game.clock.seasons / 4) + 1, l.years.join(), m.years.join(), !!localStorage.getItem('watershed.lapse.60'), JSON.stringify(m.marks), m.seen.dam, m.seen.run].join('|'); });
+    check('a store later than the save: its later years and marks go, the rest stays', late === '56|1,10,20,30,40,50|1,10,20,30,40,50|false|[[30,1]]|true|false', late);
+    await to(60, 2); await page.waitForTimeout(200); check('... and Year 60 is noted again when it comes', await page.evaluate(() => window.__ws.lapse.meta.years.includes(60)));
+
     // § Year 500, by itself: from the start, to today
     await to(499, 3); await to(500, 0.1); await page.waitForTimeout(100);
     const f = await page.evaluate(() => [window.__ws.lapse.isOpen, window.__ws.lapse.playing, window.__ws.lapse.at, window.__ws.lapse.years.at(-1)]);

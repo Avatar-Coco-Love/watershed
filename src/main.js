@@ -93,7 +93,7 @@ const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b)
 // § animals (ui/invite.js; the tool `invite`): a tap adds salmon, or on a site's ring brings beavers the next spring.
 const invite = makeInvite(forest, terrain.size, { link, animal: () => game.animal, tell: (w, text) => key.tell(w, text), relines: b => relines(b), box: treeWork.box,
   water: () => water, height: terrain.height, stocked: (list, spots, pale) => treeWork.stocks(list, spots, pale) });
-invite.show(); // a loaded valley shows its fish at once
+invite.show(); // a loaded valley shows its fish and its brown rings at once
 const planter = makePlant(forest, terrain.size, { soil, water: () => water, planted: b => treeWork.planted(b), relines: b => relines(b),
   forestShown: () => sheets.shown === 'forest', paintForest: b => { const w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1;
     renderForestSheet(waterImg, terrain.size, forest, soil.depth, water.depth, b); putWater(b.x0, b.y0, w, h); compose(b.x0, b.y0, w, h); } });
@@ -106,13 +106,18 @@ const fireWork = makeFireWork(forest, terrain.size, { clear: i => { treeWork.cle
   lit: c => swim.point(c, 'fire', 'fire'), marked: () => swim.marked('fire'), year: () => Math.floor(game.clock.seasons / 4 + 1e-9) }); // a new fire's spot (systems/news.md, Build 136)
 const burnt = now => { fireWork.take(now); };
 // Does a box of cells show on screen? (A view change redraws every line and mark it brings on screen.)
-const onScreen = b => { const k = view.side / terrain.size; return view.x + (b.x1 + 2) * k >= 0 && view.y + (b.y1 + 2) * k >= 0 && view.x + (b.x0 - 1) * k <= window.innerWidth && view.y + (b.y0 - 1) * k <= window.innerHeight; };
+// The screen's edges in cells are kept for each view (a resize makes a new one): asked of the page for every block, they cost 1% of a slow phone (Audit 140).
+let edge = null;
+function onScreen(b) {
+  if (!edge || edge.view !== view) { const k = view.side / terrain.size; edge = { view, x0: -view.x / k - 2, y0: -view.y / k - 2, x1: (window.innerWidth - view.x) / k + 1, y1: (window.innerHeight - view.y) / k + 1 }; }
+  return b.x1 >= edge.x0 && b.y1 >= edge.y0 && b.x0 <= edge.x1 && b.y0 <= edge.y1;
+}
 // Redraw only the lines and marks over a box of cells (the land under it is unchanged).
 const relines = box => fr.relines(box);
 const thinWork = makeThinWork(terrain.size, { onScreen, relines, near: () => brush }); // lines a held brush left thin (ui/thinwork.js)
 // § shores (ui/shorework.js, systems/shores.md): the water last swept on is taken a few rows a frame, then its moved
 // shores retraced a few blocks a frame and relined where they show.
-const shoreWork = makeShoreWork(shores, { onScreen, relines, full: () => fr.restroke() });
+const shoreWork = makeShoreWork(shores, { onScreen, relines, full: () => fr.restroke(), still: () => game.clock.paused });
 // § worn land (ui/wornwork.js, systems/water.md § erosion, D-211): once a season the Worker sends back the land its
 // rivers have worn; it waits while a stroke is in hand, and only blocks that moved are redrawn, a few a frame.
 const wornWork = makeWornWork(terrain, { redraw, onScreen });
@@ -312,7 +317,7 @@ function frame(now) {
   if (game.sheet !== sheets.shown) sheets.show();
   link.tick(waterTarget());
   // Repaint the water once enough has changed: WATER_REDRAW_STEPS new steps, and not more often than WATER_REDRAW_SECONDS.
-  if (!sweeper.job && waterFresh && now - waterDrawnAt >= C.WATER_REDRAW_SECONDS * 1000 && (water.steps - waterDrawnSteps >= C.WATER_REDRAW_STEPS || !water.flow)) paintWater();
+  if (!sweeper.job && waterFresh && now - waterDrawnAt >= C.WATER_REDRAW_SECONDS * 1000 && (water.steps - waterDrawnSteps >= C.WATER_REDRAW_STEPS || !water.flow || game.clock.paused)) paintWater(); // paused: the last steps too, so the map holds still on the valley as saved (Audit 140)
   const paint = !!sweeper.job; // a band of the water sheet a frame (§ water sweep)
   if (paint) sweeper.band();
   const held = brush.pointer !== null || brush.key;

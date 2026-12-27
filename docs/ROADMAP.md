@@ -42,19 +42,13 @@ Snowmelt 1; Shared questions in 77 to 82 take the recommended option. Fourth run
 Fifth run (D-269): 89 Time-lapse 3, 90 Audit, 91 snowy and thin winters, 92 How to play turned, 93 bends' cause, 94
 wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-278): 98 Plant dab out, 99 autosave,
 100 Audit, 101 tree ages, 102 Today's valley, 103 touch plates; Shared questions in 98 to 103 as recommended.
-- [x] PRs 62 to 65 (Wetlands 1 to Design 65): moved word for word to `archive/roadmap-done.md` in Build 71
-- [x] PRs 66 to 69 (Beavers 1 to Salmon 2): moved word for word to `archive/roadmap-done.md` in Build 71
-- [x] Audit 70: moved word for word to `archive/roadmap-done.md` in Design 75
-- [x] PRs 71 to 74 (Meanders 2 to a leaking dam): moved word for word to `archive/roadmap-done.md` in Build 76
+- [x] PRs 62 to 116: `archive/roadmap-done.md` (seven lines that said where, moved there in Audit 140)
 - [ ] Scenarios (after Sound; owner, 2026-12-14, D-126): each starts from a different valley with goals that tick
   themselves as the land changes. Three goal kinds, Proposed: Reach (ticks the moment it's true, stamped with the
   year), Hold (must stay true for a span; a bar fills, then it ticks), Keep (breaks if it ever fails; the rest can
   still be finished). A goal card on the map, a scenario list, and a completed screen with a before/after share
   picture. Mock-up: https://claude.ai/artifact/FGEvyF2UijEjMrCathbKK8. Names, story and goals are the owner's
   (Q-004); Spec: `systems/scenarios.md` (Design 75). (Later's first-scenario line: archived)
-- [x] PRs 75 to 97 (Design 75 to Build 97): moved word for word to `archive/roadmap-done.md` (the last in Build 98)
-- [x] PRs 98 to 112 (Build 98 to Build 112): moved word for word to `archive/roadmap-done.md` in Builds 104 and 112 and Design 115
-- [x] PRs 114 to 116 (Build 114 to Build 116): moved word for word to `archive/roadmap-done.md` in Build 117
 - [x] The seventh run of 6 (D-297), PRs 114 to 119: `archive/roadmap-done.md`
 - After the run (was Build 119, D-298; moved by D-299):
 - [x] Builds 121 to 125: moved word for word to `archive/roadmap-done.md` (125: `systems/sweeps.md`)
@@ -65,7 +59,9 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Builds 132 to 134 and Design 135: moved word for word to `archive/roadmap-done.md`. Design 135's picks (D-319), each ready, none waits on the owner:
 - [x] Builds 136 to 138: moved word for word to `archive/roadmap-done.md`. Built: `systems/news.md`, `systems/valley-now.md`
 - [x] Build 139 (B-035): moved word for word to `archive/roadmap-done.md`. Built: `decisions/frame.md` D-320
-- [ ] Audit 140
+- [x] Audit 140 (B-036 to B-038; D-321)
+- [ ] Build 141: a growing wood at 10× runs lighter: the heaviest scenario of `npm run perf` (work p95 13 to 20 ms, budget 8). Profile that scenario first, cut its top
+  cost with the map looking the same, compare 3 runs each in turn; nothing found in 60 minutes: write down what was tried. Then the Debt line on news marks if there is room
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
@@ -73,12 +69,12 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 ## Debt
 Fixed items move word for word to `archive/roadmap-done.md`.
 - Frames at 10× (4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
-  has not grown its cost since (each audit against the last one's build, D-017). Audit 130 (4 runs each, work / gap p95): 10× 8.4–10.1 / 19.2–26.0,
-  water sheet 8.8–10.2 / 19.6–26.9, fire front 9.6–12.1 / 19.6–25.0, pinch 6.3–7.4 / 18.4–19.7, growing wood 16.0–16.9 / 26.6–32.3; Audit
-  120's build: 7.7–9.7 / 20.2–22.8, 8.5–10.7 / 22.5–27.6, 9.0–11.1 / 19.3–22.9, 6.2–7.7 / 18.0–21.9, 13.6–18.6 / 26.3–39.0.
+  has not grown its cost since (each audit against the last one's build, D-017). Audit 140 (3 runs each, work / gap p95):
+  10× 8.2–8.9 / 20.6–24.8, water sheet 8.2–9.0 / 21.9–25.0, fire front 9.5–11.9 / 21.5–26.2, pinch 6.0–6.7 / 18.4–18.8, growing wood 13.3–16.5 / 27.4–35.6;
+  Audit 130's build: 7.3–8.0 / 20.0–21.7, 9.0–9.9 / 21.6–27.9, 10.1–12.5 / 21.1–26.0, 6.1–7.8 / 18.2–18.8, 16.3–19.7 / 33.8–46.3.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
-- **B-036** (Build 137): two news marks off the screen the same way stand on one spot at the edge; the later hides the other (`ui/points.js`). Claude: code
-- `src/config.js` is at 499 of its 500 lines (Build 139): the next PR that adds a number splits it by topic. Claude: code
+- News marks run out behind the Menu or the time-lapse: their 10 seconds go on while a plate covers them (`ui/points.js`, Audit 140, by reading). Claude: code
+- A grown valley's river ink differs in small ways once reopened: lines hold their old course while running (D-227, Audit 140). Only if a player notices. Claude: code

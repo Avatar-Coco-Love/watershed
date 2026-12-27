@@ -10,9 +10,9 @@ async function run() {
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if ((x - n / 2) ** 2 + (y - n / 2) ** 2 < r * r) depth[y * n + x] = 0.2;
     return { depth, flow: null, fx: null, fy: null };
   };
-  let ms = 0, fulls = 0; const boxes = [];
+  let ms = 0, fulls = 0, paused = false; const boxes = [];
   const sh = makeShores(n);
-  const sw = makeShoreWork(sh, { onScreen: () => true, relines: b => boxes.push(b), full: () => fulls++, now: () => ms });
+  const sw = makeShoreWork(sh, { onScreen: () => true, relines: b => boxes.push(b), full: () => fulls++, still: () => paused, now: () => ms });
   check('nothing is due at first', !sw.due && !sw.turn());
   sw.give(pond(10));
   check('a water given is due', sw.due);
@@ -31,6 +31,10 @@ async function run() {
   check('relined boxes lie in the valley', boxes.every(b => b.x0 >= 0 && b.y0 >= 0 && b.x1 < n && b.y1 < n && b.x0 <= b.x1));
   sw.give(pond(5)); sw.setNow(pond(25));
   check('setNow drops the waiting water and redraws whole', !sw.due && fulls === 2, JSON.stringify({ due: sw.due, fulls }));
+  // Audit 140: paused, with nothing left to retrace, the rivers' own relines take every shore turn (old ink stood up to 14 s).
+  const drain = () => { for (const k of [3, 40, 77, 101, 150]) if (!sh.staleAt[k]) { sh.staleAt[k] = 1; sh.stale.push(k); } let m = 0; const b = boxes.length; while (sh.stale.length && m < 100) { sw.move(); m++; } return [m, boxes.length - b]; };
+  const [slow] = drain(); paused = true; const [quick, drew] = drain();
+  check('five blocks of old river ink: paused, relined in five turns; running, every RIVER_RELINE_EVERY', quick === 5 && drew === 5 && slow > 5 * (C.RIVER_RELINE_EVERY - 1), JSON.stringify({ quick, drew, slow }));
   return out;
 }
 module.exports = { run };

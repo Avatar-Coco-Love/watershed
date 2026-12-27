@@ -8,6 +8,7 @@
 import * as C from '../config.js';
 import { addStock, bodyOf, fishIn, stockSpots, stockState, waterNear } from '../sim/stock.js';
 import { salmonWay } from '../sim/salmon.js';
+import { ringSites } from '../sim/beaver.js';
 import { stockedText } from './stockwords.js';
 
 // The ring of a list of cells whose centre is nearest a screen point, within BEAVER_HIT_PX (a 44 px target), or −1.
@@ -35,8 +36,13 @@ export function makeInvite(forest, size, { link, tell, relines, box, water = () 
   // Why no brown ring is on the map (ui/animals.js says it in the line too), or '' when one is.
   const noBrown = () => (forest.rings || []).length ? '' : (forest.beavers || []).length >= 3 * C.BEAVER_MAX ? 'beaverFull' : 'beaverNone';
   return {
-    // A loaded valley shows its fish at once, before the Worker's first season.
-    show() { const w = water(); if (w && forest.stocks.length) show(w, wayOf(w)); },
+    // A loaded valley shows its fish at once, before the Worker's first season, and its brown rings (not saved; Audit 140: a
+    // valley opened paused had none, and the plate said beavers need woods).
+    show() {
+      const w = water(); if (!w) return;
+      if (w.fx) forest.rings = ringSites(forest, { ...w, size }, height);
+      if (forest.stocks.length) show(w, wayOf(w));
+    },
     // A tap at a screen point, for the animal chosen; its reply says what came of it. Returns the cell that took it, or −1.
     // Where two rings of different kinds are in reach, the chosen animal's own wins.
     tap(view, px, py) {

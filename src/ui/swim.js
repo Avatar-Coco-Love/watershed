@@ -4,7 +4,7 @@
 // News of beavers (they came, or left) marks its spot: ui/points.js.
 import * as C from '../config.js';
 import { make, makePoints, put } from './points.js';
-import { BEAVER_BOX, damMarks, drawBeaver, drawLodge, makeSwimmer, markZ } from '../render/beaver.js';
+import { BEAVER_BOX, damMarks, drawBeaver, makeSwimmer, markZ } from '../render/beaver.js';
 
 // `water()`: the water as last drawn; `view()`; `box()`: the camera's box, from the plates to the hint's place (the screen's
 // full width counts); `key`: the notes (ui/key.js).
