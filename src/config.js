@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.136';
+export const VERSION = '0.3.137';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -313,7 +313,9 @@ export const BEAVER_SWIM_REACH = 9;       // cells upstream of its dam a beaver 
 export const BEAVER_SWIM = 5;             // its speed: this × the marks' size, in CSS px a real second (6 far out, 12 close up)
 export const BEAVER_WAIT = 2;             // seconds it waits at each end
 export const BEAVER_DIVE = 0.3;           // seconds it is out of sight where its water dried up under it (style.css .beaver fades it)
-export const POINT_SECONDS = 10;          // beaver news marks its spot at least this long
+export const POINT_SECONDS = 10;          // news of beavers, fire and salmon marks its spot at least this long (real seconds; ui/points.js)
+export const FIRE_NEWS_APART = 24;        // cells: a new fire's cells this near share one mark (systems/news.md) ...
+export const FIRE_NEWS_MARKS = 3;         // ... and only its biggest groups, this many at most, are marked
 // § salmon (systems/salmon.md, Salmon 1; D-123, D-241, Q-036 a and Q-037 a, Confirmed: D-125). Each autumn the run climbs
 // from the mouth through water that runs down to it, no step of water surface over SALMON_LEAP (a beaver dam leapt);
 // gravel: a reached stream (RIVER_FLOW to BEAVER_FLOW × it) with this year's silt under SALMON_SILT, soil under

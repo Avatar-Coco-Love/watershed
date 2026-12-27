@@ -21,6 +21,7 @@ import { makeWornWork } from './ui/wornwork.js';
 import { makeFireWork } from './ui/firework.js';
 import { makeTreeWork } from './ui/treework.js';
 import { makeSwim } from './ui/swim.js';
+import { gravelSpot } from './ui/points.js';
 import { makeInvite, ringWaits } from './ui/invite.js';
 import { seasonLook } from './render/seasons.js';
 import { makeSheets } from './ui/sheets.js';
@@ -34,6 +35,7 @@ import { renderForestSheet, findAllMarks, marksKey } from './render/forest.js';
 import { renderChangeSheet } from './render/change.js';
 import { makeFrame, union } from './render/frame.js';
 import { makeSound } from './audio/sound.js';
+import { wireSound } from './ui/soundmenu.js';
 import { makeLapse } from './ui/lapse.js';
 import { drawCard } from './render/lapse.js';
 import { countWet } from './sim/wetland.js';
@@ -87,7 +89,7 @@ const link = makeWaterLink({ size: terrain.size, seed, land: terrain.land, heigh
   r => { water = r; waterFresh = true; if (r.soil) { soil.depth = r.soil; soil.moist = r.moist; } if (r.height) wornLand(r); if (r.cover) grownTrees(r); if (r.burn) burnt(r.burn); });
 // The tree marks (ui/treework.js, Build 59): taken on the worn land's terms, redrawn a block a frame.
 const treeWork = makeTreeWork(forest, terrain.size, { onScreen: b => onScreen(b), relines: b => relines(b), marks: b => marksKey(forest, water && water.depth, view, b), arrived: c => swim.news(c, 'beavers'), left: c => swim.news(c, 'left'),
-  ran: () => key.ran(), // Salmon 1: a valley's first run; Build 128: or its return
+  ran: () => swim.point(gravelSpot(forest.gravel, terrain.size), key.ran(), 'salmon'), // Salmon 1: a valley's first run; Build 128: or its return; Build 136: and where
   fedBanks: () => key.tell('fed'), news: w => key.news(w) }); // Salmon 2: the banks fed
 // § animals (ui/invite.js; the tool `invite`): a tap adds salmon, or on a site's ring brings beavers the next spring.
 const invite = makeInvite(forest, terrain.size, { link, animal: () => game.animal, tell: (w, text) => key.tell(w, text), relines: b => relines(b), box: treeWork.box,
@@ -101,7 +103,8 @@ const grownTrees = r => treeWork.take(r, link.seq, !!(stroke || brush.key));
 // § fire (ui/firework.js, systems/fire.md): a reply whose steps changed a fire or a scar brings `burn`; embers and
 // stumps are redrawn by block, and a cell just lit or burned loses its tree marks at once, mid-stroke too (Build 43).
 const fireWork = makeFireWork(forest, terrain.size, { clear: i => { treeWork.clear(i); if (stroke) stroke.cover[i] = 0; },
-  queue: treeWork.add, setFire: on => hud.setFire(on) });
+  queue: treeWork.add, setFire: on => hud.setFire(on),
+  lit: c => swim.point(c, 'fire', 'fire'), marked: () => swim.marked('fire'), year: () => Math.floor(game.clock.seasons / 4 + 1e-9) }); // a new fire's spot (systems/news.md, Build 136)
 const burnt = now => { fireWork.take(now); };
 // Does a box of cells show on screen? (A view change redraws every line and mark it brings on screen.)
 const onScreen = b => { const k = view.side / terrain.size; return view.x + (b.x1 + 2) * k >= 0 && view.y + (b.y1 + 2) * k >= 0 && view.x + (b.x0 - 1) * k <= window.innerWidth && view.y + (b.y0 - 1) * k <= window.innerHeight; };
@@ -130,7 +133,7 @@ const putWater = sweeper.put; // copy a box of the water sheet to its canvas (a 
 const sheets = makeSheets({ terrain, image, land, landCtx, sheetCtx, waterSheet, ctx, link, shores, game, paintWater,
   water: () => water, sweeper: () => sweeper, fr: () => fr, gotBase: h => lapse.gotBase(h) }), { compose, landFade } = sheets;
 const hint = makeHint(game); // first-minute hints (ui/hint.js)
-const key = makeKey(game, hint, () => (forest.gravel && forest.gravel.length ? forest.salmon[4] : 0), () => ({ need: forest.need, salmon: forest.salmon, ring: ringWaits(forest) }), () => ({ signs: hud.signs, water: sweeper.shown, forest, covered: menu.open || lapse.isOpen })); // the shown sheet's key, in the hint's place (ui/key.js); the run in autumn
+const key = makeKey(game, hint, () => (forest.gravel && forest.gravel.length ? forest.salmon[4] : 0), () => ({ need: forest.need, salmon: forest.salmon, ring: ringWaits(forest) }), () => ({ signs: { ...hud.signs, fire: hud.signs.fire || swim.marked('fire') }, water: sweeper.shown, forest, covered: menu.open || lapse.isOpen })); // the shown sheet's key, in the hint's place (ui/key.js); the run in autumn
 // The brush: where it is (in cells), whether it shows, and what is pressing it.
 const brush = { x: terrain.size / 2, y: terrain.size / 2, visible: false, pointer: null, key: false, invert: false };
 const brushes = makeBrushPlate(game, () => { fr.dirty = true; }, { forest, hint }); // its size and speed (ui/brush.js), and
@@ -251,7 +254,7 @@ const hud = makeHud(game, (dx, dy, held) => {
   if (held === false && brush.key) endKeyHold(); // a key-up with no hold (Enter on a button) is not a stroke (B-004)
   fr.dirty = true;
 });
-hud.setFire(fireWork.burning()); // a valley saved mid-fire says so at once
+fireWork.sync(); // a valley saved mid-fire says so at once
 // I (after the bar's own key listener has chosen Animals) steps the keyboard brush to the chosen animal's next ring (ui/invite.js).
 window.addEventListener('keydown', e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.key !== 'i' && e.key !== 'I')) return;
@@ -268,23 +271,13 @@ document.getElementById('bar').addEventListener('click', e => { if (e.target.clo
 window.addEventListener('keydown', () => { fr.dirty = true; saver.changed = true; });
 
 // § sound (audio/, systems/sound.md, Sound 1): wind, rain and river read from the valley; it starts on the first tap,
-// click or key (capture: before the menu's or the bar's own), silent while paused, in the menu or hidden. N or the
-// menu's Sound button mutes it, remembered (ui/store.js). Sound 2: event sounds from fire, floods, beavers and salmon,
-// and the menu's Quieter and Louder (a volume in five steps, remembered).
+// click or key (capture: before the menu's or the bar's own), silent while paused, in the menu or hidden. Sound 2:
+// event sounds from fire, floods, beavers and salmon. The menu's sound buttons and the N key: ui/soundmenu.js.
 const sound = makeSound(() => ({ size: terrain.size, height: terrain.height, cover: forest.cover, age: forest.age, flow: water && water.flow,
   seed, seasons: game.clock.seasons, paused: game.clock.paused,
   fire: fireWork.burning(), burn: forest.burn, beavers: forest.beavers, salmon: forest.salmon, gravel: forest.gravel }));
 for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) window.addEventListener(ev, sound.wake, true);
-const soundBtn = document.getElementById('menu-sound');
-const syncSound = () => { soundBtn.textContent = sound.muted ? 'Sound: off' : 'Sound: on'; soundBtn.setAttribute('aria-pressed', String(!sound.muted)); };
-soundBtn.addEventListener('click', () => { sound.toggle(); syncSound(); });
-const volumeLine = document.getElementById('menu-volume');
-const syncVolume = () => { volumeLine.textContent = `Volume ${sound.volume} of ${C.SOUND_VOLUMES.length}`; };
-document.getElementById('menu-quieter').addEventListener('click', () => { sound.setVolume(sound.volume - 1); syncVolume(); });
-document.getElementById('menu-louder').addEventListener('click', () => { sound.setVolume(sound.volume + 1); syncVolume(); });
-syncVolume();
-window.addEventListener('keydown', e => { if ((e.key === 'n' || e.key === 'N') && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { sound.toggle(); syncSound(); e.preventDefault(); } });
-syncSound();
+wireSound(sound);
 
 // A plate opens (the menu, the time-lapse): a held brush or stroke ends first, and the valley is saved.
 function handsOff() {
@@ -343,7 +336,7 @@ function frame(now) {
   if (saveNow) saver.slice();
   lapse.tick(!paint && !saveNow); // a frame noted as Autumn begins, its write never with a save slice (ui/lapse.js)
   sound.tick(now); // the voices follow the valley (audio/sound.js): a light read once a second
-  swim.tick(dt, game.clock.paused); fr.settle(now); // the view rested: sharpen the lines
+  swim.tick(dt, game.clock.paused); fireWork.sync(); fr.settle(now); // the view rested: sharpen the lines
   if (fr.dirty) fr.draw();
   requestAnimationFrame(frame);
 }

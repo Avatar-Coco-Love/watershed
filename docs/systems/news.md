@@ -1,6 +1,7 @@
-# News shows you where: fire and salmon point, as beavers do (spec, Design 135, D-319)
+# News shows you where: fire and salmon point, as beavers do (built, Build 136; D-319)
 
-Status: Build 136, **ready**. Claude-led (UI, look, wording). No new story, no rule of the valley changes, no save change.
+Status: **built** (PR 136). Claude-led (UI, look, wording). No new story, no rule of the valley changes, no save change.
+Code: `src/ui/points.js` (the marks), `src/ui/firework.js` (a new fire's spots, the plate's "Fire"); `tests/news.test.cjs`.
 
 ## Why
 Beaver news marks its spot with a pulsing ring, or an arrow at the screen's edge (`beaver-look.md` § Built). Fire and salmon news do not.
@@ -20,10 +21,11 @@ A mock-up with today's ring on the burning cell reads at once (seen at 390×844)
 ## Rules
 1. **Which cells are a new fire.** In `fireWork.take(now)`: a cell that is 1 or 2 now and was neither before. 2 counts too: a small fire can light and go out between
    two replies from the Worker. Only the first reply of a fire year marks (the fire spreading is not news). A valley opened with a cell at 1 has had its news for that year.
+   As built: a fire is new when no cell was 1 or 2 before (a scar turns 3 with the year), so nothing keeps the year.
 2. **How many rings.** The new cells in groups 24 cells apart; the 3 biggest groups at most (a tie: the lower cell), the ring on the group's first cell.
 3. **Words.** Later fires bring no words (a line each fire nags: up to 11 in 60 years). The first fire ever keeps its first-time line, and now gets it:
    the fire line is free of `FIRST_GAP_YEARS`, and counts as there to be seen while a fire's mark is up, not only while it burns. It still waits for any note or reply that is up.
-4. **The clock plate** keeps "Fire" while a fire's mark is up, within its dry year (its place is inside the dry year's line).
+4. **The clock plate** keeps "Fire" while a fire's mark is up, within its dry year (its place is inside the dry year's line). As built: not into a second dry year in a row.
 5. **Salmon's spot:** the gravel cell nearest the mean of `forest.gravel` (pairs: cell, way), read in `ran()`; no gravel, no mark. "Salmon feed the banks" gets none (the same place).
 6. Marks stand still with reduced motion, run in real time, also while paused, and go on every sheet, as the beavers' do. A mark takes no taps.
 **Where:** `ui/swim.js` `news(cell, which)` gets a kind (its colour and badge). The marks half may move out to `ui/points.js`: `swim.js` then keeps the beavers.

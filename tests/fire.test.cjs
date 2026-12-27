@@ -164,9 +164,10 @@ async function run() {
         const after = new Uint8Array(n * n); for (let i = 0; i < n * n; i++) if (b[i]) after[i] = 2;
         ws.burnt(after);
         const m2 = findAllMarks(ws.forest, null, ws.view, 0, 0, window.innerWidth, window.innerHeight);
-        return { before, on, off: shown('fire'), embers: m.embers.length / 2, embers2: m2.embers.length / 2, queued: ws.treeQueue };
+        const lingers = shown('fire'); ws.key.tell('inviteMiss'); ws.swim.tick(60, true); ws.burnt(after.slice()); // Build 136: "Fire" stays while the fire's mark is up
+        return { before, on, lingers, off: shown('fire'), embers: m.embers.length / 2, embers2: m2.embers.length / 2, queued: ws.treeQueue };
       }, yd);
-      check(`${width} px: the plate says "Dry year · Fire" while a cell burns, and not before or after`, !r.before && r.on.fire && /Dry year · Fire/.test(r.on.text) && !r.off, JSON.stringify(r.on));
+      check(`${width} px: the plate says "Dry year · Fire" while a cell burns or its mark is up, and not before or after`, !r.before && r.on.fire && r.lingers && /Dry year · Fire/.test(r.on.text) && !r.off, JSON.stringify(r.on));
       check(`${width} px: the fire line keeps the plate on screen and clear of the title`, r.on.apart && r.on.right);
       check(`${width} px: a burning line shows embers along it at the opening zoom, none once burned out`, r.embers >= 5 && r.embers2 === 0 && r.queued > 0, JSON.stringify(r));
       await page.close();

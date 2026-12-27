@@ -42,7 +42,7 @@ game over: some woods always survive (water and rock break every valley up).
 ## § on the map (Claude-led look, within D-101)
 - Burning cells: small ember marks (a short red-orange flame stroke) in place of tree marks, redrawn by block as
   tree marks are; a thin grey smoke wash over the cell, drawn under the contours. The clock plate's second line says
-  "Fire" in the ember colour while any cell burns (after "Dry year": "Dry year · Fire").
+  "Fire" in the ember colour while any cell burns or its mark is up (Build 136, `news.md`; after "Dry year": "Dry year · Fire").
 - Fresh scars (`burn` 2 to 11, under ten years): sparse black stumps (the tree mark's stem without a head). Older scars
   show only through the woods that come back.
 
@@ -76,7 +76,7 @@ game over: some woods always survive (water and rock break every valley up).
 - No fire outside dry years, none in winter; a strike on bare ground does nothing; fire stops at a river, a lake and
   a rock band; a damp wood burns less than a dry one over many seeds; deadwood makes fires bigger; the burn is the
   same for any batching and in the Worker; ash adds soil; a burned slope keeps less soil through a wet year than a
-  wooded one; the save round-trips `burn` and a format-4 save loads with none; the plate says "Fire" only while burning.
+  wooded one; the save round-trips `burn` and a format-4 save loads with none; the plate says "Fire" only while burning or marked.
 
 ## § slices
 1. **Fire 1** (one Build): lightning, spread, burn, ash, embers and stumps on the map, the plate, `SAVE_FORMAT` 5.

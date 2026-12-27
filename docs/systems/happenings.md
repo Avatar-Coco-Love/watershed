@@ -24,7 +24,7 @@ Words (change any with one line; two lines at most at 320 px, under 80 letters):
    (`watershed.views`, try/catch; not in the save). "Show the first hints again" brings them back. No storage: once a visit.
 2. It counts as told only once it has shown `NOTE_SECONDS`. Cut short or never shown, it may come again (as built: 2 years on; also when the menu or the time-lapse opens over it).
 3. Told only while the thing is there to be seen, and on the Map sheet for snow and marsh.
-4. They give way to every other note, reply, hint and plate (as `news()` does), and stand at least 2 years apart. If several are due:
+4. They give way to every other note, reply, hint and plate (as `news()` does), and stand at least 2 years apart (but fire's: Build 136, `news.md`). If several are due:
    fire, wet, dry, marsh, snow. None before the first-minute hints are done.
 5. Marsh and snow wait for enough to see: 50 marsh cells; snow on 1% of the map (Claude-led, tune by eye).
 **Where:** a pure `src/ui/firsts.js` (`pick(...)`, shaped as `ui/needs.js`), asked by `key.sync()`; what is there comes from

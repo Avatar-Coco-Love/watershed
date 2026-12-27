@@ -1,14 +1,14 @@
 # Progress (read this first; keep under 4 KB)
 
-PR counter: 135
-Version: 0.3.136
+PR counter: 136
+Version: 0.3.137
 Milestone: M3 Life in the river (0.3.x): wetlands, meanders, beavers and salmon (D-112, D-120 to D-126). Pillar:
 everything is deeply connected (D-126; `systems/links.md`, `systems/scenarios.md`). Runs of 6 (D-010)
 up to PR 113: `ROADMAP.md` M3, `archive/progress-milestone.md`. From the owner's playtests: D-284 to D-296.
 Seventh run of 6 (D-297): 114 Space always pauses (B-025), 115 Design (D-298), 116 salmon bots,
 117 every tap gets an answer, 118 how your salmon fare, 119 lake salmon feed the shore trees
 (D-299, D-303). Done. Audit 120 done; 121 and 123 curved meadows, on for new valleys
-(D-309); 122 and 124 the towers' fix, on since 131 (D-316); 125 fast sweeps (D-313); 126 Design (D-314); 127 river lines; 128 salmon notes; 129 first-time lines; Audit 130; Design 135 (D-319).
+(D-309); 122 and 124 the towers' fix, on since 131 (D-316); 125 fast sweeps (D-313); 126 Design (D-314); 127 river lines; 128 salmon notes; 129 first-time lines; Audit 130; Design 135 (D-319); 136 fire and salmon point.
 M1 and M2 are built (`ROADMAP.md`); both Learn steps wait on `playtests/m2.md` (D-015).
 Playtest: https://claude.ai/artifact/3At3HaJMGFjgAk8WwNWBjQ (private; republish the same link each PR)
 Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge)
@@ -24,16 +24,16 @@ Live site: https://avatar-coco-love.github.io/watershed/ (deploys on every merge
 | Code, tests, tools, performance, bug fixes | Claude | |
 
 ## Next up
-Build 136: fire and salmon news show you where (`systems/news.md`). Then 137 and 138 (`systems/valley-now.md`), 139 (B-035).
+Build 137: the time-lapse ends today (`systems/valley-now.md` § Build 137). Then 138 (same doc), 139 (B-035).
 
 ## Waiting on the owner
+- **Play 0.3.137** at 10×, woods planted: when a fire starts, do you see where? Is ten seconds of ring right?
 - **Play 0.3.135:** Menu → How to play, scroll to the signs: is each one like what you see on the map?
 - **Play 0.3.134:** tap Animals: is it clear what Salmon and Beavers do, and can you find the brown circles?
 - **Play 0.3.133:** plant a wood by a stream, 10×: do you both see the beavers now, and where they are?
-- **Play 0.3.132** at 10×, your own valley: are the odd towers gone from the lakes within a year? Do the lower hills change with the rivers?
 - **Meadows a touch steeper still (Q-061)?** 191 of 256 valleys reach the sea at Year 10 (before: 201); steeper gives 199.
 - **Your girlfriend's list:** play 0.3.114: brush sizes, one tree, Clear, salmon in a lake.
-- Still open from 0.3.83 to 0.3.129 (Animals and salmon on a few waters, first-time notes, dark arrows, salmon notes, Today's valley, fewer save pauses, old woods' ages, a river to the sea): `archive/progress-waiting-2.md`.
+- Still open from 0.3.83 to 0.3.132 (towers gone, Animals and salmon on a few waters, first-time notes, dark arrows, salmon notes, Today's valley, fewer save pauses, old woods' ages, a river to the sea): `archive/progress-waiting-2.md`.
 - **No rush, for scenarios:** a Keep not met at the start waits (Q-050); a passed year only marks a goal late (Q-051)?
 - **No rush:** Today's valley turns at midnight UTC (Q-046) and replaces your one save (Q-047): keep both, or
   change either? A line of story on the Year-500 share picture? (Q-045; 0.3.87 has facts only.)

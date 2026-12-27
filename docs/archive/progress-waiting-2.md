@@ -74,3 +74,6 @@ Moved word for word from `PROGRESS.md` in Build 128:
 ## Moved in Design 135 (word for word from PROGRESS)
 - **Play 0.3.115 to 0.3.120:** Animals, Salmon on a few waters: is each answer clear, do you see which fish are paler? Then plant round a lake
   with salmon at 10×: a note tells when they fill it and feed its woods. Space pauses, always.
+
+## Moved in Build 136 (word for word from PROGRESS)
+- **Play 0.3.132** at 10×, your own valley: are the odd towers gone from the lakes within a year? Do the lower hills change with the rivers?

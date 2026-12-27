@@ -1,7 +1,7 @@
 # Beavers you can see (built, Build 132; D-317)
 
 Status: the look is **Confirmed** by the owner from a mock-up (2026-12-26). Sizes on screen, movement, words and code are Claude-led. The beavers' rules
-do not change (`beavers.md`). Built: `src/render/beaver.js`, `src/ui/swim.js`; `tests/beaverlook.test.cjs`.
+do not change (`beavers.md`). Built: `src/render/beaver.js`, `src/ui/swim.js`, `src/ui/points.js` (the news marks); `tests/beaverlook.test.cjs`.
 
 ## § found (0.3.130; the owner's partner saw no beavers anywhere)
 8 valleys, 60 years each. Nothing planted: no colony in any. Random planting (the novice bot): a colony in all 8, the first in Years 1 to 11, mostly 7 to 11.
