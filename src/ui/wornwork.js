@@ -2,8 +2,8 @@
 // Once a season the Worker sends back the land its rivers have worn. It is taken only when no stroke is in hand or still
 // on its way to the Worker (seq); then only the blocks whose land has moved LAND_REDRAW_DELTA since they were last drawn
 // are queued, and LAND_REDRAW_BLOCKS of them redrawn a frame (all at once restroked most of the screen's lines in one
-// frame: measured, the water sheet at 10× fell from 52 to 40 fps; two scattered blocks still joined into one wide box of
-// lines). The longest waiting goes first (B-034, Audit 130): at 10× more blocks move each season than can be redrawn in one,
+// frame: measured, the water sheet at 30× fell from 52 to 40 fps; two scattered blocks still joined into one wide box of
+// lines). The longest waiting goes first (B-034, Audit 130): at 30× more blocks move each season than can be redrawn in one,
 // and a queue made anew from the top row each season never reached the lower two thirds of the map. No DOM: tests run it headless.
 import * as C from '../config.js';
 import { changedBoxes } from '../sim/erosion.js';

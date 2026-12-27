@@ -59,7 +59,7 @@ The salmon "what's missing" notes: `salmon-notes.md`; sea-reaching start valleys
 
 ## A note waits for the first-time plate (Build 112, built in 0.3.112, D-293; Claude: UI)
 - **Why:** a first-time plate holds the key's spot for 12 s. A note told meanwhile ("Beavers have dammed a stream",
-  the first salmon) lasts one season from when it was told, 1 s at 10×, so it can end unseen (Audit 110).
+  the first salmon) lasts one season from when it was told (a third of one since Build 142: 10 s at 1×), 1 s at 10×, so it can end unseen (Audit 110).
 - **Where:** `src/ui/key.js` `sync()` and `tell()` only. No new storage, no save change, no new words.
 - **Rules:**
   1. A note told while a first-time plate shows waits: it does not end before it has shown. Its season and its

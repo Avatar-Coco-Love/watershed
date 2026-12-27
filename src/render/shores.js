@@ -164,10 +164,10 @@ export function riverPieces(sh, cx, cy) {
 
 // § stepping: retrace queued blocks, at most `max` a frame. The first whose shore changed and that `shows(box)` (on
 // screen) is redrawn, and with it any others within SHORE_JOIN blocks of it that changed: a lake's blocks change
-// together, and one block a frame fell behind at 10×; blocks far apart wait (two far apart join into one wide box of
+// together, and one block a frame fell behind at 30×; blocks far apart wait (two far apart join into one wide box of
 // lines, as the worn land found). Returns the box of cells to redraw, or null. A changed block off screen is drawn
 // whole when the view moves there. A block where only a river changed joins a box being redrawn if near, else waits in
-// `stale` for `staleRiver` (Build 38): relining each as it changed cost 35% more copying at 10× early in a valley.
+// `stale` for `staleRiver` (Build 38): relining each as it changed cost 35% more copying at 30× early in a valley.
 export function stepShores(sh, max = C.SHORE_BLOCKS, shows = () => true) {
   const { n, chunk, size, queue } = sh, near = C.SHORE_JOIN;
   let box = null, ax = 0, ay = 0;

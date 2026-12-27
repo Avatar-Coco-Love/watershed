@@ -65,7 +65,7 @@ async function run() {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch }), page = await ctx.newPage(), errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(srv.url + '?seed=3'); await page.waitForFunction(() => window.__ws && window.__ws.water && window.__ws.water.steps > 0, null, { timeout: 10000 });
-    await page.evaluate(() => { window.__ws.game.clock.speed = 10; }); // a first year, so there are lakes to tap
+    await page.evaluate(() => { window.__ws.game.clock.speed = 30; }); // a first year, so there are lakes to tap
     await page.waitForFunction(() => window.__ws.game.clock.seasons > 4, null, { timeout: 20000 }); await page.evaluate(() => { window.__ws.game.clock.speed = 1; window.__ws.hud.sync(); });
     return { page, errors };
   };
@@ -132,13 +132,13 @@ async function run() {
     check('choosing Plant again too', (await mode()) === 'Planting', await mode());
     check('phone: no errors', !errors.length, errors.join(' | ')); await page.context().close();
 
-    // § live at 10×: news under the time hint, over a pause, a speed change and a hidden page
+    // § live at 30×: news under the time hint, over a pause, a speed change and a hidden page
     const L = await open(390, 844, true); await L.page.evaluate(() => { window.__ws.game.clock.paused = false; });
     const d2 = await spotOf(L.page, 'dry'); await L.page.touchscreen.tap(d2.px, d2.py);
-    await L.page.keyboard.press('3'); await frame(L.page);
+    await L.page.keyboard.press('4'); await frame(L.page);
     r = await read(L.page); check('over 1× the time hint says only what is left to do', r.hint === 'Now tap Map to see where the water runs', r);
     await tell(L.page, 'beavers');
-    await L.page.keyboard.press(' '); await L.page.waitForTimeout(400); await L.page.keyboard.press(' '); await L.page.keyboard.press('2'); await L.page.waitForTimeout(200); await L.page.keyboard.press('3');
+    await L.page.keyboard.press(' '); await L.page.waitForTimeout(400); await L.page.keyboard.press(' '); await L.page.keyboard.press('2'); await L.page.waitForTimeout(200); await L.page.keyboard.press('4');
     check('live: news under the hint waits', !(await read(L.page)).key);
     await L.page.waitForFunction(t => document.getElementById('key').textContent === t && !document.getElementById('key').hidden, DAM, { timeout: 9000 }).catch(() => {});
     const t0 = Date.now(); check('live: then it shows', (await read(L.page)).key === DAM);
@@ -159,8 +159,8 @@ async function run() {
     const long = [];
     for (const [k, text] of lines) { await S.page.evaluate(([k, t]) => window.__ws.key.tell(k, t), [k, text]); await frame(S.page); r = await read(S.page); if (r.key !== text || r.rows > 2 || !r.clear) long.push([k, r]); await on(S.page, 5.1); }
     check('320 px: every reply shows over the hint, whole, in two lines at most', lines.length === 17 && !long.length, long.length ? long : `${lines.length}`);
-    const ds = await spotOf(S.page, 'dry'); await S.page.touchscreen.tap(ds.px, ds.py); await S.page.keyboard.press('3'); await frame(S.page);
-    r = await read(S.page); check('320 px: the 10× hint is two lines at most', r.hint && r.hint.startsWith('Now tap') && r.rows <= 2 && r.clear, r);
+    const ds = await spotOf(S.page, 'dry'); await S.page.touchscreen.tap(ds.px, ds.py); await S.page.keyboard.press('4'); await frame(S.page);
+    r = await read(S.page); check('320 px: the 30× hint is two lines at most', r.hint && r.hint.startsWith('Now tap') && r.rows <= 2 && r.clear, r);
     check('320 px: no errors', !S.errors.length, S.errors.join(' | ')); await S.page.context().close();
 
     // § keyboard, on a PC
@@ -173,7 +173,7 @@ async function run() {
     await P.page.keyboard.press('p'); await P.page.evaluate(() => window.__ws.brushes.set('size', 0));
     r = await enter(pr, 'p'); check('keyboard: Plant on rock says why, and is not a wood planted', r.key && r.key.startsWith(SAYS.rock) && r.step === 'shape', r);
     await on(P.page, 5.1); r = await enter(pd, 'p'); check('keyboard: a tree that took says nothing', !r.key && r.step === 'time', r);
-    await P.page.keyboard.press('3'); await frame(P.page); r = await read(P.page); check('PC at 10×: the full bar\'s words', r.hint === 'Now tap Water (or W) to see where it runs', r);
+    await P.page.keyboard.press('4'); await frame(P.page); r = await read(P.page); check('PC at 30×: the full bar\'s words', r.hint === 'Now tap Water (or W) to see where it runs', r);
     check('PC: no errors', !P.errors.length, P.errors.join(' | ')); await P.page.context().close();
   } finally { await browser.close(); srv.close(); }
   return out;

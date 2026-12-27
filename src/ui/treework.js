@@ -3,7 +3,7 @@
 // seq and no stroke in hand. Marks are redrawn by block where some cell's cover crossed a FOREST_MARK_STEP; each block
 // is queued once, and one is relined a frame. A block off screen is dropped: the view moving there draws it whole.
 // Build 77: a block whose cover crossed a step but whose marks at this view came out as they show is not relined; a
-// frame checks blocks for TREE_CHECK_MS until one needs it (a grown valley at 10× queues most blocks every season).
+// frame checks blocks for TREE_CHECK_MS until one needs it (a grown valley at 30× queues most blocks every season).
 // Fire's marks (ui/firework.js) and a Plant stroke feed the same queue. No DOM: tests run it headless.
 import * as C from '../config.js';
 import { changedBoxes } from '../sim/erosion.js';

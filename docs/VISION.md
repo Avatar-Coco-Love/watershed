@@ -10,7 +10,7 @@ floods. A healthy valley is the "city" you grow.
 
 ## Confirmed by the owner (2026-12-06)
 - **The player is an unseen force of the land** (D-102). No character on the map; you act directly on the valley.
-- **Real time with pause and speed** (D-103). Seasons roll on their own; pause anytime; 1×, 3× and 10× speeds.
+- **Real time with pause and speed** (D-103). Seasons roll on their own; pause anytime; 1×, 3×, 10× and 30× speeds; a year at 1× lasts 2 minutes (D-324).
 - **Living topographic map** (D-101). Contour lines, shaded hills, rivers drawn like a hand-made survey map that redraws
   as the land changes. Overlays (water table, soil, life, erosion) read like the sheets of a survey atlas.
 - **Sandbox plus scenarios** (D-104). A free valley, plus scenarios with goals ("heal a ruined valley", "survive the megadrought").

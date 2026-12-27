@@ -49,7 +49,7 @@ async function run() {
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     await page.goto(srv.url + '/?seed=3');
     await page.waitForFunction(() => window.__ws && window.__ws.water);
-    // Paused, with a block of tree marks at the map's top edge waiting again every frame, as a grown wood at 10× has.
+    // Paused, with a block of tree marks at the map's top edge waiting again every frame, as a grown wood at 30× has.
     const v = await page.evaluate(() => {
       const ws = window.__ws; ws.game.clock.paused = true; ws.hud.updateClock();
       const busy = () => { ws.treeWork.add([{ x0: 112, y0: 0, x1: 127, y1: 15 }]); requestAnimationFrame(busy); }; busy();

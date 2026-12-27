@@ -13,10 +13,10 @@ async function run() {
     page.on('pageerror', e => errors.push(e.message));
     await page.addInitScript(() => { try { localStorage.setItem('watershed.hints', 'all'); } catch (_) { /* none */ } });
     await page.goto(srv.url + '?seed=2&new=1'); await page.waitForFunction(() => window.__ws && window.__ws.water, null, { timeout: 15000 });
-    // Grown woods everywhere, then a year or more at 10×, until brown rings show.
+    // Grown woods everywhere, then a year or more at 30×, until brown rings show.
     await page.evaluate(async () => { const w = window.__ws, { plantDab } = await import('./src/sim/forest.js'), dabs = [];
       for (let y = 16; y < 256; y += 24) for (let x = 16; x < 256; x += 24) dabs.push([x, y, 20, 1000]);
-      for (const d of dabs) plantDab(w.forest, w.soil.depth, null, ...d); w.link.plant(dabs); w.hud.actions.speed(10); });
+      for (const d of dabs) plantDab(w.forest, w.soil.depth, null, ...d); w.link.plant(dabs); w.hud.actions.speed(30); });
     await page.waitForFunction(() => window.__ws.forest.rings.length > 0, null, { timeout: 40000 });
     // Paused just after a repaint of the water, a few steps on: the steps too few for a repaint of their own.
     await page.waitForFunction(() => { const w = window.__ws, d = w.water.steps - w.drawnWater.steps; if (d < 1 || d > 4 || w.sweep !== null) return false; w.game.clock.paused = true; return true; }, null, { timeout: 15000 });

@@ -85,7 +85,7 @@ async function run() {
         const n2 = await key(page);
         check(`${label}: the "${w}" note shows clear of the bar and the map, its words inside${n2.below ? ', in two lines at most' : ''}`, !n2.hidden && n2.text === want && n2.clear && n2.inside && (!n2.below || n2.lines <= 2), JSON.stringify(n2));
       }
-      // Audit 110 (B-024): a season is a second at 10×, too short to read, so a note stays NOTE_SECONDS at least.
+      // Audit 110 (B-024): a season is a second at 30×, too short to read, so a note stays NOTE_SECONDS at least.
       await page.evaluate(() => { window.__ws.game.clock.seasons += 1.01; }); await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
       check(`${label}: a season on, a note just shown can still be read`, !(await key(page)).hidden);
       await page.evaluate(async () => { // NOTE_SECONDS later, by the page's own clock moved on

@@ -1,7 +1,7 @@
 // First-time lines (Build 129, systems/happenings.md, D-314): the first snow, marsh, wet year, dry year and fire each get
 // one line, once ever. By hand: the order, the gap, the Map sheet only, enough to see, told only once read. In the browser:
 // two rows at 320 px; each line for its own sign; it gives way to a hint, a reply, news, a sheet's plate and the menu, and
-// then may come again; live at 10× it stays 5 s, is kept over a reload, and comes back by "Show the first hints again".
+// then may come again; live at 30× it stays 5 s, is kept over a reload, and comes back by "Show the first hints again".
 // Fails on 0.3.129 (no ui/firsts.js).
 const { serve } = require('./serve.cjs');
 const ORDER = ['fire', 'wet', 'dry', 'circle', 'marsh', 'snow'];
@@ -99,11 +99,11 @@ async function run() {
     await on(page, 1); await page.evaluate(() => { window.__ws.game.sheet = 'soil'; window.__ws.key.sync(); }); await is('leaving the map ends it, untold', v => !v.first && v.kept === 'fire dry');
     await page.context().close();
 
-    // § live at 10×, a valley's own first snow
+    // § live at 30×, a valley's own first snow
     const live = await open(); await load(live);
-    await live.evaluate(() => { window.__ws.game.clock.speed = 10; });
+    await live.evaluate(() => { window.__ws.game.clock.speed = 30; });
     const shows = await live.waitForFunction(s => !document.getElementById('key').hidden && document.getElementById('key').textContent === s, FIRSTS.snow, { timeout: 20000, polling: 50 }).then(() => Date.now(), () => 0);
-    check('live at 10×: the first snow tells its line', shows > 0, JSON.stringify(await key(live)));
+    check('live at 30×: the first snow tells its line', shows > 0, JSON.stringify(await key(live)));
     if (process.env.SHOT) await live.screenshot({ path: process.env.SHOT });
     await live.waitForFunction(() => window.__ws.key.first !== 'snow', null, { timeout: 15000, polling: 50 }).catch(() => {});
     const up = Date.now() - shows, k = await key(live);

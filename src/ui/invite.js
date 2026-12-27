@@ -24,7 +24,7 @@ export function ringAt(rings, view, size, px, py) {
 // A red ring to invite salmon at: one not invited yet (the salmon notes, ui/needs.js, Build 128).
 export const ringWaits = forest => (forest.fishRings || []).some(c => c !== forest.fishInvite);
 
-// `link.invite(cell)` tells the Worker; `tell(note, text)` shows a one-season note (ui/key.js NOTES); `relines(box)` redraws
+// `link.invite(cell)` tells the Worker; `tell(note, text)` shows a note (ui/key.js NOTES); `relines(box)` redraws
 // the marks over a box of cells, `box(cell)` the box round a ring (ui/treework.js).
 export function makeInvite(forest, size, { link, tell, relines, box, water = () => null, height = null, stocked = null, animal = () => 'salmon' }) {
   let turn = -1;

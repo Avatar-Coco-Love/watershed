@@ -199,7 +199,7 @@ function redraw(box) {
   compose(r.x0, r.y0, r.x1 - r.x0 + 1, r.y1 - r.y0 + 1);
   invalidate(contours, box.x0, box.y0, box.x1, box.y1);
   // Off screen, the lines wait for the view to move there (it then strokes them all). Relined anyway, worn blocks off
-  // screen joined the next one on screen into a box as wide as the valley: the top cost at 10× after the water (Build 34).
+  // screen joined the next one on screen into a box as wide as the valley: the top cost at 30× after the water (Build 34).
   if (onScreen(box)) fr.relines(box);
   if (sheets.shown === 'change' && sheets.baseHeight && water) { // a stroke is change: it shows at once, even paused
     renderChangeSheet(waterImg, terrain.size, terrain.height, sheets.baseHeight, water.depth, r);
@@ -316,15 +316,17 @@ function frame(now) {
   hint.tick(dt, game); key.sync(); brushes.sync(); treeWork.calling(game.tool === 'invite' ? game.animal : ''); // circles show only for their animal (Build 141)
   if (game.sheet !== sheets.shown) sheets.show();
   link.tick(waterTarget());
-  // Repaint the water once enough has changed: WATER_REDRAW_STEPS new steps, and not more often than WATER_REDRAW_SECONDS.
-  if (!sweeper.job && waterFresh && now - waterDrawnAt >= C.WATER_REDRAW_SECONDS * 1000 && (water.steps - waterDrawnSteps >= C.WATER_REDRAW_STEPS || !water.flow || game.clock.paused)) paintWater(); // paused: the last steps too, so the map holds still on the valley as saved (Audit 140)
+  // Repaint the water once enough has changed: WATER_REDRAW_STEPS new steps, or any after WATER_REDRAW_REST_SECONDS (at 1× a
+  // step is a second), and not more often than WATER_REDRAW_SECONDS.
+  const waterAge = (now - waterDrawnAt) / 1000;
+  if (!sweeper.job && waterFresh && waterAge >= C.WATER_REDRAW_SECONDS && (waterAge >= C.WATER_REDRAW_REST_SECONDS || water.steps - waterDrawnSteps >= C.WATER_REDRAW_STEPS || !water.flow || game.clock.paused)) paintWater(); // paused: the last steps too, so the map holds still on the valley as saved (Audit 140)
   const paint = !!sweeper.job; // a band of the water sheet a frame (§ water sweep)
   if (paint) sweeper.band();
   const held = brush.pointer !== null || brush.key;
   if (held) shape(dt);
   saver.tick(dt);
   // A save slice (§ save) never shares a frame with a band of water or a block of worn land (Build 34: those frames
-  // made the 10× p95).
+  // made the 30× p95).
   const saveNow = !paint && saver.due(brush.pointer === null && !brush.key, game.clock.paused, game.clock.speed);
   // Shores take every other free frame when they have work (ui/shorework.js). Not while a pinch or pan moves the view:
   // a relined box would restroke every line each frame instead of scaling them.

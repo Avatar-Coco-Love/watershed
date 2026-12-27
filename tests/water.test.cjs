@@ -21,10 +21,10 @@ async function run() {
   const bal = W.waterTotal(w) - (w.rainIn - w.evaporated - w.outflow);
   check('mass balance over a year: held = rain − evaporation − outflow', Math.abs(bal) < 1e-6 * w.rainIn + 1e-9, `off by ${bal.toExponential(2)} of ${w.rainIn.toFixed(4)}`);
   check('nothing goes negative or NaN', w.depth.every(d => d >= 0 && Number.isFinite(d)));
-  // 1× sends a step or two a frame, 10× a batch: the valley must not care.
+  // 1× sends a step or two a frame, 30× a batch: the valley must not care.
   const w2 = W.makeWater(64);
   for (let k = 0; w2.steps < 4 * S; k++) W.advanceWater(w2, t.height, Math.min(4 * S - w2.steps, 1 + (k * 7) % 13));
-  check('the same steps in any batches give exactly the same water (1× and 10× alike)', w.depth.every((d, i) => d === w2.depth[i]) && w.fx.every((f, i) => f === w2.fx[i]));
+  check('the same steps in any batches give exactly the same water (1× and 30× alike)', w.depth.every((d, i) => d === w2.depth[i]) && w.fx.every((f, i) => f === w2.fx[i]));
 
   // § a dish holds, a tilt drains by the mouth, closed edges hold
   const n = 32, dish = new Float32Array(n * n), tilt = new Float32Array(n * n);
@@ -130,7 +130,7 @@ async function run() {
     await nx.addInitScript(() => { delete window.Worker; });
     const np = await nx.newPage(), nerr = []; np.on('pageerror', e => nerr.push(e.message));
     await np.goto(srv.url + '?seed=2'); await ready(np);
-    await np.evaluate(() => window.__ws.hud.actions.speed(10)); await np.waitForTimeout(1500);
+    await np.evaluate(() => window.__ws.hud.actions.speed(30)); await np.waitForTimeout(1500);
     const m = await np.evaluate(() => ({ mode: window.__ws.link.mode, steps: window.__ws.water && window.__ws.water.steps }));
     check('browser: with no Worker the water still runs, on the main thread', m.mode === 'main' && m.steps > 20 && nerr.length === 0, JSON.stringify(m) + nerr.join(' | '));
     await nx.close();

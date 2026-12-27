@@ -10,7 +10,7 @@ Not chosen: soft painterly, crisp pixel tiles, bold flat shapes.
 ### D-102 The player is an unseen force of the land (owner)
 Not chosen: a keeper walking the map, guiding a small community.
 
-### D-103 Real time with pause and 1× / 3× / 10× speed (owner)
+### D-103 Real time with pause and 1× / 3× / 10× speed (owner; speeds and pace amended by D-324)
 Not chosen: one season per turn, real time plus "skip a decade" (still possible later as a tool).
 
 ### D-104 Sandbox plus scenarios (owner)
@@ -85,3 +85,7 @@ never plant never see woods, seasons in the woods or fire). The flag `'done'` fr
 ends it. Where the full bar wraps (portrait phones), one button steps the sheets and one the speeds: one row of 44 px
 targets from 360 px wide (320 px still wraps). Not chosen: a pop-up row for the sheets (2 taps, more code); targets under
 44 px; Menu by the title (no room at 390 px); a Plant hint from the start (three things at once).
+
+### D-324 A year at 1× lasts 2 minutes; a 30× speed (owner, 2026-12-27; Q-005, amends D-103)
+The valley changed far too fast at 1×. A season is 30 s, not 10; 30× runs as the old 10× did. Not chosen: 80 s a year, same speeds; 4 minutes; keep
+40 s. Claude: old saves keep their speed's number (so they slow too).

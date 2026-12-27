@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.143 (2026-12-27)
+- **Time runs three times slower.** A year at 1× now lasts two minutes, not 40 seconds. Trees, rivers, floods, fires and beavers all slow down with it, so you can watch one storm or one fire from start to end.
+- **A new top speed, 30×,** runs as fast as 10× used to (key 4 on a keyboard). A valley you left at 10× opens at 10×, which is now slower too.
+- What you do still shows right away, and the water on the map moves in smaller steps.
+- The valley itself is the same: every year still brings as much growth, rain and wear as before. The land wearing more gently is next.
+
 ## v0.3.142 (2026-12-27)
 - **The beavers' circles stay put.** They used to come and go with every season. Now a brown circle stands for years, often decades, and goes only if its woods or its stream are truly gone.
 - **A tap on a circle always works.** Beavers come there the next spring, and you can tap more than one.
@@ -87,13 +93,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 
 ## v0.3.126 (2026-12-24)
 - **Nothing you see changes.** New ideas for the rivers can now be tried on hundreds of valleys in minutes, not hours.
-
-## v0.3.125 (2026-12-24)
-- **Nothing you see changes yet.** A better cure for the odd little towers in the lakes is ready: floods lay their soil as a delta and
-  carry the rest on down the river. It cleared every valley tried, but let one river too many reach the sea, so it waits for a yes.
-
-## v0.3.124 (2026-12-24)
-- **Meadows look like land.** On new valleys the contour lines across the wide meadows now curve like the hills round them; they
-  used to run ruler-straight. The meadows are a touch steeper, so the rivers still find the sea on about three valleys in four.
-- Your saved valley keeps its land. A numbered valley (a link, or Today's valley) started from now on gets the new meadows.
-

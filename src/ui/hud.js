@@ -4,7 +4,7 @@ import { isWetYear, isDryYear, winterKind } from '../sim/weather.js';
 import * as C from '../config.js';
 
 // § compact bar (D-113): where the full bar would wrap (a portrait phone), the three sheet buttons fold into one that
-// steps through the sheets, and the three speeds into one that steps through the speeds. Labels: Claude-led picks.
+// steps through the sheets, and the speeds into one that steps through the speeds. Labels: Claude-led picks.
 const SHEETS = ['map', 'water', 'soil', 'forest', 'change'];
 const LAND = { raise: 'lower', lower: 'raise' }; // the tight bar's one land button turns between these
 const SHEET_LABEL = { map: 'Map', water: 'Water', soil: 'Soil', forest: 'Forest', change: 'Change' };
@@ -80,8 +80,8 @@ export function makeHud(game, onKeyBrush) {
   // Keep a button press from also painting the map underneath.
   bar.addEventListener('pointerdown', e => e.stopPropagation());
 
-  // § keyboard: R raise, L lower, P plant, I animals, W the water sheet, S the soil sheet, F the forest sheet, C the change sheet, Space pause, 1/2/3 speeds, arrows move the brush, Enter or E holds it down
-  const SPEED_KEYS = { 1: 1, 2: 3, 3: 10 };
+  // § keyboard: R raise, L lower, P plant, I animals, W the water sheet, S the soil sheet, F the forest sheet, C the change sheet, Space pause, 1 to 4 speeds, arrows move the brush, Enter or E holds it down
+  const SPEED_KEYS = Object.fromEntries(C.SPEEDS.map((s, i) => [i + 1, s]));
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;

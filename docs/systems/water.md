@@ -21,12 +21,12 @@ behind it. Nothing is placed by hand: rivers and lakes appear on their own (pill
 
 ## § time: fixed steps per season
 - Water moves in `WATER_STEPS_PER_SEASON` fixed steps per season (start at 30), driven by the season clock, not by
-  frames. So 1×, 3× and 10× give the same valley, pause stops the water, and a hidden tab never jumps (D-203).
-- At 10× with 10 s seasons that is 30 steps a real second. Measured here: one 256² step costs ~2.8 ms in Node on a
-  desktop, so an estimated ~11 ms on a 4× throttled phone: about a third of every second at 10×. That is why Build 6 sets the budget
+  frames. So every speed gives the same valley, pause stops the water, and a hidden tab never jumps (D-203).
+- At 30× (a season a second, `time.md`) that is 30 steps a real second. Measured here: one 256² step costs ~2.8 ms in Node on a
+  desktop, so an estimated ~11 ms on a 4× throttled phone: about a third of every second at 30×. That is why Build 6 sets the budget
   and decides the Web Worker before water lands.
 - **Decided in Build 6 (D-207):** the step runs in a Web Worker (`src/sim/worker.js`). Measured at 8 to 12 ms on a 4×
-  throttled thread; on the main thread it pushed the game's work past its budget at 10×, in the Worker it keeps up. The
+  throttled thread; on the main thread it pushed the game's work past its budget at 30×, in the Worker it keeps up. The
   main thread counts the steps the clock owes and sends them; it sends the heights after each stroke and draws the
   depths the Worker returns. `npm run perf` checks it.
 

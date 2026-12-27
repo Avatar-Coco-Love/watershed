@@ -40,9 +40,9 @@ async function run() {
     const t2 = await page.evaluate(() => window.__ws.game.clock.seasons);
     check('phone: the clock was running, and Pause stops it', t1 > t0 && t2 === t1, `${t0} ${t1} ${t2}`);
     check('phone: the pause button says Play while paused', (await page.textContent('#pause')) === 'Play');
-    await page.tap('#speed-step'); await page.tap('#speed-step'); await page.waitForTimeout(1300); // 1× → 3× → 10× (D-113)
+    for (let i = 0; i < 3; i++) await page.tap('#speed-step'); await page.waitForTimeout(1300); // 1× → 3× → 10× → 30× (D-113, D-324)
     const st = await page.evaluate(() => ({ s: window.__ws.game.clock.speed, p: window.__ws.game.clock.paused, label: document.getElementById('season').textContent }));
-    check('phone: 10× plays again and the season turns within seconds', st.s === 10 && !st.p && st.label !== 'Spring', JSON.stringify(st));
+    check('phone: 30× plays again and the season turns within seconds', st.s === 30 && !st.p && st.label !== 'Spring', JSON.stringify(st));
     // B-001: the brush was 14 px across on a phone, hidden under the finger, so holding seemed to do almost nothing.
     // From Build 113 its size and speed are picked: size 4 and Strong are the brush as it was before.
     await page.tap('#brush-more'); await page.tap('#brush-speed'); await page.tap('#brush-speed');

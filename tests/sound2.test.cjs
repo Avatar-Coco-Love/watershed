@@ -1,6 +1,6 @@
 // Sound 2 (docs/systems/sound.md, D-128). Nobody can hear a test, so which sound each happening on the map makes, and
 // how often, is checked headless (audio/events.js): a flood's surge, a new dam's slap, a beaver's gnaw, the salmon run's
-// splash, a fire's crackle; the rate limits and the pool keep 10× as calm as 1×. The browser part checks the volume
+// splash, a fire's crackle; the rate limits and the pool keep 30× as calm as 1×. The browser part checks the volume
 // (Quieter and Louder in the menu: ≥ 44 px, touch, mouse and keys, remembered, blocked storage harmless) and that an
 // event on the map is heard while the clock runs and not while paused.
 const { serve } = require('./serve.cjs');
@@ -59,7 +59,7 @@ async function run() {
   const got = [E.takeSlot(busy, 1, 2), E.takeSlot(busy, 1, 2), E.takeSlot(busy, 1, 2), E.takeSlot(busy, 1.5, 2)];
   check('the pool plays three at once and drops a fourth', got.join() === '0,1,2,-1', got.join());
   check('a player is free again once its sound ends', E.takeSlot(busy, 3.01, 1) === 0);
-  // § 10×: a minute of real time with a fire always burning, a salmon autumn, colonies and a new dam every second, and a
+  // § 30×: a minute of real time with a fire always burning, a salmon autumn, colonies and a new dam every second, and a
   // flood rising and falling every few seconds: what passes the limits (rand always says yes).
   const minute = speedUp => {
     const lm = E.makeLimiter(), count = {}; let was = null, total = 0;
@@ -75,7 +75,7 @@ async function run() {
   check('a busy valley stays sparse: at most 30 event sounds a real minute', m.total <= 30, JSON.stringify(m));
   check('... a flood surges at most twice a minute, a new dam slaps at most 8 times', (m.count.surge || 0) <= 2 && (m.count.dam || 0) <= 8, JSON.stringify(m.count));
   const fast = (() => { const lm = E.makeLimiter(); let n = 0; for (let k = 0; k < 600; k++) if (E.allow(lm, 'crackle', k / 10)) n++; return n; })();
-  check('looks ten times as often (as at 10×) are no busier: crackles in a minute', fast <= Math.ceil(60 / C.SOUND_SHOT_GAP.crackle), String(fast));
+  check('looks ten times as often (as at 30×) are no busier: crackles in a minute', fast <= Math.ceil(60 / C.SOUND_SHOT_GAP.crackle), String(fast));
 
   // § volume
   check('volume: five steps, the first visit at step 4', C.SOUND_VOLUMES.length === 5 && S.readVolume(null) === 4 && S.readVolume('2') === 2);

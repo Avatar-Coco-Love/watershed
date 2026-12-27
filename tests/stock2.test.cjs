@@ -111,7 +111,7 @@ async function run() {
     // § live: a treeless valley, one tap in a lake, the years run: the news comes by itself.
     const c2 = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), p2 = await c2.newPage(), e2 = []; p2.on('pageerror', e => e2.push(e.message));
     await p2.goto(srv.url + '?seed=1&new=1'); await p2.waitForFunction(() => window.__ws && window.__ws.water);
-    await p2.evaluate(() => window.__ws.hud.actions.speed(10)); await p2.waitForFunction(() => window.__ws.game.clock.seasons > 4, null, { timeout: 60000 });
+    await p2.evaluate(() => window.__ws.hud.actions.speed(30)); await p2.waitForFunction(() => window.__ws.game.clock.seasons > 4, null, { timeout: 60000 });
     const lake = await p2.evaluate(show => { const w = window.__ws, n = 256, v = w.view, k = v.side / n, d = w.water.depth; w.hint.tick(1e4); w.hint.shaped(); w.hint.tick(1e4); w.hint.tick(1e4); w.forest.rings = []; w.forest.fishRings = [];
       for (let y = 40; y < 215; y++) for (let x = 60; x < 196; x++) if ([0, 1, -1, n, -n].every(q => d[y * n + x + q] > show)) return { x: v.x + (x + 0.5) * k, y: v.y + (y + 0.5) * k }; return null; }, C.WATER_SHOW);
     await p2.tap('[data-tool="invite"]'); await p2.touchscreen.tap(lake.x, lake.y);

@@ -20,11 +20,11 @@ export const HELP = {
   // speeds into one button each; the full bar (a landscape phone, a tablet) shows every one.
   compact: [
     ['The sheet button', 'steps Map, Water, Soil, Forest, Change'],
-    ['The speed button', 'steps 1×, 3×, 10×'],
+    ['The speed button', 'steps 1×, 3×, 10×, 30×'],
   ],
   full: [
     ['Water, Soil, Forest, Change', 'show a sheet; tap it again for the map'],
-    ['1×, 3×, 10×', 'set the speed'],
+    ['1×, 3×, 10×, 30×', 'set the speed'],
   ] },
   mouse: { name: 'Mouse', rows: [
     ['Hold the left button', 'to shape (the right button lowers or clears)'],
@@ -36,7 +36,7 @@ export const HELP = {
     ['I', 'Animals: steps between circles; Enter adds the animal', ['i']],
     ['W, S, F, C', 'Water, Soil, Forest, Change sheets', ['w', 's', 'f', 'c']],
     ['Space', 'pause or play', [' ']],
-    ['1, 2, 3', 'speeds 1×, 3×, 10×', ['1', '2', '3']],
+    ['1, 2, 3, 4', 'speeds 1×, 3×, 10×, 30×', ['1', '2', '3', '4']],
     ['[ and ]', 'brush size', ['[', ']']],
     ['G', 'land speed; Plant: Clearing; Animals: Salmon or Beavers', ['g']],
     ['Arrows', 'move the brush', ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']],

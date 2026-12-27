@@ -281,3 +281,11 @@ as this one (it needs new valleys to judge on); (c) leave the towers as they are
 **Answered 2026-12-26 (owner): (a), on.** Build 131 switches it on, records the decision and moves this to the archive.
 
 Q-062 answered (a), on, by the owner, 2026-12-26: D-316.
+
+## Q-005 How long is a season? (Shared: balance)
+At 1×, how many real seconds does one season last? It sets how long 500 years takes. The terrain toy uses (a) as a
+placeholder. (a, recommended) 10 s: a year in 40 s, 500 years in about 33 minutes at 10×; (b) 5 s: 500 years in about
+17 minutes at 10×, faster to see change, harder to watch a single flood; (c) 20 s: 500 years in about 67 minutes at 10×,
+a slower, calmer valley.
+
+Q-005 answered with a new option, 30 s (a year in 2 minutes) and a 30× speed, by the owner, 2026-12-27: D-324.

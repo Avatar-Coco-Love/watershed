@@ -36,7 +36,7 @@ async function run() {
       const named = await page.evaluate(() => {
         const shown = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none';
         const labels = [...document.querySelectorAll('#bar button')].filter(shown).map(b => b.textContent.trim());
-        const all = ['Map', 'Water', 'Soil', 'Forest', 'Change', '1×', '3×', '10×'];
+        const all = ['Map', 'Water', 'Soil', 'Forest', 'Change', '1×', '3×', '10×', '30×'];
         const missing = [];
         for (const b of document.querySelectorAll('#help-list [data-part="touch"] li b')) {
           const t = b.textContent;

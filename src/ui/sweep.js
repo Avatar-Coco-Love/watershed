@@ -1,7 +1,7 @@
 // The water sweep (moved from main.js § water sweep, Build 51, nothing changed in play; Build 34). A repaint of the
 // water sheet is spread over WATER_SWEEP_BANDS frames, a band of rows a frame, each from the same water (taken when the
 // sweep starts); only the box of pixels a band changed is copied, composed and redrawn on screen. Painted and drawn whole
-// at once, a repaint every 0.2 s at 10× was the peak of both our work and the browser's (scaling the whole sheet onto the
+// at once, a repaint every 0.2 s at 30× was the peak of both our work and the browser's (scaling the whole sheet onto the
 // screen). When the sweep ends the sheet is exactly what one whole repaint would give. No DOM: tests run it headless.
 import * as C from '../config.js';
 import { renderWater, renderDepthSheet, changedBox } from '../render/water.js';

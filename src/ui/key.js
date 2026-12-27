@@ -22,8 +22,8 @@ export const KEYS = {
     note: 'brown hatch: deadwood · dark hatch: burned' },
   change: { name: 'Change since Year 1', steps: [['Lost', LOST[1]], ['Gained', GAINED[1]]], note: 'darker: more' },
 };
-// A note (Beavers 1, systems/beavers.md § look): one line in the key's place for one season
-// (NOTE_SECONDS at least, B-024: at 10× a season is a second), on any sheet, then the key.
+// A note (Beavers 1, systems/beavers.md § look): one line in the key's place for NOTE_SEASONS
+// (NOTE_SECONDS at least, B-024: at 30× a season is a second), on any sheet, then the key.
 export const NOTES = { ...STOCK_NEWS, ...ENDS, ...FIRSTS, beavers: 'Beavers have dammed a stream',
   // Beavers 2: leaving, and the replies of Animals (ui/invite.js; Build 133: each for the animal chosen).
   left: 'Beavers have left their pond', invited: 'Beavers will come here next spring',
@@ -85,11 +85,11 @@ export function makeKey(game, hint, run = () => 0, fish = () => null, land = () 
     if (note && reply && !isReply) { held = text; return; }
     if (note && !reply && isReply && !first && (waits || unread(now))) held = note;
     uncover(now); first = null;
-    note = text; noteUntil = game.clock.seasons + 1; noteFrom = null; waits = false; reply = isReply;
+    note = text; noteUntil = game.clock.seasons + C.NOTE_SEASONS; noteFrom = null; waits = false; reply = isReply;
     if (reply && intro) over = now;
   }
   const unread = now => noteFrom === null || now - noteFrom < C.NOTE_SECONDS * 1000;
-  // Is the note over? News: a season and NOTE_SECONDS. A reply: NOTE_SECONDS, also while paused.
+  // Is the note over? News: NOTE_SEASONS and NOTE_SECONDS. A reply: NOTE_SECONDS, also while paused.
   const isOver = now => !waits && !(noteFrom !== null && unread(now)) && ((reply && noteFrom !== null) || game.clock.seasons >= noteUntil);
   // A hidden page stops what the plate is counting: nobody is reading.
   let hidAt = null;
@@ -120,7 +120,7 @@ export function makeKey(game, hint, run = () => 0, fish = () => null, land = () 
       views.mark(game.sheet);
       intro = { sheet: game.sheet, text: introText(game.sheet, bar.classList.contains('compact'), coarse()), from: now, until: now + C.VIEW_INTRO_SECONDS * 1000 };
     }
-    if (note && intro && room && !reply && unread(now)) { waits = true; noteFrom = null; } // its season starts when it shows
+    if (note && intro && room && !reply && unread(now)) { waits = true; noteFrom = null; } // its time starts when it shows
     if (waits && intro && now - intro.from >= C.NOTE_SECONDS * 1000) intro = null; // the plate gives way
     const f = fish(), whole = Math.floor(game.clock.seasons + 1e-9); // Build 108, 128: a salmon need, a red ring or a run's end, when nothing else holds the plate
     if (f) { const w = needs.pick({ year: Math.floor(whole / 4) + 1, season: whole % 4, need: f.need, salmon: f.salmon, ring: f.ring, busy: !room || !!note || !!intro });
@@ -130,7 +130,7 @@ export function makeKey(game, hint, run = () => 0, fish = () => null, land = () 
     const runs = !intro && !note && game.sheet === 'water' ? run() : 0, plate = intro && over === null && !cover, says = plate ? intro.text : note;
     const k = says ? { name: says, steps: [], note: '' } : runs ? { ...KEYS.water, note: salmonNote(KEYS.water.note, runs) } : KEYS[game.sheet];
     const on = !!k && (room || cover);
-    if (on && note && !plate && noteFrom === null) { noteFrom = now; if (waits) { waits = false; noteUntil = game.clock.seasons + 1; } }
+    if (on && note && !plate && noteFrom === null) { noteFrom = now; if (waits) { waits = false; noteUntil = game.clock.seasons + C.NOTE_SEASONS; } }
     const id = on ? `${says ? 'note ' + says : game.sheet} ${runs} ${spot.x} ${spot.y} ${spot.w}` : '';
     if (id === shown) return;
     shown = id; el.hidden = !on;
@@ -138,7 +138,7 @@ export function makeKey(game, hint, run = () => 0, fish = () => null, land = () 
     build(k);
     Object.assign(el.style, { left: spot.x + 'px', top: spot.y + 'px', width: spot.w + 'px' });
   }
-  // Show NOTES[which] (or a salmon need, NEEDS[which]) from now until a season has passed on the clock
+  // Show NOTES[which] (or a salmon need, NEEDS[which]) from now until NOTE_SEASONS have passed on the clock
   // and it has been up for NOTE_SECONDS; a newer note takes its place at once. While a sheet's first-time plate shows
   // it waits (Build 112), unless it is a reply.
   function tell(which, text = NOTES[which] || NEEDS[which]) { setNote(text, REPLIES.includes(which)); sync(); }
