@@ -110,14 +110,7 @@ export function drawTrees(ctx, forest, water, view, x0, y0, x1, y1) {
     for (let i = 0; i < stumps.length; i += 2) { ctx.moveTo(stumps[i], stumps[i + 1] + STEM_PX); ctx.lineTo(stumps[i], stumps[i + 1] - 0.6); }
     ctx.stroke();
   }
-  if (embers.length) { // a short flame: a curved stroke rising from a dot
-    ctx.strokeStyle = C.FIRE_EMBER; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.beginPath();
-    for (let i = 0; i < embers.length; i += 2) {
-      const x = embers[i], y = embers[i + 1];
-      ctx.moveTo(x - 1, y + 2); ctx.quadraticCurveTo(x + 2, y - 0.5, x - 0.3, y - 3.5);
-    }
-    ctx.stroke(); ctx.lineCap = 'butt';
-  }
+  if (embers.length) drawEmbers(ctx, embers);
   if (m.length) drawMarks(ctx, m, sizes);
   drawDams(ctx, forest, view, x0, y0, x1, y1); // over the trees, so a lodge in a wood still shows
   drawRings(ctx, forest, view, x0, y0, x1, y1); // sites one could invite beavers to (Beavers 2)
@@ -125,6 +118,15 @@ export function drawTrees(ctx, forest, water, view, x0, y0, x1, y1) {
   drawChevrons(ctx, forest, view, x0, y0, x1, y1); // the salmon run on its gravel, in autumn (render/salmon.js)
   drawFishRings(ctx, forest, view, x0, y0, x1, y1); // where the run nearly reaches gravel (Salmon 2)
   return m.length / 2;
+}
+// Embers at [x, y, ...]: each a short flame, a curved stroke rising from a dot. Also the badge of a fire's news (ui/points.js).
+export function drawEmbers(ctx, embers) {
+  ctx.strokeStyle = C.FIRE_EMBER; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.beginPath();
+  for (let i = 0; i < embers.length; i += 2) {
+    const x = embers[i], y = embers[i + 1];
+    ctx.moveTo(x - 1, y + 2); ctx.quadraticCurveTo(x + 2, y - 0.5, x - 0.3, y - 3.5);
+  }
+  ctx.stroke(); ctx.lineCap = 'butt';
 }
 function drawMarks(ctx, m, sizes) {
   ctx.fillStyle = C.FOREST_INK; ctx.strokeStyle = C.FOREST_INK; ctx.lineWidth = 1;

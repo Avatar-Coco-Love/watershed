@@ -1,7 +1,8 @@
 // First-time lines (Build 129, systems/happenings.md, D-314): the first time snow, marsh, a wet year, a dry year or a
 // fire is there to be seen, the key's plate says what it is. Each once ever, remembered under its own storage key (not
 // the save) once it has been up NOTE_SECONDS; cut short, it may come again. "Show the first hints again" brings them
-// back. They give way to every other note, reply, hint and plate, and start at least FIRST_GAP_YEARS apart. No DOM: the
+// back. They give way to every other note, reply, hint and plate, and start at least FIRST_GAP_YEARS apart, but for the
+// fire's: a fire is out long before the gap is (Build 136, systems/news.md). No DOM: the
 // key (ui/key.js) asks each frame, with `there` made from what the page already has (seen, below), the water as drawn.
 import * as C from '../config.js';
 import { isWet } from '../sim/wetland.js';
@@ -39,8 +40,9 @@ export function makeFirsts() {
   let last = -Infinity;
   return {
     pick({ years, sheet, there, busy }) {
-      if (busy || years - last < C.FIRST_GAP_YEARS) return null;
-      for (const k in FIRSTS) if (!told.has(k) && (sheet === 'map' || !MAP_ONLY.includes(k)) && there(k)) { last = years; return k; }
+      if (busy) return null;
+      const soon = years - last < C.FIRST_GAP_YEARS;
+      for (const k in FIRSTS) if (!told.has(k) && (!soon || k === 'fire') && (sheet === 'map' || !MAP_ONLY.includes(k)) && there(k)) { last = years; return k; }
       return null;
     },
     // k has been up `ms`: told for good once it could be read.

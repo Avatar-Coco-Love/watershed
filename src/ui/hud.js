@@ -103,7 +103,7 @@ export function makeHud(game, onKeyBrush) {
   });
   window.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === 'e' || e.key === 'E') onKeyBrush(0, 0, false); });
 
-  // § fire (systems/fire.md): "Fire" after "Dry year" while any cell burns (fires burn only in dry years).
+  // § fire (systems/fire.md): "Fire" after "Dry year" while any cell burns or its mark is up (ui/firework.js; fires burn only in dry years).
   function setFire(on) { if (fireEl.hidden === on) fireEl.hidden = !on; }
 
   sync();

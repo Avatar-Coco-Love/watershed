@@ -8,7 +8,7 @@ const { serve } = require('./serve.cjs');
 async function run() {
   const out = [], check = (name, ok, detail = '') => out.push({ name, ok, detail });
   const C = await import('../src/config.js'), R = await import('../src/render/beaver.js'), T = await import('../src/ui/treework.js');
-  const Fo = await import('../src/sim/forest.js'), { pointAt } = await import('../src/ui/swim.js');
+  const Fo = await import('../src/sim/forest.js'), { pointAt } = await import('../src/ui/points.js');
   const N = 64, site = 32 * N + 32, SOUTH = 1 | (1 << 2) | (1 << 5), view = k => ({ x: 0, y: 0, side: N * k });
   const forest = Fo.makeForest(N);
 

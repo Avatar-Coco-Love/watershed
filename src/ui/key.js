@@ -142,8 +142,8 @@ export function makeKey(game, hint, run = () => 0, fish = () => null, land = () 
   // and it has been up for NOTE_SECONDS; a newer note takes its place at once. While a sheet's first-time plate shows
   // it waits (Build 112), unless it is a reply.
   function tell(which, text = NOTES[which] || NEEDS[which]) { setNote(text, REPLIES.includes(which)); sync(); }
-  // A run in a valley that had none (ui/treework.js `ran`): the first, or back after it died out (Build 128).
-  function ran() { tell(needs.ran()); }
+  // A run in a valley that had none (ui/treework.js `ran`): the first, or back after it died out (Build 128). Returns its note.
+  function ran() { const which = needs.ran(); tell(which); return which; }
   // News that waits until no other note is up, and is then told as any news; a newer one takes its place.
   function news(which) { later = NOTES[which]; }
   // again(): How to play's "Show the first hints again" brings the sheets' first-time plates and the first-time lines back too.

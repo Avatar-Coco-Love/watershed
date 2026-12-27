@@ -78,7 +78,7 @@ export function drawStocks(ctx, forest, view, x0, y0, x1, y1) {
   return marks.length;
 }
 // § a fish: a leaf-shaped body and a forked tail, heading (ux, uy), over a pale edge so it reads on water and woods.
-function drawFish(ctx, marks, ink = C.FISH_INK) {
+export function drawFish(ctx, marks, ink = C.FISH_INK) {
   ctx.beginPath();
   for (const { x, y, ux, uy } of marks) {
     const p = (f, s) => [x + ux * f - uy * s, y + uy * f + ux * s]; // f along the fish, s to its side

@@ -2,6 +2,12 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.137 (2026-12-27)
+- **Fire shows you where.** When lightning lights a wood, an orange ring pulses on the spot for ten seconds, longer than most fires last at 10×, so
+  you can find the stumps. Off the screen, an arrow with a small flame points there. "Fire" stays beside the date as long, within that year.
+- **So do the salmon.** When they first run up your river, or come back, a red ring marks their gravel.
+- The first fire's line now comes even when the dry year's line was up a moment before. It used to be skipped.
+
 ## v0.3.136 (2026-12-26)
 - **Nothing you see changes.** The next steps are planned: a ring that shows you where a fire or the first salmon are, a time-lapse that runs right up to
   today, and a line in the Menu that says how your valley fares.
@@ -89,11 +95,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
   trees on a quarter of its shore, it is too small, it is full, or they will run upstream. Tap again and it says how many live there.
 - **You hear what becomes of them:** when they first dwindle and why, when they join the autumn run, when they fill their lake.
 - **Paler fish** live in water that does not suit them, so you can see which shore to plant.
-
-## v0.3.118 (2026-12-22)
-- **Every tap gets an answer.** While the first hints showed, Invite put salmon in, or did nothing, without a word. Its
-  answer now shows at once, and the hint then comes back. News ("Beavers have dammed a stream") waits its turn behind a
-  hint instead of being lost.
-- **Plant says why no tree took:** water or marsh, bare rock, or ground already full. Clearing says so where there are no trees.
-- **Choosing Plant always starts on Planting,** so Clearing no longer waits behind another tool to surprise you.
-- Once the years run faster, the second hint only says what is left to do. An answer stays 5 seconds, also while paused.
