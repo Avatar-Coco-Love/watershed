@@ -80,3 +80,6 @@ Moved word for word from `PROGRESS.md` in Build 128:
 
 ## Moved in Build 137 (word for word from PROGRESS)
 - **Play 0.3.133:** plant a wood by a stream, 10×: do you both see the beavers now, and where they are?
+
+## Moved in Build 138 (word for word from PROGRESS)
+- **Play 0.3.134:** tap Animals: is it clear what Salmon and Beavers do, and can you find the brown circles?

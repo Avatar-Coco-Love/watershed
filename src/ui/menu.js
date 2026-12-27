@@ -28,7 +28,7 @@ function startSeed(n) { try { location.replace(location.pathname + '?seed=' + n 
 // § wiring. `game` holds the seed and clock; hooks: hud (sync), opened() (save, end a held brush), hintsAgain() (How
 // to play's last button, Build 58: the first hints start over, then the menu closes), and optionally start(seed)
 // (default: load the page again on that seed, as a new valley) and kept() (a link was refused; default: tidy the
-// address), now() (the time Today's valley reads, default Date.now).
+// address), facts() (how the valley fares, ui/facts.js: read as the first step shows), now() (the time Today's valley reads, default Date.now).
 export function makeMenu(game, hooks) {
   hooks = { start: startSeed, kept: () => tidyAddress(''), now: () => Date.now(), ...hooks };
   const $ = id => document.getElementById(id);
@@ -49,6 +49,8 @@ export function makeMenu(game, hooks) {
       // The day's sheet is read each time the menu shows, so a menu left open past 00:00 UTC offers the new one.
       const isToday = game.seed === day;
       $('menu-line').textContent = `${s.name} · Year ${s.year}` + (isToday ? ' · Today\'s valley' : '');
+      // A line breaks between two facts, never inside one.
+      $('menu-facts').textContent = hooks.facts().replace(/ /g, '\u00a0').replace(/·\u00a0/g, '· ');
       today.hidden = isToday; if (isToday && focus === 'menu-today') focus = 'menu-continue';
       $(focus).focus(); return;
     }
