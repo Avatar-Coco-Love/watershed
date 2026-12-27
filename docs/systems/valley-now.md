@@ -1,6 +1,6 @@
 # The valley now: the time-lapse reaches today, and the menu says how the valley fares (spec, Design 135, D-319)
 
-Status: Builds 137 and 138, both **ready**. Claude-led (UI, wording). No rule changes, no save change, nothing new stored.
+Status: Build 137 **built** in 0.3.138; Build 138 **ready**. Claude-led (UI, wording). No rule changes, no save change, nothing new stored.
 
 ## § Build 137: the time-lapse ends today
 **Why.** Frames are noted every 10 years. In Year 56 the time-lapse ends on "Year 50": six years of planting are missing, and the picture does not match the valley behind the plate
@@ -17,6 +17,8 @@ Status: Builds 137 and 138, both **ready**. Claude-led (UI, wording). No rule ch
 **Watch for:** the opening at Year 500 by itself still plays from the start; a pause in winter gives a frame with that season's water (fine: the frame has no snow).
 **Testing it needs:** `npm test`, one screenshot at 390×844, `npm run touch`; **no sweep**. In `lapse3.test` or a new file: Year 56 ends on "Year 56, today" and storage holds the same keys after as before;
 closing, planting and opening again shows the new wood; Year 50 opened in winter shows one frame for it, not two; the row is there in Year 2 and not in Year 1. It must fail on the version before.
+
+**As built (0.3.138):** as specced; a noted year after today (a store written later than the save) waits while the plate is open; the line keeps this year's event: "Year 56, today · the first beaver dam".
 
 ## § Build 138: how the valley fares, in the Menu
 **Why.** The woods, wetlands and salmon run are counted only on the share picture. A player who asks "is my valley doing better?" has nowhere to look (pillar 2: no hidden numbers).

@@ -1,6 +1,7 @@
 // The time-lapse (systems/timelapse.md, Build 87, D-264): the frames' store beside the save, the plate that plays them,
 // and the share picture. Every 10 years, as Autumn begins, the valley is noted as a small frame (sim/lapse.js); from the
-// Menu, Time-lapse plays Year 1 to now in a few seconds, cross-fading frame to frame. At Year 500 it opens by itself,
+// Menu, Time-lapse plays Year 1 to today in a few seconds, cross-fading frame to frame: the valley as it stands when the
+// plate opens is the last frame (Build 137, systems/valley-now.md), in memory only. At Year 500 it opens by itself,
 // once, and plays; play goes on after. Share makes one picture (render/lapse.js) to post or save.
 // Opening pauses the clock; closing restores the pause from before (as the menu does). Every storage access is wrapped.
 import * as C from '../config.js';
@@ -58,7 +59,13 @@ export function makeLapse(game, hooks, fresh = false) {
   const sheetBtns = SHEETS.map(k => $('lapse-' + k));
   let sheet = 'map'; // Build 89: Map / Forest / Water, kept for the visit (not stored); the share picture stays the Map
   const writeMeta = () => set(C.LAPSE_KEY, JSON.stringify(meta));
-  const years = () => { const y = meta.years.slice(); if (!y.includes(1) && frames.has(1)) y.unshift(1); return y; };
+  const noted = () => { const y = meta.years.slice(); if (!y.includes(1) && frames.has(1)) y.unshift(1); return y; };
+  // § today (Build 137): { year, bytes } while the plate is open, else null; never stored, in no list but this one. It is always
+  // the last: it takes the place of this year's noted frame, and of any after it (a store written later than the save).
+  let today = null;
+  const years = () => today ? noted().filter(y => y < today.year).concat(today.year) : noted();
+  const frameOf = y => today && y === today.year ? today.bytes : frames.get(y);
+  const nameOf = y => 'Year ' + y + (today && y === today.year ? ', today' : '');
 
   // § noting a frame (main thread, from the season's synced layers). Written on a later free frame, never with a save slice.
   function note1(year, bytes) {
@@ -118,7 +125,7 @@ export function makeLapse(game, hooks, fresh = false) {
     view.width = view.height = Math.round(side * dpr);
     drawTicks(); show();
   }
-  const canvasOf = y => { if (!canvases.has(y)) canvases.set(y, frameCanvas(frames.get(y), sheet)); return canvases.get(y); };
+  const canvasOf = y => { if (!canvases.has(y)) canvases.set(y, frameCanvas(frameOf(y), sheet)); return canvases.get(y); };
   // § the sheet switch (Build 89): the pressed button is the sheet shown; a frame is drawn again on the new sheet.
   function setSheet(k) {
     if (!SHEETS.includes(k)) return;
@@ -136,10 +143,10 @@ export function makeLapse(game, hooks, fresh = false) {
     drawFrame(vctx, canvasOf(ys[i]), 0, 0, view.width);
     if (f > 0 && i + 1 < n) drawFrame(vctx, canvasOf(ys[i + 1]), 0, 0, view.width, f);
     const at = ys[Math.round(t)], ev = spanEvents(ys, Math.round(t), meta.marks);
-    yearLine.textContent = said && said.t === t ? said.text : ev.length ? `Year ${at} · ${WORDS[ev[0][1]]}` : 'Year ' + at;
+    yearLine.textContent = said && said.t === t ? said.text : ev.length ? `${nameOf(at)} · ${WORDS[ev[0][1]]}` : nameOf(at);
     const k = n > 1 ? t / (n - 1) : 1;
     knob.style.left = `calc(${(k * 100).toFixed(2)}% - ${(k * 22).toFixed(1)}px)`;
-    scrub.setAttribute('aria-valuenow', String(at)); scrub.setAttribute('aria-valuetext', 'Year ' + at);
+    scrub.setAttribute('aria-valuenow', String(at)); scrub.setAttribute('aria-valuetext', nameOf(at));
   }
   function scrubTo(v) { t = v; said = null; show(); }
   // § ticks: drawn on the scrub bar's own canvas; ticks closer than a finger share one target (sim/lapsemarks.js).
@@ -182,6 +189,8 @@ export function makeLapse(game, hooks, fresh = false) {
     if (!open) {
       open = true; wasPaused = game.clock.paused; game.clock.paused = true; hooks.hud.sync();
       root.hidden = false; hooks.opened();
+      const l = hooks.layers(); // none yet (the water has not come): no frame for today
+      if (l) today = { year: clockLabel(game.clock).year, bytes: takeFrame(l.land, l.water, l.forest, l.soil) };
     }
     cardOff();
     if (!frames.has(1)) { const h = hooks.base(); if (h) gotBase(h); }
@@ -193,16 +202,16 @@ export function makeLapse(game, hooks, fresh = false) {
   function close() {
     if (!open) return;
     if (showingCard) return cardOff();
-    open = false; playing = false; root.hidden = true; canvases.clear();
+    open = false; playing = false; root.hidden = true; canvases.clear(); today = null;
     game.clock.paused = wasPaused; hooks.hud.sync();
     if (document.activeElement) document.activeElement.blur(); // no hidden button keeps Space (B-025)
   }
-  const sync = () => { const b = $('menu-lapse'); if (b) b.hidden = !meta.years.some(y => y > 1); };
+  const sync = () => { const b = $('menu-lapse'); if (b) b.hidden = clockLabel(game.clock).year < 2; }; // from Year 2: Year 1 and today are two frames
 
   // § share: the system's share sheet where it takes files; else a download; in a frame that allows neither (the
   // playtest Artifact), the picture opens in the plate to press and hold.
   function card(canvas = document.createElement('canvas')) {
-    const ys = years(), now = clockLabel(game.clock).year;
+    const ys = noted(), now = clockLabel(game.clock).year; // the valley now is the picture above its strip
     return hooks.card(canvas, stripMarked(ys, meta.marks).map(y => ({ year: y, bytes: frames.get(y) })), now);
   }
   function cardOn(url) {

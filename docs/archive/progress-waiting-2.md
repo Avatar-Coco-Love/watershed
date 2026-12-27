@@ -77,3 +77,6 @@ Moved word for word from `PROGRESS.md` in Build 128:
 
 ## Moved in Build 136 (word for word from PROGRESS)
 - **Play 0.3.132** at 10×, your own valley: are the odd towers gone from the lakes within a year? Do the lower hills change with the rivers?
+
+## Moved in Build 137 (word for word from PROGRESS)
+- **Play 0.3.133:** plant a wood by a stream, 10×: do you both see the beavers now, and where they are?

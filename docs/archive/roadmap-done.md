@@ -363,3 +363,9 @@ From Later:
 
 ## Moved in Build 136 (word for word from ROADMAP M3)
 - [ ] Build 136: fire and salmon news show you where (`systems/news.md`)
+
+## Moved in Build 137 (word for word from ROADMAP M3)
+- [x] Build 128: moved word for word to `archive/roadmap-done.md`. Built: `systems/salmon-notes.md`
+- [x] Build 129: moved word for word to `archive/roadmap-done.md`. Built: `systems/happenings.md`
+- [x] Build 136: moved word for word to `archive/roadmap-done.md`. Built: `systems/news.md`
+- [ ] Build 137: the time-lapse ends today (`systems/valley-now.md` § Build 137)

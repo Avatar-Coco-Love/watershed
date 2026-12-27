@@ -56,10 +56,10 @@ async function run() {
       meta: JSON.parse(localStorage.getItem('watershed.lapse')), row: !document.getElementById('menu-lapse').hidden }));
     check('frames are noted at Year 1 and each 10th year, one storage key each', JSON.stringify(s1.years) === '[1,10,20,30,40,50,60]' && s1.keys === 8 && s1.meta.seed === 11, JSON.stringify(s1));
     await page.tap('#menu-btn');
-    check('the Menu shows a Time-lapse row once frames after Year 1 exist', await page.isVisible('#menu-lapse'));
+    check('the Menu shows a Time-lapse row', await page.isVisible('#menu-lapse'));
     await page.tap('#menu-lapse');
     const s2 = await page.evaluate(() => ({ open: window.__ws.lapse.isOpen, menu: window.__ws.menu.open, paused: window.__ws.game.clock.paused, year: document.getElementById('lapse-year').textContent }));
-    check('the row opens the plate on now, paused, the menu closed', s2.open && !s2.menu && s2.paused && s2.year === 'Year 60', JSON.stringify(s2));
+    check('the row opens the plate on now, paused, the menu closed', s2.open && !s2.menu && s2.paused && s2.year === 'Year 60, today', JSON.stringify(s2));
     await page.tap('#lapse-close');
     check('closing restores the clock as it was (running)', await page.evaluate(() => !window.__ws.lapse.isOpen && !window.__ws.game.clock.paused));
     await page.evaluate(() => { window.__ws.game.clock.paused = true; window.__ws.lapse.open(); });

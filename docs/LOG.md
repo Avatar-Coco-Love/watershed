@@ -3,20 +3,6 @@
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
 Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
-## PR 134 · v0.3.135 · Build: the map's signs, in How to play (2026-12-26)
-- **What:** `render/signs.js` (new: 13 patches of made-up land, 26 cells a side, drawn by the map's own code in the map's order), shown by `ui/help.js` after the device's own rows.
-  No sim change, no save change; no sweep. The page's first opening takes 30 to 55 ms here (13 drawings), later ones draw nothing.
-- **Looked at** 390×844, 320×568 and 568×320, and each sign at 4×: at first the lodge was cut off and lines stopped short of the edge; the dam now lies across and the land runs past the sign.
-- **`budget.test`'s random failure, found (D-016):** the guess in PR 133 was wrong: notches reach the page 50 to 83 ms apart (8 runs, the longest wait under `WHEEL_REST_MS`), and nothing
-  is drawn between them. The frames counted were drawn before the first notch arrived: the test read the count, then sent the notch, which takes 30 to 50 ms, and the running
-  valley draws a band of water a frame meanwhile (0 to 3 frames; 2 or more failed). Test only; the game was right. It now counts from the first notch (or move, for the pinch and the
-  pan, which had the same gap) to reach the page. Before 3 of 20 runs failed; after 0 of 40, and 0 of 12 with four busy loops beside it. With the glide taken out all three checks still fail, each run (8, 6 and 6 draws).
-- **Tests:** `signs.test` (new, 23; it cannot load on 0.3.134: no `render/signs.js`; with the marks not drawn 8 signs have no ink). 2218 in all, green.
-- **Not checked:** a real phone or player; Georgia, which phones use, is not on the test machine.
-- **Picks (Claude-led, change any with one line):** the 13 signs, their order and words (`SIGNS`); fire added, and the beaver apart from its dam; signs 44 × 30 px, not 28 (a red ring fits);
-  the map a little closer than the whole valley; on a PC after Mouse and Keys; snow without its melt, no autumn or frost; the solid ring of a circle already tapped is not shown.
-- **Moved word for word:** LOG PR 131, one "Play" line from PROGRESS, one ROADMAP line.
-
 ## PR 135 · v0.3.136 · Design: fire and salmon point, the time-lapse reaches today, the valley's numbers (2026-12-26)
 - **What:** no game code but the version number. 0.3.135 played by script: a light planter on No. 5 (390×844) and No. 14 (1280×800) to Year 56, No. 9 untouched to Year 56,
   No. 7 to Year 202 at four times 10×, No. 4 until its first fire; every sheet, close up, the menu, the time-lapse. No console errors.
@@ -42,3 +28,17 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
 - **Picks (Claude-led, change any with one line):** two fires within 10 s at 10× (a dry year after a dry year) keep both sets of rings; a mark still up in the next year no longer says "Fire" on the
   plate; the salmon ring is solid and larger than the dotted red circles; the flame and the fish by the arrow are the map's own, enlarged.
 - **Moved word for word:** LOG PR 133, changelog 0.3.118, one "Play" line from PROGRESS, one ROADMAP line.
+
+## PR 137 · v0.3.138 · Build: the time-lapse ends today (2026-12-27)
+- **What:** `ui/lapse.js` takes a frame of the valley as the plate opens and holds it as `today`, apart from the noted frames; closing drops it. The Menu row shows from Year 2.
+  No sim change, no save change, `main.js` untouched; no sweep.
+- **Found while building:** the store can hold a year the save has not reached (a frame is written at once, the save a little later), so noted years after today wait while the plate is open.
+- **Looked at** 390×844 (No. 5, Year 56): the line, the knob at the far right, the marks; at 320 px "Year 56, today · the first salmon run" stays on one line. `npm run touch` clean at all 7 sizes.
+- **PR 136's fish arrow, looked at for the first time:** the fish and its disc read at once. The arrowhead did not: a nearly even triangle, up and to the left it seemed to point down.
+  Now a slimmer, notched head, for all three kinds of news (`style.css` only).
+- **B-036 (open):** two marks off the screen the same way land on the same spot at the edge, and the later one hides the other's picture. Seen with a beaver and a salmon mark set by script. In `ROADMAP.md` Debt.
+- **Tests:** `lapsenow.test` (new, 18; 11 fail on 0.3.137's `lapse.js`); `lapse.test` now expects "Year 60, today". 2262 in all, green.
+- **Not checked:** a real phone or player.
+- **Picks (Claude-led, change any with one line):** an event of this year still follows the line ("Year 56, today · the first beaver dam"); a tap on a mark of this year says "Year 56 · a wet year", without "today";
+  today sits one step after the last noted frame, whatever the years between; the arrowhead's shape.
+- **Moved word for word:** LOG PR 134, changelog 0.3.119, one "Play" line from PROGRESS, two ROADMAP lines.
