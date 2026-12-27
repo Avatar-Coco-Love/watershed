@@ -370,3 +370,6 @@ From Later:
 - [x] Build 136: moved word for word to `archive/roadmap-done.md`. Built: `systems/news.md`
 - [ ] Build 137: the time-lapse ends today (`systems/valley-now.md` § Build 137)
 - [ ] Build 138: how the valley fares, in the Menu (`systems/valley-now.md` § Build 138)
+- [ ] Build 139: B-035, thin lines after a stroke (Debt, below); then Audit 140
+- **B-035** (Audit 130): in a grown wood at 10×, lines round a finished stroke can stay thin for many seconds: `main.js` § loop gives
+  `sharpQueue` a turn only when no land, trees or shores wait. A pause, or the block's next redraw, puts them right. Build 139: `sharpQueue` gets every fourth free frame; `npm run perf` before and after. Claude: code

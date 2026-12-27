@@ -8,26 +8,20 @@ import { drawTrees, drawPlantRing, drawInviteRing, drawSmoke } from './forest.js
 
 export const union = (a, b) => a ? { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } : { ...b };
 export const join = (a, b) => !a ? b : !b ? a : union(a, b);
-// A box of cells cut into CONTOUR_CHUNK blocks (all of a stroke's draft lines at once cost 100 ms on a slow phone).
-export function blocksOf(b, c = C.CONTOUR_CHUNK) {
-  const out = [];
-  for (let y = b.y0; y <= b.y1; y += c) for (let x = b.x0; x <= b.x1; x += c) out.push({ x0: x, y0: y, x1: Math.min(b.x1, x + c - 1), y1: Math.min(b.y1, y + c - 1) });
-  return out;
-}
 
 // `o`: canvas, ctx, sheet (the one-pixel-per-cell map image), terrain, contours, shores, forest, brush, game, and callbacks:
 // view() and water() (both change), brushRadius(), takesAt(px, py) for the Plant ring, overlay() for the flow arrows,
-// stroked(box) once lines and marks are stroked over a box of cells (null: all of them).
+// stroked(box, draft) once lines and marks are stroked over a box of cells (null: all of them), as drafts or sharp.
 export function makeFrame(o) {
   const { canvas, ctx, sheet, terrain, contours, shores, forest, brush, game } = o;
   // Contours are stroked once into a screen-sized layer, then only where the land changes or when the view moves.
   const layer = document.createElement('canvas'), layerCtx = layer.getContext('2d');
-  let layerView = null, layerBox = null, viewMovedAt = -1e9, fullStrokes = 0, linesAt = -1e9, drafted = null, drafts = 0;
+  let layerView = null, layerBox = null, viewMovedAt = -1e9, fullStrokes = 0, linesAt = -1e9, drafts = 0;
   // § draw. The whole screen when the view moved; otherwise only the damaged box (land that changed, the brush ring
   // before and after), since filling every pixel twice over at 2× is most of a slow phone's frame (D-207).
   let damage = null, lastRing = null, drawnView = null, dpr = 1, drawn = 0;
   // Getters stay getters here (Object.assign below would copy their values once).
-  const f = { full: true, dirty: true, get moving() { return performance.now() - viewMovedAt < C.CONTOUR_SETTLE_MS; }, get drafting() { return !!drafted; }, get fullStrokes() { return fullStrokes; }, get drafts() { return drafts; }, get drawn() { return drawn; } };
+  const f = { full: true, dirty: true, get moving() { return performance.now() - viewMovedAt < C.CONTOUR_SETTLE_MS; }, get fullStrokes() { return fullStrokes; }, get drafts() { return drafts; }, get drawn() { return drawn; } };
   function ringBox() {
     if (!brush.visible) return null;
     const view = o.view(), k = view.side / terrain.size, cx = view.x + brush.x * k, cy = view.y + brush.y * k, r = Math.max(o.brushRadius() * k, C.BEAVER_HIT_PX) + 3;
@@ -101,11 +95,11 @@ export function makeFrame(o) {
     if (!same) fullStrokes++;
     // Under a held brush the lines catch up BRUSH_LINES_MS apart, the shading every frame, and as one-device-pixel
     // drafts: stroking full-width lines over a growing hill was most of a slow phone's frame (B-001, Build 22). The
-    // drafted cells are stroked sharp as soon as the brush lifts (main.js § loop).
+    // drafted blocks are stroked sharp once the brush lifts (ui/thinwork.js).
     const held = brush.pointer !== null || brush.key, now = performance.now();
     if (same && !linesDue(now)) return blitLayer(w, h, box);
     const draft = same && held;
-    if (draft) { drafted = union(drafted, layerBox); drafts++; }
+    if (draft) drafts++;
     linesAt = now;
     // Lines over a changed cell run from the centre of the cell before it to the centre of the cell after it.
     const r = same ? screenBox(layerBox) : { x0: 0, y0: 0, x1: w, y1: h };
@@ -121,7 +115,7 @@ export function makeFrame(o) {
     const water = o.water();
     drawTrees(layerCtx, forest, water && water.depth, view, r.x0, r.y0, r.x1, r.y1);
     layerCtx.restore();
-    if (o.stroked) o.stroked(same ? layerBox : null); // the marks now show over this box of cells, or all (ui/treework.js)
+    if (o.stroked) o.stroked(same ? layerBox : null, draft); // the marks now show over this box of cells, or all (ui/treework.js)
     layerView = { ...view }; layerBox = null;
     blitLayer(w, h, box);
   }
@@ -209,7 +203,5 @@ export function makeFrame(o) {
     },
     // The view has rested CONTOUR_SETTLE_MS since a pinch or pan: stroke the lines sharp again.
     settle(now) { if (!f.dirty && layerStale() && now - viewMovedAt >= C.CONTOUR_SETTLE_MS) f.dirty = f.full = true; },
-    // The cells drafted under a held brush, in blocks to stroke sharp one a frame; then none until the next hold.
-    takeDrafts() { const b = drafted ? blocksOf(drafted) : []; drafted = null; return b; },
   });
 }

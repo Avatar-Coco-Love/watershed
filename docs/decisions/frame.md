@@ -36,3 +36,10 @@ gap p95 53.2 → 19.3 ms, work p95 7.2 → 5.6 ms. Not chosen: the contour layer
 with the sheet still drawn each frame (the sheet's 2× copy is most of the cost); the wheel and mouse pan too (a PC has
 the headroom; Debt if one shows a hitch); a lower-resolution canvas while moving (a blur, and a resize clears it).
 Same PR (B-016): a frame whose lines are stroked whole after a scaled frame copies them whole, not just its damaged box.
+
+### D-320 Lines left thin by a held brush take every fourth free frame (Claude, Build 139; B-035, extends D-218)
+D-218's drafts were stroked sharp only when no land, trees or shores waited: never, in a grown wood at 10×. `ui/thinwork.js` now keeps the blocks last
+stroked as drafts, whoever drew them, and drops one when any full-width stroke covers it whole. Every `THIN_TURN_EVERY` (4) free frames is theirs, the
+block nearest the brush first, with thin ones beside it (2 × 2 at most); none while a brush is held or the view moves. All sharp 2 to 3 s
+after a lift at 4× throttle, for 1 to 2 ms more work p95 in those seconds. Not chosen: all at once on the lift (100 ms on a slow phone, D-218);
+keeping the one-shot list (a second stroke lost the first's; it redrew blocks the trees had already put right); full-width trees under a held brush (B-001).

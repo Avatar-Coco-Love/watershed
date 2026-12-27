@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md). Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.139';
+export const VERSION = '0.3.140';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -54,7 +54,7 @@ export const BRUSH_PATH_MAX = 64;   // points shaped along one frame's drag at m
 export const BRUSH_KEY = 'watershed.brush'; // the sizes and speed chosen, beside the save
 export const BRUSH_SIDE_PX = 140;   // the size plate goes beside the map where there is this much room (its 130 and a margin), else over the bar
 export const BRUSH_RING_MIN_PX = 5; // the ring is never drawn smaller than this, so a fine brush still shows
-export const BRUSH_LINES_MS = 100; // while held, contour lines under the brush are redrawn this often, as 1-pixel drafts (D-218)
+export const BRUSH_LINES_MS = 100, THIN_TURN_EVERY = 4; // while held, contour lines under the brush are redrawn this often, as 1-pixel drafts (D-218); after the lift, every this many free frames redraws them at full width (D-320)
 export const CURSOR_STEP = 4;       // cells the keyboard brush moves per arrow press
 
 // § time (D-103). SEASON_SECONDS is a placeholder until Q-005 is answered.

@@ -18,6 +18,7 @@ import { makeSaver } from './ui/saver.js';
 import { makeWaterLink } from './ui/waterlink.js';
 import { makeSweep } from './ui/sweep.js';
 import { makeWornWork } from './ui/wornwork.js';
+import { makeThinWork } from './ui/thinwork.js';
 import { makeFireWork } from './ui/firework.js';
 import { makeTreeWork } from './ui/treework.js';
 import { makeSwim } from './ui/swim.js';
@@ -63,7 +64,6 @@ landCtx.putImageData(image, 0, 0);
 sheetCtx.drawImage(land, 0, 0);
 const contours = makeContours(terrain);
 const shores = makeShores(terrain.size); // lake shores as lines (render/shores.js), from the water last swept on
-let sharpQueue = []; // drafted lines to stroke sharp, a block a frame (§ loop)
 document.getElementById('version').textContent = C.VERSION;
 document.getElementById('seed').textContent = 'No. ' + seed;
 
@@ -109,6 +109,7 @@ const burnt = now => { fireWork.take(now); };
 const onScreen = b => { const k = view.side / terrain.size; return view.x + (b.x1 + 2) * k >= 0 && view.y + (b.y1 + 2) * k >= 0 && view.x + (b.x0 - 1) * k <= window.innerWidth && view.y + (b.y0 - 1) * k <= window.innerHeight; };
 // Redraw only the lines and marks over a box of cells (the land under it is unchanged).
 const relines = box => fr.relines(box);
+const thinWork = makeThinWork(terrain.size, { onScreen, relines, near: () => brush }); // lines a held brush left thin (ui/thinwork.js)
 // § shores (ui/shorework.js, systems/shores.md): the water last swept on is taken a few rows a frame, then its moved
 // shores retraced a few blocks a frame and relined where they show.
 const shoreWork = makeShoreWork(shores, { onScreen, relines, full: () => fr.restroke() });
@@ -143,7 +144,7 @@ let viewMoved = false; // the player has pinched, panned or zoomed: a resize the
 let view = viewOf(cam);
 // § draw (render/frame.js): the frame on screen, redrawn only where something changed (D-207).
 const fr = makeFrame({ canvas, ctx, sheet, terrain, contours, shores, forest, brush, game, view: () => view, water: () => water,
-  brushRadius, takesAt, clearing: () => brushes.clearing !== brush.invert, overlay: () => sheets.drawArrows(view), restored, stroked: box => treeWork.stroked(box) });
+  brushRadius, takesAt, clearing: () => brushes.clearing !== brush.invert, overlay: () => sheets.drawArrows(view), restored, stroked: (box, draft) => { treeWork.stroked(box); thinWork.stroked(box, draft); } });
 const swim = makeSwim(forest, terrain.size, { water: () => sweeper.shown, view: () => view, key, box: () => cam.box }); // § beavers: their own small layer over the map, and news that points (ui/swim.js, Build 132)
 // A canvas handed back blank by the phone (B-013): the sheets are painted again from the images kept in memory, the
 // screen canvases sized and scaled again, and the lines restroked whole.
@@ -314,22 +315,24 @@ function frame(now) {
   if (!sweeper.job && waterFresh && now - waterDrawnAt >= C.WATER_REDRAW_SECONDS * 1000 && (water.steps - waterDrawnSteps >= C.WATER_REDRAW_STEPS || !water.flow)) paintWater();
   const paint = !!sweeper.job; // a band of the water sheet a frame (§ water sweep)
   if (paint) sweeper.band();
-  if (brush.pointer !== null || brush.key) shape(dt);
-  else if (fr.drafting) sharpQueue = fr.takeDrafts(); // the brush lifted: its drafts go sharp, a block a frame
+  const held = brush.pointer !== null || brush.key;
+  if (held) shape(dt);
   saver.tick(dt);
   // A save slice (§ save) never shares a frame with a band of water or a block of worn land (Build 34: those frames
   // made the 10× p95).
   const saveNow = !paint && saver.due(brush.pointer === null && !brush.key, game.clock.paused, game.clock.speed);
   // Shores take every other free frame when they have work (ui/shorework.js). Not while a pinch or pan moves the view:
   // a relined box would restroke every line each frame instead of scaling them.
-  const shoreNow = !paint && !saveNow && !fr.moving && shoreWork.turn();
-  const landNow = !paint && !saveNow && !shoreNow && wornWork.queue.length > 0; // one kind of block a frame: two far apart join into one wide box
+  const thinNow = !paint && !saveNow && !fr.moving && !held && thinWork.turn(); // some frames are theirs alone (B-035)
+  const shoreNow = !paint && !saveNow && !fr.moving && !thinNow && shoreWork.turn();
+  const landNow = !paint && !saveNow && !thinNow && !shoreNow && wornWork.queue.length > 0; // one kind of block a frame: two far apart join into one wide box
   if (landNow) wornWork.move(); // not on top of a water repaint
   treeWork.prune(); // off screen: drawn whole when the view moves there
-  if (shoreNow) shoreWork.move(); // lake shores: a few blocks a frame
-  else if (landNow) { /* marks and sharp lines wait a frame */ } else if (treeWork.queue.length && !saveNow) treeWork.move(); // tree marks and fire: one block a frame
+  if (thinNow) thinWork.move();
+  else if (shoreNow) shoreWork.move(); // lake shores: a few blocks a frame
+  else if (landNow) { /* marks and thin lines wait a frame */ } else if (treeWork.queue.length && !saveNow) treeWork.move(); // tree marks and fire: one block a frame
   else if (!paint && !saveNow && !fr.moving && shoreWork.due) shoreWork.move();
-  else if (sharpQueue.length) relines(sharpQueue.shift());
+  else if (!fr.moving && !held && thinWork.left) thinWork.move();
   if (saveNow) saver.slice();
   lapse.tick(!paint && !saveNow); // a frame noted as Autumn begins, its write never with a save slice (ui/lapse.js)
   sound.tick(now); // the voices follow the valley (audio/sound.js): a light read once a second
@@ -346,4 +349,4 @@ layout(); fr.draw();
 requestAnimationFrame(frame);
 
 // Debug handle (CLAUDE.md): tests read the game from here.
-window.__ws = { VERSION: C.VERSION, seed, lapse, sound, terrain, game, brush, brushes, brushRadius, hud, invite, swim, treeWork, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return sheets.arrows; }, get sheet() { return sheets.shown; }, get baseHeight() { return sheets.baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get sharpQueue() { return sharpQueue.length; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get drawnWater() { return sweeper.shown; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };
+window.__ws = { VERSION: C.VERSION, seed, lapse, sound, terrain, game, brush, brushes, brushRadius, hud, invite, swim, treeWork, cam, input, contours, shores, get shoresDue() { return shoreWork.due; }, save: saver.save, link, get water() { return water; }, soil, forest, get view() { return view; }, get arrows() { return sheets.arrows; }, get sheet() { return sheets.shown; }, get baseHeight() { return sheets.baseHeight; }, get fullStrokes() { return fr.fullStrokes; }, get drawn() { return fr.drawn; }, get drafts() { return fr.drafts; }, get thinLines() { return thinWork.left; }, get worn() { return wornWork.worn; }, get sweep() { return sweeper.job && sweeper.job.row; }, get drawnWater() { return sweeper.shown; }, get sweepBox() { return sweeper.box; }, repaintWater: () => sweeper.shown && paintWater(true, sweeper.shown), sheets: { land, water: waterSheet, map: sheet }, hint, key, menu, get saving() { return !!saver.saving; }, get wornQueue() { return wornWork.queue.length; }, get treeQueue() { return treeWork.queue.length; }, get drawnFire() { return fireWork.drawn; }, burnt, marks: { findAllMarks }, draw: () => { fr.dirty = fr.full = true; }, relines: () => relines({ x0: 0, y0: 0, x1: terrain.size - 1, y1: terrain.size - 1 }) };

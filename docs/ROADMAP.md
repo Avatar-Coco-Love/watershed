@@ -64,7 +64,8 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Audit 130 and Build 131 (the towers' fix on, D-316): moved word for word to `archive/roadmap-done.md`
 - [x] Builds 132 to 134 and Design 135: moved word for word to `archive/roadmap-done.md`. Design 135's picks (D-319), each ready, none waits on the owner:
 - [x] Builds 136 to 138: moved word for word to `archive/roadmap-done.md`. Built: `systems/news.md`, `systems/valley-now.md`
-- [ ] Build 139: B-035, thin lines after a stroke (Debt, below); then Audit 140
+- [x] Build 139 (B-035): moved word for word to `archive/roadmap-done.md`. Built: `decisions/frame.md` D-320
+- [ ] Audit 140
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
@@ -79,6 +80,5 @@ Fixed items move word for word to `archive/roadmap-done.md`.
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit
   20, D-013). If a smaller map ever ships (Q-003), scale the slope by `MAP_SIZE` / size. Claude: code
-- **B-035** (Audit 130): in a grown wood at 10×, lines round a finished stroke can stay thin for many seconds: `main.js` § loop gives
-  `sharpQueue` a turn only when no land, trees or shores wait. A pause, or the block's next redraw, puts them right. Build 139: `sharpQueue` gets every fourth free frame; `npm run perf` before and after. Claude: code
 - **B-036** (Build 137): two news marks off the screen the same way stand on one spot at the edge; the later hides the other (`ui/points.js`). Claude: code
+- `src/config.js` is at 499 of its 500 lines (Build 139): the next PR that adds a number splits it by topic. Claude: code
