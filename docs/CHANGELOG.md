@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.138 (2026-12-27)
+- **The time-lapse ends today.** Its last picture is now your valley as it stands: "Year 56, today". It used to stop at the last tenth year, so your newest woods were missing.
+- **It is in the Menu from Year 2**, not only after Year 10.
+- The arrow that points to news off the screen has a sharper head, so you can see which way it points.
+
 ## v0.3.137 (2026-12-27)
 - **Fire shows you where.** When lightning lights a wood, an orange ring pulses on the spot for ten seconds, longer than most fires last at 10×, so
   you can find the stumps. Off the screen, an arrow with a small flame points there. "Fire" stays beside the date as long, within that year.
@@ -89,9 +94,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
   as the autumn run does along a river: the more fish, the more they help, most of all in a full lake.
   The soil stays as it is, so the lake keeps its size.
 - **You hear of it** once, when the salmon you added fill their lake.
-
-## v0.3.119 (2026-12-22)
-- **Your salmon tell you how they fare.** Put salmon in and the answer is about that very water: it suits them, it needs
-  trees on a quarter of its shore, it is too small, it is full, or they will run upstream. Tap again and it says how many live there.
-- **You hear what becomes of them:** when they first dwindle and why, when they join the autumn run, when they fill their lake.
-- **Paler fish** live in water that does not suit them, so you can see which shore to plant.
