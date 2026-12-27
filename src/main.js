@@ -28,7 +28,7 @@ import { makeSheets } from './ui/sheets.js';
 import { flowOf } from './sim/water.js';
 import { makeSoil } from './sim/soil.js';
 import { makeMenu, tidyAddress } from './ui/menu.js';
-import { makeForest, forestShares } from './sim/forest.js';
+import { makeForest } from './sim/forest.js';
 import { makeBrushPlate, makeStroke } from './ui/brush.js';
 import { makePlant } from './ui/plant.js';
 import { renderForestSheet, findAllMarks, marksKey } from './render/forest.js';
@@ -38,8 +38,7 @@ import { makeSound } from './audio/sound.js';
 import { wireSound } from './ui/soundmenu.js';
 import { makeLapse } from './ui/lapse.js';
 import { drawCard } from './render/lapse.js';
-import { countWet } from './sim/wetland.js';
-import { runOf } from './sim/salmon.js';
+import { facts } from './ui/facts.js';
 
 // § setup
 const params = new URLSearchParams(location.search);
@@ -287,15 +286,13 @@ function handsOff() {
 }
 // § time-lapse (ui/lapse.js, systems/timelapse.md, Build 87): a small frame every 10 years, played from the Menu, and
 // by itself once at Year 500; Share draws the picture. Made before the menu, so its keys come first while it is open.
-const pct = v => Math.round(v * 100) + '%';
 const lapse = makeLapse(game, { hud, opened: handsOff, busy: () => menu.open,
   layers: () => water && { land: terrain, water, forest, soil: soil.depth },
   base: () => { if (!sheets.baseHeight) link.base(); return sheets.baseHeight; },
-  card: (canvas, strip, year) => drawCard(canvas, { terrain, contours, shores, forest, water, strip, seed, year,
-    facts: `Woods ${pct(forestShares(forest).wooded)} · Wetlands ${pct(countWet(forest.wet) / forest.wet.length)} · Salmon run ${runOf(forest) || 'none yet'}` }) }, !resume);
+  card: (canvas, strip, year) => drawCard(canvas, { terrain, contours, shores, forest, water, strip, seed, year, facts: facts(forest) }) }, !resume);
 // § menu (systems/menu.md): opening it pauses (ui/menu.js) and saves; a held brush or stroke ends first.
 const menu = makeMenu(game, {
-  hud,
+  hud, facts: () => facts(forest),
   opened() { handsOff(); lapse.sync(); },
   hintsAgain() { hint.again(); key.again(); fr.dirty = true; },
 });

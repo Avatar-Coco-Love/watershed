@@ -63,8 +63,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Builds 128 and 129: moved word for word to `archive/roadmap-done.md`. Built: `systems/salmon-notes.md`, `systems/happenings.md`
 - [x] Audit 130 and Build 131 (the towers' fix on, D-316): moved word for word to `archive/roadmap-done.md`
 - [x] Builds 132 to 134 and Design 135: moved word for word to `archive/roadmap-done.md`. Design 135's picks (D-319), each ready, none waits on the owner:
-- [x] Builds 136 and 137: moved word for word to `archive/roadmap-done.md`. Built: `systems/news.md`, `systems/valley-now.md`
-- [ ] Build 138: how the valley fares, in the Menu (`systems/valley-now.md` § Build 138)
+- [x] Builds 136 to 138: moved word for word to `archive/roadmap-done.md`. Built: `systems/news.md`, `systems/valley-now.md`
 - [ ] Build 139: B-035, thin lines after a stroke (Debt, below); then Audit 140
 
 ## Later (order to be decided in Design PRs)

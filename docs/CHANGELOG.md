@@ -2,6 +2,11 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.139 (2026-12-27)
+- **See how your valley fares.** Open the Menu: under the survey sheet's name a line gives your woods and wetlands as a share of the map, this
+  year's salmon run and how many beaver families live there. Look again some years later to see what has changed.
+- The time-lapse's share picture says the same, beavers included.
+
 ## v0.3.138 (2026-12-27)
 - **The time-lapse ends today.** Its last picture is now your valley as it stands: "Year 56, today". It used to stop at the last tenth year, so your newest woods were missing.
 - **It is in the Menu from Year 2**, not only after Year 10.
@@ -88,9 +93,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **Adding salmon is instant** on a phone, also with many lakes stocked (it could stutter for a moment).
 - **Fish are always drawn whole:** one that came or went could leave a neighbour cut in half.
 - **Holding a letter key does its job once** on a computer: a held W no longer flickers between map and water, nor M the menu.
-
-## v0.3.120 (2026-12-22)
-- **Lake salmon feed the woods on their shore.** Salmon you put in a lake that suits them now help the trees beside it grow,
-  as the autumn run does along a river: the more fish, the more they help, most of all in a full lake.
-  The soil stays as it is, so the lake keeps its size.
-- **You hear of it** once, when the salmon you added fill their lake.

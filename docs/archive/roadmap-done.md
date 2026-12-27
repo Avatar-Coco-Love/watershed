@@ -369,3 +369,4 @@ From Later:
 - [x] Build 129: moved word for word to `archive/roadmap-done.md`. Built: `systems/happenings.md`
 - [x] Build 136: moved word for word to `archive/roadmap-done.md`. Built: `systems/news.md`
 - [ ] Build 137: the time-lapse ends today (`systems/valley-now.md` § Build 137)
+- [ ] Build 138: how the valley fares, in the Menu (`systems/valley-now.md` § Build 138)

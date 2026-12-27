@@ -162,6 +162,7 @@ canvas#map { position: fixed; inset: 0; width: 100%; height: 100%; display: bloc
 .help-part canvas { flex: none; width: 44px; height: 30px; outline: 1px solid var(--ink); } /* render/signs.js SIGN_W, SIGN_H */
 .help-goal { margin: 8px 0 0; font-size: 15px; font-style: italic; text-align: center; text-wrap: balance; }
 .menu-text { margin: 0 0 4px; font-size: 16px; font-style: italic; text-align: center; text-wrap: balance; }
+#menu-facts { margin: -8px 0 4px; font-size: 14px; line-height: 1.35; text-align: center; text-wrap: balance; } /* how the valley fares (Build 138) */
 #menu button { min-height: 48px; width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: transparent;
   border: 1px solid var(--ink); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 /* Sound 2: Quieter, the volume, Louder, in one row under Sound */

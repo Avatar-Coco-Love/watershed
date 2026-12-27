@@ -1,6 +1,6 @@
 # The valley now: the time-lapse reaches today, and the menu says how the valley fares (spec, Design 135, D-319)
 
-Status: Build 137 **built** in 0.3.138; Build 138 **ready**. Claude-led (UI, wording). No rule changes, no save change, nothing new stored.
+Status: Build 137 **built** in 0.3.138; Build 138 **built** in 0.3.139. Claude-led (UI, wording). No rule changes, no save change, nothing new stored.
 
 ## § Build 137: the time-lapse ends today
 **Why.** Frames are noted every 10 years. In Year 56 the time-lapse ends on "Year 50": six years of planting are missing, and the picture does not match the valley behind the plate
@@ -30,6 +30,9 @@ closing, planting and opening again shows the new wood; Year 50 opened in winter
 3. Worked out once as the Menu's first step shows (`forestShares` takes 1.1 to 1.9 ms in Node at 256²), never each frame.
 4. Two lines at most at 320 px. The line is text, no target. The plate still scrolls to its last button at 320×568 and 568×320.
 **Testing it needs:** `npm test`, `npm run touch` (all 7 sizes), one screenshot at 390×844; **no sweep**. Tests: the line equals the counts from `__ws`; the empty words in Year 1; it follows a valley that changed between two openings.
+
+**As built (0.3.139):** as specced but for rule 2: "No salmon run", "No beavers". "Yet" is untrue once a run has died out or beavers have left, and salmon put in a lake by hand make no run.
+"Beavers 3" counts families. The share picture has them too. A line breaks between two facts, never inside one.
 
 ## Not chosen
 A score or a grade (goals and what counts as good are the owner's, Q-004); numbers always on the map (calm to hold, pillar 5); an arrow up or down against ten years ago

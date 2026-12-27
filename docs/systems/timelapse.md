@@ -39,8 +39,8 @@ Opening pauses the clock; closing restores the pause state from before (as the m
 **Share picture** (1080 × 1350, drawn in code at each tap, never a file in the repo): the valley now at full detail in
 a 1000 px square (the Map sheet's own drawing: `renderMapImage`, the water, the woods' marks, `drawContours`), a strip
 of five frames under it (Year 1, then four spread evenly to now) each labelled with its year, and a footer line:
-"Watershed · Survey sheet No. <seed> · Year <now>" and the facts woods %, wetlands %, salmon run (`forestShares`,
-`countWet`, `forest.salmon[4]`). Fonts: the page's serif stack. Share with `navigator.share({ files })` where
+"Watershed · Survey sheet No. <seed> · Year <now>" and the facts woods %, wetlands %, salmon run, beavers
+(`ui/facts.js`, the Menu's line too). Fonts: the page's serif stack. Share with `navigator.share({ files })` where
 `navigator.canShare` allows; else a download `watershed-<seed>-year-<now>.png`; if both are blocked (the playtest
 Artifact's frame), the picture opens in the plate to press-and-hold save.
 **Debug:** `window.__ws.lapse` = { frames, open(), card() } for tests.
