@@ -24,7 +24,7 @@ No system calls another. Each reads and writes a few shared layers, and the link
 | floods → soil | a wet year lays silt where water stands slow beside a river (`silt.js`) |
 | trees → soil | roots hold the wash (×(1 − 0.9 cover)); shade keeps ground moist (`soil.js`) |
 | soil → trees | trees grow slower on thin, dry soil; never seed onto bare rock (`forest.js`) |
-| floods → land, salmon | a wet year's rivers carry half their bed soil down to slack water or the mouth (`scour.js`, Links 2) |
+| floods → land, salmon | a wet year's rivers carry a tenth of their bed soil (half until D-325) down to slack water or the mouth (`scour.js`, Links 2) |
 | drought → trees | a second dry year in a row kills young stands on dry ground, in patches; they stand as deadwood (`forest.js`, Links 3) |
 | trees → water | woods soak `FOREST_SOAK` × cover of the rain; it seeps out over a season (`water.js`, Links 1) |
 | trees → soil, land | deadwood rots into soil and raises the land (`forest.js`) |

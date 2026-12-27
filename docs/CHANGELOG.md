@@ -2,6 +2,13 @@
 
 Player-facing, newest first. Older entries move word for word to `archive/` when this file nears 8 KB.
 
+## v0.3.144 (2026-12-27)
+- **The land changes about three times slower.** Hills wear down, rivers wander and mud settles over lifetimes, not decades. The valley you know at Year 5 is still easy to recognise at Year 60.
+- Your own valley wears more gently from now on too. Nothing in it is lost.
+- **Woods still hold the hills,** but bare slopes take longer to turn to rock, so you have more time to plant. A dam the beavers leave behind stands for about 12 years, not a few.
+- The Change sheet looks closer, so slower wear still shows. In an old valley it looks darker than before.
+- Rivers and lakes still rise and fall with wet and dry years, as before.
+
 ## v0.3.143 (2026-12-27)
 - **Time runs three times slower.** A year at 1× now lasts two minutes, not 40 seconds. Trees, rivers, floods, fires and beavers all slow down with it, so you can watch one storm or one fire from start to end.
 - **A new top speed, 30×,** runs as fast as 10× used to (key 4 on a keyboard). A valley you left at 10× opens at 10×, which is now slower too.
@@ -86,10 +93,3 @@ Player-facing, newest first. Older entries move word for word to `archive/` when
 - **Your rivers are there when you come back.** A valley you left paused opened with no rivers and no lake shores drawn until you
   tapped Play. Now they are inked from the first look, on the Water sheet too.
 - **Rivers run smoothly up close.** Zoom in: a wide river is a gentle line now, not a zigzag, and its bends are rounder.
-
-## v0.3.127 (2026-12-25)
-- **Nothing you see changes.** The next steps are planned: rivers that show at once when you open a paused valley and run smoothly up
-  close, salmon notes that agree with each other, and a line the first time you meet a flood, a dry year, a fire, marsh or snow.
-
-## v0.3.126 (2026-12-24)
-- **Nothing you see changes.** New ideas for the rivers can now be tried on hundreds of valleys in minutes, not hours.

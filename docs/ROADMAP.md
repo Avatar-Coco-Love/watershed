@@ -13,7 +13,7 @@ Spec: `systems/water.md` (Design 5). Placeholders stand in for Q-007 to Q-009 un
   (SAVE_FORMAT 2); driven by the clock in the Worker, drawn on the map (PR 7). Main river to the mouth: Build 109 (D-289)
 - [x] Water 2: the water overlay (depth in four steps, flow arrows) as a survey sheet; Water button and W key (PR 9)
 - [x] Rivers erode and deposit: fast water cuts its bed, slow water lays soil down; lakes silt up (PR 11,
-  `systems/erosion.md`). Rate ⏳ Q-012, shaped land ⏳ Q-013
+  `systems/erosion.md`). Rate D-325, shaped land ⏳ Q-013
 - [x] Floods: wet years from the seed; spring rain ×3, the plate says "Wet year" (PR 12, `systems/floods.md`). How
   often, how big ⏳ Q-014. Later: drought years, a flood sheet in the overlay group, floods laying silt (M2)
 - [ ] Learn: 3+ people play the water toy on phones; note what they try first. Prepared in Learn 13 (`playtests/m1.md`,
@@ -59,12 +59,14 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 - [x] Builds 132 to 134 and Design 135: moved word for word to `archive/roadmap-done.md`. Design 135's picks (D-319), each ready, none waits on the owner:
 - [x] Builds 136 to 138: moved word for word to `archive/roadmap-done.md`. Built: `systems/news.md`, `systems/valley-now.md`
 - [x] Build 139 (B-035): moved word for word to `archive/roadmap-done.md`. Built: `decisions/frame.md` D-320
-- [x] Audit 140 (B-036 to B-038; D-321)
-- [x] Build 141: the beavers' circles stay put, and only yours count (playtest; `systems/beaver-rings.md`, D-322, D-323)
-- [x] Build 142: a year at 1× lasts 2 minutes, and a 30× speed (playtest; `systems/time.md`, D-324)
-- [ ] Build 143: the land wears about 3× slower a year (owner)
-- [ ] After 143: a growing wood at 30× runs lighter: the heaviest scenario of `npm run perf` (work p95 13 to 20 ms, budget 8). Profile that scenario first, cut its top
+- [x] Audit 140, Builds 141 and 142: moved word for word to `archive/roadmap-done.md`
+- [x] Build 143: the land wears about 3× slower a year (owner; `systems/erosion.md` § rates, D-325)
+- [ ] Build 144: a growing wood at 30× runs lighter: the heaviest scenario of `npm run perf` (work p95 13 to 20 ms, budget 8). Profile that scenario first, cut its top
   cost with the map looking the same, compare 3 runs each in turn; nothing found in 60 minutes: write down what was tried. Then the Debt line on news marks if there is room
+- [ ] **Design 145 (Proposed):** the long valley with biomes (owner's idea, 2026-12-27; the owner approved designing it, not building it). Sketch, as a mock-up picture the owner can look at,
+  a valley about twice as long and no wider, panned from mountains to sea, with zones along the river (examples only: snowy peaks, forest, meadow, coast).
+  Spec two slices: (1) biomes on today's map size, (2) the longer map, for new valleys only. Measure the cost of a 256×512 map (Worker step, drawing, save size)
+  before promising it. Offer the owner 2–4 options for the biomes: world and names are owner-led, none is chosen. Touches Q-003
 
 ## Later (order to be decided in Design PRs)
 - Daily seeded scenario: moved into the sixth run as Build 102, Today's valley (D-278). (Snowy winters and the bends' cause moved into the fifth run, D-269; the cause: D-273)
@@ -73,8 +75,7 @@ wheel and pan glide; Shared questions in 89 to 94 as recommended. Sixth run (D-2
 Fixed items move word for word to `archive/roadmap-done.md`.
 - Frames at 30× (the 10× before 142; 4×, `npm run perf`): work p95 over the 8 ms budget and the gap over 20 ms since Audit 40; the game
   has not grown its cost since (each audit against the last one's build, D-017). Audit 140 (3 runs each, work / gap p95):
-  10× 8.2–8.9 / 20.6–24.8, water sheet 8.2–9.0 / 21.9–25.0, fire front 9.5–11.9 / 21.5–26.2, pinch 6.0–6.7 / 18.4–18.8, growing wood 13.3–16.5 / 27.4–35.6;
-  Audit 130's build: 7.3–8.0 / 20.0–21.7, 9.0–9.9 / 21.6–27.9, 10.1–12.5 / 21.1–26.0, 6.1–7.8 / 18.2–18.8, 16.3–19.7 / 33.8–46.3.
+  numbers moved word for word to `archive/roadmap-perf.md`.
   Check on a real phone before more work. Earlier audits: `archive/roadmap-perf.md`. Claude: code
 - Water hugs the closed side edges in places (they act as walls, Q-007 a). Revisit with Q-007's answer.
 - The start soil reads the slope per cell, so test grids (64², 128²) start 23–36% bare against 4–7% at 256² (Audit

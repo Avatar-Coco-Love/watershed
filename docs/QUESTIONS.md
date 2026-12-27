@@ -11,6 +11,7 @@ tools, each unlocked by what the valley has grown; (b) all tools from the start;
 ## Q-003 How big is a valley? (Shared)
 (a, recommended) one screen-and-a-half on a phone, about 256×256 cells, zoom to see the detail; (b) a large valley that scrolls
 (512×512+), harder on phones; (c) a few sizes to pick from.
+Design 145 looks at this again: a valley twice as long, with biomes along the river (owner's idea; `ROADMAP.md` M3). Still open.
 
 ## Q-004 The first scenario (Owner: story)
 What story does the first scenario tell? Options to start the thinking: (a, recommended) "The Bare Valley": a clear-cut,

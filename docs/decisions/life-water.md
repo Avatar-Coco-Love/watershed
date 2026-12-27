@@ -70,4 +70,9 @@ D-310 it stays off, and no third try without the owner. Not chosen: moving the g
 missed gate: 93 of 128 untouched valleys reach the sea at Year 60, where 92 were allowed (84 before). Nothing retuned, no gate moved, the 128 valleys
 not run again. Not chosen: (b) a third try on new valleys; (c) leaving the towers as they are.
 
+### D-325 The land wears about 3 times slower a year (owner, 2026-12-27, from a playtest; answers Q-012, Q-015, Q-022)
+Rivers wander, hills wear and mud settles about 3 times slower, in saved valleys too. Not chosen by the owner: about 10 times slower; as it is.
+How (Claude): the five rates at a **fifth**. At a third the land moved only 2.1 times less (looser soil stays longer on the slopes, so there is more to wash),
+at a quarter 2.6, at a fifth 3.0 (8 seeds, 60 years); rivers, first salmon runs and soil under woods no worse than at a third (`systems/erosion.md` § rates).
+
 D-238 to D-240: `archive/decisions-life-water-238-240.md` (moved word for word in Build 76). D-249: `archive/decisions-life-water-249.md` (Build 124). D-245: `archive/decisions-life-water-245.md` (Build 131).

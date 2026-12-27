@@ -385,3 +385,8 @@ From Later:
 - [x] PRs 75 to 97 (Design 75 to Build 97): moved word for word to `archive/roadmap-done.md` (the last in Build 98)
 - [x] PRs 98 to 112 (Build 98 to Build 112): moved word for word to `archive/roadmap-done.md` in Builds 104 and 112 and Design 115
 - [x] PRs 114 to 116 (Build 114 to Build 116): moved word for word to `archive/roadmap-done.md` in Build 117
+
+Moved from `ROADMAP.md` in Build 143, word for word:
+- [x] Audit 140 (B-036 to B-038; D-321)
+- [x] Build 141: the beavers' circles stay put, and only yours count (playtest; `systems/beaver-rings.md`, D-322, D-323)
+- [x] Build 142: a year at 1× lasts 2 minutes, and a 30× speed (playtest; `systems/time.md`, D-324)

@@ -1,6 +1,6 @@
 # Soil: the loose top of the land, washed down bare slopes
 
-Status: **Proposed**; built in PR 14 (D-213). Open choices: Q-015 (how fast bare slopes wash), Q-016 (what a new valley
+Status: **Proposed**; built in PR 14 (D-213). Open choices: Q-016 (what a new valley
 starts with), Q-017 (does the brush move soil or rock); the recommended option stands in as a one-line placeholder in
 `config.js`. Code: `src/sim/soil.js` (pure), run in the Worker with the water (`src/sim/worker.js`); the sheet is
 `src/render/soil.js`.
@@ -16,7 +16,7 @@ bare rock grey, thin soil pale tan, deep soil brown, darker where the ground is 
 - **A new valley** (Q-016 a): `SOIL_START` (0.02, half a contour step) on flat ground, thinner in proportion to the
   steepest drop to a neighbour, none where that drop reaches `SOIL_BARE_SLOPE` (0.02). Never thicker than the land is high.
   On seeds 1 to 3: 4 to 7% bare rock, about 45% thin, the rest deep (sheet steps below).
-- **Rain wash** (Q-015 a): every `SOIL_WASH_EVERY` (15) water steps, each cell sends soil to each lower neighbour,
+- **Rain wash** (D-325): every `SOIL_WASH_EVERY` (15) water steps, each cell sends soil to each lower neighbour,
   `SOIL_WASH_RATE` × that step's rain (as a share of spring's: 3 in a wet spring) × the drop, at most `SOIL_WASH_MAX_SHARE`
   of the drop and never more than it holds. Bare rock gives nothing. Land and soil change together, kept exactly, except
   that soil reaching the mouth's row leaves with the river (as in erosion). Every slope is bare until forests come
@@ -26,11 +26,15 @@ bare rock grey, thin soil pale tan, deep soil brown, darker where the ground is 
   about three quarters of the way in a season. It changes nothing yet: forests will grow on it and shade will keep it.
 - **The brush** moves rock (Q-017 a): the soil rides on top; lowering a cell below its soil thins the soil to fit.
 
-## § rates (measured, seed 1, from a new valley)
-| `SOIL_WASH_RATE` | bare rock, year 0 → 10 → 30 → 50 |
-| --- | --- |
-| 0.0004 (Q-015 b) | 3.6% → 4.5% → 7.1% → 9.9% |
-| **0.0012 (a, placeholder)** | 3.6% → 6.2% → 13.6% → 19.5% |
+## § rates (owner, D-325: a fifth since 0.3.144)
+| `SOIL_WASH_RATE` (seed 1, no trees) | bare rock, year 0 → 30 → 60 → 90 → 150 | wooded end to end |
+| --- | --- | --- |
+| 0.0012 (to 0.3.143) | 3.6% → 15 → 24 → 36 → 49% | 14 → 17 → 21 → 22% |
+| **0.00024** | 3.6% → 5 → 7 → 10 → 17% | 5 → 7 → 8 → 8% |
+
+So woods still save the slopes; it takes some 90 years to show as rock, not 30 to 60. Over 250 years (novice, seeds 1 to 4) soil stays sane: rock
+levels at 10% (was 29%), deep soil 81% (57%), under woods 0.016 (as before), the thickest 0.10 (0.15). Older numbers, at 0.0012:
+
 Rivers and lakes are unchanged (open water ~5%, river ~7% at year 30). (c) is 0.004.
 Re-measured in Audit 20 (with rivers, rock wear, no trees; 256², the game's size): seed 1 3.6 → 6.3 → 13.7 → 19.7%,
 seed 2 6.7 → 10.1 → 18.2 → 24.1%, seed 3 5.6 → 8.4 → 16.0 → 23.3%. Measure at `MAP_SIZE`: the slope is per cell, so a

@@ -66,15 +66,16 @@ async function run() {
   check('washing under trees still keeps soil exactly', Math.abs(sum(sw.depth) - sum(S.makeSoil(slope(), n).depth)) < 1e-4);
   check('shade keeps a dry forest floor moist', Math.abs(sw.moist[10 * n + 4] - C.FOREST_SHADE) < 1e-3 && sb.moist[10 * n + 4] === 0, `${sw.moist[10 * n + 4]}`);
 
-  // § a valley over 30 years (seeds 1 to 3): planted from end to end, it keeps more soil, and less of it is bare rock
-  const years = (seed, planted, nYears = 30) => {
+  // § a valley over 90 years (seeds 1 to 3): planted from end to end, it keeps more soil, and less of it is bare rock. 30 years until
+  // the land wore about 3 times slower (D-325): at Year 30 the woods keep more soil, but the bare valley has hardly any more rock yet
+  const years = (seed, planted, nYears = 90) => {
     const t = makeTerrain(seed, 64), w = makeWater(64, seed), so = S.makeSoil(t.height, 64), fo = F.makeForest(64);
     if (planted) F.plantDab(fo, so.depth, null, 32, 32, 64, 1);
     advanceWater(w, t.height, 120 * nYears, true, so, fo);
     return { soil: sum(so.depth), bare: S.soilShares(so).bare, fo, t, so };
   };
   const rows = [1, 2, 3].map(s => ({ b: years(s, false), w: years(s, true) }));
-  check('over 30 years a wooded valley keeps more soil than a bare one (seeds 1 to 3)', rows.every(r => r.w.soil > r.b.soil && r.w.bare < r.b.bare),
+  check('over 90 years a wooded valley keeps more soil than a bare one (seeds 1 to 3)', rows.every(r => r.w.soil > r.b.soil && r.w.bare < r.b.bare),
     rows.map(r => `${(r.b.bare * 100).toFixed(1)}% → ${(r.w.bare * 100).toFixed(1)}% bare`).join(', '));
   const wood = rows[0].w.fo;
   check('...and its trees grew from saplings toward a closed canopy', F.forestShares(wood).mean > 0.3 && wood.cover.every(c => c >= 0 && c <= 1 && Number.isFinite(c)),

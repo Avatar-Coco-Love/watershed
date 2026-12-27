@@ -20,7 +20,7 @@ Salmon come after beavers (D-112), so the ponds are there to help them.
 - **The way up:** once a year (autumn), from the mouth's water cells upstream through cells whose water runs down to
   the mouth, climbing no single step of water surface over `SALMON_LEAP` (0.02). The reached cells are the run's water.
 - **Gravel:** a reached stream cell (flow `RIVER_FLOW` to `BEAVER_FLOW` × it) with silt laid this year under
-  `SALMON_SILT` (1e-4), soil under `SALMON_SOIL` (0.02: the bed is stones) and shade: wood within `SALMON_SHADE` (4)
+  `SALMON_SILT` (2e-5), soil under `SALMON_SOIL` (0.02: the bed is stones) and shade: wood within `SALMON_SHADE` (4)
   cells summing 6 or more. Counted, not stored.
 - **The run:** one number a year, the fish that come up (a count, not animals on the map). Spawners = the run, at most
   `SALMON_PER_CELL` (4) per gravel cell; their young come back `SALMON_RETURN` (4) years later: run(y + 4) =

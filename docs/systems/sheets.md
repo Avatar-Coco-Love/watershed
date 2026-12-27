@@ -21,7 +21,8 @@ and "where did the wet year's water go?". D-101 already names an erosion sheet a
 - **The steps (measured, Design 45, height change since Year 1):** No. 3 at Year 15: 12.5% of cells lost 0.004 or
   more, 11.6% gained it; only 0.6% changed by 0.012 or more; largest 0.034. No. 21 at Year 15: 16.3% lost, 14.8% gained, 1.5% by
   0.012 or more, largest 0.030 (at Year 5: 1.9% lost, 4.0% gained). So the first step must be finer than 0.004: start at 0.002 / 0.006 / 0.02 (`CHANGE_STEPS`) and tune so
-  a Year-15 valley shows change on 10 to 25% of its cells, the darkest step only on river cuts, fans and strokes.
+  a Year-15 valley shows change on 10 to 25% of its cells, the darkest step only on river cuts, fans and strokes. Since the land wears 3 times slower (D-325): 0.0015 / 0.0027 / 0.004, a third of
+  0.0045 / 0.008 / 0.012; an old valley, worn at the old pace, shows darker than it did.
 - **Strokes count:** land the player raised or lowered shows too (it is change). Not chosen: leaving strokes out
   (needs a saved layer of what the brush moved, a `SAVE_FORMAT` bump, for little gain).
 - **Where:** the sheet button steps Map, Water, Soil, Forest, **Change**, then Map; the full bar (PC, landscape)
