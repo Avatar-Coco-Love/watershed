@@ -4,7 +4,7 @@
 // then may come again; live at 10× it stays 5 s, is kept over a reload, and comes back by "Show the first hints again".
 // Fails on 0.3.129 (no ui/firsts.js).
 const { serve } = require('./serve.cjs');
-const ORDER = ['fire', 'wet', 'dry', 'marsh', 'snow'];
+const ORDER = ['fire', 'wet', 'dry', 'circle', 'marsh', 'snow'];
 const frame = page => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 
 async function run() {
@@ -15,10 +15,10 @@ async function run() {
   // § the teller, by hand (no storage here: once a visit)
   const at = (t, years, list, more = {}) => t.pick({ years, sheet: 'map', there: k => list.includes(k), busy: false, ...more });
   const read = (t, k) => t.up(k, C.NOTE_SECONDS * 1000);
-  check('five lines, each under 80 letters', Object.keys(FIRSTS).join() === ORDER.join() && ORDER.every(k => FIRSTS[k].length < 80));
+  check('six lines, each under 80 letters', Object.keys(FIRSTS).join() === ORDER.join() && ORDER.every(k => FIRSTS[k].length < 80));
   let t = makeFirsts(); const said = [];
   for (let y = 1; y < 20; y += C.FIRST_GAP_YEARS) { const k = at(t, y, ORDER); if (k) { said.push(k); read(t, k); } }
-  check('several due: fire, wet, dry, marsh, snow, each once', said.join() === ORDER.join(), said.join());
+  check('several due: fire, wet, dry, circles, marsh, snow, each once', said.join() === ORDER.join(), said.join());
   t = makeFirsts(); at(t, 5.75, ['snow']); read(t, 'snow');
   check('two years apart at least, by the clock and not the year\'s number', at(t, 7.5, ['wet']) === null && at(t, 7.75, ['wet']) === 'wet');
   t = makeFirsts();

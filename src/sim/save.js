@@ -1,12 +1,12 @@
 // Save and load one valley (D-205): pure, no DOM. A save is a JSON string; storage lives in src/ui/store.js.
 import * as C from '../config.js';
 import { landNumber } from './terrain.js';
-import { readBeavers, readInvite } from './beaver.js';
+import { readBeavers, readInvite, readRings, yearRings } from './beaver.js';
 import { readStocks } from './stock.js';
 import { readSalmon } from './salmon.js';
 
-// § shape (SAVE_FORMAT 15)
-// { format: 15, version, seed, size, land: how its start land was made (1, 2 or 3, sim/terrain.js), heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
+// § shape (SAVE_FORMAT 16)
+// { format: 16, version, seed, size, land: how its start land was made (1, 2 or 3, sim/terrain.js), heights: base64 of Uint16 little-endian (height × 65535), clock: { seasons, speed, paused },
 //   water: { steps, depth: base64 of Uint16 little-endian (√depth × 65535),
 //            fx, fy: the season-long flow east and south, as heights of (1 + sign × √(|flow| / FLOW_SAVE_MAX)) / 2, or null,
 //            snow: the snow lying on each cell (sim/snow.js), as depth, or null when none lies } or null,
@@ -15,7 +15,8 @@ import { readSalmon } from './salmon.js';
 //             burn: base64 of Uint8 (sim/fire.js: 1 burning, 2+ years since a fire + 1),
 //             wet: base64 of Uint8 (sim/wetland.js: soaked years, signed, as its low byte),
 //             beavers: [dam cell, year come, flags, ...] (sim/beaver.js: 3 whole numbers a colony),
-//             invite: the site invited for next spring, a cell or −1 (sim/beaver.js),
+//             invites: the sites invited for next spring, cells, rings: the brown rings, cells, and ringAge: [year it came,
+//             years its place has failed, ...] (sim/beaver.js, Build 141),
 //             salmon: [spawners at year % 4 for the last 4 years, this year's run] (sim/salmon.js: 5 whole numbers),
 //             fishInvite: the salmon ring invited, a cell or −1 (sim/salmon.js, Salmon 2),
 //             fishRings: the red rings, cells, and fed: base64 of one bit a cell, the banks the last run fed (Audit 70),
@@ -56,6 +57,9 @@ export const UPGRADES = {
   13: s => ({ ...s, format: 14, land: 1 }),
   // 14 → 15: salmon put in by hand are kept (Build 114); an old valley has none.
   14: s => ({ ...s, format: 15, forest: s.forest ? { ...s.forest, stocks: [] } : null }),
+  // 15 → 16: the brown rings are kept, and every site invited, not one (Build 141). An old valley's rings are chosen as it
+  // is read (rings null); its colonies carry no INVITED flag, so they count as come by themselves (D-322).
+  15: s => ({ ...s, format: 16, forest: s.forest ? { ...s.forest, invites: s.forest.invite >= 0 ? [s.forest.invite] : [], rings: null } : null }),
 };
 function age8to16(b64, n) {
   try {
@@ -116,7 +120,7 @@ function readBits(b64, n) {
 const readCells = (a, n) => Array.isArray(a) ? a.filter(c => Number.isInteger(c) && c >= 0 && c < n) : [];
 
 // § write. `water` is { steps, depth, snow? } (the water as last seen, and how many steps it has taken), or null; `soil` a soil
-// depth per cell (as last seen), or null; `forest` sim/forest.js's { cover, age, dead, burn, wet, beavers, invite, salmon, fishInvite, fishRings, fed }, or null;
+// depth per cell (as last seen), or null; `forest` sim/forest.js's { cover, age, dead, burn, wet, beavers, invites, rings, ringAge, salmon, fishInvite, fishRings, fed }, or null;
 // `water` may carry fx, fy (the season-long flow, Audit 70).
 // `saveSteps` does it in slices (Audit 30): it copies the valley first, then pauses (yield) after each slice of work,
 // none over ~10 ms on a 4× throttled phone (the write is its own slice), and returns the save. The game runs one slice a frame for its autosave, so
@@ -124,7 +128,7 @@ const readCells = (a, n) => Array.isArray(a) ? a.filter(c => Number.isInteger(c)
 export function* saveSteps(terrain, clock, water = null, soil = null, forest = null) {
   const w = water && water.depth ? { steps: water.steps, depth: water.depth.slice(), fx: water.fx ? water.fx.slice() : null, fy: water.fy ? water.fy.slice() : null, snow: water.snow ? water.snow.slice() : null } : null;
   const f = forest ? { cover: forest.cover.slice(), age: forest.age.slice(), dead: forest.dead.slice(), burn: forest.burn ? forest.burn.slice() : new Uint8Array(forest.cover.length),
-    wet: forest.wet ? forest.wet.slice() : new Int8Array(forest.cover.length), beavers: forest.beavers ? forest.beavers.slice() : [], invite: forest.invite >= 0 ? forest.invite : -1,
+    wet: forest.wet ? forest.wet.slice() : new Int8Array(forest.cover.length), beavers: forest.beavers ? forest.beavers.slice() : [], invites: (forest.invites || []).slice(), rings: (forest.rings || []).slice(), ringAge: (forest.ringAge || []).slice(),
     salmon: readSalmon(forest.salmon), fishInvite: forest.fishInvite >= 0 ? forest.fishInvite : -1,
     fishRings: (forest.fishRings || []).slice(), fed: (forest.fed || []).slice(), stocks: (forest.stocks || []).slice() } : null;
   const head = { format: C.SAVE_FORMAT, version: C.VERSION, seed: terrain.seed, size: terrain.size, land: landNumber(terrain.land) }, height = terrain.height.slice();
@@ -138,7 +142,7 @@ export function* saveSteps(terrain, clock, water = null, soil = null, forest = n
   const snow = w && w.snow ? yield* b16(w.snow, Math.sqrt) : null;
   const soilText = so ? yield* b16(so, Math.sqrt) : null;
   let trees = null;
-  if (f) trees = { cover: yield* b8(f.cover, c => c * 255), age: yield* b16(f.age, ageUp), dead: yield* b16(f.dead, Math.sqrt), burn: yield* b8(f.burn, v => v), wet: yield* b8(f.wet, v => v & 255), beavers: f.beavers, invite: f.invite, salmon: f.salmon, fishInvite: f.fishInvite, fishRings: f.fishRings, fed: bits(f.fed, f.cover.length), stocks: f.stocks };
+  if (f) trees = { cover: yield* b8(f.cover, c => c * 255), age: yield* b16(f.age, ageUp), dead: yield* b16(f.dead, Math.sqrt), burn: yield* b8(f.burn, v => v), wet: yield* b8(f.wet, v => v & 255), beavers: f.beavers, invites: f.invites, rings: f.rings, ringAge: f.ringAge, salmon: f.salmon, fishInvite: f.fishInvite, fishRings: f.fishRings, fed: bits(f.fed, f.cover.length), stocks: f.stocks };
   const text = JSON.stringify({ ...head, heights, clock: cl, water: w ? { steps: w.steps, depth, fx, fy, snow } : null, soil: soilText, forest: trees });
   yield; // the caller writes it in a slice of its own
   return text;
@@ -208,9 +212,11 @@ export function readSave(text, upgrades = UPGRADES, current = C.SAVE_FORMAT) {
       if (typeof f.wet === 'string') { try { const b = decodeBytes(f.wet, size * size, v => v > 127 ? v - 256 : v); wet = b && Int8Array.from(b); } catch (_) { wet = null; } }
       // Colonies that can't be read are dropped one by one (sim/beaver.js readBeavers); their dams are land, kept. A run
       // that can't be read is none (sim/salmon.js readSalmon).
-      if (cover && age && dead) forest = { cover, age, dead, burn: burn || new Uint8Array(size * size), wet: wet || new Int8Array(size * size), beavers: readBeavers(f.beavers, size * size), invite: readInvite(f.invite, size * size), salmon: readSalmon(f.salmon), fishInvite: readInvite(f.fishInvite, size * size),
+      if (cover && age && dead) forest = { cover, age, dead, burn: burn || new Uint8Array(size * size), wet: wet || new Int8Array(size * size), beavers: readBeavers(f.beavers, size * size), ...readRings(f, size * size), salmon: readSalmon(f.salmon), fishInvite: readInvite(f.fishInvite, size * size),
         fishRings: readCells(f.fishRings, size * size), fed: fedOf(f.fed, size * size), stocks: readStocks(f.stocks, size * size) };
     } catch (_) { forest = null; }
+    // An older save's rings (Build 141): chosen now, once, so they show at once even if it opens paused (Audit 140).
+    if (forest && !Array.isArray(f.rings) && water && water.fx) yearRings(forest, { size, ...water }, height, Math.floor(water.steps / (4 * C.WATER_STEPS_PER_SEASON)));
   }
   const land = landNumber(s.land); // a land number that can't be read is the old land (only Year 1 is made from it)
   return { seed, size, land, height, clock, water, soil, forest };

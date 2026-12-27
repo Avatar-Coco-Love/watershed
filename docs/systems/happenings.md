@@ -17,6 +17,7 @@ Words (change any with one line; two lines at most at 320 px, under 80 letters):
 - marsh: "Blue tufts are marsh: soaked ground that holds water and never burns"
 - wet: "A wet year: heavy rain. Rivers spread over flat ground and leave new soil"
 - dry: "A dry year: little rain. Streams shrink, and lightning can start fires"
+- circle (Build 141, `beaver-rings.md`): "Beavers could live by your woods: tap Animals, then Beavers"
 - fire: "Fire! Water, marsh and bare rock stop it. The ash feeds the soil"
 
 **Rules**

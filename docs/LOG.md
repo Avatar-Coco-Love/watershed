@@ -3,21 +3,6 @@
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
 Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
-## PR 139 · v0.3.140 · Build: lines at full width soon after a stroke, B-035 (2026-12-27)
-- **What:** `ui/thinwork.js` (new) keeps which blocks were last stroked as drafts; `render/frame.js` tells it of each stroke of the line layer, and `main.js` § loop gives it every fourth
-  free frame. No sim change, no save change; no sweep.
-- **Reproduced** (No. 3, a wood end to end, 10×, 4× throttle, 390×844): 186 blocks still in the old queue 13 s after the lift. Most had been put right by tree marks passing over them, but
-  11 (after one stroke) and 15 (after two) were truly thin all 13 s. Now 0 after 2 to 3 s.
-- **Two more causes, both fixed:** a second stroke's list replaced the first's, so what still waited was lost; and while a brush is held every line is a draft, trees far from
-  the finger too, so 57 to 163 blocks are thin at a lift, not only those under the stroke.
-- **Cost:** `npm run perf`, 2 runs each in turn: level, but one new run at plain 10× had an 83 ms gap p95 (others 22 to 23). Not seen again in 4 more runs each (18 to 21 both), and no line is thin in that
-  scenario. In the 3 s after a lift in that wood: work p95 +0.8 to +2.1 ms in 4 pairs (old 10.8 to 18.8, new 12.5 to 20.8), already over the 8 ms budget.
-- **Looked at** 390×844, 3 s after a stroke in the wood, old and new side by side: no seams.
-- **Tests:** `thinwork.test` (new, 15). Its browser part, run on 0.3.139, fails there (2908 colour values off a full restroke, limit 400). 2288 in all, green.
-- **Not checked:** a real phone or player.
-- **Picks (Claude-led, change any with one line; D-320):** every fourth free frame; nearest the brush first; at most 2 × 2 blocks at once; no thin-line work while a brush is held or the view moves.
-- **Moved word for word:** LOG PR 136, changelog 0.3.121, one "Play" line from PROGRESS, two ROADMAP lines.
-
 ## PR 140 · v0.3.141 · Audit: four sweeps of PRs 131 to 139 (2026-12-27)
 - **How:** no subagent tool in this run: the four sweeps in turn, performance first with nothing else running, from git worktrees.
 - **B-038, fixed: a valley paused, closed and opened again did not look the same** (D-315; Nos. 2, 3 and 5, Year 13). Opened paused it had no brown rings, and the Animals plate said
@@ -39,3 +24,16 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
 - **Moved word for word:** LOG PRs 137 and 138, changelog 0.3.122, one "Play" line from PROGRESS, three ROADMAP Debt items.
 - **Workflow review:** too much: a second and third perf round for a change that only a paused map needed. Too little: D-315's comparison was run once at Audit 130 for the land alone; nobody asked
   whether the rings or the ink matched. Change: `paused.test` now asks it on every run.
+
+## PR 141 · v0.3.142 · Build: the beavers' circles stay put, and only yours count (2026-12-27; a playtest fix, ahead of the plan)
+- **From play:** the owner's girlfriend, at 1×: circles say "too many", vanish quickly, come back quickly. Reproduced on 8 valleys (`tools/brown-rings.cjs`, new; 60 years): median 3 months, 131 vanishings a valley, 17 of 61 taps in vain.
+- **What:** circles are chosen once a year and hold their place (`sim/beaver.js` § rings, `systems/beaver-rings.md`); every tap is kept and honoured; the player's three places are their own (D-322, owner); circles show only with their
+  animal chosen (D-323, owner). Save format 16.
+- **Now,** the same 8 valleys: median 31 years, none under a year, 2 vanishings a valley in 60 years, 70 of 70 taps brought beavers. Colonies that come by themselves: 31, as before. With a tap every 3 years a valley holds 4 to 5 colonies, not 2 to 3: more dams and ponds.
+- **B-039, fixed:** a circle could show with a quarter missing for some seconds in a busy valley: its redraw kept its old place at the end of the queue, and could be dropped for a block of trees that starts at the same corner.
+- **Looked at** 390×844: Beavers chosen (circles), Plant (none; the invited place keeps its lodge mark).
+- **Tests:** `beaverrings.test` (new, 25), fails on 0.3.141; `animals`, `beaver2`, `salmon2`, `firsts` and `key.test` follow the new rules. 2319 in all, green.
+- **Not checked:** a real phone or player; the look and speed of a valley with six colonies.
+- **Picks (Claude-led, change any with one line):** 5 failing years before a circle goes; 10 years before a poor one gives way; limits 3 times looser to stay than to come; red circles hide too; the wording of "All 3 of your beaver families live here",
+  of the first-time line, of the red circle's note, and of "No beavers came: the woods by the circle are gone"; beavers that come by themselves prefer a stream away from your circles.
+- **Moved word for word:** LOG PR 139, changelog 0.3.123, D-241.

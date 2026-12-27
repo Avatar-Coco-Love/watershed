@@ -17,7 +17,7 @@
 //               seq of the last stroke it includes: the main thread takes it only if no stroke has been sent since. The
 //               same replies carry the soil (soil, moist: depth and moisture, systems/soil.md), which no stroke changes,
 //               and the trees (cover, age, dead) with the wetlands (wet, sim/wetland.js) and the beavers (a plain list, sim/beaver.js),
-//               with `rings` (the sites one could invite them to) and `invite` (the site invited, or −1).
+//               with `rings` (the sites one could invite them to), `ringAge` and `invites` (the sites invited).
 //               With them too the salmon (sim/salmon.js): `salmon` (the run), `gravel` (cells and ways, autumn only), `share`,
 //               and Salmon 2's `fishRings`, `fishInvite` (a cell or −1) and `fed` (the banks the last run fed).
 //               `need` (Build 108): the one thing a valley with no run misses ('way', 'soon', 'shade', 'mud' or '').
@@ -30,7 +30,6 @@ import { makeSoil, fitSoil } from './soil.js';
 import { makeForest, plantDab } from './forest.js';
 import { makeTerrain } from './terrain.js';
 import { addStock, stockSpots } from './stock.js';
-import { ringSites } from './beaver.js';
 import { runRoom } from './salmon.js';
 
 export function makeWaterHost() {
@@ -47,7 +46,7 @@ export function makeWaterHost() {
       forest = makeForest(m.size, m.forest || null); burnSent = forest.burnTick = 0;
     } else if (m.type === 'land' && height) { height.set(m.height); fitSoil(soil, height); seq = m.seq | 0; }
     else if (m.type === 'plant' && forest) { for (const d of m.dabs) plantDab(forest, soil.depth, water.depth, d[0], d[1], d[2], d[3]); seq = m.seq | 0; }
-    else if (m.type === 'invite' && forest) { if (m.fish) forest.fishInvite = m.cell; else forest.invite = m.cell; seq = m.seq | 0; } // Beavers 2; Salmon 2 (fish)
+    else if (m.type === 'invite' && forest) { if (m.fish) forest.fishInvite = m.cell; else if (!forest.invites.includes(m.cell)) forest.invites.push(m.cell); seq = m.seq | 0; } // Beavers 2; Salmon 2 (fish)
     else if (m.type === 'stock' && forest) { addStock(forest, m.cell); seq = m.seq | 0; }
     else if (m.type === 'base' && size) return { type: 'base', height: makeTerrain(seed, size, land).height };
     else if (m.type === 'steps' && water) {
@@ -64,7 +63,7 @@ export function makeWaterHost() {
         height: sync ? height.slice() : null, soil: sync ? soil.depth.slice() : null, moist: sync ? soil.moist.slice() : null,
         cover: sync ? forest.cover.slice() : null, age: sync ? forest.age.slice() : null, dead: sync ? forest.dead.slice() : null,
         wet: sync ? forest.wet.slice() : null, beavers: sync ? forest.beavers.slice() : null, burn, seq,
-        invite: forest.invite, rings: sync ? ringSites(forest, water, height) : null,
+        invites: forest.invites.slice(), rings: sync ? forest.rings.slice() : null, ringAge: sync ? forest.ringAge.slice() : null,
         salmon: sync ? forest.salmon.slice() : null, gravel: sync ? forest.gravel.slice() : null, share: forest.share,
         fishRings: sync ? forest.fishRings.slice() : null, fishInvite: forest.fishInvite, need: forest.need || '', fed: sync ? forest.fed.slice() : null,
         stocks: sync ? forest.stocks.slice() : null, fishSpots: sync ? fish.spots : null, fishPale: sync ? fish.pale : null, room: forest.room, stockNews: news };

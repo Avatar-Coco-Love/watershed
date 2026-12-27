@@ -1,5 +1,5 @@
 // The Animals button and its plate (Build 133, D-318, systems/animals.md). Pure: what the line says, what a tap does for
-// each animal, and that a tap meant for the other changes nothing and says which to choose; I steps the chosen animal's
+// each animal, and that the other's rings, which do not show (Build 141), take no tap; I steps the chosen animal's
 // rings. Browser: the plate stands in the brush plate's place, 44 px, clear of the bar, the plates, the hint, a reply and the
 // sheet key at five sizes; taps pass through its line; G turns it; the bar stays one row at 320 px with letters 7% wider.
 // It cannot load on 0.3.133 (no ui/animals.js).
@@ -11,7 +11,7 @@ async function pure(check) {
   const { lineFor, LINES } = await import('../src/ui/animals.js'), { NOTES, REPLIES } = await import('../src/ui/key.js');
   const n = 40, k = 10, view = { x: 0, y: 0, side: n * k }, BROWN = 5 * n + 5, RED = 30 * n + 30, at = c => [(c % n + 0.5) * k, (Math.floor(c / n) + 0.5) * k];
   check('the owner\'s two lines, word for word', LINES.salmon === 'Tap a lake or river to add salmon' && LINES.beavers === 'Tap a brown dotted circle: beavers come next spring');
-  const f = (rings, colonies) => ({ rings, beavers: Array(3 * colonies).fill(0) });
+  const f = (rings, colonies) => ({ rings, beavers: Array(3 * colonies).fill(256) });
   check('Beavers with no ring says why: no woods yet, or as many as the valley holds', [lineFor('salmon', f([], 0)), lineFor('beavers', f([3], 0)), lineFor('beavers', f([], 1)), lineFor('beavers', f([], C.BEAVER_MAX))].join() === 'salmon,beavers,none,full');
   const depth = new Float32Array(n * n); for (let y = 15; y < 25; y++) for (let x = 0; x < 10; x++) depth[y * n + x] = 0.1; // a lake
   const LAKE = 20 * n + 5, DRY = 5 * n + 30;
@@ -20,25 +20,25 @@ async function pure(check) {
     const inv = makeInvite(fo, n, { link: { invite: (c, fish) => sent.push([c, fish]), stock: c => sent.push(c) }, tell: w => told.push(w), relines() {}, box: () => ({}),
       water: () => ({ depth, flow: new Float32Array(n * n), fx: null }), animal: () => animal });
     const got = cell === null ? inv.next() : inv.tap(view, ...at(cell));
-    return { got, told: told.join(), sent: JSON.stringify(sent), none: !sent.length && !fo.stocks.length && fo.invite === -1 && fo.fishInvite === -1, fo };
+    return { got, told: told.join(), sent: JSON.stringify(sent), none: !sent.length && !fo.stocks.length && !fo.invites.length && fo.fishInvite === -1, fo };
   };
   let r = go('salmon', LAKE); check('Salmon: a lake gets salmon', r.told === 'stocked' && r.fo.stocks.length === 2 && r.sent === String(`[${LAKE}]`), JSON.stringify(r.told));
   r = go('salmon', RED); check('Salmon: a red ring takes them there', r.told === 'fishInvited' && r.fo.fishInvite === RED && r.sent === `[[${RED},true]]`, r.sent);
-  r = go('salmon', BROWN); check('Salmon: a brown ring changes nothing and says to choose Beavers', r.none && r.told === 'brownRing' && r.got === -1, r.told);
+  r = go('salmon', BROWN); check('Salmon: a brown ring does not show, so it takes no tap', r.none && r.told === 'inviteMiss' && r.got === -1, r.told);
   r = go('salmon', DRY); check('Salmon: dry land changes nothing and says so', r.none && r.told === 'inviteMiss', r.told);
-  r = go('beavers', BROWN); check('Beavers: a brown ring brings beavers', r.told === 'invited' && r.fo.invite === BROWN && r.sent === `[[${BROWN},false]]`, r.sent);
+  r = go('beavers', BROWN); check('Beavers: a brown ring brings beavers', r.told === 'invited' && r.fo.invites.join() === String(BROWN) && r.sent === `[[${BROWN},false]]`, r.sent);
   r = go('beavers', LAKE); check('Beavers: water gets no salmon, and an answer', r.none && r.told === 'beaverWater', r.told);
-  r = go('beavers', RED); check('Beavers: a red ring changes nothing and says to choose Salmon', r.none && r.told === 'redRing', r.told);
+  r = go('beavers', RED); check('Beavers: a red ring does not show, so it takes no tap', r.none && r.told === 'beaverMiss', r.told);
   r = go('beavers', DRY); check('Beavers: dry land points to the circles', r.none && r.told === 'beaverMiss', r.told);
   r = go('beavers', DRY, { rings: [] }); check('Beavers: with no circle, how to get one', r.none && r.told === 'beaverNone', r.told);
-  r = go('beavers', DRY, { rings: [], beavers: Array(3 * C.BEAVER_MAX).fill(1) }); check('Beavers: with the valley full, that it is', r.none && r.told === 'beaverFull', r.told);
+  r = go('beavers', DRY, { rings: [], beavers: Array(3 * C.BEAVER_MAX).fill(256) }); check('Beavers: with the valley full, that it is', r.none && r.told === 'beaverFull', r.told);
   const both = { rings: [BROWN], fishRings: [BROWN + 1] };
-  check('two rings in reach: the chosen animal\'s own takes the tap', go('salmon', BROWN, both).fo.fishInvite === BROWN + 1 && go('beavers', BROWN + 1, both).fo.invite === BROWN);
+  check('two rings in reach: the chosen animal\'s own takes the tap', go('salmon', BROWN, both).fo.fishInvite === BROWN + 1 && go('beavers', BROWN + 1, both).fo.invites.join() === String(BROWN));
   const s = go('salmon', null).got, b = go('beavers', null).got;
   check('I goes to the chosen animal\'s ring', s.x === 30.5 && s.y === 30.5 && b.x === 5.5 && b.y === 5.5);
   check('I with no ring answers', go('salmon', null, { fishRings: [] }).told === 'noRed' && go('beavers', null, { rings: [] }).told === 'beaverNone');
-  const says = ['inviteMiss', 'noRed', 'brownRing', 'redRing', 'beaverMiss', 'beaverWater', 'beaverNone', 'beaverFull', 'invited', 'fishInvited'];
-  check('each answer has words under 80 letters and shows at once', says.every(w => NOTES[w] && NOTES[w].length < 80 && REPLIES.includes(w)));
+  const says = ['inviteMiss', 'noRed', 'inviteLost', 'beaverMiss', 'beaverWater', 'beaverNone', 'beaverFull', 'invited', 'fishInvited'];
+  check('each answer has words under 80 letters and shows at once', says.every(w => NOTES[w] && NOTES[w].length < 80 && REPLIES.includes(w) === (w !== 'inviteLost')));
 }
 
 async function run() {

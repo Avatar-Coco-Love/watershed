@@ -3,18 +3,19 @@
 // a tap does. The line takes no taps: they reach the map under it. The choice (game.animal) is kept for the visit and starts
 // on Salmon; what a tap does is ui/invite.js. Made and placed by the brush plate (ui/brush.js); G turns between the two.
 import * as C from '../config.js';
+import { placesLeft } from '../sim/beaver.js';
 
 // § wording. The first two lines are the owner's (D-318); the other two Claude-led. One row each at 320 px (tests/animals.test.cjs).
 export const LINES = {
   salmon: 'Tap a lake or river to add salmon',
   beavers: 'Tap a brown dotted circle: beavers come next spring',
   none: 'No brown circle yet: beavers need woods by a stream',
-  full: 'This valley has all the beavers it can hold',
+  full: `All ${C.BEAVER_MAX} of your beaver families live here`, // the player's own (D-322); more may still come by themselves
 };
 // What the line says: with no brown circle on the map, why there is none.
 export function lineFor(animal, forest) {
   if (animal !== 'beavers' || (forest.rings || []).length) return animal;
-  return (forest.beavers || []).length >= 3 * C.BEAVER_MAX ? 'full' : 'none';
+  return placesLeft(forest) ? 'none' : 'full';
 }
 
 // `hint`: the hint and the sheet key stand clear above the line while it shows over the bar (ui/hint.js under).
