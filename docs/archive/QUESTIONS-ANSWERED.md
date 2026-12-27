@@ -289,3 +289,22 @@ placeholder. (a, recommended) 10 s: a year in 40 s, 500 years in about 33 minute
 a slower, calmer valley.
 
 Q-005 answered with a new option, 30 s (a year in 2 minutes) and a 30× speed, by the owner, 2026-12-27: D-324.
+
+## Q-012 How fast do rivers wear the land? (Shared: balance, PR 11)
+(a, recommended) over decades: the river's bed lowers about one contour line in 30 years, two in 100, and lakes slowly
+silt up, so a player sees the map change within one sitting at 10×; (b) slowly, over a century or more (a third as fast:
+the valley feels old and steady, changes show only in the time-lapse); (c) fast, within a few years (lively, but the
+player's own shaping is soon washed away). One line in `config.js` (`EROSION_RATE`: a 3, b 1, c 10).
+
+## Q-015 How fast do bare slopes lose their soil? (Shared: balance, PR 14)
+Rain washes soil down any slope with nothing growing on it (forests come next). (a, recommended) over decades: bare rock
+grows from ~4% of a new valley to ~14% in 30 years and ~20% in 50, so planting soon pays; (b) slowly (a third as fast:
+~7% in 30 years, a gentle start); (c) fast (3×: ridges strip within a few decades). One line (`SOIL_WASH_RATE`).
+
+## Q-022 How much silt does a flood leave on the plain? (Shared: balance, PR 21)
+In a wet year, slow flood water beside a river leaves new soil (it comes from beyond the valley). (a, recommended) a
+little each flood: over a century the wettest plain and river-fed lakes rise up to about a contour step, the rest a
+skin you see on the Soil sheet; (b) a third of that (silt is barely seen within a sitting); (c) three times or more
+(each flood visibly raises the plain; lakes beside rivers fill within a century or two). One line (`SILT_RATE`).
+
+Q-012, Q-015 and Q-022 answered together by the owner, 2026-12-27: all of the land's wear about 3 times slower a year: D-325.

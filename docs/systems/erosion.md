@@ -1,6 +1,6 @@
 # Erosion: rivers wear the land and lay it down again
 
-Status: **Proposed**; built in PR 11 (D-211); rock wears slowly since PR 19 (D-216, § rock). Split from `water.md` (near its 8 KB cap). Open choices: Q-012 (how fast),
+Status: **Proposed**; built in PR 11 (D-211); rock wears slowly since PR 19 (D-216, § rock). Split from `water.md` (near its 8 KB cap). Open choice:
 Q-013 (does shaped land wear like any other); the recommended option stands in as a one-line placeholder in `config.js`.
 Code: `src/sim/erosion.js` (pure), run after each water step in the Worker (`src/sim/worker.js`).
 
@@ -24,11 +24,10 @@ the river's way is worn down. Nothing on screen says "erosion": the map just kee
 - A thin film of rain moves nothing (`EROSION_MIN_FLOW`), so slopes away from streams keep their shape until M2's soil
   and bare-slope wash arrive.
 
-## § rates (Q-012 a placeholder, `EROSION_RATE` = 3)
-- Measured on seeds 1 to 4 from a year-1 valley: the deepest river cells lower 0.03 to 0.05 (about one contour step) in
-  30 years and ~0.08 in 100; deposits build 0.03 to 0.05 in 30 years; 2 to 3% of the valley moves by a quarter step in
-  30 years, ~9% in 100. River cells grow from ~5% to ~7.5% of the valley over 100 years; open water stays ~5 to 6%.
-  Also stable at 10 (Q-012 c).
+## § rates (owner, D-325: about 3 times slower a year than up to 0.3.143; all five wear rates a fifth, `EROSION_RATE` 3 → 0.6)
+- Land moved a year (mean |change|, 8 untouched valleys, 60 years, 256²): **3.0 times less**, the wet years' jumps too. Contour bands crossed since Year 1, by Year 60: 17% → 7%.
+- Seeds 129 to 256, old → new: sea at Year 10 idle 94 → 92, novice 96 → 92; Year 30 91 → 92, 94 → 90; Year 60 93 → 98, 91 → 94; no tower; first run Y7 as before.
+  Rivers moved onto 45% fewer cells. River cells 6.3 → 5.6% of the valley (8 seeds, Years 21 to 60).
 - Cost: the wearing runs every `EROSION_EVERY` (3) water steps, 3 times as hard (measured: the same land to 3 figures).
   On a 4× throttled thread a 4-year valley's step is ~9.4 ms plain and ~18 ms with wearing: ~12 ms a step on average.
 
@@ -37,7 +36,7 @@ the river's way is worn down. Nothing on screen says "erosion": the map just kee
   only `ROCK_WEAR` as much. Deposits are soil, as before. With no soil layer (old tests, tools) all land wears alike.
 - Each cell's cut is counted against its soil as it sends to each neighbour in turn, before the slump spread; a cell
   can thus lose a touch of rock to a neighbour's slump at the full rate. Too small to see; kept exactly as before.
-- Measured on seeds 1 to 4 (128², rain and wash, no forest), rock as soft as soil → `ROCK_WEAR` 0.25: in 30 years the
+- Measured at the old rate on seeds 1 to 4 (128², rain and wash, no forest), rock as soft as soil → `ROCK_WEAR` 0.25: in 30 years the
   deepest cut 0.05–0.08 → 0.016–0.036 and rock worn away falls to a quarter or less (cells losing over 0.01 of rock:
   0.4–2.3% → 0–0.7%); in 100 years 0.08–0.13 → 0.05–0.08. Soil moved by rivers falls ~25%; bare rock share unchanged
   (±2 points). So rivers now cut quickly through soil, then slow at the rock: valleys keep their shape for centuries.

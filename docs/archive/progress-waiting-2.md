@@ -96,3 +96,8 @@ Moved word for word from `PROGRESS.md` in Build 128:
 ## Moved from `PROGRESS.md` in Build 142 (word for word)
 - **Play 0.3.141:** pause, close, open again: is it the valley you left, brown circles too?
 - **Play 0.3.140** in a big wood at 10×: after a stroke, do the lines look right within three seconds?
+
+## Moved from `PROGRESS.md` in Build 143 (word for word)
+- **Your girlfriend, 0.3.143:** at 1×, is the pace right now (2 minutes a year)? Do the beaver circles stay, and does every tap bring beavers?
+- **Play 0.3.139:** open the Menu now and then: does the line under the name tell you how your valley fares?
+- **Your girlfriend's list:** play 0.3.114: brush sizes, one tree, Clear, salmon in a lake.

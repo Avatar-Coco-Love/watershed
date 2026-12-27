@@ -19,12 +19,6 @@ About 200 hollows in each valley could hold water; filled, they would cover abou
 water in spring, mostly in a few big basins; (b) a land of lakes: most hollows fill (about 10 to 15% water);
 (c) almost dry: only the river and one or two lakes, so every pond the player makes stands out.
 
-## Q-012 How fast do rivers wear the land? (Shared: balance, PR 11)
-(a, recommended) over decades: the river's bed lowers about one contour line in 30 years, two in 100, and lakes slowly
-silt up, so a player sees the map change within one sitting at 10×; (b) slowly, over a century or more (a third as fast:
-the valley feels old and steady, changes show only in the time-lapse); (c) fast, within a few years (lively, but the
-player's own shaping is soon washed away). One line in `config.js` (`EROSION_RATE`: a 3, b 1, c 10).
-
 ## Q-013 Does land you shape wear like any other? (Shared: mechanics, PR 11)
 (a, recommended) yes: the river wears a bank you raise and deepens a channel you dig, so working with the water pays
 and fighting it costs; (b) shaped land holds firm for some years, then wears like the rest; (c) your land never wears,
@@ -38,11 +32,6 @@ with spring rain ×3 and autumn ×2: a few floods a century, each plain to see (
 (b) rare and big: one year in twenty, spring ×5 and autumn ×3 (a flood is an event the player remembers);
 (c) every year a little different (rain ±30%), with the odd wet one as in (a): the valley never quite settles.
 One line each in `config.js` (`WET_YEAR_CHANCE`, `WET_YEAR_RAIN`); (c) adds one more.
-
-## Q-015 How fast do bare slopes lose their soil? (Shared: balance, PR 14)
-Rain washes soil down any slope with nothing growing on it (forests come next). (a, recommended) over decades: bare rock
-grows from ~4% of a new valley to ~14% in 30 years and ~20% in 50, so planting soon pays; (b) slowly (a third as fast:
-~7% in 30 years, a gentle start); (c) fast (3×: ridges strip within a few decades). One line (`SOIL_WASH_RATE`).
 
 ## Q-016 What soil does a new valley start with? (Shared: mechanics, PR 14)
 (a, recommended) whole and bare: deep soil on gentle ground, thin on steep, rock on cliffs, nothing growing yet;
@@ -69,8 +58,8 @@ Rivers cut a cell's soil at the full rate, then the rock beneath more slowly. (a
 beds for centuries; (b) half as fast (a little slower than before); (c) a tenth (rock hardly wears; the valley's shape is set).
 One line (`ROCK_WEAR` in `config.js`).
 
-## Q-022 How much silt does a flood leave on the plain? (Shared: balance, PR 21)
-In a wet year, slow flood water beside a river leaves new soil (it comes from beyond the valley). (a, recommended) a
-little each flood: over a century the wettest plain and river-fed lakes rise up to about a contour step, the rest a
-skin you see on the Soil sheet; (b) a third of that (silt is barely seen within a sitting); (c) three times or more
-(each flood visibly raises the plain; lakes beside rivers fill within a century or two). One line (`SILT_RATE`).
+## Q-064 Calmer wet and dry years? (Shared: balance, Build 143, `systems/floods.md`, `systems/drought.md`)
+The land now changes about 3 times slower, but much of what moves on the map from one year to the next is water. In Years 21 to 60 about
+90% of river cells are still river a year later in a usual year, only 47% going into a dry one, and one wet year can double the open water.
+(a, recommended) soften both somewhat: floods and droughts stay plain to see, with smaller swings (`WET_YEAR_RAIN`, `DRY_YEAR_RAIN`);
+(b) keep the weather, and draw a river that runs dry as a thin fading line instead of letting it vanish; (c) leave it as it is.

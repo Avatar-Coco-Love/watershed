@@ -28,7 +28,7 @@ soil on the plain (§ silt). Nothing warns of it ahead of time yet, and no numbe
   the fast rivers also scour their beds, carrying the soil down to slack water or out at the mouth (`sim/scour.js`,
   Links 2, D-255, `systems/links.md` B).
 
-## § silt (Build 21, D-217; Q-022 a placeholder, `SILT_RATE` = 0.003)
+## § silt (Build 21, D-217; `SILT_RATE` = 0.0006 since D-325)
 - **Where:** a wet year's swollen rivers bring fine silt from beyond the valley (it is new soil, not taken from the map)
   and drop it where their water stands slow: within `SILT_REACH` (4) cells of a river cell (season flow > `RIVER_FLOW`),
   on water deeper than `SILT_MIN_DEPTH` (0.001). Nothing settles in the river itself, nor in the mouth's row.
@@ -37,10 +37,10 @@ soil on the plain (§ silt). Nothing warns of it ahead of time yet, and no numbe
   So a cell under slow, open water all through a wet year gets `SILT_RATE`; spring lays two thirds, autumn one third.
 - Land and soil rise together; nothing new is saved (the soil depth already is). As a plain rises less water stands on
   it, so it builds toward its banks and stops; a river-fed lake fills slowly.
-- **Measured** (256², rivers, wash, rock wear, no trees; 30 years): seed 1 (wet Years 9, 20, 27), 2 (five wet years),
+- **Measured at the old 0.003, five times today's** (256², rivers, wash, rock wear, no trees; 30 years): seed 1 (wet Years 9, 20, 27), 2 (five wet years),
   4 (two): a third of the valley gets some silt; 2.4–6% gets over 0.001, 0–0.8% over 0.004; the most on one cell
   0.004–0.011. Near rivers bare rock falls 0–1 point against no silt. Seed 1 over 100 years: the most 0.056 (a
-  river-fed lake filling), 1% of cells over 0.0175, 3.5% over 0.004. Q-022 (b) 0.001 is a third of this; (c) 0.01 over 3×.
+  river-fed lake filling), 1% of cells over 0.0175, 3.5% over 0.004.
 - **Cost:** one pass (two running counts and one over the cells) each wash step of a wet spring or autumn: ~1 ms
   unthrottled at 256², so ~0.07 ms a step on average in those seasons; nothing in ordinary years.
 - **Tests** (`tests/silt.test.cjs`): `SILT_RATE` on slow deep flood water in a wet year; none in the river, beyond the

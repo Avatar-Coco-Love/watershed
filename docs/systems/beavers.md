@@ -60,7 +60,7 @@ Beavers 1 (PR 66, D-242): measured and tested as in `archive/beavers1-built.md` 
   share a button.
 - **Measured** (256², seeds 1 to 4, 100 years): stays 14 to 61 years left alone (novice; aim 20 to 60), 3 to 47 by a
   small streamside wood; back within 12 cells 7 to 70 years after (aim 50 to 150); a left dam's crest under half in 1
-  to 7 years by the stream alone (no decay added). Invited to a young wood: 2 to 15 years (Q-039). Tests:
+  to 7 years by the stream alone (no decay added; 2 to 28 since the land wears 3 times slower, median about 12, D-325). Invited to a young wood: 2 to 15 years (Q-039). Tests:
   `tests/beaver2.test.cjs`.
 
 ## A leaking dam (built, PR 74, D-248; Q-038 a, Confirmed by D-125)

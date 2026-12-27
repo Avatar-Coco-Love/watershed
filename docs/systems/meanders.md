@@ -3,6 +3,7 @@
 Status: **Confirmed: option (a), slow meanders: a bend moves about a cell in 25 years** (owner, D-122). Meanders 1
 built in PR 64 (`src/sim/meander.js`, D-240; § built below): bends wear and shift, but not yet at that speed.
 Meanders 2 built in PR 71 (D-247, § Meanders 2 at the end): near that speed for the first decades, then slower.
+Since D-325 `MEANDER_RATE` is 0.2, not 1: the numbers below are the old, faster ones.
 Build 76 (D-250) tried two fixes for the slowing; neither kept bends travelling, both stay off (§ Build 76 at the end).
 Build 83 (D-261) retried both on the flood-scoured beds: still no gain, both stay off (§ Build 83).
 

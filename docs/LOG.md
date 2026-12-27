@@ -3,28 +3,6 @@
 One entry per PR, newest at the bottom. What changed, what was observed, bugs (B-xxx), and every Claude-led pick.
 Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a few to a file: `log-pr17-18.md`).
 
-## PR 140 · v0.3.141 · Audit: four sweeps of PRs 131 to 139 (2026-12-27)
-- **How:** no subagent tool in this run: the four sweeps in turn, performance first with nothing else running, from git worktrees.
-- **B-038, fixed: a valley paused, closed and opened again did not look the same** (D-315; Nos. 2, 3 and 5, Year 13). Opened paused it had no brown rings, and the Animals plate said
-  "No brown circle yet: beavers need woods by a stream" until a new season (at 1×, up to 10 s): the rings are not saved, and only the Worker's seasons brought them. Before the
-  close, the map stood up to 5 water steps behind, and old river ink took up to 14 s to be redrawn. Now the rings are found on load, a pause paints the last water, and the ink takes 7 to 8 s.
-  What still differs (about 4% of the map's pixels): the course of some river lines, and a few tree marks. River lines hold their course and width on purpose while the flow swells (D-227); a reopened map traces them afresh.
-- **B-037, fixed:** a page that dies before its save (every 15 s at 10×, about 4 years) opened on, say, Year 57 with a time-lapse frame of a Year 60 that never happened, and never noted
-  its own. Found by reading, then seen by script. Such frames and marks are now dropped on opening.
-- **B-036, fixed:** two kinds of news off the screen the same way stand 52 px apart along the edge.
-- **PR 139 looked at again:** 186 to 208 thin blocks at a lift, 0 to 4 left 3.5 s on, in 3 valleys (two rounds). The 83 ms gap did not come back: 13 runs at plain 10× since, 20.6 to 28.0. PR 138: the line and the counts agree.
-- **Performance** against Audit 130's build, 3 runs each in turn: level (ROADMAP Debt); plain 10× work p95 was higher in all 3 pairs, by 0.2 to 1.6 ms. Profile (10 s, 10×, 4×), top self time: `drawImage` 902 ms (Audit 130's
-  build 976), `renderWater` 187 (246), garbage collector 141 (134). `onScreen` stood 4th: it asked the page for the screen's size for every block (112 ms); now once a view, and it is off the list.
-- **The fixes against 0.3.140,** 3 runs each in turn, on a busier machine: level. A first version redrew river ink faster at 10× too; it leaned 0.4 to 2.3 ms worse in both pairs, so it is for a pause only.
-- **Touch:** `npm run touch` clean at all 7 sizes; a pinch with each of the five tools changes nothing.
-- **Docs drift fixed:** `beaver-look.md` (where `damMarks` is), `beavers.md` (rings on load). Dead code: one unused import in `ui/swim.js`.
-- **Tests:** `paused.test` (new, 5; 3 fail on 0.3.140), and one more or two in `shorework`, `news` and `lapsenow.test`, one failing there in each. 2298 in all, green.
-- **Not checked:** a real phone or player.
-- **Picks (Claude-led, change any with one line; D-321):** the sound's numbers moved to `config-sound.js`; two marks of one kind may share a spot; Build 141 is the growing wood at 10×.
-- **Moved word for word:** LOG PRs 137 and 138, changelog 0.3.122, one "Play" line from PROGRESS, three ROADMAP Debt items.
-- **Workflow review:** too much: a second and third perf round for a change that only a paused map needed. Too little: D-315's comparison was run once at Audit 130 for the land alone; nobody asked
-  whether the rings or the ink matched. Change: `paused.test` now asks it on every run.
-
 ## PR 141 · v0.3.142 · Build: the beavers' circles stay put, and only yours count (2026-12-27; a playtest fix, ahead of the plan)
 - **From play:** the owner's girlfriend, at 1×: circles say "too many", vanish quickly, come back quickly. Reproduced on 8 valleys (`tools/brown-rings.cjs`, new; 60 years): median 3 months, 131 vanishings a valley, 17 of 61 taps in vain.
 - **What:** circles are chosen once a year and hold their place (`sim/beaver.js` § rings, `systems/beaver-rings.md`); every tap is kept and honoured; the player's three places are their own (D-322, owner); circles show only with their
@@ -52,3 +30,20 @@ Older entries move word for word to `archive/log-pr<number>.md` (the first PRs a
 - **Not checked:** a real phone or player; a wild fire watched at 1× (it now moves a step a second); the sounds by ear.
 - **Picks (Claude-led, change any with one line):** old saves keep their speed's number, so one at 10× slows too; repaint after 1 s; news a third of a season; the hint on a full bar still says 10× (a year in 12 s); m2's message to share says 30×.
 - **Moved word for word:** changelog 0.3.124 and 0.3.125, two "Play" lines from PROGRESS, Q-005.
+
+## PR 143 · v0.3.144 · Build: the land wears about 3 times slower a year (2026-12-27; a playtest fix)
+- **From play:** the owner's girlfriend finds the land changes too fast. Owner: about 3 times slower a year (D-325; Q-012, Q-015, Q-022 answered).
+- **What:** the five wear rates a fifth of the old. Screened a third, a quarter and a fifth (8 seeds, 60 years, idle and novice): land moved 2.1, 2.6 and 3.0 times less; seeds with a river to the sea and first runs level.
+- **One big sweep** (seeds 129 to 256, idle and novice, 60 years) against the recorded result of Build 124: sea at Year 10 190 → 184 of 256, Year 30 185 → 182, Year 60 184 → 192; no tower (tallest 0.015); first run Y7 as before.
+  Rivers moved onto 45% fewer cells. (The 191 of 256 in Q-061 is another set of seeds, idle only.)
+- **250 years** (novice, seeds 1 to 4): soil stays sane (`systems/soil.md`); a run every year once it starts; as many fish up to Year 100 (818,000 against 845,000 in all), 26% fewer over Years 100 to 250. Only 4 valleys; worth a look at the next Audit.
+- **What leaned on the old rates:** `SALMON_SILT` stays a 30th of `SILT_RATE`; `CHANGE_STEPS` a third, so a Year-15 valley shows as much as before (an old valley shows darker); a left dam stands about 12 years, not 1 to 7;
+  woods against bare rock show after some 90 years, not 30 to 60. Wet years' rain, silt on marsh, fire scars and the time-lapse needed nothing. No `land` version and no new save format: the rates are not saved.
+- **Looked at** 390×844, Nos. 2 and 3 at Years 5, 25 and 60, before and after: contours and lake shores hold their shape far better. Rivers and lakes still shift with the weather, so Q-064.
+- **PR 142's performance, checked:** 3 runs each in turn, nothing else running, work p95: plain 10.5, 10.6, 10.8 at the old 10× → 8.0, 9.7, 13.2 at 30×; water sheet 10.1, 9.6, 10.8 → 8.2, 10.7, 8.8; fire 14.2, 13.4, 16.4 → 9.9, 12.6, 11.2;
+  growing wood 21.9, 15.9, 20.3 → 16.8, 14.9, 12.9. No real rise: nothing to fix.
+- **Tests:** `wear.test` (new, 3; 2 fail on the old rates). `soil.test` looks after 100 years, not 20 (a fifth of the wash, 5 times as long); `forest.test` after 90, not 30; `tower.test`'s floods carry the same soil as before. 2336 in all, green.
+- **Not checked:** a real phone or player.
+- **Picks (Claude-led, change any with one line):** a fifth, not a third; `SALMON_SILT` 2e-5; `CHANGE_STEPS` 0.0015, 0.0027, 0.004.
+- **Planned:** Design 145, the long valley with biomes (the owner's idea; to be designed, not yet built).
+- **Moved word for word:** three ROADMAP items, LOG PR 140, changelog 0.3.126 and 0.3.127, three questions, PROGRESS lines.

@@ -17,7 +17,8 @@ async function run() {
     }
     return { w, height, soil: { depth } };
   };
-  const flood = (v, lay, times = 1) => { let m = 0; for (let k = 0; k < times; k++) m += scourBeds(v.soil, v.height, v.w, 2, SS, C.OPEN_EDGES, lay); return m; };
+  const flood = (v, lay, times = 1) => { let m = 0; for (let k = 0; k < times; k++) m += scourBeds(v.soil, v.height, v.w, 2, SS * 0.5 / C.SCOUR_RATE, C.OPEN_EDGES, lay); return m; };
+  // (each stands for the floods it takes to move a third of the beds' soil at any SCOUR_RATE: one at 0.5, five at 0.1, D-325)
   const inLake = (h, f) => { const r = []; for (let y = 12; y < 20; y++) for (let x = 5; x < 19; x++) r.push(f(h[y * n + x], x, y)); return r; };
   {
     const a = lake(), b = lake(), s0 = sum(a.soil.depth), h0 = sum(a.height);

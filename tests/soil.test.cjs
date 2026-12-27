@@ -62,9 +62,9 @@ async function run() {
   const a = run([240]), b = run([7, 113, 1, 119]);
   check('the same steps in any batches give the same soil', a.so.depth.every((v, i) => v === b.so.depth[i]) && a.t.height.every((v, i) => v === b.t.height[i]));
   const big = makeTerrain(1, 128), wb = makeWater(128, 1), sb = S.makeSoil(big.height, 128), bare0 = S.soilShares(sb).bare;
-  advanceWater(wb, big.height, 120 * 20, true, sb);
-  const bare20 = S.soilShares(sb).bare;
-  check('over 20 years bare rock spreads on the slopes', bare20 > bare0 * 1.3, `${(bare0 * 100).toFixed(1)}% → ${(bare20 * 100).toFixed(1)}%`);
+  advanceWater(wb, big.height, 120 * 100, true, sb);
+  const bareLater = S.soilShares(sb).bare; // 100 years, not 20: the wash is a fifth of what it was (D-325)
+  check('over 100 years bare rock spreads on the slopes', bareLater > bare0 * 1.3, `${(bare0 * 100).toFixed(1)}% → ${(bareLater * 100).toFixed(1)}%`);
   // The spec's shares are at the game's size: the slope is per cell, so a smaller test grid starts far barer (Audit 20).
   const start = [1, 2, 3].map(s => S.soilShares(S.makeSoil(makeTerrain(s).height, C.MAP_SIZE)).bare);
   check('at the game\'s size a new valley starts 3 to 8% bare rock (soil.md)', start.every(b => b > 0.03 && b < 0.08), start.map(b => (b * 100).toFixed(1) + '%').join(' '));

@@ -1,5 +1,5 @@
 // All tuning numbers live here (CLAUDE.md); the sound's in config-sound.js, read through this file. Version: 0.<milestone>.<patch>; the patch counts PRs and never resets.
-export const VERSION = '0.3.143';
+export const VERSION = '0.3.144';
 
 // § terrain (D-202)
 export const MAP_SIZE = 256;        // cells per side (Q-003 may change this)
@@ -104,9 +104,9 @@ export const RAIN_SCALE = 0.00002;   // depth of rain on every cell per water st
 export const EVAPORATION = [4, 8, 6, 3];
 export const FILM_EVAPORATION = 0.0015; // every cell also loses this share of what it holds per step (water soaking in)
 // § erosion (systems/erosion.md, D-211): soil moves to a lower neighbour as rate × (flow − trickle) × drop. Claude-led
-// numbers except the two placeholders. Q-012 placeholder (a): channels change over decades: measured on 4 seeds, the
-// deepest river beds lower 0.03 to 0.05 (about a contour step) in 30 years, ~0.08 in 100. (b) is 1, (c) is 10.
-export const EROSION_RATE = 3;
+// numbers except the two placeholders. Owner, D-325: the land changes about 3 times slower a year than it did
+// up to 0.3.143. The five wear rates (this, MEANDER_, SILT_, SCOUR_ and SOIL_WASH_RATE) are a fifth of the old 3, 1, 0.003, 0.5, 0.0012.
+export const EROSION_RATE = 0.6;
 // Q-013 placeholder (a): shaped land is plain land: rivers wear down or bury what the brush made, like anything else.
 export const EROSION_EVERY = 3;         // wear the land every 3rd water step, 3 times as hard (a phone's Worker: 18 → ~12 ms a step)
 export const EROSION_MIN_FLOW = 0.0005; // water a step that moves no soil (rain films and seeps leave slopes alone)
@@ -120,7 +120,7 @@ export const ROCK_WEAR = 0.25;
 // a pool below the bed, and the inner side of the river gains it. Meanders 1 (D-240, rate 0.05, share 0.5, pool 0.002)
 // shifted bends a cell and held: the soil wash filled each cut back in. Meanders 2 (D-247) scours the outer edge too and
 // cuts harder: bends keep travelling, about 3 cells a century (spec § measured). All Claude-led (Proposed).
-export const MEANDER_RATE = 1;
+export const MEANDER_RATE = 0.2;
 export const MEANDER_EVERY = 9;     // bends wear every 9th water step (every 3rd wearing step), 9 times as hard: ~5% of a step's cost
 export const MEANDER_SHARE = 1;      // a pass never cuts more than this share of the bank's height over the pool
 export const MEANDER_POOL = 0.004;   // an outer bank may be cut this far below the river bed beside it (the pool at a bend)
@@ -149,10 +149,9 @@ export const DRY_START = 0.08;
 export const DRY_ON = 1 / 3;
 export const DRY_YEAR_RAIN = [0.5, 0.2, 0.6, 0.8]; // spring, summer, autumn, winter, as a share of the usual
 export const DRY_YEAR_EVAP = 1.3;                  // a dry year's evaporation as a share of the usual, every season
-// Flood silt (floods.md § silt, D-217). Q-022 placeholder (a): a cell under slow open water beside a river through a whole
-// wet year gets SILT_RATE of new soil; measured at 256², the wettest plain and river-fed lakes rise up to ~0.05 in a
-// century, most flooded ground a skin of 0.001 or less. (b) 0.001, (c) 0.01.
-export const SILT_RATE = 0.003;
+// Flood silt (floods.md § silt, D-217). A cell under slow open water beside a river through a whole
+// wet year gets SILT_RATE of new soil (D-325; 0.003 raised the wettest plain and river-fed lakes ~0.05 in a century).
+export const SILT_RATE = 0.0006;
 export const SILT_EXTRA_PER_YEAR = WET_YEAR_RAIN.reduce((s, r) => s + r - 1, 0); // a wet year's rain above the usual, summed: 3
 export const SILT_REACH = 4;            // silt reaches cells this many cells from a river cell (Claude-led)
 export const SILT_DEPTH = 0.01;         // water this deep or more lays the full silt (WATER_SHOW: open water); less in proportion (Claude-led)
@@ -160,7 +159,7 @@ export const SILT_MIN_DEPTH = 0.001;    // ... and below this (a rain film, damp
 // Links 2 (systems/links.md B, D-255): in a wet year a river (season-long flow over SCOUR_FLOW × RIVER_FLOW) loses about
 // SCOUR_RATE of its bed soil over the year; it travels down to where the water slows, or out at the mouth. Shared picks
 // taken as recommended (D-251); the spec's SCOUR_FLOW 6 (BEAVER_FLOW) scoured nothing: no cell runs that fast.
-export const SCOUR_RATE = 0.5;
+export const SCOUR_RATE = 0.1;
 export const SCOUR_FLOW = 1;
 // 1: what the floods scour is laid out over the slack water it comes to, and what finds no room runs on down the river (sim/lay.js,
 // B-032); 0: all piled on the one cell it came to, which raises towers (the rule up to 0.3.131). Built in Build 124, on since Build 131 (owner,
@@ -174,9 +173,9 @@ export const SCOUR_EDGE = 0.002;     // ... but never this much above the bed of
 // § soil (systems/soil.md, D-213): the loose top of the land; rain washes it down bare slopes. Measured numbers in the spec.
 export const SOIL_START = 0.02;       // soil on flat ground in a new valley: half a contour step (Claude-led)
 export const SOIL_BARE_SLOPE = 0.02;  // a drop to a neighbour this steep or more starts as bare rock; thinner soil between
-// Q-015 placeholder (a): bare slopes wash over decades: measured on seed 1, bare rock 4% → 14% of the valley in 30 years,
-// 20% in 50. (b) 0.0004 (7% in 30 years), (c) 0.004.
-export const SOIL_WASH_RATE = 0.0012; // share of the drop to a lower neighbour that a step of spring rain carries
+// Bare slopes wash over a lifetime (D-325): seed 1 with no trees, bare rock 4% → 5% of the valley in 30 years, 7% in 60,
+// 17% in 150 (0.0012: 15%, 24%, 49%).
+export const SOIL_WASH_RATE = 0.00024; // share of the drop to a lower neighbour that a step of spring rain carries
 export const SOIL_WASH_EVERY = 15;    // wash every 15th water step, 15 times as hard (twice a season; Claude-led, for cost)
 export const SOIL_WASH_MAX_SHARE = 0.05; // a wash never moves more than this share of the drop toward one neighbour
 export const SOIL_WET_DEPTH = 0.002;  // water this deep or more is soaked ground (moisture 1); less is drier in proportion
@@ -332,7 +331,7 @@ export const FIRE_NEWS_MARKS = 3;         // ... and only its biggest groups, th
 // gravel: a reached stream (RIVER_FLOW to BEAVER_FLOW × it) with this year's silt under SALMON_SILT, soil under
 // SALMON_SOIL and wood within SALMON_SHADE summing SALMON_SHADE_WOOD. Proposed numbers (Shared: balance).
 export const SALMON_LEAP = 0.02;      // the highest step of water surface a fish climbs
-export const SALMON_SILT = 1e-4;      // silt laid this year under this: clean gravel
+export const SALMON_SILT = 2e-5;      // silt laid this year under this: clean gravel (a 30th of SILT_RATE, as it always was: a flood spoils the same cells)
 export const SALMON_SOIL = 0.02;      // soil under this: the bed is stones
 export const SALMON_SHADE = 4;        // cells round a gravel cell where its shade grows ...
 export const SALMON_SHADE_WOOD = 6;   // ... and the cover summed there it needs
@@ -446,8 +445,8 @@ export const OVERLAY_FADE = 0.78;    // how far the land fades toward pale paper
 export const ARROW_SPACING_PX = 30;  // flow arrows: at most one in each square this many CSS px wide, at any zoom
 
 // § the Change sheet (systems/sheets.md, D-115): height lost or gained since Year 1 in three steps. Claude-led; tuned so a
-// Year-15 valley shows change on 10 to 25% of its cells, the darkest step on river cuts, fans and strokes (LOG PR 47).
-export const CHANGE_STEPS = [0.0045, 0.008, 0.012];
+// Year-15 valley shows change on 10 to 25% of its cells, the darkest step on river cuts, fans and strokes (LOG PR 47; a third since D-325).
+export const CHANGE_STEPS = [0.0015, 0.0027, 0.004];
 
 // § lapse (systems/timelapse.md, Build 87, D-264): the valley noted as a small frame every LAPSE_EVERY years, in its own
 // storage keys beside the save. Claude-led picks; change any with one line.
